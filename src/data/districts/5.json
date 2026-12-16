@@ -3,7 +3,7 @@
   "name": "District 5",
   "industry": "Power",
   "region": "Unknown",
-  "placementNote": "A larger footprint needs a stated reason, such as land-intensive solar or hydro infrastructure; otherwise the core should stay compact.",
+  "placementNote": "Power infrastructure can justify a larger footprint when solar or hydro sites need land. Otherwise the settlement itself remains compact.",
   "svgPathId": "5",
   "source": "canon",
   "uncertain": [
