@@ -2,3 +2,5 @@ node_modules
 dist
 .prefixer/
 scripts/scrape/cache
+public/og/
+dist-ssr
