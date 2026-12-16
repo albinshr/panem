@@ -265,3 +265,18 @@ export function eraFor(n: number): string {
 export function pageUrl(title: string): string {
   return `https://thehungergames.fandom.com/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`;
 }
+
+/** True when a wiki tribute is present locally, by name or, for unnamed wiki tributes, by an `NNN-dX-gender` id. */
+export function tributeIsLocal(
+  link: WikiLink,
+  districtId: string,
+  local: { id: string; name: string }[],
+  norm: (s: string) => string,
+): boolean {
+  const name = norm(link.text ?? link.target);
+  if (local.some((t) => norm(t.name) === name)) return true;
+  const unnamed = /^District (\d+) (male|female)\b/i.exec(link.text ?? link.target);
+  if (!unnamed) return false;
+  const suffix = `-d${unnamed[1]}-${unnamed[2].toLowerCase()}`;
+  return unnamed[1] === districtId && local.some((t) => t.id.endsWith(suffix));
+}

@@ -81,3 +81,13 @@ test('9th-style table: links in status cells are not tributes', () => {
 |}`;
   assert.deepEqual(parseTributeTable(wt), { tributes: [], mentors: [] });
 });
+
+test('tributeIsLocal maps unnamed wiki tributes to local district+gender ids', async () => {
+  const { tributeIsLocal } = await import('./wikitext.ts');
+  const norm = (s: string) => s.toLowerCase().trim();
+  const local = [{ id: '074-d3-female', name: 'District 3 girl' }, { id: '074-marvel', name: 'Marvel' }];
+  assert.equal(tributeIsLocal({ target: 'District 3 female (74th Hunger Games)' }, '3', local, norm), true);
+  assert.equal(tributeIsLocal({ target: 'District 3 male (74th Hunger Games)' }, '3', local, norm), false);
+  assert.equal(tributeIsLocal({ target: 'District 4 female (74th Hunger Games)' }, '4', local, norm), false);
+  assert.equal(tributeIsLocal({ target: 'Marvel' }, '1', local, norm), true);
+});

@@ -13,6 +13,7 @@ import {
   eraFor,
   pageUrl,
   ordinal,
+  tributeIsLocal,
 } from './wikitext.ts';
 
 // Usage: npm run scrape -- [--dry-run] [--update] [--refresh]
@@ -267,9 +268,8 @@ for (const g of games) {
     if (arena && (!local.arena || norm(local.arena) !== norm(arena))) diff(file, 'arena', local.arena, arena, g.src);
     if (victorIds.length && [...victorIds].sort().join() !== [...local.victorIds].sort().join())
       diff(file, 'victorIds', local.victorIds, victorIds, g.src);
-    const localNames = new Set<string>(local.tributes.map((t: { name: string }) => norm(t.name)));
     const missingTributes = g.roster.tributes
-      .filter((t) => !localNames.has(norm(t.link.text ?? t.link.target)))
+      .filter((t) => !tributeIsLocal(t.link, t.districtId, local.tributes, norm))
       .map((t) => `${t.link.text ?? t.link.target} (D${t.districtId})`);
     if (missingTributes.length) diff(file, 'tributes (missing names)', null, missingTributes, g.src);
     if (mentors.length && !local.mentors) diff(file, 'mentors', undefined, mentors, g.src);
