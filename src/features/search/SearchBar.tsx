@@ -5,6 +5,7 @@ import { EVIDENCE_LABELS, evidenceFor, type EvidenceKind } from '../../component
 import { gameLabel } from '../archive/format';
 import { victorByUnarchivedGameYear } from '../archive/record-utils';
 import { selectionToPath, type ArchiveSelection } from '../archive/selection';
+import { plainClick } from '../../components/RecordLink';
 import { track } from '../../lib/metrics';
 
 type SearchItem = {
@@ -247,15 +248,19 @@ export default function SearchBar({ games, districts, people, onOpen, onOpenFan 
         }</div>}
         {showOptions && <div id="archive-search-results" role="listbox" aria-label="Matching archive records">
           {results.map((item, index) => (
-            <button
-              type="button"
+            <a
+              href={'fanYear' in item ? `/games/${item.fanYear}/#fan-chronicle` : selectionToPath(item.selection)}
               role="option"
               aria-selected={index === activeIndex}
               id={`search-result-${item.key}`}
               className={`search-result${index === activeIndex ? ' active' : ''}`}
               key={item.key}
               tabIndex={-1}
-              onClick={() => choose(item)}
+              onClick={(event) => {
+                if (!plainClick(event)) return;
+                event.preventDefault();
+                choose(item);
+              }}
               onMouseDown={(event) => event.preventDefault()}
               onMouseEnter={() => setActiveKey(item.key)}
             >
@@ -264,7 +269,7 @@ export default function SearchBar({ games, districts, people, onOpen, onOpenFan 
                 {item.basis && <EvidenceBadge basis={item.basis} />}
               </span>
               <span className="result-detail">{item.detail}</span>
-            </button>
+            </a>
           ))}
         </div>}
       </div>}

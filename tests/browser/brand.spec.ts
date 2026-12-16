@@ -7,8 +7,8 @@ test('the same wordmark identifies the home, a record, and its share card', asyn
   await expect(wordmark).toHaveText(SITE_NAME);
   await expect(wordmark).toHaveCSS('text-transform', 'none');
   expect((await wordmark.boundingBox())!.width).toBeGreaterThan(32);
-  await expect(page).toHaveTitle(SITE_NAME);
+  await expect(page).toHaveTitle(/Hunger Games.*Panem\.io$/i);
   await page.goto('/games/73/');
-  await expect(page).toHaveTitle(`73rd Hunger Games — ${SITE_NAME}`);
+  await expect(page).toHaveTitle(/73rd Hunger Games.*Panem\.io$/);
   await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', SITE_NAME);
 });

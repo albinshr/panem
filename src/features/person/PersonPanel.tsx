@@ -39,7 +39,8 @@ export default function PersonPanel({ selection, games, districts, people, onOpe
         <button className="panel-close" onClick={onClose} aria-label="Close archive panel">
           ✕
         </button>
-        <div className="panel-empty">This archive record does not exist yet.</div>
+        <Breadcrumbs onHome={onClose} category="people" current="Record not found" />
+        <h1 id="panel-heading" tabIndex={-1}>Record not found</h1>
       </aside>
     );
   }
@@ -120,9 +121,9 @@ export default function PersonPanel({ selection, games, districts, people, onOpe
     <aside className="panel record-panel dossier" id="archive-panel" tabIndex={-1} aria-labelledby="panel-heading">
       <button className="panel-close" onClick={onClose} aria-label={`Close ${profile.name} panel`}>✕</button>
       <CopyLinkButton selection={selection} />
-      <Breadcrumbs items={[{ label: 'Panem', href: '/', onClick: onClose }, { label: 'People' }, { label: profile.name }]} />
+      <Breadcrumbs onHome={onClose} category="people" current={profile.name} />
       <div className="record-kicker">{recordType} <span> / </span> {namedVersion && 'Name: '}<EvidenceBadge basis={basis} /></div>
-      <h2 id="panel-heading" tabIndex={-1}>{profile.name}{ownFlags.has('name') && <Uncertain />}</h2>
+      <h1 id="panel-heading" tabIndex={-1}>{profile.name}{ownFlags.has('name') && <Uncertain />}</h1>
       {nameBasis && nameBasis !== basis && <p className="evidence-field">Name in this record <EvidenceBadge basis={nameBasis} /></p>}
       <div className="dossier-byline"><RecordLink selection={{ type: 'district', id: profile.districtId }} onOpen={onOpen}>{district?.name ?? `District ${profile.districtId}`}</RecordLink>{ownFlags.has('districtId') && <Uncertain />}<EvidenceBadge basis={evidenceFor(record, 'districtId')} unless={basis} /></div>
       <IdentityPlate districtId={profile.districtId} industry={district?.industry ?? 'Industry unknown'} industryEvidence={<EvidenceBadge basis={evidenceFor(district, 'industry')} unless={evidenceFor(district)} />} industryUncertain={district?.uncertain?.includes('industry')} recordKey={profile.key} name={profile.name} />
@@ -133,7 +134,7 @@ export default function PersonPanel({ selection, games, districts, people, onOpe
         <div><dt>Recorded kills</dt><dd>{profile.appearances.length ? totalKills : <small>No game file</small>}{hasUncertainKills && <Uncertain />}</dd></div>
       </dl>}
 
-      {profile.appearances.length > 0 && <h3 className="section-title">Score sheet</h3>}
+      {profile.appearances.length > 0 && <h2 className="section-title">Score sheet</h2>}
       {profile.appearances.map(({ game, tribute, placement }) => {
         const kills = killsForTribute(game, tribute.id);
         const flags = new Set(placement?.uncertain ?? []);
@@ -143,7 +144,7 @@ export default function PersonPanel({ selection, games, districts, people, onOpe
         const placeField = placement?.place != null ? 'place' : 'placeMin';
         const killer = placement?.killedBy ? tributeById(game, placement.killedBy) : undefined;
         return <article className="dossier-score" key={tribute.id}>
-          <h4><RecordLink selection={{ type: 'game', id: game.id }} onOpen={onOpen}>{gameLabel(game.id)}</RecordLink>{won && <span>Victor{ownFlags.has('gamesWon') && <Uncertain />}</span>}</h4>
+          <h3><RecordLink selection={{ type: 'game', id: game.id }} onOpen={onOpen}>{gameLabel(game.id)}</RecordLink>{won && <span>Victor{ownFlags.has('gamesWon') && <Uncertain />}</span>}</h3>
           {entryBasis && entryBasis !== basis && (!won || winYearBasis !== entryBasis) && <p className="evidence-field">Appearance <EvidenceBadge basis={entryBasis} /></p>}
           {won && winYearBasis && winYearBasis !== basis && <p className="evidence-field">Victory year <EvidenceBadge basis={winYearBasis} /></p>}
           <dl>
@@ -155,10 +156,10 @@ export default function PersonPanel({ selection, games, districts, people, onOpe
           </dl>
         </article>;
       })}
-      {unarchivedWins.length > 0 && <section><h3 className="section-title">Victories without a game file</h3>{unarchivedWins.map(id => <p className="missing-record" key={id}><RecordLink selection={{ type: 'game', id }} onOpen={onOpen}>{gameLabel(id)}</RecordLink>{ownFlags.has('gamesWon') && <Uncertain />}<EvidenceBadge basis={winYearBasis} unless={basis} /></p>)}</section>}
+      {unarchivedWins.length > 0 && <section><h2 className="section-title">Victories without a game file</h2>{unarchivedWins.map(id => <p className="missing-record" key={id}><RecordLink selection={{ type: 'game', id }} onOpen={onOpen}>{gameLabel(id)}</RecordLink>{ownFlags.has('gamesWon') && <Uncertain />}<EvidenceBadge basis={winYearBasis} unless={basis} /></p>)}</section>}
       {(ownFlags.size > 0 || hasUncertainKills || profile.appearances.some(({ tribute, placement }) => tribute.uncertain?.length || placement?.uncertain?.length)) && <p className="dossier-note">A question mark marks a detail the books don’t confirm. Source tags identify the account used here; other versions may share the detail.</p>}
       <RecordSources sources={sources} />
-      {relatedLinks.length > 0 && <section><h3 className="section-title">Continue exploring</h3>{relatedLinks.map(link => <RecordLink className="continue-row" key={selectionKey(link.selection)} selection={link.selection} onOpen={onOpen}><span className="continue-label">{link.label}</span><span className="continue-meta">{link.meta}</span></RecordLink>)}</section>}
+      {relatedLinks.length > 0 && <section><h2 className="section-title">Continue exploring</h2>{relatedLinks.map(link => <RecordLink className="continue-row" key={selectionKey(link.selection)} selection={link.selection} onOpen={onOpen}><span className="continue-label">{link.label}</span><span className="continue-meta">{link.meta}</span></RecordLink>)}</section>}
     </aside>
   );
 }

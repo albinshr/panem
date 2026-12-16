@@ -5,7 +5,12 @@
   border-inline-start: 2px solid var(--red);
   overflow-wrap: anywhere;
 
-  h3 { margin: 0 0 5px; color: var(--red-text); font: 500 13px/1.5 var(--font-display); letter-spacing: .12em; text-transform: uppercase; }
+  h2 { margin: 0 0 5px; color: var(--red-text); font: 500 13px/1.5 var(--font-display); letter-spacing: .12em; text-transform: uppercase; }
+  .fan-reading-link { margin-bottom: .6rem; font-size: 13px; }
+  .fan-reading-link a { color: var(--gold); }
+}
+
+.game-dossier .fan-chronicle, .fan-edition article {
   .fan-byline, .fan-credit, .fan-missing, .fan-load { color: var(--muted-strong); font-size: 13px; line-height: 1.55; }
   .fan-missing, .fan-credit { margin-top: 10px; }
   .fan-load button { border: none; background: none; color: var(--gold); text-decoration: underline; cursor: pointer; }
@@ -25,3 +30,29 @@
 
 .fan-entry .fan-share { display: inline-block; margin-top: 9px; padding: 6px 9px; border: 1px solid var(--line); background: transparent; color: var(--gold); font-size: 12px; cursor: pointer; }
 .fan-entry .fan-share:hover { border-color: var(--gold-dim); }
+
+// Stand-alone reading view: same archive identity, no atlas or scripted controls.
+.fan-edition {
+  a { color: var(--gold); text-underline-offset: .18em; }
+  a:hover { color: var(--text); }
+  .edition-masthead { border-bottom: 1px solid var(--line); padding: .65rem max(1rem, calc((100% - 44rem) / 2)); }
+  .edition-masthead a { display: inline-flex; align-items: center; gap: .65rem; color: var(--text); text-decoration: none; font: 500 1.1rem/1 var(--font-display); letter-spacing: .12em; }
+  main { max-width: 46rem; margin: auto; padding: clamp(1rem, 3vw, 2rem) 1rem 3rem; }
+  .breadcrumbs { margin: 0 0 1.5rem; }
+  .breadcrumbs ol { flex-wrap: wrap; }
+  .breadcrumbs [aria-current] { white-space: normal; }
+  h1 { margin-bottom: .5rem; font: 500 clamp(1.4rem, 5vw, 2.25rem)/1.25 var(--font-display); letter-spacing: .1em; text-transform: uppercase; overflow-wrap: anywhere; }
+  .edition-attribution { max-width: 60ch; color: var(--muted-strong); line-height: 1.6; }
+  article { padding-block: 0 1rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  .fan-entry { margin-top: 1.4rem; }
+  article .fan-facts { margin-bottom: 1.15rem; }
+  .fan-facts dt { color: var(--muted); }
+  article .fan-story { max-width: 65ch; margin-bottom: 1.3rem; font-size: 1.05rem; line-height: 1.65; }
+  article summary { min-height: 44px; }
+  article table { font-size: .875rem; }
+  article th, article td { padding: .45rem .2rem; }
+  article .fan-credit { margin-top: 1rem; }
+  .edition-compare { margin-block: 1rem; }
+  .edition-neighbors { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; }
+  .edition-neighbors a { display: inline-flex; align-items: center; min-height: 44px; }
+}

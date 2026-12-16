@@ -20,7 +20,7 @@ Other commands:
 - `npm run typecheck:functions`: type-check the Pages Functions in `functions/`.
 - `npm run scrape`: import victors from the Hunger Games Fandom wiki. Flags go after `--`: `--update` reports differences without writing data, `--dry-run` writes no data, `--refresh` skips the cache. Each run writes `scripts/scrape/report.json`.
 - `npm run test:scrape` and `npm run test:unit`: run parser and archive logic tests.
-- `npm run check:pages`: verify links and share images in the built site.
+- `npm run check:pages` and `npm run check:seo`: verify links, crawl paths, canonicals, structured data, and the indexable sitemap in the built site. Both run after every build. See [SEO launch checks](docs/SEO.md) for the steps that require the live domain.
 - `npx playwright install chromium` and `npm run test:browser`: test the production build on desktop and at phone width. Run `npm run build` first.
 
 ## Deployment

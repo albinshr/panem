@@ -3,7 +3,12 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { DEFAULT_SITE_ORIGIN, SITE_NAME, SITE_DESCRIPTION, pageTitle } from '../src/config/site.ts';
+import { execFileSync } from 'node:child_process';
+import { Resvg } from '@resvg/resvg-js';
+import { pageHeadUrl, type PageHeadPayload } from '../src/config/seo.ts';
+import { absoluteUrl, esc, renderHead, siteOrigin, type Page } from './seo/head.ts';
+import { gameLabel } from '../src/features/archive/format.ts';
+import { SITE_NAME, SITE_DESCRIPTION, pageTitle } from '../src/config/site.ts';
 import { gameYears } from '../src/features/game/game-register.ts';
 import { EVIDENCE_LABELS, evidenceFor, type EvidenceRecord } from '../src/components/evidence.ts';
 import type { District, GameFile, Person } from '../src/types/schema.ts';
@@ -16,32 +21,23 @@ type Selection =
 
 const dist = resolve('dist');
 const ssrDir = resolve('dist-ssr');
-const site = (process.env.VITE_SITE_URL || process.env.CF_PAGES_URL || DEFAULT_SITE_ORIGIN).replace(/\/$/, '');
+const site = siteOrigin(process.env.VITE_SITE_URL);
+const staging = process.env.SEO_NOINDEX === '1';
 
 const server = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
 const { districts, games, people }: { districts: District[]; games: GameFile[]; people: Person[] } = server.getArchiveSnapshot();
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
 
-const esc = (s: string) =>
-  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const clip = (s: string, n = 160) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+const clip = (s: string, n = 160) => s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`;
+const defaultCard = { image: '/og/default.png', imageAlt: `${SITE_NAME}, a fan archive of The Hunger Games.` };
+const parent = { game: { label: 'Games', path: '/games/' }, district: { label: 'Districts', path: '/districts/' }, person: { label: 'People', path: '/people/' }, tribute: { label: 'People', path: '/people/' } };
 
-interface Page {
-  path: string;
-  title: string;
-  description: string;
-  image: string;
-  type?: string;
-}
-
-function selectionPage(selection: Selection, description: string, image: string): Page {
+function selectionPage(selection: Selection, description: string, image: string, title?: string, noindex = false, extra: Partial<Page> = {}): Page {
   const label = server.selectionLabel(selection, games, districts, people);
-  return {
-    path: server.selectionToPath(selection),
-    title: pageTitle(label),
-    description: clip(description),
-    image,
-    type: 'article',
+  return { ...extra,
+    path: server.selectionToPath(selection), label, title: pageTitle(title ?? label), description: clip(description), image,
+    imageAlt: image === '/og/gaps.png' ? 'Missing Hunger Games record.' : `${title ?? label}, ${SITE_NAME} archive card.`,
+    parent: parent[selection.type], article: true, noindex,
   };
 }
 
@@ -56,114 +52,152 @@ function describe(record: EvidenceRecord, field: string, text: string) {
 }
 
 const districtName = (id: string) => districts.find((d) => d.id === id)?.name ?? id;
+const personName = (id: string) => people.find((p) => p.id === id)?.name;
+const list = (xs: string[]) => xs.length < 3 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`;
+/** Adds sentences of real record data while the description stays within 160 characters. */
+function fit(base: string, ...extras: (string | false | undefined)[]) {
+  let out = base;
+  for (const extra of extras) if (extra && `${out} ${extra}`.length <= 160) out = `${out} ${extra}`;
+  return out;
+}
 
+// Last commit date per data file; uncommitted or new files fall back to the build date.
+const buildDate = new Date().toISOString().slice(0, 10);
+const lastmods = new Map<string, string>();
+try {
+  let date = '';
+  for (const line of execFileSync('git', ['log', '--format=@%cs', '--name-only', '--', 'src/data'], { encoding: 'utf8' }).split('\n')) {
+    if (line.startsWith('@')) date = line.slice(1);
+    else if (line && !lastmods.has(line)) lastmods.set(line, date);
+  }
+} catch { /* not a git checkout */ }
+const dirty = new Set<string>();
+try {
+  for (const line of execFileSync('git', ['status', '--porcelain', '--', 'src/data'], { encoding: 'utf8' }).split('\n')) if (line) dirty.add(line.slice(3));
+} catch { /* not a git checkout */ }
+const lastmod = (file: string) => dirty.has(file) ? buildDate : lastmods.get(file) ?? buildDate;
+const gameFile = (id: number) => `src/data/games/${String(id).padStart(3, '0')}.json`;
+const listItems = <T,>(xs: T[], name: (x: T) => string, path: (x: T) => string) => xs.map(x => ({ name: name(x), path: path(x) }));
+
+type FanEdition = { year: number; title: string; label?: string; description: string; indexable: boolean };
+const editions: FanEdition[] = server.getFanEditions();
+const fanYearByPath = new Map(editions.map(e => [`/field-notes/${e.year}/`, e.year]));
+
+function sitePage(path: string, label: string, title: string, description: string, options: Partial<Page> = {}): Page {
+  return { path, label, title: pageTitle(title), description, ...defaultCard, ...options };
+}
 const pages: Page[] = [
-  { path: '/', title: pageTitle(), description: SITE_DESCRIPTION, image: '/og/default.png' },
-  {
-    path: '/timeline/',
-    title: pageTitle('Timeline of the Hunger Games'),
-    description: `Browse ${gameYears.length} years of the Hunger Games. See which years have surviving records.`,
-    image: '/og/default.png',
-  },
-  {
-    path: '/search/',
-    title: pageTitle('Search the archive'),
-    description: 'Search districts, Games, victors and tributes of Panem.',
-    image: '/og/default.png',
-  },
-  { path: '/reading-room/', title: pageTitle('Reading room'), description: 'Start with District 12, answer the Daily Reaping, or open an unexplored record.', image: '/og/default.png' },
-  { path: '/field-notes/', title: pageTitle('Fan archive'), description: 'Browse The Hunger Games Archives Wiki’s fan-written history, kept separate from the novels and films.', image: '/og/default.png' },
-  { path: '/districts/', title: pageTitle('Districts'), description: 'Every district of Panem, with its industry.', image: '/og/default.png' },
-  { path: '/games/', title: pageTitle('Hunger Games'), description: `Browse all ${gameYears.length} Hunger Games years, with sourced accounts and gaps marked.`, image: '/og/default.png' },
-  { path: '/people/', title: pageTitle('People'), description: 'Find tributes, victors, and other people of Panem by name or district.', image: '/og/default.png' },
+  sitePage('/', 'Home', 'Map of Panem and the Hunger Games archive', SITE_DESCRIPTION),
+  sitePage('/about/', 'About', 'Sources, maps and editorial notes', 'How this fan archive labels book canon, adaptations and theories, where the map comes from, how AI was used, and how to suggest a correction.'),
+  sitePage('/timeline/', 'Games', 'Timeline of the Hunger Games', `Browse the first ${gameYears.length} Hunger Games in order, including the years with no surviving Games file.`, { canonicalPath: '/games/', collection: true, noindex: true }),
+  sitePage('/search/', 'Search', 'Search the Hunger Games archive', 'Look up a tribute, victor, district or edition of the Hunger Games by name.', { noindex: true }),
+  sitePage('/reading-room/', 'Reading room', 'Hunger Games reading room', 'Start with District 12, try the Daily Reaping, or open a record you haven’t read.'),
+  sitePage('/field-notes/', 'Fan archive', 'Fan-written Hunger Games chronology', 'Read the Hunger Games Archives Wiki’s own history of the Games, with its fan-created tributes and arenas kept separate from the novels and films.', { collection: true }),
+  sitePage('/districts/', 'Districts', 'Districts of Panem in The Hunger Games', 'Browse the Capitol and all thirteen districts. Open a district to find its industry, map location and tributes.', { collection: true, items: listItems(districts, d => d.name, d => `/districts/${d.id}/`) }),
+  sitePage('/games/', 'Games', 'The Hunger Games by year', `Browse the first ${gameYears.length} Hunger Games by year. Open a Games file to see what the books, films and other sources say about its tributes and outcome.`, { collection: true, items: listItems(games, g => gameLabel(g.id), g => server.selectionToPath({ type: 'game', id: g.id })) }),
+  sitePage('/people/', 'People', 'Hunger Games characters, tributes and victors', 'Look up people from the Capitol and the districts. Find their appearances in the Games and follow the records of their fellow tributes.', { collection: true, items: listItems(people, p => p.name, p => server.selectionToPath({ type: 'person', id: p.id })) }),
+  ...editions.map(e => sitePage(`/field-notes/${e.year}/`, e.label ?? e.title, e.title, clip(e.description), {
+    parent: { path: '/field-notes/', label: 'Fan archive' }, noindex: !e.indexable, article: true,
+  })),
   ...districts.map((d) =>
     selectionPage(
       { type: 'district', id: d.id },
-      describe(d, 'industry', `${d.name} of Panem: ${d.industry}.`),
-      `/og/district/${d.id}.png`,
+      (() => {
+        const tributes = games.flatMap(g => g.tributes).filter(t => t.districtId === d.id).length;
+        const victors = people.filter(p => p.districtId === d.id && p.gamesWon.length).map(p => p.name);
+        return fit(describe(d, 'industry', `${d.name}: ${d.industry}.`), `Region: ${d.region}.`,
+          victors.length ? `Victors: ${list(victors.slice(0, 3))}${victors.length > 3 ? ' and more' : ''}.` : undefined,
+          tributes ? `${tributes} recorded tributes.` : undefined, 'Open the district map and its Games records.');
+      })(),
+      `/og/district/${d.id}.png`, `${d.name} of Panem`, false,
+      { lastmod: lastmod(`src/data/districts/${d.id}.json`), entity: { '@type': 'Place', name: d.name,
+        description: d.industry, containedInPlace: { '@type': 'Country', name: 'Panem' } } },
     ),
   ),
   ...games.map((g) => {
     const field = g.reaping ? 'reaping' : g.outcome ? 'outcome' : g.arenaAccount ? 'arenaAccount' : 'name';
     const primary = evidenceFor(g), detail = evidenceFor(g, field);
     const record = primary && primary !== detail ? `Games record: ${EVIDENCE_LABELS[primary]}. ` : '';
-    return selectionPage({ type: 'game', id: g.id }, record + describe(g, field, g[field]!), `/og/games/${g.id}.png`);
+    const victors = g.victorIds.map(personName).filter((n): n is string => !!n);
+    const arena = g.arena && evidenceFor(g, 'arena') ? g.arena : undefined;
+    const facts = [victors.length ? `Victor: ${list(victors)}.` : undefined, arena ? `Arena: ${arena}.` : undefined,
+      g.tributes.length ? `${g.tributes.length} tributes on record.` : undefined];
+    const base = record + describe(g, field, g[field]!);
+    const description = base.length > 160 ? fit(`${gameLabel(g.id)}.`, ...facts, clip(base, 160 - gameLabel(g.id).length - 2)) : fit(base, ...facts);
+    return selectionPage({ type: 'game', id: g.id }, description, `/og/games/${g.id}.png`, undefined, false, {
+      lastmod: lastmod(gameFile(g.id)),
+      // The in-universe calendar is unknown, so the event carries no startDate.
+      entity: { '@type': 'Event', name: gameLabel(g.id), ...(arena ? { location: { '@type': 'Place', name: arena } } : {}) },
+    });
   }),
   ...gameYears
     .filter(id => !games.some((g: { id: number }) => g.id === id))
-    .map(id => selectionPage({ type: 'game', id }, 'This year has no full Games file in the archive.', '/og/gaps.png')),
+    .map(id => selectionPage({ type: 'game', id }, `The archive has no full record for the ${gameLabel(id)}. Browse the neighboring years in the Games register.`, '/og/gaps.png', undefined, true)),
   ...people.map((p) =>
     selectionPage(
       { type: 'person', id: p.id },
-      describe(p, p.bio ? 'bio' : 'districtId', p.bio ?? `${p.name} of ${districtName(p.districtId)}.`),
-      `/og/person/${p.id}.png`,
+      (() => {
+        const reaped = games.filter(g => g.tributes.some(t => t.personId === p.id)).map(g => gameLabel(g.id));
+        const facts = [`${p.name}, ${districtName(p.districtId)}.`,
+          p.gamesWon.length ? `Victor of the ${list(p.gamesWon.map(gameLabel))}.` : reaped.length ? `Tribute in the ${list(reaped)}.` : undefined];
+        const bio = describe(p, p.bio ? 'bio' : 'districtId', p.bio ?? `${p.name} of ${districtName(p.districtId)}.`);
+        return p.bio ? fit(fit(facts.filter(Boolean).join(' ')), clip(bio, 158 - facts.filter(Boolean).join(' ').length)) : fit(bio, facts[1]);
+      })(),
+      `/og/person/${p.id}.png`, `${p.name} | Hunger Games character`, !p.bio && !p.gamesWon.length,
+      { lastmod: lastmod(`src/data/people/${p.id}.json`), entity: { '@type': 'Person', name: p.name,
+        homeLocation: { '@type': 'Place', name: districtName(p.districtId) } } },
     ),
   ),
   ...games.flatMap((g) =>
     g.tributes
       .filter((t) => !t.personId)
-      .map((t) =>
-        selectionPage(
-          { type: 'tribute', id: t.id },
-          describe(t, t.bio ? 'bio' : 'gameId', t.bio ?? `${t.name}, tribute from ${districtName(t.districtId)} in the ${g.name}.`),
-          `/og/tribute/${t.id}.png`,
-        ),
-      ),
+      .map((t) => {
+        const title = `${t.name} | ${gameLabel(g.id)}`;
+        // A roster-only entry repeats information already on the Games page. A biography
+        // or a documented encounter gives this tribute an account of their own.
+        const encounter = g.placements.some(p => p.killedBy === t.id || (p.tributeId === t.id && p.killedBy));
+        return selectionPage({ type: 'tribute', id: t.id },
+          describe(t, t.bio ? 'bio' : 'gameId', t.bio ?? `${t.name}, tribute from ${districtName(t.districtId)} in the ${gameLabel(g.id)}.`),
+          `/og/tribute/${t.id}.png`, title, !t.bio && !encounter, { lastmod: lastmod(gameFile(g.id)),
+            entity: { '@type': 'Person', name: t.name, homeLocation: { '@type': 'Place', name: districtName(t.districtId) } } });
+      }),
   ),
 ];
 
-function headFor(page: Page, canonical: boolean): string {
-  const url = `${site}${page.path}`;
-  // Only point at cards that were actually generated; otherwise use the default card.
-  const image = `${site}${existsSync(join(dist, page.image)) ? page.image : '/og/default.png'}`;
-  const tags = [
-    `<title>${esc(page.title)}</title>`,
-    `<meta name="description" content="${esc(page.description)}" />`,
-    canonical ? `<link rel="canonical" href="${esc(url)}" />` : '<meta name="robots" content="noindex" />',
-    `<meta property="og:site_name" content="${esc(SITE_NAME)}" />`,
-    `<meta property="og:title" content="${esc(page.title)}" />`,
-    `<meta property="og:description" content="${esc(page.description)}" />`,
-    `<meta property="og:type" content="${page.type ?? 'website'}" />`,
-    `<meta property="og:url" content="${esc(url)}" />`,
-    `<meta property="og:image" content="${esc(image)}" />`,
-    `<meta property="og:image:width" content="1200" />`,
-    `<meta property="og:image:height" content="630" />`,
-    `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:title" content="${esc(page.title)}" />`,
-    `<meta name="twitter:description" content="${esc(page.description)}" />`,
-    `<meta name="twitter:image" content="${esc(image)}" />`,
-  ];
-  return tags.map((t) => `    ${t}`).join('\n');
-}
-
-// Strip the template's generic SEO tags; each page gets its own.
 const baseTemplate = template
-  .replace(/\s*<title>[\s\S]*?<\/title>/, '')
-  .replace(/\s*<meta\s+(name="description"|property="og:[^"]+")[^>]*>/g, '');
-
-function renderPage(page: Page, renderPath: string, canonical = true): string {
-  return baseTemplate
-    .replace('</head>', `${headFor(page, canonical)}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root" data-page="${esc(renderPath)}">${server.render(renderPath)}</div>`);
-}
+  .replace(/\s*<title\b[^>]*>[\s\S]*?<\/title>/i, '')
+  .replace(/\s*<meta\s+(?:name="description"|property="og:[^"]+")[^>]*>/gi, '');
+const staticTemplate = baseTemplate
+  .replace(/<script\b[^>]*\bsrc="[^"]+"[^>]*>[\s\S]*?<\/script>/gi, '')
+  .replace(/<link\b[^>]*(?:rel="modulepreload"|\bdata-app-preload\b)[^>]*>/gi, '');
 
 for (const page of pages) {
-  const file = page.path === '/' ? join(dist, 'index.html') : join(dist, page.path.slice(1), 'index.html');
+  if (!existsSync(join(dist, page.image))) throw new Error(`Missing share card: ${page.image}`);
+  const head = renderHead(page, site, staging);
+  const metadata: PageHeadPayload = { head };
+  const payloadFile = join(dist, pageHeadUrl(page.path));
+  mkdirSync(dirname(payloadFile), { recursive: true });
+  writeFileSync(payloadFile, JSON.stringify(metadata));
+
+  const year = fanYearByPath.get(page.path);
+  const html = (year ? staticTemplate : baseTemplate)
+    .replace('</head>', () => `    ${head}\n  </head>`)
+    .replace('<div id="root"></div>', () => year ? server.renderFanEdition(year)
+      : `<div id="root" data-page="${esc(page.path)}">${server.render(page.path)}</div>`);
+  const file = join(dist, page.path, 'index.html');
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, renderPage(page, page.path));
+  writeFileSync(file, html);
 }
 
 // A missing URL should never look like a valid archive record or load the atlas.
-writeFileSync(join(dist, '404.html'), `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="/not-found.css"><title>${esc(pageTitle('Page not found'))}</title></head><body><main><img src="/atlas-seal.svg" width="48" height="48" alt=""><p>${esc(SITE_NAME)} · 404</p><h1>Page not found</h1><p>There’s no archive record at this address.</p><nav><a href="/">Map</a><a href="/districts/">Districts</a><a href="/games/">Games</a><a href="/people/">People</a></nav></main></body></html>`);
+writeFileSync(join(dist, '404.html'), `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#101713"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/not-found.css"><title>${esc(pageTitle('Page not found'))}</title></head><body><main><img src="/atlas-seal.svg" width="48" height="48" alt=""><p>${esc(SITE_NAME)} · 404</p><h1>Page not found</h1><p>There’s no archive record at this address.</p><nav><a href="/">Map</a><a href="/districts/">Districts</a><a href="/games/">Games</a><a href="/people/">People</a></nav></main></body></html>`);
 
-const today = new Date().toISOString().slice(0, 10);
-writeFileSync(
-  join(dist, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
-    .map((p) => `  <url><loc>${esc(`${site}${p.path}`)}</loc><lastmod>${today}</lastmod></url>`)
-    .join('\n')}\n</urlset>\n`,
-);
-writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
+const indexable = staging ? [] : pages.filter(p => !p.noindex && (!p.canonicalPath || p.path === p.canonicalPath));
+writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map(p => `  <url><loc>${esc(absoluteUrl(site, p.path))}</loc><lastmod>${p.lastmod ?? buildDate}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+// Let crawlers read noindex directives, including on a staging deployment.
+writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n${staging ? '' : `\nSitemap: ${absoluteUrl(site, '/sitemap.xml')}\n`}`);
+
+writeFileSync(join(dist, 'apple-touch-icon.png'), new Resvg(readFileSync(resolve('public/favicon.svg'), 'utf8'), { fitTo: { mode: 'width', value: 180 } }).render().asPng());
 
 rmSync(ssrDir, { recursive: true, force: true });
 console.log(`Prerendered ${pages.length} pages to dist/`);

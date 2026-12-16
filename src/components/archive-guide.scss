@@ -11,6 +11,12 @@
   p { margin-top:.55rem; color:#d2d2c4; line-height:1.65; font-size:.94rem; }
   a { color:#ead197; text-underline-offset:3px; }
 }
+.about-panel .archive-guide-copy {
+  max-inline-size: 58ch;
+  h2 { margin: 1.4rem 0 .35rem; color: #dfc991; font-size: 1rem; }
+  p { margin-top: .55rem; color: #d2d2c4; line-height: 1.65; font-size: .94rem; }
+  a { color: #ead197; text-underline-offset: 3px; }
+}
 @keyframes guide-in { from {opacity:0; transform:translateY(6px)} to {opacity:1; transform:none} }
 @media(prefers-reduced-motion:reduce){.archive-guide[open]{animation:none}}
 .share-fallback label { display:grid; gap:.6rem; color:var(--gold); }

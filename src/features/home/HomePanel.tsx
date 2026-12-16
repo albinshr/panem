@@ -1,3 +1,4 @@
+import Breadcrumbs from '../../components/Breadcrumbs';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { District, GameFile, Person } from '../../types/schema';
 import { allRecordSelections, selectionLabel, unlinkedTributes } from '../archive/derive';
@@ -6,6 +7,7 @@ import type { DailyQuestion } from '../engagement/daily';
 import { dateKey } from '../engagement/date';
 import type { DailyState } from '../engagement/usePassport';
 import MapInsights from '../map/MapInsights';
+import RecordLink from '../../components/RecordLink';
 import DistrictFeature from './DistrictFeature';
 
 interface Props {
@@ -99,8 +101,9 @@ export default function HomePanel({
 
   return (
     <aside className="panel home-panel" id="archive-panel" tabIndex={-1} aria-labelledby="panel-heading">
+      <Breadcrumbs onHome={onClose} current="Reading room" />
       <div className="reading-room-mast">
-        <h2 id="panel-heading" tabIndex={-1}>Reading room</h2>
+        <h1 id="panel-heading" tabIndex={-1}>Reading room</h1>
         {onClose && <button type="button" className="panel-close" aria-label="Close reading room" onClick={onClose}>✕</button>}
       </div>
       <DistrictFeature onOpen={onOpen} />
@@ -110,7 +113,7 @@ export default function HomePanel({
             <span>Daily reaping</span>
             <span>{daily.streak > 0 ? `${daily.streak}-day streak` : question.kind}</span>
           </div>
-          <h3 id="daily-heading">{question.prompt}</h3>
+          <h2 id="daily-heading">{question.prompt}</h2>
           <div className="answer-grid">
             {question.options.map((option) => {
               const isAnswer = option === question.answer;
@@ -139,9 +142,9 @@ export default function HomePanel({
             <div className="daily-result" aria-live="polite">
               <strong>{daily.lastCorrect ? 'Correct.' : 'Not quite.'}</strong> {question.fact}
               <div className="daily-actions">
-                <button type="button" className="small-action" onClick={() => onOpen(question.selection)}>
-                  Open the record
-                </button>
+                <RecordLink className="small-action" selection={question.selection} onOpen={onOpen}>
+                  Open the record: {selectionLabel(question.selection, games, districts, people)}
+                </RecordLink>
                 {typeof navigator !== 'undefined' && 'clipboard' in navigator && (
                   <button type="button" className="small-action secondary" onClick={copyResult}>
                     {copied ? 'Copied' : 'Copy result'}
@@ -156,21 +159,21 @@ export default function HomePanel({
 
       <section className="passport-card" aria-labelledby="passport-heading">
         <div className="passport-heading-row">
-          <h3 id="passport-heading">Archive passport</h3>
+          <h2 id="passport-heading">Archive passport</h2>
           <span>{percent}%</span>
         </div>
         <progress className="passport-progress" max={100} value={percent} aria-label="Archive records opened" />
         <p>{visitedCount} of {selections.length} records opened on this device.</p>
         <div className="next-thread-list">
           {nextSelections.slice(0, 3).map((selection) => (
-            <button
-              type="button"
+            <RecordLink
               className="thread-chip"
               key={selectionKey(selection)}
-              onClick={() => onOpen(selection)}
+              selection={selection}
+              onOpen={onOpen}
             >
               {selectionLabel(selection, games, districts, people)}
-            </button>
+            </RecordLink>
           ))}
         </div>
       </section>

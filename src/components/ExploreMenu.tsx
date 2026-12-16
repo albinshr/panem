@@ -3,7 +3,7 @@ import ArchiveGuide from './ArchiveGuide';
 import { plainClick } from './RecordLink';
 import type { IndexPath } from '../features/archive/selection';
 
-const entries: [IndexPath, string][] = [['districts', 'Districts'], ['games', 'Games'], ['people', 'People'], ['field-notes', 'Fan archive'], ['reading-room', 'Reading room']];
+const entries: [IndexPath, string][] = [['districts', 'Districts'], ['games', 'Games'], ['people', 'People'], ['field-notes', 'Fan archive'], ['reading-room', 'Reading room'], ['about', 'About']];
 
 export default function ExploreMenu({ current, onOpen }: { current: IndexPath | null; onOpen: (next: IndexPath) => void }) {
   const menu = useRef<HTMLDetailsElement>(null);

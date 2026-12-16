@@ -20,9 +20,9 @@ function FileHeading({ year, name, onClose, stamp }: { year: number; name: strin
   return <>
     <button className="panel-close" onClick={onClose} aria-label={`Close ${name} panel`}>✕</button>
     <CopyLinkButton selection={{ type: 'game', id: year }} />
-    <Breadcrumbs items={[{ label: 'Panem', href: '/', onClick: onClose }, { label: 'Games' }, { label: name }]} />
+    <Breadcrumbs onHome={onClose} category="games" current={name} />
     <div className="file-caption"><span>Games register</span><span>No. {String(year).padStart(3, '0')}</span></div>
-    <h2 id="panel-heading" tabIndex={-1}>{name}</h2>
+    <h1 id="panel-heading" tabIndex={-1}>{name}</h1>
     <p className="file-stamp">{stamp}</p>
   </>;
 }
@@ -39,10 +39,10 @@ export function MissingGamePanel({ year, people, onOpen, onClose }: Actions & { 
   return <aside className="panel record-panel game-dossier" id="archive-panel" tabIndex={-1} aria-labelledby="panel-heading">
     <FileHeading year={year} name={gameLabel(year)} stamp="No game file" onClose={onClose} />
     <p className="file-copy">The archive has no book or adaptation file for these Games.</p>
-    {year >= 2 && year <= 7 && <section className="file-section"><h3>The early Games <EvidenceBadge basis="book" /></h3>
+    {year >= 2 && year <= 7 && <section className="file-section"><h2>The early Games <EvidenceBadge basis="book" /></h2>
       <p>For the first nine Games, the tributes waited in the Peacekeepers’ stables before entering the Capitol Arena. The <a href="https://thehungergames.fandom.com/wiki/List_of_Hunger_Games?oldid=976204">wiki’s chronology</a> describes these years together.</p>
     </section>}
-    {victors.length > 0 && <section className="file-section"><h3>Related victor records</h3>
+    {victors.length > 0 && <section className="file-section"><h2>Related victor records</h2>
       {victors.map(p => <p key={p.id}><RecordLink selection={{ type: 'person', id: p.id }} onOpen={onOpen}>{p.name}</RecordLink>{' '}
         is listed for this year. <EvidenceBadge basis={evidenceFor(p, 'gamesWon')} />{p.uncertain?.includes('gamesWon') && mark}</p>)}
     </section>}
@@ -95,11 +95,11 @@ export default function GamePanel({ game, districts, people, onOpen, onClose }: 
       </dd>
       {game.arena && <><dt>Arena</dt><dd>{game.arena} {different(evidenceFor(game, 'arena'), primary)}{game.uncertain?.includes('arena') && mark}</dd></>}
     </dl>
-    {sections.map(([field, label, copy]) => copy && <section className="file-section" key={field}><h3>{label} {different(evidenceFor(game, field), primary)}</h3><p>{copy} {game.uncertain?.includes(field) && mark}</p></section>)}
-    {game.theory && <section className="file-section file-theory"><h3>Theory {different(game.fieldBasis?.theory ?? 'theory', primary)}</h3><p>{game.theory}</p></section>}
+    {sections.map(([field, label, copy]) => copy && <section className="file-section" key={field}><h2>{label} {different(evidenceFor(game, field), primary)}</h2><p>{copy} {game.uncertain?.includes(field) && mark}</p></section>)}
+    {game.theory && <section className="file-section file-theory"><h2>Theory {different(game.fieldBasis?.theory ?? 'theory', primary)}</h2><p>{game.theory}</p></section>}
     {!!game.versionNotes?.length && <Register label="Book and film differences" count={game.versionNotes.length}>
       <ul className="file-list">{game.versionNotes.map(note => <li key={note.topic}>
-        <h4>{note.topic}</h4>
+        <h3>{note.topic}</h3>
         <p><EvidenceBadge basis="book" /> {note.book}</p>
         <p><EvidenceBadge basis="film" /> {note.film}</p>
         <p><small>Sources: {note.sources.map((source, i) => <Fragment key={`${source.url}-${source.revisionId}`}>
@@ -109,7 +109,7 @@ export default function GamePanel({ game, districts, people, onOpen, onClose }: 
     </Register>}
     {game.tributes.length > 0 && <Register label="Tributes by district" basis={rosterBasis !== primary ? rosterBasis : undefined} count={game.tributes.length}>
       {[...groups].sort(([a], [b]) => Number(a) - Number(b)).map(([id, tributes]) => <section key={id} className="file-district">
-        <h4><RecordLink selection={{ type: 'district', id }} onOpen={onOpen}>{districtName(id)}</RecordLink></h4>
+        <h3><RecordLink selection={{ type: 'district', id }} onOpen={onOpen}>{districtName(id)}</RecordLink></h3>
         {tributes.map(t => {
           const place = placementFor(game, t.id);
           const nameBasis = evidenceFor(t, 'name');

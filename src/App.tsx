@@ -1,10 +1,12 @@
 import { SITE_NAME, pageTitle } from './config/site';
+import { ROUTE_CHANGE } from './lib/routeHead';
 import { FIRST_GAME, LAST_GAME } from './features/game/game-register';
 import { Fragment, useSyncExternalStore, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import PanemMap from './features/map/PanemMap';
 import DistrictPanel from './features/district/DistrictPanel';
 import { useRecordEntry } from './components/ArchiveMotion';
 import ExploreMenu from './components/ExploreMenu';
+import { AboutPanel } from './components/ArchiveGuide';
 import { plainClick } from './components/RecordLink';
 import GamePanel, { MissingGamePanel } from './features/game/GamePanel';
 import PersonPanel from './features/person/PersonPanel';
@@ -123,6 +125,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
     const legacy = selectionFromHash(window.location.hash);
     if (legacy) {
       window.history.replaceState(null, '', selectionToPath(legacy));
+      window.dispatchEvent(new Event(ROUTE_CHANGE));
       syncFromLocation();
     }
     window.addEventListener('popstate', syncFromLocation);
@@ -140,7 +143,10 @@ export default function App({ initialPath }: { initialPath?: string }) {
       returnFocus.current = origin;
     }
     const path = selectionToPath(next);
-    if (window.location.pathname !== path) window.history.pushState(null, '', path);
+    if (window.location.pathname !== path) {
+      window.history.pushState(null, '', path);
+      window.dispatchEvent(new Event(ROUTE_CHANGE));
+    }
     setSelection((current) => (sameSelection(current, next) ? current : next));
     setIndexPage(null);
   }, []);
@@ -150,7 +156,10 @@ export default function App({ initialPath }: { initialPath?: string }) {
     if (document.activeElement instanceof HTMLElement) returnFocus.current = document.activeElement;
     setSelection(null);
     const path = `/${next}/`;
-    if (window.location.pathname !== path) window.history.pushState(null, '', path);
+    if (window.location.pathname !== path) {
+      window.history.pushState(null, '', path);
+      window.dispatchEvent(new Event(ROUTE_CHANGE));
+    }
     setIndexPage(next);
   }, []);
 
@@ -197,6 +206,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
   }, [selection, indexPage]);
 
   useEffect(() => {
+    if (!import.meta.env.DEV) return; // Production titles come from the same head as the static HTML.
     if (!data || !validSelection) {
       document.title = indexPage
         ? pageTitle(indexPage === 'field-notes' ? 'Fan archive' : indexPage === 'reading-room' ? 'Reading room' : indexPage[0].toUpperCase() + indexPage.slice(1))
@@ -279,9 +289,11 @@ export default function App({ initialPath }: { initialPath?: string }) {
     />
   ) : null;
 
-  if (!validSelection && indexPage === 'field-notes') {
+  if (!validSelection && indexPage === 'about') {
+    panel = <AboutPanel onClose={() => openSelection(null)} />;
+  } else if (!validSelection && indexPage === 'field-notes') {
     panel = <FieldNotes onOpen={openSelection} onClose={() => openSelection(null)} />;
-  } else if (!validSelection && indexPage && indexPage !== 'field-notes' && indexPage !== 'reading-room') {
+  } else if (!validSelection && indexPage && indexPage !== 'field-notes' && indexPage !== 'reading-room' && indexPage !== 'about') {
     panel = (
       <IndexPage
         key={indexPage}
@@ -333,15 +345,16 @@ export default function App({ initialPath }: { initialPath?: string }) {
 
   const map = <PanemMap key="atlas" selectedId={selectedSvgId} highlightedIds={highlightedIds} onSelect={onMapSelect} />;
   const file = <Fragment key="file">{panel}</Fragment>;
+  const Masthead = panel ? 'div' : 'h1';
   return (
     <div className="shell" data-view={validSelection?.type ?? indexPage ?? 'home'}>
       <a className="skip-link" href={panel ? '#archive-panel' : '#atlas-main'}>{panel ? 'Skip to archive panel' : 'Skip to map'}</a>
       <div className="sr-only" aria-live="polite" aria-atomic="true">{announcement}</div>
       <header>
-        <h1 className="brand"><a className="brand-link" href="/" onClick={event => {
+        <Masthead className="brand"><a className="brand-link" href="/" onClick={event => {
           if (!plainClick(event)) return;
           event.preventDefault(); openSelection(null);
-        }}><img className="brand-seal" src="/atlas-seal.svg" alt="" width="36" height="36" /><span>{SITE_NAME}</span></a></h1>
+        }}><img className="brand-seal" src="/atlas-seal.svg" alt="" width="36" height="36" /><span>{SITE_NAME}</span></a>{!panel && <span className="sr-only">: Hunger Games map and archive</span>}</Masthead>
         <SearchBar
           games={data.games}
           districts={data.districts}

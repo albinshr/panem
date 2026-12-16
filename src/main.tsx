@@ -2,10 +2,12 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App';
 import { loadArchive } from './data/api';
+import { watchRouteHead } from './lib/routeHead';
 import './base.css';
 import './index.scss';
 
 const root = document.getElementById('root')!;
+if (import.meta.env.PROD && root.dataset.page) watchRouteHead(root.dataset.page);
 const app = (
   <StrictMode>
     <App />

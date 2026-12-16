@@ -5,7 +5,7 @@ export default function RecordSources({ sources }: { sources: RecordSource[] }) 
   const unique = [...new Map(sources.map(source => [`${source.url}#${source.revisionId}`, source])).values()];
   if (!unique.length) return null;
   return <section className="dossier-sources">
-    <h3 className="section-title">Sources</h3>
+    <h2 className="section-title">Sources</h2>
     <p>The Hunger Games Wiki contributors, CC BY-SA. Links open the revisions used here.</p>
     <ul>{unique.map(source => <li key={`${source.url}-${source.revisionId}`}><a href={`${source.url}${source.url.includes('?') ? '&' : '?'}oldid=${source.revisionId}`}>{source.title}</a> <small>rev. {source.revisionId}</small></li>)}</ul>
   </section>;

@@ -5,7 +5,7 @@ The site is static. Vite builds it into `dist/`, and one Pages Function (`functi
 ## 1. Create the Pages project
 
 1. In the Cloudflare dashboard, go to Workers & Pages, create a Pages project and connect this repository.
-2. Set the build command to `npm run build && npm run check:pages`, the output directory to `dist`, and `VITE_SITE_URL` to the exact public origin (for example, `https://your-domain.example`). This sets the canonical links, sitemap and social-card URLs.
+2. Set the build command to `npm run build`, the output directory to `dist`, and `VITE_SITE_URL` to the exact public origin (for example, `https://your-domain.example`). This sets canonical links, the sitemap and social-card URLs. Use `SEO_NOINDEX=1` for preview builds, **not** production. The build runs the link and SEO crawl checks. See [SEO launch checks](SEO.md) before submitting the sitemap.
 3. For a manual release, build with the same `VITE_SITE_URL` and run `npx wrangler pages deploy dist` from the project root so Wrangler sees `functions/`. A static file server can preview `dist/` without analytics.
 
 `wrangler.jsonc` holds the project name, output directory and the Analytics Engine binding.

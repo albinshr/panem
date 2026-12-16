@@ -6,7 +6,7 @@ import { mapInsights } from './map-insights';
 export default function MapInsights() {
   return (
     <section aria-labelledby="map-guide-heading">
-      <h3 className="section-title" id="map-guide-heading">Reading the map</h3>
+      <h2 className="section-title" id="map-guide-heading">Reading the map</h2>
       {mapInsights.map((insight) => (
         <details className="map-explainer" key={insight.title}>
           <summary>{insight.title}</summary>
@@ -19,6 +19,7 @@ export default function MapInsights() {
         event.preventDefault();
         navigateTo('/field-notes/');
       }}>Browse the fan archive <span aria-hidden="true">↗</span></a>
+      <p><a className="field-notes-link" href="/about/">About the archive and its sources</a></p>
     </section>
   );
 }

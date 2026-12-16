@@ -15,7 +15,7 @@ const test = base.extend<{ runtimeChecks: void }>({
 });
 
 const panel = (page: Page) => page.locator('#archive-panel');
-const heading = (page: Page) => panel(page).getByRole('heading', { level: 2 }).first();
+const heading = (page: Page) => panel(page).getByRole('heading', { level: 1 }).first();
 const menu = (page: Page) => page.locator('details.explore-menu');
 const explore = (page: Page) => menu(page).locator('summary').filter({ hasText: /^Explore$/i });
 const timeline = (page: Page) => page.getByRole('group', { name: /Hunger Games timeline/i });

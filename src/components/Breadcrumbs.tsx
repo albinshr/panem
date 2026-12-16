@@ -1,39 +1,24 @@
+import type { MouseEvent } from 'react';
 import { plainClick } from './RecordLink';
+import { SITE_NAME } from '../config/site';
 import { navigateTo } from '../features/archive/selection';
 
-type Crumb = { label: string; href?: string; onClick?: () => void };
+const categories = { games: 'Games', districts: 'Districts', people: 'People', 'field-notes': 'Fan archive' } as const;
 
-const indexHrefs: Record<string, string> = { Districts: '/districts/', Games: '/games/', People: '/people/' };
-
-// Crumbs are real links (crawlable, open-in-new-tab); plain clicks go through the in-app router.
-export default function Breadcrumbs({ items }: { items: Crumb[] }) {
-  return (
-    <nav className="breadcrumbs" aria-label="Breadcrumb">
-      <ol>
-        {items.map((raw, index) => {
-          const indexHref = raw.href ? undefined : indexHrefs[raw.label];
-          const item = indexHref ? { ...raw, href: indexHref, onClick: () => navigateTo(indexHref) } : raw;
-          const last = index === items.length - 1;
-          return (
-            <li key={`${index}-${item.label}`}>
-              {item.href && !last ? (
-                <a
-                  href={item.href}
-                  onClick={(event) => {
-                    if (!item.onClick || !plainClick(event)) return;
-                    event.preventDefault();
-                    item.onClick();
-                  }}
-                >
-                  {item.label}
-                </a>
-              ) : (
-                <span aria-current={last ? 'page' : undefined}>{item.label}</span>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-    </nav>
-  );
+// The final crumb is text. Both ancestors remain useful links in the prerendered page.
+export default function Breadcrumbs({ category, current, onHome }: {
+  category?: keyof typeof categories;
+  current: string;
+  onHome?: () => void;
+}) {
+  const follow = (event: MouseEvent<HTMLAnchorElement>, path: string, action?: () => void) => {
+    if (!plainClick(event)) return;
+    event.preventDefault();
+    if (action) action(); else navigateTo(path);
+  };
+  return <nav className="breadcrumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="/" onClick={e => follow(e, '/', onHome)}>{SITE_NAME}</a></li>
+    {category && <li><a href={`/${category}/`} onClick={e => follow(e, `/${category}/`)}>{categories[category]}</a></li>}
+    <li title={current}><span aria-current="page">{current}</span></li>
+  </ol></nav>;
 }

@@ -39,7 +39,7 @@ $rule: #585d4b;
 .panel.dossier {
   color: $parchment;
   .record-kicker { color: $brass; @include folio-label; span:not(.badge-wrap, .sr-only) { margin-inline: .15rem; } }
-  h2 { color: $parchment; overflow-wrap: anywhere; padding-right: 0; }
+  h1 { color: $parchment; overflow-wrap: anywhere; padding-right: 0; }
   a { color: $brass; text-underline-offset: .2em; }
   a:hover { color: #fff1c7; }
   .section-title { color: $brass; font-size: .72rem; margin: 1.6rem 0 .6rem; border-color: $rule; span { float: right; font-family: ui-monospace, monospace; } }
@@ -51,9 +51,9 @@ $rule: #585d4b;
   .dossier-ledger dt { @include folio-label; font-size: .57rem; letter-spacing: .07em; }
   .dossier-ledger dd { font: 500 1.38rem/1.2 Georgia, serif; margin: .25rem 0 0; small { display:block; color:$parchment; font: 400 .74rem/1.5 system-ui; } }
   .dossier-score { padding: .75rem 0; border-bottom: 1px solid $rule; }
-  .dossier-score h4 { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; margin: 0 0 .55rem; font-size: .95rem; span { @include folio-label; color:$brass; } }
+  .dossier-score h3 { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; margin: 0 0 .55rem; font-size: .95rem; span { @include folio-label; color:$brass; } }
   .dossier-score dl { font-size: .86rem; line-height: 1.5; div { display: grid; grid-template-columns: 6rem 1fr; gap: .65rem; padding: .22rem 0; } }
-  .dossier-mapnote { margin: 1rem 0; padding: .8rem 1rem; background: #c1a16b0a; border-left: 2px solid #aa9362; h3 { color: $brass; font-size: .83rem; } p { margin: .35rem 0; font-size: .87rem; line-height: 1.55; } a { font-size:.79rem; } }
+  .dossier-mapnote { margin: 1rem 0; padding: .8rem 1rem; background: #c1a16b0a; border-left: 2px solid #aa9362; h2 { color: $brass; font-size: .83rem; } p { margin: .35rem 0; font-size: .87rem; line-height: 1.55; } a { font-size:.79rem; } }
   .dossier-note { color: #c3c3b3; font: 400 .77rem/1.55 system-ui; }
   .dossier-note { margin:.9rem 0; }
   .victor-row, .continue-row { text-decoration: none; color:$parchment; border-color: #72745c55; }

@@ -22,6 +22,12 @@ export function archiveData() {
   return {
     name: 'archive-data',
     configResolved(config) { root = config.root; isBuild = config.command === 'build' },
+    // Start the archive download while the browser parses the static page, rather
+    // than serializing it behind evaluation of the React bundle. Fan readers omit it.
+    transformIndexHtml: { order: 'post', handler(_html, ctx) {
+      const asset = Object.keys(ctx.bundle ?? {}).find(path => /^assets\/archive-[\w-]+\.json$/.test(path))
+      if (asset) return [{ tag: 'link', attrs: { rel: 'preload', as: 'fetch', href: `/${asset}`, crossorigin: 'anonymous', 'data-app-preload': '' }, injectTo: 'head' }]
+    } },
     configureServer(server) {
       server.middlewares.use(devPath, (_req, res) => {
         res.setHeader('Content-Type', 'application/json; charset=utf-8')

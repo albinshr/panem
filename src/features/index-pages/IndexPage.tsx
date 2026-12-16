@@ -54,8 +54,8 @@ export default function IndexPage({ kind, districts, games, people, onOpen, onCl
   const intro = kind === 'games' ? `All 75 years, including the gaps. ${games.length} have a game file.` : kind === 'people' ? 'Look up a tribute or victor by name, district or Games.' : 'Browse the Capitol and the thirteen districts of Panem.';
   return <aside className="panel index-panel register-index" id="archive-panel" tabIndex={-1} aria-labelledby="panel-heading">
     <button className="panel-close" onClick={onClose} aria-label={`Close ${heading} list`}>✕</button>
-    <Breadcrumbs items={[{ label: 'Panem', href: '/', onClick: onClose }, { label: heading }]} />
-    <h2 id="panel-heading" tabIndex={-1}>{heading}</h2><p className="register-intro">{intro}</p>
+    <Breadcrumbs onHome={onClose} current={heading} />
+    <h1 id="panel-heading" tabIndex={-1}>{heading}</h1><p className="register-intro">{intro}</p>
     <div className="index-controls"><input type="search" value={filter} onChange={e => setFilter(e.target.value)} placeholder={`Filter ${heading.toLowerCase()}`} aria-label={`Filter ${heading.toLowerCase()}`} />
       <select value={sort} onChange={e => setSort(e.target.value as 'order' | 'name')} aria-label="Sort by">
         <option value="order">{kind === 'people' ? 'By Games year' : 'By number'}</option><option value="name">By name</option>

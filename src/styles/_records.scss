@@ -1,4 +1,4 @@
-.panel h2 {
+.panel h1 {
   font-family: 'Science Gothic', system-ui, sans-serif;
   font-weight: 500;
   text-transform: uppercase;
@@ -9,7 +9,7 @@
   padding-right: 28px;
 }
 
-.panel h3 { font-size: 16px; line-height: 1.35; }
+.panel h2 { font-size: 16px; line-height: 1.35; }
 
 .person-bio {
   margin: -8px 0 18px;
@@ -168,11 +168,14 @@
   outline-offset: -2px;
 }
 
-.breadcrumbs { margin: 0 96px 8px 0; font-size: 12px; color: var(--muted-strong); }
-.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
-.breadcrumbs li + li::before { content: '/'; margin-right: 4px; color: var(--muted); }
-.breadcrumbs a, .breadcrumbs button { padding: 2px 0; border: 0; background: none; color: var(--gold); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
-.breadcrumbs [aria-current] { color: var(--text); }
+.breadcrumbs { margin: 0 44px 8px 0; font-size: 12px; color: var(--muted-strong); }
+.breadcrumbs ol { display: flex; align-items: baseline; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.breadcrumbs li { display: flex; align-items: baseline; gap: 5px; }
+.breadcrumbs li:not(:last-child) { flex-shrink: 0; }
+.breadcrumbs li:last-child { min-width: 0; }
+.breadcrumbs li + li::before { content: '/'; color: var(--muted); }
+.breadcrumbs a { padding: 2px 0; color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
+.breadcrumbs [aria-current] { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
 
 .index-controls { display: flex; gap: 8px; margin: 8px 0; }
 .index-controls input { flex: 1; min-width: 0; min-height: 44px; padding: 0 10px; }
@@ -186,12 +189,12 @@
 .badge.fanon { border-radius: 0; }
 .panel .section-title { padding-bottom: 9px; font: 500 11px/1.45 var(--font-display); color: var(--gold); letter-spacing: .11em; }
 .record-panel, .index-panel {
-  h2 { color: var(--text); font-size: clamp(25px,2.2vw,35px); overflow-wrap: break-word; letter-spacing: .065em; }
+  h1 { color: var(--text); font-size: clamp(25px,2.2vw,35px); overflow-wrap: break-word; letter-spacing: .065em; }
   .record-kicker { margin-top: 20px; color: var(--gold); font: 10px/1.5 var(--font-label); letter-spacing: .12em; }
   .person-bio { color: var(--muted-strong); }
   .panel-close { border: 1px solid var(--line); }
-  .breadcrumbs { margin-right: 134px; }
 }
+.record-panel .breadcrumbs { margin-right: 134px; }
 .index-controls { margin: 16px 0 10px; }
 .index-controls :is(input,select) { background: var(--surface-deep); border: 1px solid var(--line); border-radius: 0; font-size: 13px; }
 .index-controls select { max-width: 48%; }

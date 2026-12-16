@@ -30,3 +30,20 @@
 /robots.txt
   ! Cache-Control
   Cache-Control: public, max-age=3600
+
+/_meta/*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex
+
+/favicon.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/apple-touch-icon.png
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/manifest.webmanifest
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
