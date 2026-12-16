@@ -160,3 +160,108 @@ export function ordinal(n: number): string {
   const v = n % 100;
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 }
+
+// Reduce a wikitext value to plain text: drops refs, templates, files and markup.
+export function plainText(value: string): string {
+  let text = stripRefs(value);
+  let prev = '';
+  while (prev !== text) {
+    prev = text;
+    text = text.replace(/\{\{[^{}]*\}\}/g, '');
+  }
+  return text
+    .replace(/\[\[(?:File|Image):[^\]]*\]\]/gi, '')
+    .replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, '$1')
+    .replace(/\[\[([^\]]*)\]\]/g, '$1')
+    .replace(/<br\s*\/?>/gi, ', ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/'{2,}/g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s+,/g, ',')
+    .trim();
+}
+
+export interface TributeRow {
+  districtId: string;
+  link: WikiLink;
+}
+
+export interface MentorEntry {
+  districtId: string;
+  link: WikiLink;
+  uncertain: boolean;
+}
+
+export interface TributeTable {
+  tributes: TributeRow[];
+  mentors: MentorEntry[];
+}
+
+// Strip a table cell's leading `attr="..." |` part.
+function cellContent(raw: string): string {
+  const cell = raw.replace(/^[|!]/, '');
+  const pipe = cell.indexOf('|');
+  if (pipe !== -1 && !cell.slice(0, pipe).includes('[[') && /=/.test(cell.slice(0, pipe))) {
+    return cell.slice(pipe + 1).trim();
+  }
+  return cell.trim();
+}
+
+// Parse the roster table under ==Tributes==. Rows hold an optional district
+// cell, a tribute link, and an optional (often rowspanned) mentor cell.
+export function parseTributeTable(wikitext: string): TributeTable {
+  const result: TributeTable = { tributes: [], mentors: [] };
+  const start = wikitext.search(/^==\s*Tributes\s*==/m);
+  if (start === -1) return result;
+  const rest = wikitext.slice(start + 2);
+  const end = rest.search(/^==[^=]/m);
+  const section = stripRefs(end === -1 ? rest : rest.slice(0, end));
+  const tableStart = section.indexOf('{|');
+  if (tableStart === -1) return result;
+  const table = section.slice(tableStart);
+
+  let district: string | null = null;
+  for (const row of table.split(/\n\|-[^\n]*/)) {
+    const cells = row
+      .split('\n')
+      .filter((l) => /^[|!]/.test(l) && !/^\|[+}]/.test(l) && !l.startsWith('{|'))
+      .map((l) => ({ header: l.startsWith('!'), text: cellContent(l) }));
+    let tributeIdx = -1;
+    const texts = cells.map((c) => c.text);
+    cells.forEach(({ header, text: c }, i) => {
+      // Bare numbers are districts only in header cells; elsewhere they are ages.
+      const d = header ? /^(\d+)$/.exec(c.trim()) : /^'*District (\d+)'*$/.exec(c.trim());
+      if (d) {
+        district = d[1];
+        return;
+      }
+      // The tribute is the first non-district, non-image cell. A link in a
+      // later cell (status, notes) never names a tribute.
+      if (tributeIdx === -1 && !/^\[\[(?:File|Image):[^\]]*\]\]$/i.test(c.trim())) tributeIdx = i;
+    });
+    if (tributeIdx === -1 || !district || extractLinks(texts[tributeIdx]).length === 0) continue;
+    const tributeLink = extractLinks(texts[tributeIdx])[0];
+    result.tributes.push({ districtId: district, link: tributeLink });
+    for (const c of texts.slice(tributeIdx + 1)) {
+      const links = extractLinks(c).filter((l) => !/^(?:File|Image):/i.test(l.target));
+      if (links.length === 0) continue;
+      const uncertain = /likely|unknown|possibly/i.test(c);
+      for (const link of links) {
+        if (!result.mentors.some((m) => m.districtId === district && m.link.target === link.target)) {
+          result.mentors.push({ districtId: district, link, uncertain });
+        }
+      }
+    }
+  }
+  return result;
+}
+
+export function eraFor(n: number): string {
+  if (n % 25 === 0) return `${['First', 'Second', 'Third'][n / 25 - 1]} Quarter Quell`;
+  if (n < 25) return 'Early Games';
+  return n < 50 ? 'Second Quarter' : 'Third Quarter';
+}
+
+export function pageUrl(title: string): string {
+  return `https://thehungergames.fandom.com/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`;
+}

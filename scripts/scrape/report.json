@@ -1,0 +1,614 @@
+{
+  "generatedAt": "2026-12-16T21:28:47.273Z",
+  "mode": "update",
+  "created": {
+    "people": [],
+    "games": []
+  },
+  "diffs": [
+    {
+      "file": "src/data/games/009.json",
+      "field": "tributes (missing names)",
+      "local": null,
+      "wiki": [
+        "Arachne Crane (D8)",
+        "Arachne Crane (D12)"
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/9th_Hunger_Games"
+    },
+    {
+      "file": "src/data/games/010.json",
+      "field": "mentors",
+      "wiki": [
+        {
+          "name": "Livia Cardew",
+          "districtId": "1"
+        },
+        {
+          "name": "Palmyra Monty",
+          "districtId": "1"
+        },
+        {
+          "name": "Sejanus Plinth",
+          "districtId": "2"
+        },
+        {
+          "name": "Florus Friend",
+          "districtId": "2"
+        },
+        {
+          "name": "Io Jasper",
+          "districtId": "3"
+        },
+        {
+          "name": "Urban Canville",
+          "districtId": "3"
+        },
+        {
+          "name": "Persephone Price",
+          "districtId": "4"
+        },
+        {
+          "name": "Festus Creed",
+          "districtId": "4"
+        },
+        {
+          "name": "Dennis Fling",
+          "districtId": "5"
+        },
+        {
+          "name": "Iphigenia Moss",
+          "districtId": "5"
+        },
+        {
+          "name": "Apollo Ring",
+          "districtId": "6"
+        },
+        {
+          "name": "Diana Ring",
+          "districtId": "6"
+        },
+        {
+          "name": "Vipsania Sickle",
+          "districtId": "7"
+        },
+        {
+          "name": "Pliny Harrington",
+          "districtId": "7"
+        },
+        {
+          "name": "Juno Phipps",
+          "districtId": "8"
+        },
+        {
+          "name": "Hilarius Heavensbee",
+          "districtId": "8"
+        },
+        {
+          "name": "Gaius Breen",
+          "districtId": "9"
+        },
+        {
+          "name": "Androcles Anderson",
+          "districtId": "9"
+        },
+        {
+          "name": "Domitia Whimsiwick",
+          "districtId": "10"
+        },
+        {
+          "name": "Arachne Crane",
+          "districtId": "10"
+        },
+        {
+          "name": "Clemensia Dovecote",
+          "districtId": "11"
+        },
+        {
+          "name": "Felix Ravinstill",
+          "districtId": "11"
+        },
+        {
+          "name": "Lysistrata Vickers",
+          "districtId": "12"
+        },
+        {
+          "name": "Coriolanus Snow",
+          "districtId": "12"
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/10th_Hunger_Games"
+    },
+    {
+      "file": "src/data/games/010.json",
+      "field": "sources",
+      "wiki": [
+        {
+          "title": "10th Hunger Games",
+          "url": "https://thehungergames.fandom.com/wiki/10th_Hunger_Games",
+          "revisionId": 976231
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/10th_Hunger_Games"
+    },
+    {
+      "file": "src/data/games/050.json",
+      "field": "mentors",
+      "wiki": [
+        {
+          "name": "Palladium Barker",
+          "districtId": "1",
+          "personId": "palladium-barker",
+          "uncertain": true
+        },
+        {
+          "name": "Brutus",
+          "districtId": "2",
+          "personId": "brutus",
+          "uncertain": true
+        },
+        {
+          "name": "Lyme",
+          "districtId": "2",
+          "uncertain": true
+        },
+        {
+          "name": "Beetee Latier",
+          "districtId": "3",
+          "personId": "beetee-latier",
+          "uncertain": true
+        },
+        {
+          "name": "Porter Millicent Tripp",
+          "districtId": "5",
+          "personId": "porter-millicent-tripp",
+          "uncertain": true
+        },
+        {
+          "name": "morphlings",
+          "districtId": "6",
+          "uncertain": true
+        },
+        {
+          "name": "Woof",
+          "districtId": "8",
+          "personId": "woof",
+          "uncertain": true
+        },
+        {
+          "name": "Chaff",
+          "districtId": "11",
+          "personId": "chaff",
+          "uncertain": true
+        },
+        {
+          "name": "Seeder",
+          "districtId": "11",
+          "personId": "seeder",
+          "uncertain": true
+        },
+        {
+          "name": "Mags Flanagan",
+          "districtId": "12",
+          "personId": "mags-flanagan"
+        },
+        {
+          "name": "Wiress",
+          "districtId": "12",
+          "personId": "wiress"
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/50th_Hunger_Games"
+    },
+    {
+      "file": "src/data/games/050.json",
+      "field": "sources",
+      "wiki": [
+        {
+          "title": "50th Hunger Games",
+          "url": "https://thehungergames.fandom.com/wiki/50th_Hunger_Games",
+          "revisionId": 976251
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/50th_Hunger_Games"
+    },
+    {
+      "file": "src/data/games/074.json",
+      "field": "tributes (missing names)",
+      "local": null,
+      "wiki": [
+        "District 3 female (74th HG) (D3)",
+        "District 5 male (74th HG) (D5)",
+        "District 6 female (74th HG) (D6)",
+        "District 7 female (74th HG) (D7)",
+        "District 8 male (74th HG) (D8)",
+        "District 9 male (74th HG) (D9)",
+        "District 9 female (74th HG) (D9)",
+        "District 10 female (74th HG) (D10)"
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/74th_Hunger_Games"
+    },
+    {
+      "file": "src/data/games/074.json",
+      "field": "mentors",
+      "wiki": [
+        {
+          "name": "Cashmere",
+          "districtId": "1",
+          "personId": "cashmere"
+        },
+        {
+          "name": "Gloss",
+          "districtId": "1",
+          "personId": "gloss"
+        },
+        {
+          "name": "Brutus",
+          "districtId": "2",
+          "personId": "brutus",
+          "uncertain": true
+        },
+        {
+          "name": "Enobaria",
+          "districtId": "2",
+          "personId": "enobaria",
+          "uncertain": true
+        },
+        {
+          "name": "Beetee Latier",
+          "districtId": "3",
+          "personId": "beetee-latier",
+          "uncertain": true
+        },
+        {
+          "name": "Wiress",
+          "districtId": "3",
+          "personId": "wiress",
+          "uncertain": true
+        },
+        {
+          "name": "Finnick Odair",
+          "districtId": "4",
+          "personId": "finnick-odair",
+          "uncertain": true
+        },
+        {
+          "name": "Johanna Mason",
+          "districtId": "7",
+          "personId": "johanna-mason",
+          "uncertain": true
+        },
+        {
+          "name": "Blight",
+          "districtId": "7",
+          "personId": "blight",
+          "uncertain": true
+        },
+        {
+          "name": "Chaff",
+          "districtId": "11",
+          "personId": "chaff",
+          "uncertain": true
+        },
+        {
+          "name": "Seeder",
+          "districtId": "11",
+          "personId": "seeder",
+          "uncertain": true
+        },
+        {
+          "name": "Haymitch Abernathy",
+          "districtId": "12",
+          "personId": "haymitch-abernathy"
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/74th_Hunger_Games"
+    },
+    {
+      "file": "src/data/games/074.json",
+      "field": "sources",
+      "wiki": [
+        {
+          "title": "74th Hunger Games",
+          "url": "https://thehungergames.fandom.com/wiki/74th_Hunger_Games",
+          "revisionId": 975989
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/74th_Hunger_Games"
+    },
+    {
+      "file": "src/data/games/075.json",
+      "field": "tributes (missing names)",
+      "local": null,
+      "wiki": [
+        "District 5 male (75th HG) (D5)",
+        "District 5 female (75th HG) (D5)",
+        "District 9 male (75th HG) (D9)",
+        "District 9 female (75th HG) (D9)",
+        "District 10 male (75th HG) (D10)",
+        "District 10 female (75th HG) (D10)"
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/75th_Hunger_Games"
+    },
+    {
+      "file": "src/data/games/075.json",
+      "field": "mentors",
+      "wiki": [
+        {
+          "name": "Haymitch Abernathy",
+          "districtId": "12",
+          "personId": "haymitch-abernathy"
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/75th_Hunger_Games"
+    },
+    {
+      "file": "src/data/games/075.json",
+      "field": "sources",
+      "wiki": [
+        {
+          "title": "75th Hunger Games",
+          "url": "https://thehungergames.fandom.com/wiki/75th_Hunger_Games",
+          "revisionId": 975971
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/75th_Hunger_Games"
+    },
+    {
+      "file": "src/data/people/annie-cresta.json",
+      "field": "sources",
+      "wiki": [
+        {
+          "title": "Annie Cresta",
+          "url": "https://thehungergames.fandom.com/wiki/Annie_Cresta",
+          "revisionId": 976058
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/Annie_Cresta"
+    },
+    {
+      "file": "src/data/people/augustus-braun.json",
+      "field": "sources",
+      "wiki": [
+        {
+          "title": "Augustus Braun",
+          "url": "https://thehungergames.fandom.com/wiki/Augustus_Braun",
+          "revisionId": 965937
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/Augustus_Braun"
+    },
+    {
+      "file": "src/data/people/beetee-latier.json",
+      "field": "sources",
+      "wiki": [
+        {
+          "title": "Beetee Latier",
+          "url": "https://thehungergames.fandom.com/wiki/Beetee_Latier",
+          "revisionId": 975800
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/Beetee_Latier"
+    },
+    {
+      "file": "src/data/people/cashmere.json",
+      "field": "sources",
+      "wiki": [
+        {
+          "title": "Cashmere",
+          "url": "https://thehungergames.fandom.com/wiki/Cashmere",
+          "revisionId": 974380
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/Cashmere"
+    },
+    {
+      "file": "src/data/people/chaff.json",
+      "field": "sources",
+      "wiki": [
+        {
+          "title": "Chaff",
+          "url": "https://thehungergames.fandom.com/wiki/Chaff",
+          "revisionId": 970466
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/Chaff"
+    },
+    {
+      "file": "src/data/people/district-2-male-73rd-hg.json",
+      "field": "sources",
+      "wiki": [
+        {
+          "title": "District 2 male (73rd HG)",
+          "url": "https://thehungergames.fandom.com/wiki/District_2_male_(73rd_HG)",
+          "revisionId": 964061
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/District_2_male_(73rd_HG)"
+    },
+    {
+      "file": "src/data/people/enobaria.json",
+      "field": "sources",
+      "wiki": [
+        {
+          "title": "Enobaria",
+          "url": "https://thehungergames.fandom.com/wiki/Enobaria",
+          "revisionId": 975875
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/Enobaria"
+    },
+    {
+      "file": "src/data/people/finnick-odair.json",
+      "field": "sources",
+      "wiki": [
+        {
+          "title": "Finnick Odair",
+          "url": "https://thehungergames.fandom.com/wiki/Finnick_Odair",
+          "revisionId": 976281
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/Finnick_Odair"
+    },
+    {
+      "file": "src/data/people/gloss.json",
+      "field": "sources",
+      "wiki": [
+        {
+          "title": "Gloss",
+          "url": "https://thehungergames.fandom.com/wiki/Gloss",
+          "revisionId": 976096
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/Gloss"
+    },
+    {
+      "file": "src/data/people/haymitch-abernathy.json",
+      "field": "sources",
+      "wiki": [
+        {
+          "title": "Haymitch Abernathy",
+          "url": "https://thehungergames.fandom.com/wiki/Haymitch_Abernathy",
+          "revisionId": 975799
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/Haymitch_Abernathy"
+    },
+    {
+      "file": "src/data/people/johanna-mason.json",
+      "field": "sources",
+      "wiki": [
+        {
+          "title": "Johanna Mason",
+          "url": "https://thehungergames.fandom.com/wiki/Johanna_Mason",
+          "revisionId": 975303
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/Johanna_Mason"
+    },
+    {
+      "file": "src/data/people/katniss-everdeen.json",
+      "field": "sources",
+      "wiki": [
+        {
+          "title": "Katniss Everdeen",
+          "url": "https://thehungergames.fandom.com/wiki/Katniss_Everdeen",
+          "revisionId": 976288
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/Katniss_Everdeen"
+    },
+    {
+      "file": "src/data/people/lucy-gray-baird.json",
+      "field": "sources",
+      "wiki": [
+        {
+          "title": "Lucy Gray Baird",
+          "url": "https://thehungergames.fandom.com/wiki/Lucy_Gray_Baird",
+          "revisionId": 976264
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/Lucy_Gray_Baird"
+    },
+    {
+      "file": "src/data/people/mags-flanagan.json",
+      "field": "sources",
+      "wiki": [
+        {
+          "title": "Mags Flanagan",
+          "url": "https://thehungergames.fandom.com/wiki/Mags_Flanagan",
+          "revisionId": 976336
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/Mags_Flanagan"
+    },
+    {
+      "file": "src/data/people/palladium-barker.json",
+      "field": "sources",
+      "wiki": [
+        {
+          "title": "Palladium Barker",
+          "url": "https://thehungergames.fandom.com/wiki/Palladium_Barker",
+          "revisionId": 976054
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/Palladium_Barker"
+    },
+    {
+      "file": "src/data/people/peeta-mellark.json",
+      "field": "sources",
+      "wiki": [
+        {
+          "title": "Peeta Mellark",
+          "url": "https://thehungergames.fandom.com/wiki/Peeta_Mellark",
+          "revisionId": 975376
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/Peeta_Mellark"
+    },
+    {
+      "file": "src/data/people/porter-millicent-tripp.json",
+      "field": "sources",
+      "wiki": [
+        {
+          "title": "Porter Millicent Tripp",
+          "url": "https://thehungergames.fandom.com/wiki/Porter_Millicent_Tripp",
+          "revisionId": 972731
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/Porter_Millicent_Tripp"
+    },
+    {
+      "file": "src/data/people/wiress.json",
+      "field": "sources",
+      "wiki": [
+        {
+          "title": "Wiress",
+          "url": "https://thehungergames.fandom.com/wiki/Wiress",
+          "revisionId": 975557
+        }
+      ],
+      "source": "https://thehungergames.fandom.com/wiki/Wiress"
+    }
+  ],
+  "conflicts": [],
+  "skipped": [
+    "1st: no own page (redirects to \"List of Hunger Games\")",
+    "2nd: no own page (redirects to \"List of Hunger Games\")",
+    "3rd: no own page (redirects to \"List of Hunger Games\")",
+    "4th: no own page (redirects to \"List of Hunger Games\")",
+    "5th: no own page (redirects to \"List of Hunger Games\")",
+    "6th: no own page (redirects to \"List of Hunger Games\")",
+    "7th: no own page (redirects to \"List of Hunger Games\")",
+    "8th: no own page (redirects to \"List of Hunger Games\")",
+    "12th: no own page (redirects to \"List of Hunger Games\")",
+    "13th: no own page (redirects to \"List of Hunger Games\")",
+    "14th: no own page (redirects to \"List of Hunger Games\")",
+    "15th: no own page (redirects to \"List of Hunger Games\")",
+    "16th: no own page (redirects to \"List of Hunger Games\")",
+    "17th: no own page (redirects to \"List of Hunger Games\")",
+    "18th: no own page (redirects to \"List of Hunger Games\")",
+    "20th: no own page (redirects to \"List of Hunger Games\")",
+    "21st: no own page (redirects to \"List of Hunger Games\")",
+    "22nd: no own page (redirects to \"List of Hunger Games\")",
+    "23rd: no own page (redirects to \"List of Hunger Games\")",
+    "24th: no own page (redirects to \"List of Hunger Games\")",
+    "26th: no own page (redirects to \"List of Hunger Games\")",
+    "33rd: no own page (redirects to \"List of Hunger Games\")",
+    "35th: no own page (redirects to \"List of Hunger Games\")",
+    "37th: no own page (redirects to \"List of Hunger Games\")",
+    "39th: no own page (redirects to \"List of Hunger Games\")",
+    "44th: no own page (redirects to \"List of Hunger Games\")",
+    "47th: no own page (redirects to \"List of Hunger Games\")",
+    "48th: no own page (redirects to \"List of Hunger Games\")",
+    "53rd: no own page (redirects to \"List of Hunger Games\")",
+    "54th: no own page (redirects to \"List of Hunger Games\")",
+    "55th: no own page (redirects to \"List of Hunger Games\")",
+    "59th: no own page (redirects to \"List of Hunger Games\")",
+    "60th: no own page (redirects to \"List of Hunger Games\")",
+    "61st: no own page (redirects to \"List of Hunger Games\")",
+    "66th: no own page (redirects to \"List of Hunger Games\")",
+    "68th: no own page (redirects to \"List of Hunger Games\")",
+    "72nd: no own page (redirects to \"List of Hunger Games\")"
+  ]
+}
