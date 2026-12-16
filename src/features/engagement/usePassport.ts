@@ -48,7 +48,11 @@ export function usePassport() {
   const [passport, setPassport] = useState<PassportState>(loadPassport);
 
   useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(passport));
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(passport));
+    } catch {
+      return;
+    }
   }, [passport]);
 
   const markVisited = useCallback((selection: ArchiveSelection) => {

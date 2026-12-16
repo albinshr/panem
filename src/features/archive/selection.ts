@@ -15,7 +15,12 @@ export function selectionToHash(selection: ArchiveSelection | null): string {
 
 export function selectionFromHash(hash: string): ArchiveSelection | null {
   const [type, rawId] = hash.replace(/^#\/?/, '').split('/');
-  const id = decodeURIComponent(rawId ?? '');
+  let id: string;
+  try {
+    id = decodeURIComponent(rawId ?? '');
+  } catch {
+    return null;
+  }
   if (!id) return null;
 
   if (type === 'district') return { type, id };

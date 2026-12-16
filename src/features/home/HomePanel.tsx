@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { District, GameFile, Person } from '../../types/schema';
 import { allRecordSelections, selectionLabel, unlinkedTributes } from '../archive/derive';
 import { selectionKey, type ArchiveSelection } from '../archive/selection';
@@ -6,6 +6,12 @@ import type { DailyQuestion } from '../engagement/daily';
 import { dateKey } from '../engagement/date';
 import type { DailyState } from '../engagement/usePassport';
 import MapInsights from '../map/MapInsights';
+
+const STARTING_POINTS: Array<{ label: string; selection: ArchiveSelection }> = [
+  { label: '74th Hunger Games', selection: { type: 'game', id: 74 } },
+  { label: 'District 12', selection: { type: 'district', id: '12' } },
+  { label: 'Katniss Everdeen', selection: { type: 'person', id: 'katniss-everdeen' } },
+];
 
 interface Props {
   games: GameFile[];
@@ -29,13 +35,25 @@ export default function HomePanel({
   onOpen,
 }: Props) {
   const [copied, setCopied] = useState(false);
+  const copyTimeoutRef = useRef<number | null>(null);
   const selections = useMemo(() => allRecordSelections(games, districts, people), [games, districts, people]);
   const visitedSet = useMemo(() => new Set(visited), [visited]);
   const answeredToday = daily.date === dateKey();
 
   useEffect(() => {
     setCopied(false);
+    if (copyTimeoutRef.current !== null) {
+      window.clearTimeout(copyTimeoutRef.current);
+      copyTimeoutRef.current = null;
+    }
   }, [question?.id]);
+
+  useEffect(
+    () => () => {
+      if (copyTimeoutRef.current !== null) window.clearTimeout(copyTimeoutRef.current);
+    },
+    [],
+  );
 
   const visitedCount = selections.filter((selection) => visitedSet.has(selectionKey(selection))).length;
   const percent = selections.length === 0 ? 0 : Math.round((visitedCount / selections.length) * 100);
@@ -72,7 +90,11 @@ export default function HomePanel({
         `Panem daily reaping ${dateKey()}: ${result}, ${daily.streak}-day streak`,
       );
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
+      if (copyTimeoutRef.current !== null) window.clearTimeout(copyTimeoutRef.current);
+      copyTimeoutRef.current = window.setTimeout(() => {
+        setCopied(false);
+        copyTimeoutRef.current = null;
+      }, 1600);
     } catch {
       setCopied(false);
     }
@@ -81,12 +103,11 @@ export default function HomePanel({
   return (
     <aside className="panel home-panel">
       <div className="record-kicker">Archive index</div>
-      <h2>Enter through one thread.</h2>
+      <h2>Start with one record.</h2>
       <p className="home-intro">
-        Follow a district, a game, or a killer. Every record links onward, and the archive saves
-        what you open on this device.
+        Open linked records for districts, Games, tributes, and victors. Your archive progress
+        stays in this browser.
       </p>
-
       {question && (
         <section className="daily-card" aria-labelledby="daily-heading">
           <div className="daily-topline">
@@ -119,7 +140,7 @@ export default function HomePanel({
             })}
           </div>
           {answeredToday && (
-            <div className="daily-result">
+            <div className="daily-result" aria-live="polite">
               <strong>{daily.lastCorrect ? 'Correct.' : 'Not quite.'}</strong> {question.fact}
               <div className="daily-actions">
                 <button type="button" className="small-action" onClick={() => onOpen(question.selection)}>
@@ -136,6 +157,20 @@ export default function HomePanel({
           {!answeredToday && <p className="daily-note">One question today. A new one arrives tomorrow.</p>}
         </section>
       )}
+
+      <div className="section-title">Start here</div>
+      <div className="anchor-chip-list">
+        {STARTING_POINTS.map((point) => (
+          <button
+            type="button"
+            className="anchor-chip"
+            key={selectionKey(point.selection)}
+            onClick={() => onOpen(point.selection)}
+          >
+            {point.label}
+          </button>
+        ))}
+      </div>
 
       <section className="passport-card" aria-labelledby="passport-heading">
         <div className="passport-heading-row">

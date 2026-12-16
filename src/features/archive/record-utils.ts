@@ -1,4 +1,49 @@
 import type { Person } from '../../types/schema';
+import { selectionKey, type ArchiveSelection } from './selection';
+
+export interface RelatedRecordLink {
+  selection: ArchiveSelection;
+  label: string;
+  meta?: string;
+}
+
+export function interleaveRecordLinks(groups: RelatedRecordLink[][]): RelatedRecordLink[] {
+  const links: RelatedRecordLink[] = [];
+  const length = Math.max(0, ...groups.map((group) => group.length));
+
+  for (let index = 0; index < length; index += 1) {
+    for (const group of groups) {
+      const candidate = group[index];
+      if (candidate) links.push(candidate);
+    }
+  }
+  return links;
+}
+
+export function uniqueRecordLinks(
+  candidates: Array<RelatedRecordLink | null | undefined>,
+): RelatedRecordLink[] {
+  const seen = new Set<string>();
+  const links: RelatedRecordLink[] = [];
+
+  for (const candidate of candidates) {
+    if (!candidate) continue;
+    const key = selectionKey(candidate.selection);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    links.push(candidate);
+    if (links.length === 3) break;
+  }
+  return links;
+}
+
+export function uncertaintySummary(uncertain: string[] | undefined): string | null {
+  const count = new Set(uncertain ?? []).size;
+  if (count === 0) return null;
+  return count === 1
+    ? 'One detail is not directly confirmed in the books.'
+    : 'Some details are not directly confirmed in the books.';
+}
 
 function hasUncertainty(person: Person, field: string): boolean {
   return (person.uncertain ?? []).includes(field);

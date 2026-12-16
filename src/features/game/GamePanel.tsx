@@ -10,8 +10,13 @@ import {
   tributeById,
   tributeName,
 } from '../archive/derive';
-import { ordinal } from '../archive/format';
-import type { ArchiveSelection } from '../archive/selection';
+import { placementLabel } from '../archive/format';
+import {
+  interleaveRecordLinks,
+  uncertaintySummary,
+  uniqueRecordLinks,
+} from '../archive/record-utils';
+import { selectionKey, type ArchiveSelection } from '../archive/selection';
 
 interface Props {
   game: GameFile;
@@ -40,12 +45,70 @@ export default function GamePanel({ game, districts, people, onOpen, onClose }: 
     ([a], [b]) => districtSortKey(a) - districtSortKey(b),
   );
   const victors = game.victorIds.map((id) => people.find((person) => person.id === id)?.name ?? id);
-  const eliminationOrder = [...game.placements].sort((a, b) => b.place - a.place);
+  const eliminationOrder = [...game.placements].sort(
+    (a, b) => (b.place ?? b.placeMin ?? 0) - (a.place ?? a.placeMin ?? 0),
+  );
   const recordedKills = game.placements.filter((placement) => placement.killedBy).length;
+  const hasUncertainRecordedKills = game.placements.some(
+    (placement) => placement.killedBy && (placement.uncertain ?? []).includes('killedBy'),
+  );
+  const rankedPlacements = game.placements.filter(
+    (placement) => placement.place !== undefined || placement.placeMin !== undefined,
+  ).length;
+  const unrankedPlacements = game.placements.length - rankedPlacements;
+  const uncertaintyNote = uncertaintySummary([
+    ...(game.uncertain ?? []).map((field) => `game.${field}`),
+    ...game.tributes.flatMap((tribute) =>
+      (tribute.uncertain ?? []).map((field) => `${tribute.id}.${field}`),
+    ),
+    ...game.placements.flatMap((placement) =>
+      (placement.uncertain ?? []).map((field) => `${placement.tributeId}.${field}`),
+    ),
+  ]);
+  const victorRecords = game.victorIds
+    .map((id) => people.find((person) => person.id === id))
+    .filter((person): person is Person => Boolean(person));
+  const victorLinks = victorRecords.map((victor) => ({
+    selection: { type: 'person' as const, id: victor.id },
+    label: victor.name,
+    meta: 'Victor',
+  }));
+  const killerAppearances = game.placements.flatMap((placement) => {
+    if (!placement.killedBy) return [];
+    const killer = tributeById(game, placement.killedBy);
+    return killer ? [{ killer, selection: selectionForTribute(killer) }] : [];
+  });
+  const victorIdSet = new Set(game.victorIds);
+  const orderedKillerAppearances = [
+    ...killerAppearances.filter(
+      ({ selection }) => !(selection.type === 'person' && victorIdSet.has(selection.id)),
+    ),
+    ...killerAppearances.filter(
+      ({ selection }) => selection.type === 'person' && victorIdSet.has(selection.id),
+    ),
+  ];
+  const killerLinks = orderedKillerAppearances.map(({ killer, selection }) => ({
+    selection,
+    label: killer.name,
+    meta: 'Killer',
+  }));
+  const preferredDistrictIds = [
+    ...victorRecords.map((victor) => victor.districtId),
+    ...orderedKillerAppearances.map(({ killer }) => killer.districtId),
+    ...groups.map(([districtId]) => districtId),
+  ];
+  const districtLinks = [...new Set(preferredDistrictIds)].map((districtId) => ({
+    selection: { type: 'district' as const, id: districtId },
+    label: districtById.get(districtId)?.name ?? `District ${districtId}`,
+    meta: 'District',
+  }));
+  const relatedLinks = uniqueRecordLinks(
+    interleaveRecordLinks([victorLinks, killerLinks, districtLinks]),
+  );
 
   return (
     <aside className="panel record-panel">
-      <button className="panel-close" onClick={onClose} aria-label="Close panel">
+      <button className="panel-close" onClick={onClose} aria-label={`Close ${game.name} panel`}>
         ✕
       </button>
       <CopyLinkButton selection={{ type: 'game', id: game.id }} />
@@ -62,6 +125,7 @@ export default function GamePanel({ game, districts, people, onOpen, onClose }: 
           </>
         )}
       </div>
+      {uncertaintyNote && <p className="uncertainty-summary">{uncertaintyNote}</p>}
 
       <div className="outcome-box">
         <span className="outcome-label">Outcome</span>
@@ -69,9 +133,13 @@ export default function GamePanel({ game, districts, people, onOpen, onClose }: 
       </div>
 
       <div className="record-stats">
-        <span>{game.tributes.length} tributes</span>
-        <span>{recordedKills} killer links</span>
-        <span>{game.placements.length} placements</span>
+        <span>{game.tributes.length} tribute records</span>
+        <span>
+          {recordedKills} recorded kills
+          {hasUncertainRecordedKills && <Uncertain />}
+        </span>
+        <span>{rankedPlacements} ranked placements</span>
+        {unrankedPlacements > 0 && <span>{unrankedPlacements} unplaced</span>}
       </div>
 
       <div className="section-title">Tributes</div>
@@ -87,7 +155,11 @@ export default function GamePanel({ game, districts, people, onOpen, onClose }: 
             </button>
             {tributes.map((tribute) => {
               const placement = placementFor(game, tribute.id);
-              const kills = killsForTribute(game, tribute.id).length;
+              const killPlacements = killsForTribute(game, tribute.id);
+              const kills = killPlacements.length;
+              const hasUncertainKills = killPlacements.some((kill) =>
+                (kill.uncertain ?? []).includes('killedBy'),
+              );
               const tributeUncertain = new Set(tribute.uncertain ?? []);
               const victor = tribute.personId ? game.victorIds.includes(tribute.personId) : false;
               return (
@@ -103,8 +175,12 @@ export default function GamePanel({ game, districts, people, onOpen, onClose }: 
                     {tributeUncertain.has('name') && <Uncertain />}
                   </span>
                   <span className="tribute-meta">
-                    {placement ? ordinal(placement.place) : 'unplaced'}
+                    {placementLabel(placement)}
+                    {(placement?.uncertain ?? []).some((field) =>
+                      ['place', 'placeMin', 'placeMax'].includes(field),
+                    ) && <Uncertain />}
                     {kills > 0 ? ` · ${kills} ${kills === 1 ? 'kill' : 'kills'}` : ''}
+                    {kills > 0 && hasUncertainKills && <Uncertain />}
                     {victor ? ' · victor' : ''}
                   </span>
                 </button>
@@ -126,8 +202,8 @@ export default function GamePanel({ game, districts, people, onOpen, onClose }: 
           return (
             <article className="elimination-row" key={placement.tributeId}>
               <div className="elimination-place">
-                {ordinal(placement.place)}
-                {placementUncertain.has('place') && <Uncertain />}
+                {placementLabel(placement)}
+                {['place', 'placeMin', 'placeMax'].some((field) => placementUncertain.has(field)) && <Uncertain />}
               </div>
               <div className="elimination-copy">
                 <button
@@ -140,7 +216,10 @@ export default function GamePanel({ game, districts, people, onOpen, onClose }: 
                 <span className="elimination-district">
                   {districtById.get(tribute.districtId)?.name ?? `District ${tribute.districtId}`}
                 </span>
-                <p>{fate}</p>
+                <p>
+                  {fate}
+                  {placementUncertain.has('causeOfDeath') && <Uncertain />}
+                </p>
                 {placement.killedBy && (
                   <div className="killer-line">
                     Killed by{' '}
@@ -159,6 +238,25 @@ export default function GamePanel({ game, districts, people, onOpen, onClose }: 
           );
         })}
       </div>
+
+      {relatedLinks.length > 0 && (
+        <>
+          <div className="section-title">Continue exploring</div>
+          <div>
+            {relatedLinks.map((link) => (
+              <button
+                type="button"
+                className="continue-row"
+                key={selectionKey(link.selection)}
+                onClick={() => onOpen(link.selection)}
+              >
+                <span className="continue-label">{link.label}</span>
+                {link.meta && <span className="continue-meta">{link.meta}</span>}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
     </aside>
   );
 }

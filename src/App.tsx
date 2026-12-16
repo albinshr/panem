@@ -7,7 +7,7 @@ import HomePanel from './features/home/HomePanel';
 import SearchBar from './features/search/SearchBar';
 import Timeline from './features/timeline/Timeline';
 import { listDistricts, listGames, listPeople } from './data/api';
-import { findTributeAppearance, selectionLabel } from './features/archive/derive';
+import { findTributeAppearance, selectionForTribute, selectionLabel } from './features/archive/derive';
 import {
   sameSelection,
   selectionFromHash,
@@ -116,8 +116,16 @@ export default function App() {
   }, [data, selection]);
 
   useEffect(() => {
-    if (validSelection) markVisited(validSelection);
-  }, [validSelection, markVisited]);
+    if (!data || !validSelection) return;
+    if (validSelection.type === 'tribute') {
+      const appearance = findTributeAppearance(data.games, validSelection.id);
+      if (appearance) {
+        markVisited(selectionForTribute(appearance.tribute));
+        return;
+      }
+    }
+    markVisited(validSelection);
+  }, [data, validSelection, markVisited]);
 
   const dailyQuestion = useMemo(
     () => (data ? getDailyQuestion(data.games, data.districts) : null),
@@ -154,7 +162,7 @@ export default function App() {
     return (
       <div className="shell">
         <header>
-          <div className="brand">PANEM</div>
+          <div className="brand">PANEM ARCHIVES</div>
         </header>
         <main className="loading-main">
           <div className="loading-note">Opening the archive…</div>
@@ -221,7 +229,7 @@ export default function App() {
   return (
     <div className="shell">
       <header>
-        <div className="brand">PANEM</div>
+        <div className="brand">PANEM ARCHIVES</div>
         <SearchBar
           games={data.games}
           districts={data.districts}

@@ -3,8 +3,13 @@ import Badge from '../../components/Badge';
 import CopyLinkButton from '../../components/CopyLinkButton';
 import Uncertain from '../../components/Uncertain';
 import { placementFor, selectionForTribute } from '../archive/derive';
-import { ordinal } from '../archive/format';
-import type { ArchiveSelection } from '../archive/selection';
+import { gameLabel, ordinal, placementLabel } from '../archive/format';
+import {
+  interleaveRecordLinks,
+  uncertaintySummary,
+  uniqueRecordLinks,
+} from '../archive/record-utils';
+import { selectionKey, type ArchiveSelection } from '../archive/selection';
 
 interface Props {
   district: District;
@@ -32,10 +37,34 @@ export default function DistrictPanel({ district, games, people, onOpen, onClose
       .filter((tribute) => tribute.districtId === district.id)
       .map((tribute) => ({ game, tribute, placement: placementFor(game, tribute.id) })),
   );
+  const uncertaintyNote = uncertaintySummary(district.uncertain);
+  const victorLinks = victors.map((victor) => ({
+    selection: { type: 'person' as const, id: victor.id },
+    label: victor.name,
+    meta: 'Victor',
+  }));
+  const tributeLinks = tributeAppearances.map(({ tribute }) => {
+    const selection = selectionForTribute(tribute);
+    return {
+      selection,
+      label: tribute.name,
+      meta: selection.type === 'person' ? 'Victor' : 'Tribute',
+    };
+  });
+  const gameLinks = games
+    .filter((game) => game.tributes.some((tribute) => tribute.districtId === district.id))
+    .map((game) => ({
+      selection: { type: 'game' as const, id: game.id },
+      label: gameLabel(game.id),
+      meta: 'Game',
+    }));
+  const relatedLinks = uniqueRecordLinks(
+    interleaveRecordLinks([victorLinks, tributeLinks, gameLinks]),
+  );
 
   return (
     <aside className="panel record-panel">
-      <button className="panel-close" onClick={onClose} aria-label="Close panel">
+      <button className="panel-close" onClick={onClose} aria-label={`Close ${district.name} panel`}>
         ✕
       </button>
       <CopyLinkButton selection={{ type: 'district', id: district.id }} />
@@ -49,9 +78,10 @@ export default function DistrictPanel({ district, games, people, onOpen, onClose
         {district.region}
         {uncertain.has('region') && <Uncertain />}
       </div>
+      {uncertaintyNote && <p className="uncertainty-summary">{uncertaintyNote}</p>}
       <p className="boundary-note">
-        Boundary shown as an approximate control zone. Exact outline and settled footprint
-        remain uncertain.
+        {district.placementNote ?? 'Placement is inferred.'} The map shape shows where people live
+        and work, not a boundary fixed in the books.
       </p>
 
       <div className="section-title">Victors</div>
@@ -95,12 +125,31 @@ export default function DistrictPanel({ district, games, people, onOpen, onClose
               {tributeUncertain.has('name') && <Uncertain />}
             </span>
             <span className="games">
-              {ordinal(game.id)}
-              {placement ? ` · ${ordinal(placement.place)}` : ''}
+              {gameLabel(game.id)}
+              {placement ? ` · ${placementLabel(placement)}` : ''}
             </span>
           </button>
         );
       })}
+
+      {relatedLinks.length > 0 && (
+        <>
+          <div className="section-title">Continue exploring</div>
+          <div>
+            {relatedLinks.map((link) => (
+              <button
+                type="button"
+                className="continue-row"
+                key={selectionKey(link.selection)}
+                onClick={() => onOpen(link.selection)}
+              >
+                <span className="continue-label">{link.label}</span>
+                {link.meta && <span className="continue-meta">{link.meta}</span>}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
     </aside>
   );
 }

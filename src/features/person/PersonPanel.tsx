@@ -5,11 +5,17 @@ import Uncertain from '../../components/Uncertain';
 import {
   buildProfile,
   killsForTribute,
+  selectionForTribute,
   selectionForTributeId,
   tributeById,
 } from '../archive/derive';
-import { gameLabel, ordinal } from '../archive/format';
-import type { ArchiveSelection } from '../archive/selection';
+import { gameLabel, placementLabel } from '../archive/format';
+import {
+  interleaveRecordLinks,
+  uncertaintySummary,
+  uniqueRecordLinks,
+} from '../archive/record-utils';
+import { selectionKey, type ArchiveSelection } from '../archive/selection';
 
 interface Props {
   selection: Extract<ArchiveSelection, { type: 'person' | 'tribute' }>;
@@ -26,7 +32,7 @@ export default function PersonPanel({ selection, games, districts, people, onOpe
   if (!profile) {
     return (
       <aside className="panel">
-        <button className="panel-close" onClick={onClose} aria-label="Close panel">
+        <button className="panel-close" onClick={onClose} aria-label="Close archive panel">
           ✕
         </button>
         <div className="panel-empty">This archive record does not exist yet.</div>
@@ -39,17 +45,69 @@ export default function PersonPanel({ selection, games, districts, people, onOpe
     (sum, appearance) => sum + killsForTribute(appearance.game, appearance.tribute.id).length,
     0,
   );
+  const hasUncertainKills = profile.appearances.some(({ game, tribute }) =>
+    killsForTribute(game, tribute.id).some((placement) =>
+      (placement.uncertain ?? []).includes('killedBy'),
+    ),
+  );
   const archivedGameIds = new Set(games.map((game) => game.id));
   const unarchivedWins = profile.gamesWon.filter((gameId) => !archivedGameIds.has(gameId));
+  const gameCount = profile.appearances.length + unarchivedWins.length;
+  const isVictorRecord =
+    profile.gamesWon.length > 0 || (profile.person?.uncertain ?? []).includes('gamesWon');
   const recordType = profile.person
-    ? profile.gamesWon.length > 0
+    ? isVictorRecord
       ? 'Victor record'
       : 'Archive record'
     : 'Tribute record';
+  const uncertaintyNote = uncertaintySummary([
+    ...((profile.person ? profile.person.uncertain : profile.tribute?.uncertain) ?? []),
+    ...profile.appearances.flatMap(({ placement }) => placement?.uncertain ?? []),
+  ]);
+  const gameLinks = profile.appearances.map(({ game }) => ({
+    selection: { type: 'game' as const, id: game.id },
+    label: gameLabel(game.id),
+    meta: 'Game',
+  }));
+  const districtLink = district
+    ? {
+        selection: { type: 'district' as const, id: district.id },
+        label: district.name,
+        meta: 'District',
+      }
+    : undefined;
+  const killerLinks = profile.appearances.flatMap(({ game, placement }) => {
+    if (!placement?.killedBy) return [];
+    const killer = tributeById(game, placement.killedBy);
+    return killer
+      ? [{ selection: selectionForTribute(killer), label: killer.name, meta: 'Killer' }]
+      : [];
+  });
+  const victimLinks = profile.appearances.flatMap(({ game, tribute }) =>
+    killsForTribute(game, tribute.id).flatMap((victimPlacement) => {
+      const victim = tributeById(game, victimPlacement.tributeId);
+      return victim
+        ? [{ selection: selectionForTribute(victim), label: victim.name, meta: 'Victim' }]
+        : [];
+    }),
+  );
+  const currentKeys = new Set([selectionKey(selection)]);
+  if (profile.person) currentKeys.add(selectionKey({ type: 'person', id: profile.person.id }));
+  if (profile.tribute) currentKeys.add(selectionKey({ type: 'tribute', id: profile.tribute.id }));
+  const relatedCandidates = interleaveRecordLinks([
+    gameLinks.slice(0, 1),
+    districtLink ? [districtLink] : [],
+    gameLinks.slice(1),
+    killerLinks,
+    victimLinks,
+  ]);
+  const relatedLinks = uniqueRecordLinks(
+    relatedCandidates.filter((link) => !currentKeys.has(selectionKey(link.selection))),
+  );
 
   return (
     <aside className="panel record-panel">
-      <button className="panel-close" onClick={onClose} aria-label="Close panel">
+      <button className="panel-close" onClick={onClose} aria-label={`Close ${profile.name} panel`}>
         ✕
       </button>
       <CopyLinkButton selection={selection} />
@@ -68,16 +126,22 @@ export default function PersonPanel({ selection, games, districts, people, onOpe
         </button>
         {district && ` · ${district.industry}`}
       </div>
+      {uncertaintyNote && <p className="uncertainty-summary">{uncertaintyNote}</p>}
+      {(profile.person?.bio ?? profile.tribute?.bio) && (
+        <p className="person-bio">{profile.person?.bio ?? profile.tribute?.bio}</p>
+      )}
 
       <div className="record-stats">
         <span>
-          {profile.appearances.length || unarchivedWins.length}{' '}
-          {(profile.appearances.length || unarchivedWins.length) === 1 ? 'game' : 'games'}
+          {gameCount} {gameCount === 1 ? 'game' : 'games'}
         </span>
         <span>
           {profile.gamesWon.length} {profile.gamesWon.length === 1 ? 'victory' : 'victories'}
         </span>
-        <span>{totalKills} recorded {totalKills === 1 ? 'kill' : 'kills'}</span>
+        <span>
+          {totalKills} recorded {totalKills === 1 ? 'kill' : 'kills'}
+          {hasUncertainKills && <Uncertain />}
+        </span>
       </div>
 
       <div className="section-title">Score sheet</div>
@@ -103,8 +167,8 @@ export default function PersonPanel({ selection, games, districts, people, onOpe
                 {gameLabel(game.id)}
               </button>
               <span>
-                {placement ? ordinal(placement.place) : 'unplaced'}
-                {placementUncertain.has('place') && <Uncertain />}
+                {placementLabel(placement)}
+                {['place', 'placeMin', 'placeMax'].some((field) => placementUncertain.has(field)) && <Uncertain />}
                 {won ? ' · victor' : ''}
               </span>
             </div>
@@ -112,7 +176,10 @@ export default function PersonPanel({ selection, games, districts, people, onOpe
               Age {tribute.age ?? 'unknown'}
               {tributeUncertain.has('age') && <Uncertain />}
             </div>
-            <div className="score-line">{fate}</div>
+            <div className="score-line">
+              {fate}
+              {placementUncertain.has('causeOfDeath') && <Uncertain />}
+            </div>
             {placement?.killedBy && (
               <div className="score-line">
                 Killed by{' '}
@@ -144,6 +211,7 @@ export default function PersonPanel({ selection, games, districts, people, onOpe
                         >
                           {victim?.name ?? victimPlacement.tributeId}
                         </button>
+                        {(victimPlacement.uncertain ?? []).includes('killedBy') && <Uncertain />}
                       </span>
                     );
                   })}
@@ -163,6 +231,25 @@ export default function PersonPanel({ selection, games, districts, people, onOpe
               {gameLabel(gameId)} — victory recorded, game file not archived yet.
             </div>
           ))}
+        </>
+      )}
+
+      {relatedLinks.length > 0 && (
+        <>
+          <div className="section-title">Continue exploring</div>
+          <div>
+            {relatedLinks.map((link) => (
+              <button
+                type="button"
+                className="continue-row"
+                key={selectionKey(link.selection)}
+                onClick={() => onOpen(link.selection)}
+              >
+                <span className="continue-label">{link.label}</span>
+                {link.meta && <span className="continue-meta">{link.meta}</span>}
+              </button>
+            ))}
+          </div>
         </>
       )}
     </aside>

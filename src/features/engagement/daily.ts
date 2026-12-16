@@ -47,12 +47,109 @@ function isDistinctTributeName(name: string): boolean {
   return !/^district\s+\d+/i.test(name) && !/^(female|male) morphling/i.test(name);
 }
 
+function hasReliableTributeName(tribute: { name: string; uncertain?: string[] }): boolean {
+  return isDistinctTributeName(tribute.name) && !(tribute.uncertain ?? []).includes('name');
+}
+
 export function buildDailyQuestions(games: GameFile[], districts: District[]): DailyQuestion[] {
   const questions: DailyQuestion[] = [];
   const districtById = new Map(districts.map((district) => [district.id, district]));
   const districtNames = districts
     .filter((district) => district.id !== 'capitol')
     .map((district) => district.name);
+  const gameNames = games.map((game) => gameLabel(game.id));
+  const victorNames = unique(
+    games.flatMap((game) =>
+      game.victorIds.flatMap((victorId) => {
+        const tribute = game.tributes.find((candidate) => candidate.personId === victorId);
+        return tribute && hasReliableTributeName(tribute) ? [tribute.name] : [];
+      }),
+    ),
+  );
+  const knownAges = unique(
+    games.flatMap((game) =>
+      game.tributes.flatMap((tribute) =>
+        tribute.age !== undefined && !(tribute.uncertain ?? []).includes('age')
+          ? [String(tribute.age)]
+          : [],
+      ),
+    ),
+  );
+
+  const addGameHistoryQuestion = (id: string, prompt: string, game: GameFile, fact: string) => {
+    const seed = hashString(`game-history-${id}`);
+    questions.push({
+      id: `game-history-${id}`,
+      kind: 'Game history',
+      prompt,
+      options: makeOptions(gameLabel(game.id), gameNames, seed),
+      answer: gameLabel(game.id),
+      selection: { type: 'game', id: game.id },
+      fact,
+    });
+  };
+
+  for (const game of games) {
+    if (game.era.includes('Second Quarter Quell')) {
+      addGameHistoryQuestion(
+        `second-quell-${game.id}`,
+        'Which Hunger Games doubled the usual number of reaped tributes for the Second Quarter Quell?',
+        game,
+        `The ${gameLabel(game.id)} doubled the usual number of reaped tributes.`,
+      );
+    }
+    if (game.era.includes('Third Quarter Quell')) {
+      addGameHistoryQuestion(
+        `third-quell-${game.id}`,
+        'Which Hunger Games were the Third Quarter Quell?',
+        game,
+        `The ${gameLabel(game.id)} were the Third Quarter Quell.`,
+      );
+    }
+    if (game.victorIds.length === 0) {
+      addGameHistoryQuestion(
+        `no-victor-${game.id}`,
+        'Which Hunger Games ended without a victor?',
+        game,
+        `The ${gameLabel(game.id)} ended without a victor.`,
+      );
+    }
+    if (game.victorIds.length === 2) {
+      addGameHistoryQuestion(
+        `two-victors-${game.id}`,
+        'Which Hunger Games produced two victors?',
+        game,
+        `The ${gameLabel(game.id)} produced two victors.`,
+      );
+    }
+  }
+
+  for (const game of games) {
+    if (game.victorIds.length !== 1) continue;
+    const victorTribute = game.tributes.find((tribute) => tribute.personId === game.victorIds[0]);
+    if (!victorTribute || !hasReliableTributeName(victorTribute)) continue;
+    const district = districtById.get(victorTribute.districtId);
+    questions.push({
+      id: `victor-winner-${game.id}`,
+      kind: 'Victor record',
+      prompt: `Who won the ${gameLabel(game.id)}?`,
+      options: makeOptions(victorTribute.name, victorNames, hashString(`victor-winner-${game.id}`)),
+      answer: victorTribute.name,
+      selection: selectionForTribute(victorTribute),
+      fact: `${victorTribute.name} won the ${gameLabel(game.id)}.`,
+    });
+    if (district) {
+      questions.push({
+        id: `victor-district-${game.id}`,
+        kind: 'Victor record',
+        prompt: `Which district produced the victor of the ${gameLabel(game.id)}?`,
+        options: makeOptions(district.name, districtNames, hashString(`victor-district-${game.id}`)),
+        answer: district.name,
+        selection: { type: 'district', id: district.id },
+        fact: `${victorTribute.name} won the ${gameLabel(game.id)} for ${district.name}.`,
+      });
+    }
+  }
 
   for (const district of districts) {
     if (district.id === 'capitol') continue;
@@ -70,27 +167,43 @@ export function buildDailyQuestions(games: GameFile[], districts: District[]): D
 
   for (const game of games) {
     for (const tribute of game.tributes) {
-      if (!isDistinctTributeName(tribute.name)) continue;
+      if (!hasReliableTributeName(tribute)) continue;
       const district = districtById.get(tribute.districtId);
-      if (!district) continue;
-      const seed = hashString(`tribute-district-${tribute.id}`);
-      questions.push({
-        id: `tribute-district-${tribute.id}`,
-        kind: 'Tribute record',
-        prompt: `Which district did ${tribute.name} represent in the ${gameLabel(game.id)}?`,
-        options: makeOptions(district.name, districtNames, seed),
-        answer: district.name,
-        selection: selectionForTribute(tribute),
-        fact: `${tribute.name} represented ${district.name} in the ${gameLabel(game.id)}.`,
-      });
+      if (district && !(tribute.uncertain ?? []).includes('districtId')) {
+        const seed = hashString(`tribute-district-${tribute.id}`);
+        questions.push({
+          id: `tribute-district-${tribute.id}`,
+          kind: 'Tribute record',
+          prompt: `Which district did ${tribute.name} represent in the ${gameLabel(game.id)}?`,
+          options: makeOptions(district.name, districtNames, seed),
+          answer: district.name,
+          selection: selectionForTribute(tribute),
+          fact: `${tribute.name} represented ${district.name} in the ${gameLabel(game.id)}.`,
+        });
+      }
+
+      if (tribute.age !== undefined && !(tribute.uncertain ?? []).includes('age')) {
+        const answer = String(tribute.age);
+        questions.push({
+          id: `tribute-age-${tribute.id}`,
+          kind: 'Tribute age',
+          prompt: `How old was ${tribute.name} during the ${gameLabel(game.id)}?`,
+          options: makeOptions(answer, knownAges, hashString(`tribute-age-${tribute.id}`)),
+          answer,
+          selection: selectionForTribute(tribute),
+          fact: `${tribute.name} was ${answer} during the ${gameLabel(game.id)}.`,
+        });
+      }
 
       const placement = game.placements.find((candidate) => candidate.tributeId === tribute.id);
-      if (placement && !(placement.uncertain ?? []).includes('place')) {
-        const places = unique(game.placements.map((candidate) => ordinal(candidate.place)));
+      if (placement?.place !== undefined && !(placement.uncertain ?? []).includes('place')) {
+        const places = unique(game.placements.flatMap((candidate) =>
+          candidate.place === undefined ? [] : [ordinal(candidate.place)],
+        ));
         const answer = ordinal(placement.place);
         questions.push({
           id: `tribute-place-${tribute.id}`,
-          kind: 'Arena record',
+          kind: 'Arena placement',
           prompt: `Where did ${tribute.name} place in the ${gameLabel(game.id)}?`,
           options: makeOptions(answer, places, hashString(`tribute-place-${tribute.id}`)),
           answer,
@@ -105,12 +218,12 @@ export function buildDailyQuestions(games: GameFile[], districts: District[]): D
         .filter((placement) => placement.killedBy && !(placement.uncertain ?? []).includes('killedBy'))
         .map((placement) => {
           const killer = tributeById(game, placement.killedBy!);
-          return killer && isDistinctTributeName(killer.name) ? killer.name : '';
+          return killer && hasReliableTributeName(killer) ? killer.name : '';
         })
         .filter(Boolean),
     );
     const fallbackNames = game.tributes
-      .filter((tribute) => isDistinctTributeName(tribute.name))
+      .filter((tribute) => hasReliableTributeName(tribute))
       .map((tribute) => tribute.name);
 
     for (const placement of game.placements) {
@@ -118,10 +231,10 @@ export function buildDailyQuestions(games: GameFile[], districts: District[]): D
       const victim = tributeById(game, placement.tributeId);
       const killer = tributeById(game, placement.killedBy);
       if (!victim || !killer) continue;
-      if (!isDistinctTributeName(victim.name) || !isDistinctTributeName(killer.name)) continue;
+      if (!hasReliableTributeName(victim) || !hasReliableTributeName(killer)) continue;
       questions.push({
         id: `killer-${placement.tributeId}`,
-        kind: 'Arena record',
+        kind: 'Arena kill',
         prompt: `Who killed ${victim.name} in the ${gameLabel(game.id)}?`,
         options: makeOptions(killer.name, [...killerNames, ...fallbackNames], hashString(`killer-${placement.tributeId}`)),
         answer: killer.name,
@@ -136,8 +249,55 @@ export function buildDailyQuestions(games: GameFile[], districts: District[]): D
   );
 }
 
+const dailyKindRotation = [
+  'Tribute record',
+  'Arena placement',
+  'District knowledge',
+  'Tribute record',
+  'Arena kill',
+  'Arena placement',
+  'Victor record',
+  'Tribute age',
+  'District knowledge',
+  'Arena placement',
+  'Tribute record',
+  'Arena kill',
+  'Arena placement',
+  'Victor record',
+  'Tribute age',
+  'District knowledge',
+  'Arena placement',
+  'Arena kill',
+  'Tribute record',
+  'Game history',
+];
+
+function dayNumber(key: string): number {
+  const [year, month, day] = key.split('-').map(Number);
+  return Math.floor(Date.UTC(year, month - 1, day) / 86400000);
+}
+
 export function getDailyQuestion(games: GameFile[], districts: District[], date = new Date()): DailyQuestion | null {
   const questions = buildDailyQuestions(games, districts);
   if (questions.length === 0) return null;
-  return questions[hashString(dateKey(date)) % questions.length];
+  const questionsByKind = new Map<string, DailyQuestion[]>();
+  for (const question of questions) {
+    const group = questionsByKind.get(question.kind) ?? [];
+    group.push(question);
+    questionsByKind.set(question.kind, group);
+  }
+  const kinds = [...questionsByKind.keys()].sort();
+  const key = dateKey(date);
+  const seed = hashString(key);
+  const rotationIndex = dayNumber(key) % dailyKindRotation.length;
+  const rotatedKind = dailyKindRotation[rotationIndex];
+  const kind = questionsByKind.has(rotatedKind) ? rotatedKind : kinds[seed % kinds.length];
+  const group = seededShuffle(questionsByKind.get(kind)!, hashString(`daily-kind-${kind}`));
+  const cycle = Math.floor(dayNumber(key) / dailyKindRotation.length);
+  const occurrence = dailyKindRotation
+    .slice(0, rotationIndex + 1)
+    .filter((candidate) => candidate === kind).length;
+  const occurrencesPerCycle = dailyKindRotation.filter((candidate) => candidate === kind).length;
+  const sequence = cycle * occurrencesPerCycle + occurrence - 1;
+  return group[sequence % group.length];
 }

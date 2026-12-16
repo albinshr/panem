@@ -1,6 +1,6 @@
 import type { GameFile, Person } from '../../types/schema';
 import { gameLabel, ordinal } from '../archive/format';
-import { victorByUnarchivedGameYear } from '../archive/partial-records';
+import { victorByUnarchivedGameYear } from '../archive/record-utils';
 
 interface Props {
   games: GameFile[];
@@ -41,29 +41,25 @@ export default function Timeline({ games, people, selectedGameId, onSelect, onSe
       <div className="timeline-heading">
         <span className="timeline-title">Games timeline</span>
         <span className="timeline-count">
-          {games.length} of 75 archived · {partialVictorByYear.size} victor-only
+          {games.length}/75 archived · {partialVictorByYear.size} partial records
         </span>
       </div>
-      <div className="timeline-track" aria-label="Hunger Games timeline">
+      <div className="timeline-track" role="group" aria-label="Hunger Games timeline">
         {YEARS.map((year) => {
           const game = gameById.get(year);
           const partialVictor = partialVictorByYear.get(year);
           const label = eventLabel(year);
           const tick = tickLabel(year, Boolean(game || partialVictor));
+          const quellClass = quellNumber(year) ? ' quarter-quell' : '';
 
           if (!game && partialVictor) {
             return (
               <button
                 type="button"
-                className="timeline-game timeline-partial"
+                className={`timeline-game timeline-partial${quellClass}`}
                 key={year}
-                title={`${label} — victor recorded for ${partialVictor.name}; game file not archived`}
-                aria-label={`Open ${partialVictor.name}. ${label}; game file not archived.`}
-                style={{
-                  color: 'var(--gold)',
-                  background: 'transparent',
-                  borderBottom: '2px dashed var(--gold-dim)',
-                }}
+                title={`${label} — partial record: ${partialVictor.name} is listed as victor; game file not archived`}
+                aria-label={`Open ${partialVictor.name}. Partial record for ${label}; game file not archived.`}
                 onClick={() => onSelectPerson(partialVictor.id)}
               >
                 {tick}
@@ -74,9 +70,10 @@ export default function Timeline({ games, people, selectedGameId, onSelect, onSe
           if (!game) {
             return (
               <span
-                className="timeline-gap"
+                className={`timeline-gap${quellClass}`}
                 key={year}
                 title={`${label} — not archived yet`}
+                role="img"
                 aria-label={`${label}, not archived yet`}
               >
                 {tick}
@@ -87,7 +84,7 @@ export default function Timeline({ games, people, selectedGameId, onSelect, onSe
           return (
             <button
               type="button"
-              className={`timeline-game${year === selectedGameId ? ' selected' : ''}`}
+              className={`timeline-game${year === selectedGameId ? ' selected' : ''}${quellClass}`}
               key={year}
               title={label}
               aria-label={`Open ${label}`}
