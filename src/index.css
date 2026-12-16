@@ -91,6 +91,7 @@ header {
 }
 
 .brand {
+  margin: 0;
   font-family: 'Science Gothic', system-ui, sans-serif;
   font-weight: 500;
   font-size: 18px;
@@ -934,4 +935,30 @@ main > * { min-width: 0; }
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+  .progress-track span, .answer-button { transition: none !important; }
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+.breadcrumbs { margin: 0 96px 8px 0; font-size: 12px; color: var(--muted-strong); }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.breadcrumbs li + li::before { content: '/'; margin-right: 4px; color: var(--muted); }
+.breadcrumbs a, .breadcrumbs button { padding: 2px 0; border: 0; background: none; color: var(--gold); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.breadcrumbs [aria-current] { color: var(--text); }
+
+@media (pointer: coarse) {
+  .panel-close { width: 44px; height: 44px; }
+  .map-control-button { min-height: 40px; }
+  .victor-row, .anchor-chip, .entry-chip { min-height: 44px; }
 }

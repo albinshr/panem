@@ -1,4 +1,5 @@
 import type { District, GameFile, Person } from '../../types/schema';
+import Breadcrumbs from '../../components/Breadcrumbs';
 import Badge from '../../components/Badge';
 import CopyLinkButton from '../../components/CopyLinkButton';
 import Uncertain from '../../components/Uncertain';
@@ -31,7 +32,7 @@ export default function PersonPanel({ selection, games, districts, people, onOpe
 
   if (!profile) {
     return (
-      <aside className="panel">
+      <aside className="panel" id="archive-panel" tabIndex={-1}>
         <button className="panel-close" onClick={onClose} aria-label="Close archive panel">
           ✕
         </button>
@@ -106,13 +107,22 @@ export default function PersonPanel({ selection, games, districts, people, onOpe
   );
 
   return (
-    <aside className="panel record-panel">
+    <aside className="panel record-panel" id="archive-panel" tabIndex={-1} aria-labelledby="panel-heading">
       <button className="panel-close" onClick={onClose} aria-label={`Close ${profile.name} panel`}>
         ✕
       </button>
       <CopyLinkButton selection={selection} />
+      <Breadcrumbs
+        items={[
+          { label: 'Panem', href: '/', onClick: onClose },
+          ...(profile.districtId
+            ? [{ label: district?.name ?? `District ${profile.districtId}`, href: `/districts/${profile.districtId}`, onClick: () => onOpen({ type: 'district', id: profile.districtId! }) }]
+            : []),
+          { label: profile.name },
+        ]}
+      />
       <div className="record-kicker">{recordType}</div>
-      <h2>
+      <h2 id="panel-heading" tabIndex={-1}>
         <Badge source={profile.source} />
         {profile.name}
       </h2>

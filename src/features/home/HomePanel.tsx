@@ -101,9 +101,9 @@ export default function HomePanel({
   };
 
   return (
-    <aside className="panel home-panel">
+    <aside className="panel home-panel" id="archive-panel" tabIndex={-1} aria-labelledby="panel-heading">
       <div className="record-kicker">Archive index</div>
-      <h2>Start with one record.</h2>
+      <h2 id="panel-heading" tabIndex={-1}>Start with one record.</h2>
       <p className="home-intro">
         Open linked records for districts, Games, tributes, and victors. Your archive progress
         stays in this browser.

@@ -1,4 +1,5 @@
 import type { District, GameFile, Person, Tribute } from '../../types/schema';
+import Breadcrumbs from '../../components/Breadcrumbs';
 import Badge from '../../components/Badge';
 import CopyLinkButton from '../../components/CopyLinkButton';
 import Uncertain from '../../components/Uncertain';
@@ -107,13 +108,14 @@ export default function GamePanel({ game, districts, people, onOpen, onClose }: 
   );
 
   return (
-    <aside className="panel record-panel">
+    <aside className="panel record-panel" id="archive-panel" tabIndex={-1} aria-labelledby="panel-heading">
       <button className="panel-close" onClick={onClose} aria-label={`Close ${game.name} panel`}>
         ✕
       </button>
       <CopyLinkButton selection={{ type: 'game', id: game.id }} />
+      <Breadcrumbs items={[{ label: 'Panem', href: '/', onClick: onClose }, { label: 'Games' }, { label: game.name }]} />
       <div className="record-kicker">Game archive</div>
-      <h2>{game.name}</h2>
+      <h2 id="panel-heading" tabIndex={-1}>{game.name}</h2>
       <div className="industry">
         <Badge source={game.source} />
         {game.era}
