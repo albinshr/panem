@@ -1,0 +1,12 @@
+{
+  "id": "johanna-mason",
+  "name": "Johanna Mason",
+  "districtId": "7",
+  "gamesWon": [
+    71
+  ],
+  "source": "canon",
+  "uncertain": [
+    "gamesWon"
+  ]
+}

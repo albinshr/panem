@@ -1,0 +1,11 @@
+{
+  "id": "male-morphling",
+  "name": "Male morphling",
+  "districtId": "6",
+  "gamesWon": [],
+  "source": "canon",
+  "uncertain": [
+    "name",
+    "gamesWon"
+  ]
+}

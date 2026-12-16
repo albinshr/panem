@@ -1,0 +1,10 @@
+{
+  "id": "seeder",
+  "name": "Seeder",
+  "districtId": "11",
+  "gamesWon": [],
+  "source": "canon",
+  "uncertain": [
+    "gamesWon"
+  ]
+}

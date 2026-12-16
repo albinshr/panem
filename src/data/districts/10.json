@@ -1,0 +1,12 @@
+{
+  "id": "10",
+  "name": "District 10",
+  "industry": "Livestock",
+  "region": "Unknown",
+  "placementNote": "Livestock production supports a larger working hinterland even if the settlement itself stays compact.",
+  "svgPathId": "10",
+  "source": "canon",
+  "uncertain": [
+    "placementNote"
+  ]
+}

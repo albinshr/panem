@@ -1,0 +1,12 @@
+{
+  "id": "5",
+  "name": "District 5",
+  "industry": "Power",
+  "region": "Unknown",
+  "placementNote": "A larger footprint needs a stated reason, such as land-intensive solar or hydro infrastructure; otherwise the core should stay compact.",
+  "svgPathId": "5",
+  "source": "canon",
+  "uncertain": [
+    "placementNote"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "12",
+  "name": "District 12",
+  "industry": "Coal mining",
+  "region": "Appalachia",
+  "placementNote": "Keep the district small and walkable. West Virginia or wider Appalachia fits the coal seams and the book's Appalachian reference; the exact county is debated.",
+  "svgPathId": "12",
+  "source": "canon",
+  "uncertain": [
+    "placementNote"
+  ]
+}

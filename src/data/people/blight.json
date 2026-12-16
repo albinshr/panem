@@ -1,0 +1,10 @@
+{
+  "id": "blight",
+  "name": "Blight",
+  "districtId": "7",
+  "gamesWon": [],
+  "source": "canon",
+  "uncertain": [
+    "gamesWon"
+  ]
+}

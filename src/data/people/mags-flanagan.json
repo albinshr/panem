@@ -1,0 +1,12 @@
+{
+  "id": "mags-flanagan",
+  "name": "Mags Flanagan",
+  "districtId": "4",
+  "gamesWon": [
+    11
+  ],
+  "source": "canon",
+  "uncertain": [
+    "gamesWon"
+  ]
+}

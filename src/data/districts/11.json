@@ -1,0 +1,12 @@
+{
+  "id": "11",
+  "name": "District 11",
+  "industry": "Agriculture",
+  "region": "Unknown",
+  "placementNote": "Keep the population center compact while fields, orchards, and farm hamlets spread across a larger production hinterland.",
+  "svgPathId": "11",
+  "source": "canon",
+  "uncertain": [
+    "placementNote"
+  ]
+}

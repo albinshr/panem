@@ -1,0 +1,12 @@
+{
+  "id": "1",
+  "name": "District 1",
+  "industry": "Luxury goods",
+  "region": "Unknown",
+  "placementNote": "A Montana placement is disputed; it needs a minerals, gems, or luxury-manufacturing rationale.",
+  "svgPathId": "1",
+  "source": "canon",
+  "uncertain": [
+    "placementNote"
+  ]
+}

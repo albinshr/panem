@@ -1,0 +1,34 @@
+export type ArchiveSelection =
+  | { type: 'district'; id: string }
+  | { type: 'game'; id: number }
+  | { type: 'person'; id: string }
+  | { type: 'tribute'; id: string };
+
+export function selectionKey(selection: ArchiveSelection): string {
+  return `${selection.type}:${selection.id}`;
+}
+
+export function selectionToHash(selection: ArchiveSelection | null): string {
+  if (!selection) return '';
+  return `#/${selection.type}/${encodeURIComponent(String(selection.id))}`;
+}
+
+export function selectionFromHash(hash: string): ArchiveSelection | null {
+  const [type, rawId] = hash.replace(/^#\/?/, '').split('/');
+  const id = decodeURIComponent(rawId ?? '');
+  if (!id) return null;
+
+  if (type === 'district') return { type, id };
+  if (type === 'person') return { type, id };
+  if (type === 'tribute') return { type, id };
+  if (type === 'game') {
+    const gameId = Number(id);
+    if (Number.isInteger(gameId) && gameId > 0) return { type, id: gameId };
+  }
+  return null;
+}
+
+export function sameSelection(a: ArchiveSelection | null, b: ArchiveSelection | null): boolean {
+  if (!a || !b) return a === b;
+  return a.type === b.type && String(a.id) === String(b.id);
+}

@@ -1,0 +1,12 @@
+{
+  "id": "9",
+  "name": "District 9",
+  "industry": "Grain",
+  "region": "Unknown",
+  "placementNote": "Keep the population center compact while grain fields and farm hamlets spread across a larger production hinterland.",
+  "svgPathId": "9",
+  "source": "canon",
+  "uncertain": [
+    "placementNote"
+  ]
+}

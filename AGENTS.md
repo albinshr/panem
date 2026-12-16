@@ -1,0 +1,50 @@
+# Agent instructions
+
+## Typography
+
+- Display headings (the brand, district names, section titles, map label numbers) use Science Gothic, set in uppercase at weight 500 with about 0.12em letter spacing. Science Gothic is modeled on Bank Gothic, the closest real typeface to the film logo. It is licensed under the SIL Open Font License 1.1, which allows commercial use and self-hosting. The file is `src/assets/fonts/science-gothic-latin.woff2` (Latin subset), and its license is in `src/assets/fonts/OFL.txt`.
+- Body text and UI controls use the system UI font stack.
+- Do not ship Jordan Seth's "Hunger Games" font (`docs/assets/fonts/Hunger Games.ttf`). DaFont lists it as donationware, and no written license comes with it. It stays in the repo for reference only.
+- Bank Gothic is a commercial font. Do not add it without a purchased webfont license.
+
+## Repository layout
+
+- The root holds only `README.md`, `AGENTS.md`, `LICENSE` and the Vite/TypeScript config files. Design docs, mocks and reference images live in `docs/`.
+- `src/types/schema.ts` defines the data contract (zod). `src/data/api.ts` is the only file that reads the JSON in `src/data/{districts,games,people}/`. Components must never import JSON directly.
+- `src/features/map/panem-map.svg` is the map geometry. Do not edit, redraw or simplify its paths, because neighbouring districts share border vertices.
+- `uncertain: string[]` on a record lists fields whose values come from fandom-wiki inference rather than the books.
+
+## Commands
+
+- `npm install`: install dependencies.
+- `npm run dev`: start the Vite dev server at http://localhost:5173.
+- `npm run validate`: check every data file against the schema and cross-references (`scripts/validate.ts`).
+- `npm run build`: run validation, then `tsc -b`, then `vite build`. Bad data fails the build.
+
+## Git workflow
+
+- This repository uses a direct-to-`main` workflow. Commit on `main`; do not create feature branches unless the user asks. Push to `origin/main` only when the user asks for a push.
+- Check `git status` before editing. Protect unrelated uncommitted work; never overwrite, delete, or stage it.
+- Keep commits small and atomic. One commit should contain one logical change and the files needed for it.
+- Review `git diff` before staging. Stage explicit paths; use `git add -A` or `git add .` only after inspecting every file they would add.
+- Keep generated files, dependencies, secrets, and local machine settings out of commits. `node_modules/` and `dist/` belong in `.gitignore`; do not force-add them.
+- Before committing, run `npm run validate` for edits limited to `src/data/`; otherwise run `npm run build`. If a check cannot run or fails, tell the user.
+- Write commit messages in the imperative mood. Use a subject line of 72 characters or fewer that states the change. For non-obvious changes, add a body that explains why. Do not add AI or agent co-author trailers.
+- Commit as `Albinshr <43053302+Albinshr@users.noreply.github.com>`. Do not change repository or global Git configuration.
+- Before pushing, run `git fetch` and check whether `main` has diverged from `origin/main`. Use `git pull --ff-only` when the local branch is behind. If the branches have diverged, stop and ask the user how to proceed.
+- Never rewrite published history, force-push, run `git reset --hard`, run `git clean -fd`, or delete branches unless the user explicitly asks for that exact operation.
+
+## Writing standards
+
+- You must invoke the `humanizer` skill before writing or editing prose, including UI copy, documentation, marketing text, and user-facing messages. Apply its review process before delivering the final text. If the skill is unavailable, follow the standards below and disclose that you could not run it.
+- You must also use the relevant guidance from [Creative Writing Skills](https://github.com/haowjy/creative-writing-skills). For general prose, use its `llm-writing` guidance alongside Humanizer. For fiction, also use `writing-principles` and the relevant craft, planning, or review skills. Load these skills when available; otherwise consult the upstream guidance before drafting. Do not claim a skill is installed or has run when it has not.
+- Write for the intended reader and task. Before drafting, identify what the reader knows, what they lack, and what they came for. Lead with the information or action they need. Match the user's voice and any supplied writing samples.
+- Durable text must make sense without the chat that produced it. Explain necessary context, use the project's exact names, and remove unexplained internal labels or references such as “as discussed.”
+- Revise the whole piece for purpose, structure, and evidence before polishing individual sentences. Explain how things work instead of naming vague concepts. Remove empty sections and unsupported conclusions.
+- Use plain language, concrete details, and active voice. Prefer familiar words. Explain unfamiliar terms when the reader needs them. Keep terminology consistent.
+- Make every sentence useful. Cut filler, repeated points, generic introductions, empty conclusions, and commentary about the writing itself.
+- Avoid inflated claims, corporate jargon, sales language outside sales copy, stock AI phrases, staged contrasts, forced groups of three, and dramatic one-line closers. Use headings, bold text, and dashes only when they improve clarity.
+- Keep the rhythm natural. Vary sentence length when useful; do not replace AI patterns with choppy fragments, forced personality, or invented anecdotes.
+- Preserve meaning and factual accuracy. Never invent evidence, quotations, statistics, sources, or product capabilities. State uncertainty honestly and ask for missing facts when they matter.
+- For UI copy, use concise, specific labels. Error messages must explain what happened and give a practical next step when one exists. Avoid blaming the user.
+- Before finishing, reread the text for clarity, accuracy, repetition, and AI writing patterns. Rewrite awkward passages, then check that no facts or qualifications were lost. Preserve exact code, identifiers, commands, paths, and link targets when editing surrounding prose.

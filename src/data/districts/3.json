@@ -1,0 +1,12 @@
+{
+  "id": "3",
+  "name": "District 3",
+  "industry": "Technology and electronics",
+  "region": "Unknown",
+  "placementNote": "No exact location is established. A compact settlement near electronics factories fits the production footprint.",
+  "svgPathId": "3",
+  "source": "canon",
+  "uncertain": [
+    "placementNote"
+  ]
+}

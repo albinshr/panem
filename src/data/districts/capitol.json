@@ -1,0 +1,12 @@
+{
+  "id": "capitol",
+  "name": "The Capitol",
+  "industry": "Seat of government",
+  "region": "Rocky Mountains",
+  "placementNote": "Salt Lake City had support because it sits immediately west of the Rockies; Denver remains a common alternative. Treat the exact city as theory.",
+  "svgPathId": "capitol",
+  "source": "canon",
+  "uncertain": [
+    "placementNote"
+  ]
+}

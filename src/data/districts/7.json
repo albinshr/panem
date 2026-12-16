@@ -1,0 +1,12 @@
+{
+  "id": "7",
+  "name": "District 7",
+  "industry": "Lumber",
+  "region": "Unknown",
+  "placementNote": "The wet, forested Pacific Northwest fits lumber production; western Washington drew support for timber, sawmills, ports, and rail.",
+  "svgPathId": "7",
+  "source": "canon",
+  "uncertain": [
+    "placementNote"
+  ]
+}

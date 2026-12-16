@@ -1,0 +1,10 @@
+{
+  "id": "brutus",
+  "name": "Brutus",
+  "districtId": "2",
+  "gamesWon": [],
+  "source": "canon",
+  "uncertain": [
+    "gamesWon"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "d10-female-victor",
+  "name": "District 10 female victor",
+  "districtId": "10",
+  "gamesWon": [],
+  "source": "canon",
+  "uncertain": [
+    "name",
+    "gamesWon"
+  ]
+}

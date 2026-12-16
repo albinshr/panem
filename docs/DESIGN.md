@@ -1,0 +1,143 @@
+# Panem Archives — Design Doc
+
+Interactive map of Panem. Browse districts, games 1–75, tributes, victors, timeline.
+Canon + fanon data, small badge distinguishing them.
+
+## Stack
+
+- Vite + React + TypeScript (SPA)
+- CSS Grid app shell, custom SVG map
+- zod for schema validation (the contract)
+- Static JSON data, bundled at build time — no backend in v1
+
+## Data contract
+
+`src/types/schema.ts` — zod schemas, source of truth. Generates TS types.
+Every data file validates at build time; bad data fails the build.
+
+```ts
+type Source = "canon" | "fanon" | "theory";
+
+Game:     { id, name, era, year, victorIds: string[], arena?: string,
+            placements: Placement[], source }
+Placement:{ tributeId, place, timeOfDeath?, killedBy?: string, causeOfDeath? }
+Tribute:  { id, name, districtId, gameId, age?, source }
+District: { id, name, industry, region, svgPathId, source }
+Person:   { id, name, districtId, gamesWon: number[], kills?: number, bio?, source }
+
+Search:   person/tribute names indexed at build time → client-side fuzzy search
+          (data is small; no server needed). Person profile = "score sheet":
+          games played, placement, kills list, kills received, district.
+```
+
+- `Placement.place` — 1st = victor, down to 48th for the second Quarter Quell.
+- `killedBy` is a `tributeId` when known → lets the UI build a kill graph
+  ("Semel killed Vee, Cicely, Ganner") and derive kill counts per tribute.
+- `timeOfDeath` as recorded ("1 hour, 39 minutes") — normalized to seconds in
+  JSON, formatted for display.
+- `placements` ordered by place → the game view renders the sequence of kills
+  as an elimination timeline for free.
+
+Rules:
+- IDs everywhere (`"katniss-everdeen"`), never names as keys.
+- `source` on every record → drives the canon/fanon/theory badge.
+- One file per game: `data/games/001.json`. One file per district: `data/districts/12.json`.
+
+## Access layer
+
+`src/data/api.ts` is the ONLY file that knows where data comes from.
+
+```ts
+getGame(74)      // today: import("../data/games/074.json")
+                 // later: fetch("/api/games/74") — components unchanged
+```
+
+Components never import JSON directly.
+
+## Data pipeline
+
+```
+scripts/scrape/  →  data/  →  zod validate  →  bundle
+ (run by hand)   (source of truth)   (build gate)
+```
+
+- Scraper uses Fandom's MediaWiki API (`/api.php?action=parse`), not HTML scraping.
+- Facts only (names, placements, victors). Bios written by us — no copied prose.
+- Re-run manually when we want fresh data. Runtime never touches the wiki.
+
+## Folder layout
+
+```
+src/
+  types/schema.ts      # contract — build this FIRST
+  data/api.ts          # access layer
+  data/games/*.json    # one per game
+  data/districts/*.json
+  data/people/*.json
+  features/
+    map/               # SVG map, zoom to districts
+    timeline/          # games 1–75 scrubber
+    game/              # per-game view: tribute grid + victor callout + kill timeline
+    district/          # per-district view: industry, victors, tributes
+    person/            # person profile: score sheet (games, placement, kills)
+    search/            # client-side name search
+  components/          # shared primitives (Badge, Panel, Modal)
+  scripts/scrape/      # dev-time wiki importer
+```
+
+## App shell (CSS Grid)
+
+```
++----------------------------+-----------+
+|         MAP (zoom)         |  DETAIL   |
+|                            |  PANEL    |
++----------------------------+-----------+
+|            TIMELINE                    |
++----------------------------------------+
+```
+
+## Visual direction
+
+- Dark, gritty Capitol theme; gold/red accents
+- Hunger Games–style typography (stencil/serif display font for headings)
+- Small badge styles: canon (gold dot), fanon (silver), theory (hollow)
+
+## Map interpretation
+
+The SVG polygons are broad Capitol control zones, not surveyed canon borders or exact settled footprints. The interface must keep that caveat visible near the map and repeat it in district records. Research basis and future layer guidance: `docs/MAP-BORDER-RESEARCH.md`.
+
+## Agent task split (no shared files → parallel work)
+
+1. **Contract + seed data** — `types/schema.ts`, `data/api.ts`, a few hand-written
+   canon files (74th, 75th games) as reference shape. DONE FIRST, alone.
+2. **Map** — `features/map/` SVG district shapes, zoom, click → district panel.
+3. **Timeline + game view** — `features/timeline/`, `features/game/` incl. kill timeline.
+4. **District view + badges** — `features/district/`, `components/Badge`.
+5. **Person profile + search** — `features/person/`, `features/search/` score sheet.
+6. **Scraper** — `scripts/scrape/` imports games 1–75 from the wiki API.
+7. **Theme** — fonts, colors, grid shell polish.
+
+Dependency: 2–7 all depend on 1. After 1 lands, run 2–7 in parallel.
+
+Wireframe options for the front-end: see `WIREFRAMES.md`.
+
+## Engagement loop
+
+The archive has to be useful before people will return. Reference content brings the first visit: a fan wants to settle a question about a victor, district, or death. Dense links turn that answer into a rabbit hole. Daily and collection mechanics only amplify that core.
+
+V1 loop:
+
+1. Trigger — the Daily Reaping offers one question per day.
+2. Action — answer in under a minute; no account.
+3. Reward — immediate feedback, a linked archive record, and a streak.
+4. Investment — the archive passport stores opened records in local storage. Unopened threads and random records point to the next click.
+
+Shareable hash URLs let fans send records to each other and use browser back through a rabbit hole. Community corrections, submissions, comments, and notifications need accounts or a backend later.
+
+The loop fails if the archive stays shallow. Content completeness is a retention feature: prioritize complete game files and person records before adding more gamification.
+
+## Later (not v1)
+
+- Deploy: static host (Cloudflare Pages/Workers static assets)
+- D1 only if user accounts/favorites/submissions appear
+- Clean routed URLs (/games/74, /districts/12) to replace hash URLs

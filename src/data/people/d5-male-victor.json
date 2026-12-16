@@ -1,0 +1,11 @@
+{
+  "id": "d5-male-victor",
+  "name": "District 5 male victor",
+  "districtId": "5",
+  "gamesWon": [],
+  "source": "canon",
+  "uncertain": [
+    "name",
+    "gamesWon"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "beetee-latier",
+  "name": "Beetee Latier",
+  "districtId": "3",
+  "gamesWon": [
+    34
+  ],
+  "source": "canon",
+  "uncertain": [
+    "gamesWon"
+  ]
+}

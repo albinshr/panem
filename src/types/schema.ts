@@ -1,0 +1,91 @@
+import { z } from 'zod';
+
+// `uncertain` lists fields whose value comes from fandom inference rather than
+// the books; `year` is the Games number (the in-universe calendar is unknown).
+
+export const SourceSchema = z.enum(['canon', 'fanon', 'theory']);
+export type Source = z.infer<typeof SourceSchema>;
+
+const idString = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'id must be kebab-case lowercase');
+
+const uncertainField = z.array(z.string()).optional();
+
+type Shape = z.ZodRawShape;
+
+function strictWithUncertain<T extends Shape>(shape: T) {
+  const keys = new Set(Object.keys(shape));
+  return z
+    .strictObject(shape)
+    .refine(
+      (obj) => ((obj as { uncertain?: string[] }).uncertain ?? []).every((k) => keys.has(k)),
+      { message: 'every uncertain entry must be a field of the object' },
+    );
+}
+
+const placementShape = {
+  tributeId: idString,
+  place: z.number().int().min(1).max(48),
+  killedBy: idString.optional(),
+  causeOfDeath: z.string().optional(),
+  timeOfDeath: z.number().optional(),
+  uncertain: uncertainField,
+};
+export const PlacementSchema = strictWithUncertain(placementShape);
+export type Placement = z.infer<typeof PlacementSchema>;
+
+const tributeShape = {
+  id: idString,
+  name: z.string().min(1),
+  districtId: idString,
+  gameId: z.number().int().positive(),
+  age: z.number().int().positive().optional(),
+  personId: idString.optional(),
+  source: SourceSchema,
+  uncertain: uncertainField,
+};
+export const TributeSchema = strictWithUncertain(tributeShape);
+export type Tribute = z.infer<typeof TributeSchema>;
+
+const gameShape = {
+  id: z.number().int().positive(),
+  name: z.string().min(1),
+  era: z.string().min(1),
+  year: z.number().int().positive(),
+  arena: z.string().optional(),
+  victorIds: z.array(idString),
+  placements: z.array(PlacementSchema),
+  source: SourceSchema,
+  uncertain: uncertainField,
+};
+export const GameSchema = strictWithUncertain(gameShape);
+export type Game = z.infer<typeof GameSchema>;
+
+export const GameFileSchema = strictWithUncertain({
+  ...gameShape,
+  tributes: z.array(TributeSchema),
+});
+export type GameFile = z.infer<typeof GameFileSchema>;
+
+const districtShape = {
+  id: idString,
+  name: z.string().min(1),
+  industry: z.string().min(1),
+  region: z.string().min(1),
+  placementNote: z.string().min(1).optional(),
+  svgPathId: z.string().min(1),
+  source: SourceSchema,
+  uncertain: uncertainField,
+};
+export const DistrictSchema = strictWithUncertain(districtShape);
+export type District = z.infer<typeof DistrictSchema>;
+
+const personShape = {
+  id: idString,
+  name: z.string().min(1),
+  districtId: idString,
+  gamesWon: z.array(z.number().int().positive()),
+  source: SourceSchema,
+  uncertain: uncertainField,
+};
+export const PersonSchema = strictWithUncertain(personShape);
+export type Person = z.infer<typeof PersonSchema>;

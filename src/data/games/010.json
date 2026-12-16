@@ -1,0 +1,343 @@
+{
+  "id": 10,
+  "name": "10th Hunger Games",
+  "era": "Early Games",
+  "year": 10,
+  "arena": "Capitol Arena",
+  "victorIds": [
+    "lucy-gray-baird"
+  ],
+  "placements": [
+    {
+      "tributeId": "010-lucy-gray-baird",
+      "place": 1,
+      "causeOfDeath": "Survived and won."
+    },
+    {
+      "tributeId": "010-reaper-ash",
+      "place": 2,
+      "causeOfDeath": "Poisoned by Lucy Gray.",
+      "killedBy": "010-lucy-gray-baird"
+    },
+    {
+      "tributeId": "010-treech",
+      "place": 3,
+      "causeOfDeath": "Bitten by a snake mutt after Lucy Gray drew it toward him.",
+      "killedBy": "010-lucy-gray-baird",
+      "uncertain": [
+        "killedBy"
+      ]
+    },
+    {
+      "tributeId": "010-teslee",
+      "place": 4,
+      "causeOfDeath": "Struck in the head by Treech’s axe.",
+      "killedBy": "010-treech"
+    },
+    {
+      "tributeId": "010-mizzen",
+      "place": 5,
+      "causeOfDeath": "Killed after Teslee turned hacked drones on him.",
+      "killedBy": "010-teslee",
+      "uncertain": [
+        "killedBy"
+      ]
+    },
+    {
+      "tributeId": "010-coral",
+      "place": 6,
+      "causeOfDeath": "Bitten by snake mutts."
+    },
+    {
+      "tributeId": "010-circ",
+      "place": 7,
+      "causeOfDeath": "Bitten by snake mutts."
+    },
+    {
+      "tributeId": "010-wovey",
+      "place": 8,
+      "causeOfDeath": "Poisoned by Lucy Gray.",
+      "killedBy": "010-lucy-gray-baird"
+    },
+    {
+      "tributeId": "010-tanner",
+      "place": 9,
+      "causeOfDeath": "Killed by Coral and Mizzen."
+    },
+    {
+      "tributeId": "010-lamina",
+      "place": 10,
+      "causeOfDeath": "Fell from the beams after Coral, Mizzen, and Tanner attacked her."
+    },
+    {
+      "tributeId": "010-jessup-diggs",
+      "place": 11,
+      "causeOfDeath": "Died from fall injuries and rabies."
+    },
+    {
+      "tributeId": "010-sol",
+      "place": 12,
+      "causeOfDeath": "Speared by Coral.",
+      "killedBy": "010-coral"
+    },
+    {
+      "tributeId": "010-bobbin",
+      "place": 13,
+      "causeOfDeath": "Struck in the head by Coriolanus Snow."
+    },
+    {
+      "tributeId": "010-dill",
+      "place": 14,
+      "causeOfDeath": "Died from tuberculosis."
+    },
+    {
+      "tributeId": "010-marcus",
+      "place": 15,
+      "causeOfDeath": "Mercy-killed by Lamina.",
+      "killedBy": "010-lamina"
+    },
+    {
+      "tributeId": "010-hy",
+      "place": 16,
+      "causeOfDeath": "Died from asthma complications before the arena."
+    },
+    {
+      "tributeId": "010-panlo",
+      "place": 17,
+      "causeOfDeath": "Died from injuries caused by the Capitol Arena bombing.",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "010-sheaf",
+      "place": 17,
+      "causeOfDeath": "Died from injuries caused by the Capitol Arena bombing.",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "010-sabyn",
+      "place": 19,
+      "causeOfDeath": "Fell while trying to escape during the bombing chaos."
+    },
+    {
+      "tributeId": "010-facet",
+      "place": 20,
+      "causeOfDeath": "Shot by Peacekeepers during an escape attempt.",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "010-velvereen",
+      "place": 20,
+      "causeOfDeath": "Shot by Peacekeepers during an escape attempt.",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "010-otto",
+      "place": 22,
+      "causeOfDeath": "Killed by shrapnel in the Capitol Arena bombing.",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "010-ginnee",
+      "place": 22,
+      "causeOfDeath": "Killed by shrapnel in the Capitol Arena bombing.",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "010-brandy",
+      "place": 24,
+      "causeOfDeath": "Shot by Peacekeepers after killing mentor Arachne Crane."
+    }
+  ],
+  "tributes": [
+    {
+      "id": "010-facet",
+      "name": "Facet",
+      "districtId": "1",
+      "gameId": 10,
+      "source": "canon"
+    },
+    {
+      "id": "010-velvereen",
+      "name": "Velvereen",
+      "districtId": "1",
+      "gameId": 10,
+      "source": "canon"
+    },
+    {
+      "id": "010-marcus",
+      "name": "Marcus",
+      "districtId": "2",
+      "gameId": 10,
+      "source": "canon",
+      "age": 18
+    },
+    {
+      "id": "010-sabyn",
+      "name": "Sabyn",
+      "districtId": "2",
+      "gameId": 10,
+      "source": "canon"
+    },
+    {
+      "id": "010-circ",
+      "name": "Circ",
+      "districtId": "3",
+      "gameId": 10,
+      "source": "canon"
+    },
+    {
+      "id": "010-teslee",
+      "name": "Teslee",
+      "districtId": "3",
+      "gameId": 10,
+      "source": "canon"
+    },
+    {
+      "id": "010-mizzen",
+      "name": "Mizzen",
+      "districtId": "4",
+      "gameId": 10,
+      "source": "canon",
+      "age": 13
+    },
+    {
+      "id": "010-coral",
+      "name": "Coral",
+      "districtId": "4",
+      "gameId": 10,
+      "source": "canon"
+    },
+    {
+      "id": "010-hy",
+      "name": "Hy",
+      "districtId": "5",
+      "gameId": 10,
+      "source": "canon"
+    },
+    {
+      "id": "010-sol",
+      "name": "Sol",
+      "districtId": "5",
+      "gameId": 10,
+      "source": "canon"
+    },
+    {
+      "id": "010-otto",
+      "name": "Otto",
+      "districtId": "6",
+      "gameId": 10,
+      "source": "canon"
+    },
+    {
+      "id": "010-ginnee",
+      "name": "Ginnee",
+      "districtId": "6",
+      "gameId": 10,
+      "source": "canon"
+    },
+    {
+      "id": "010-treech",
+      "name": "Treech",
+      "districtId": "7",
+      "gameId": 10,
+      "source": "canon"
+    },
+    {
+      "id": "010-lamina",
+      "name": "Lamina",
+      "districtId": "7",
+      "gameId": 10,
+      "source": "canon",
+      "age": 15
+    },
+    {
+      "id": "010-bobbin",
+      "name": "Bobbin",
+      "districtId": "8",
+      "gameId": 10,
+      "source": "canon"
+    },
+    {
+      "id": "010-wovey",
+      "name": "Wovey",
+      "districtId": "8",
+      "gameId": 10,
+      "source": "canon"
+    },
+    {
+      "id": "010-panlo",
+      "name": "Panlo",
+      "districtId": "9",
+      "gameId": 10,
+      "source": "canon"
+    },
+    {
+      "id": "010-sheaf",
+      "name": "Sheaf",
+      "districtId": "9",
+      "gameId": 10,
+      "source": "canon"
+    },
+    {
+      "id": "010-tanner",
+      "name": "Tanner",
+      "districtId": "10",
+      "gameId": 10,
+      "source": "canon"
+    },
+    {
+      "id": "010-brandy",
+      "name": "Brandy",
+      "districtId": "10",
+      "gameId": 10,
+      "source": "canon"
+    },
+    {
+      "id": "010-reaper-ash",
+      "name": "Reaper Ash",
+      "districtId": "11",
+      "gameId": 10,
+      "source": "canon"
+    },
+    {
+      "id": "010-dill",
+      "name": "Dill",
+      "districtId": "11",
+      "gameId": 10,
+      "source": "canon"
+    },
+    {
+      "id": "010-jessup-diggs",
+      "name": "Jessup Diggs",
+      "districtId": "12",
+      "gameId": 10,
+      "source": "canon",
+      "age": 18
+    },
+    {
+      "id": "010-lucy-gray-baird",
+      "name": "Lucy Gray Baird",
+      "districtId": "12",
+      "gameId": 10,
+      "source": "canon",
+      "age": 16,
+      "personId": "lucy-gray-baird"
+    }
+  ],
+  "source": "canon",
+  "uncertain": [
+    "era"
+  ]
+}

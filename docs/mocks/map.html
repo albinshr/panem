@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panem — Map Mock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0b0f;
+    --panel: #14141c;
+    --panel-2: #1b1b26;
+    --gold: #c9a227;
+    --gold-dim: #8a6f1c;
+    --red: #a63a2b;
+    --text: #e8e4da;
+    --muted: #8f8a7c;
+    --line: #2a2a38;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: 56px 1fr;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+    z-index: 10;
+  }
+  .brand {
+    font-family: Cinzel, serif;
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: 4px;
+    color: var(--gold);
+  }
+  nav { display: flex; gap: 4px; margin-left: 12px; }
+  nav a {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+  }
+  nav a.active, nav a:hover { color: var(--text); background: var(--panel-2); }
+  .search {
+    margin-left: auto;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--text);
+    padding: 7px 12px;
+    width: 260px;
+    font-size: 13px;
+    outline: none;
+  }
+  .search:focus { border-color: var(--gold-dim); }
+  .search::placeholder { color: var(--muted); }
+
+  main {
+    position: relative;
+    overflow: hidden;
+    background:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px),
+      radial-gradient(ellipse at 50% 40%, #12121a 0%, var(--bg) 70%);
+    background-size: 40px 40px, 40px 40px, 100% 100%;
+    cursor: grab;
+  }
+  main.dragging { cursor: grabbing; }
+
+  #mapWrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #mapInner { transform-origin: 0 0; }
+  svg { width: min(92vw, 1050px); height: auto; display: block; }
+
+  .district {
+    stroke: #000;
+    stroke-width: 6;
+    stroke-linejoin: round;
+    cursor: pointer;
+    transition: filter .25s, opacity .25s;
+  }
+  .district:hover { filter: brightness(1.25); }
+  .district.selected {
+    stroke: var(--gold);
+    stroke-width: 3;
+    filter: brightness(1.3) drop-shadow(0 0 18px rgba(201,162,39,.5));
+  }
+  svg.dimmed .district:not(.selected) { opacity: .45; }
+
+  .dlabel { pointer-events: none; }
+  .dlabel circle {
+    fill: #16161f;
+    stroke: #e8e4da;
+    stroke-width: 2;
+  }
+  .dlabel .icon {
+    font-size: 15px;
+    fill: var(--text);
+    text-anchor: middle;
+    dominant-baseline: central;
+    font-family: Inter, sans-serif;
+  }
+  .dlabel rect {
+    fill: #16161f;
+    stroke: #e8e4da;
+    stroke-width: 2;
+  }
+  .dlabel .num {
+    font-family: Cinzel, serif;
+    font-weight: 700;
+    font-size: 17px;
+    fill: var(--text);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .dlabel.sel circle, .dlabel.sel rect { stroke: var(--gold); }
+  .dlabel.sel .icon, .dlabel.sel .num { fill: var(--gold); }
+
+  #panel {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    bottom: 24px;
+    width: 340px;
+    background: rgba(20,20,28,0.92);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px;
+    overflow-y: auto;
+    transform: translateX(400px);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 5;
+  }
+  #panel.open { transform: translateX(0); }
+  #panel h2 {
+    font-family: Cinzel, serif;
+    font-size: 24px;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  #panel .industry {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 4px 0 18px;
+  }
+  .section-title {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 6px;
+    margin: 18px 0 10px;
+  }
+  .victor-row, .tribute-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 7px 0;
+    font-size: 14px;
+    border-bottom: 1px dashed #23232f;
+  }
+  .victor-row .games, .tribute-row .games { color: var(--muted); font-size: 12px; }
+  .badge {
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    margin-right: 7px;
+  }
+  .badge.canon { background: var(--gold); }
+  .badge.fanon { background: #9a9a9a; }
+  .badge.theory { background: transparent; border: 1px solid #9a9a9a; }
+  .panel-close {
+    position: absolute; top: 14px; right: 14px;
+    background: none; border: none; color: var(--muted);
+    font-size: 18px; cursor: pointer;
+  }
+  .panel-close:hover { color: var(--text); }
+
+  .hint {
+    position: absolute;
+    left: 24px; bottom: 24px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+    z-index: 4;
+  }
+
+  #infoBtn {
+    position: absolute;
+    right: 24px; bottom: 24px;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--gold-dim);
+    background: var(--panel);
+    color: var(--gold);
+    font-family: Cinzel, serif;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 6;
+    transition: right 0.6s cubic-bezier(0.22,1,0.36,1);
+  }
+  #infoBtn:hover { background: var(--panel-2); }
+  #infoBtn.shifted { right: 384px; }
+
+  #disclaimer {
+    position: absolute;
+    right: 24px; bottom: 78px;
+    width: 320px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--muted);
+    display: none;
+    z-index: 6;
+  }
+  #disclaimer.open { display: block; }
+  #disclaimer b { color: var(--text); }
+  #disclaimer .legend { margin-top: 10px; }
+  #disclaimer .legend span { display: block; margin: 4px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">PANEM</div>
+  <nav>
+    <a class="active" href="#">Map</a>
+    <a href="#">Games</a>
+    <a href="#">Districts</a>
+    <a href="#">Victors</a>
+  </nav>
+  <input class="search" placeholder="Search tributes, victors…">
+</header>
+
+<main id="stage">
+  <div id="mapWrap"><div id="mapInner">
+    <svg viewBox="0 0 1000 744" id="panemSvg">
+      <!-- District shapes from panem-map.svg: traced from PanemMap.webp, neighbours share border vertices -->
+      <path class="district" data-id="1" data-label-x="318" data-label-y="148" fill="#424448" d="M355,85 L375,88 L391,88 L396.4,100.6 L399,113 L399.6,124.6 L398.4,129.6 L400.7,138.3 L400,153 L402,161 L400.6,175.6 L395.4,187.4 L387.9,192.9 L370.9,197.9 L362.6,203.6 L358,210 L337.4,207.6 L315.4,196.6 L293.6,198.6 L286.4,201.4 L277.9,201.9 L240.3,209.3 L235.9,212.9 L232.6,220.6 L222.6,256.6 L222.6,262.6 L217,276 L195,280 L190.9,283.9 L188.9,293.9 L185,298 L157.3,306.3 L146,308 L142.3,300.7 L128,243 L127.7,225.7 L131.4,209.4 L135.7,203.7 L146.3,196.3 L164.3,180.3 L171.9,166.9 L177.7,148.7 L188.4,137.4 L203.3,128.3 L210,121 L238,127 L253.7,124.7 L259.4,120.4 L267,106 L274.9,96.9 L290.4,90.4 L307.9,85.9 Z"/>
+      <path class="district" data-id="2" data-label-x="334" data-label-y="350" fill="#522e1f" d="M376,278 L381.6,281.4 L416,293 L411.4,346.6 L414,373 L417,382 L412.1,392.1 L403,404 L399,414 L394.6,414.6 L374.7,422.7 L349.9,460.9 L343,468 L300,479 L292,479 L271.9,475.1 L260,471 L262,462 L263,428 L259.4,410.6 L254.6,397.4 L249.3,360.7 L247,353 L243.7,322.3 L239.4,312.6 L238,300 L272.9,280.7 L310,281 L324,279 L349,280 Z"/>
+      <path class="district" data-id="3" data-label-x="588" data-label-y="260" fill="#2a3536" d="M564,108 L585.4,122.6 L593.9,133.1 L601,171 L613.7,184.3 L622.9,191.1 L628.9,200.1 L638,224 L640.9,227.1 L671.6,237.4 L676,238 L682.6,236.6 L712.3,208.3 L719,200 L733.3,204.7 L735.7,207.3 L740.6,217.4 L743,230 L742,236 L740.2,236.2 L741,239 L714.7,255.7 L706.3,269.3 L694,295 L672,314 L663,311 L607.6,313.4 L580,310 L558,312 L550,314 L532,313 L528.7,301.3 L520,253 L519,229 L520,209 L521.9,201.9 L521,187 L522.4,165.4 L524.1,161.1 L554.1,117.1 Z"/>
+      <path class="district" data-id="4" data-label-x="70" data-label-y="224" fill="#4b555d" d="M109,50 L115.3,53.7 L120,59 L134.9,86.1 L156,87 L163.6,89.4 L190.1,92.9 L203.9,110.1 L210,121 L203.3,128.3 L188.4,137.4 L177.7,148.7 L171.9,166.9 L164.3,180.3 L146.3,196.3 L135.7,203.7 L131.4,209.4 L127.7,225.7 L128,243 L142.3,300.7 L146,308 L145,322 L146.3,329.6 L144.7,338.7 L140.3,347.3 L131.7,354.7 L128.3,360.3 L87.7,398.7 L82.7,405.7 L67,413 L65,407 L66.6,387.4 L29.6,291.4 L27.3,272.7 L15.6,243.4 L14,231 L16.9,210.9 L20.6,198.6 L32.1,169.1 L41.6,159.6 L45.7,152.7 L53,129 L69.7,109.7 L92.3,89.3 L101.9,76.9 L104.7,71.7 L105.6,58.6 Z"/>
+      <path class="district" data-id="5" data-label-x="179" data-label-y="406" fill="#66613d" d="M217,276 L224.6,283.4 L233.7,297.3 L238,300 L239.4,312.6 L243.7,322.3 L247,353 L249.3,360.7 L254.6,397.4 L259.4,410.6 L263,428 L262,462 L260,471 L240,487 L234.7,489.7 L229.3,497.3 L220.7,503.7 L201.9,526.9 L199,538 L200,552 L188,550 L179.7,544.3 L160.3,535.7 L153.7,531.3 L88,435 L82.7,428.3 L70.7,419.3 L67,413 L82.7,405.7 L87.7,398.7 L128.3,360.3 L131.7,354.7 L140.3,347.3 L144.7,338.7 L146.3,329.6 L145,322 L146,308 L157.3,306.3 L185,298 L188.9,293.9 L190.9,283.9 L195,280 Z"/>
+      <path class="district" data-id="6" data-label-x="665" data-label-y="144" fill="#3b3b3f" d="M542,0 L733,0 L738.6,17.4 L741,32 L741,66 L739.3,77.3 L736.9,82.9 L730.3,91.3 L712.7,106.7 L703.1,117.1 L700.3,122.3 L697.9,131.9 L691.7,142.9 L699.6,154.4 L700.7,166.3 L704,176 L719,200 L712.3,208.3 L682.6,236.6 L676,238 L671.6,237.4 L640.9,227.1 L638,224 L628.9,200.1 L622.9,191.1 L613.7,184.3 L601,171 L593.9,133.1 L585.4,122.6 L564,108 L563,103 L565,86 L565,72 L563.1,59.9 L557.9,42.1 L544.4,20.6 L541,6 Z"/>
+      <path class="district" data-id="7" data-label-x="251" data-label-y="44" fill="#424448" d="M108.1,0.1 L401,0 L412.7,41.7 L393.7,84.7 L391,88 L375,88 L355,85 L307.9,85.9 L290.4,90.4 L274.9,96.9 L267,106 L259.4,120.4 L253.7,124.7 L238,127 L210,121 L203.9,110.1 L190.1,92.9 L163.6,89.4 L156,87 L134.9,86.1 L120,59 L115.3,53.7 L109,50 L117,39 L117.6,36.1 L110.6,11.4 L106.6,3.4 L106.6,1.3 Z"/>
+      <path class="district" data-id="8" data-label-x="593" data-label-y="360" fill="#424448" d="M423,292 L433.3,293.7 L463.7,303.3 L479.3,314.7 L486.3,321.7 L493.6,332.4 L498.7,335.3 L519.7,334.7 L525.3,333.3 L529.3,327.3 L532,313 L550,314 L558,312 L580,310 L607.6,313.4 L663,311 L672,314 L673.7,325.3 L672.1,342.9 L675.9,355.1 L680.6,358.4 L703.4,363.6 L713.9,368.1 L721.3,372.7 L727.3,378.7 L733.9,387.1 L741.6,403.4 L743,410 L742,423 L733.6,422.4 L725.4,419 L716,431 L704.7,419.3 L698.7,415.3 L669.4,406.6 L654,405 L611,408 L588,408 L560,404 L548.6,408.6 L537.1,409.3 L479.6,394.4 L461.4,391.6 L433.6,383.4 L417,382 L414,373 L411.4,346.6 L416,293 Z"/>
+      <path class="district" data-id="9" data-label-x="451" data-label-y="237" fill="#4d3821" d="M401,0 L542,0 L541,6 L544.4,20.6 L557.9,42.1 L563.1,59.9 L565,72 L565,86 L563,103 L564,108 L554.1,117.1 L524.1,161.1 L522.4,165.4 L521,187 L521.9,201.9 L520,209 L519,229 L520,253 L528.7,301.3 L532,313 L529.3,327.3 L525.3,333.3 L519.7,334.7 L498.7,335.3 L493.6,332.4 L486.3,321.7 L479.3,314.7 L463.7,303.3 L433.3,293.7 L423,292 L416,293 L381.6,281.4 L376,278 L374,257 L375,251 L372,231 L358,210 L362.6,203.6 L370.9,197.9 L387.9,192.9 L395.4,187.4 L400.6,175.6 L402,161 L400,153 L400.7,138.3 L398.4,129.6 L399.6,124.6 L399,113 L396.4,100.6 L391,88 L393.7,84.7 L412.7,41.7 Z"/>
+      <path class="district" data-id="10" data-label-x="335" data-label-y="538" fill="#3c1913" d="M399,414 L404.3,422.7 L406.4,439.6 L411.7,449.3 L415.6,451.4 L456.4,461.6 L467.3,466.7 L474.4,479.6 L476.4,492.6 L485,512 L479.6,515.6 L465.4,515.4 L461,517 L455.1,523.1 L449.7,533.7 L427.4,543.4 L422.3,552.3 L412.6,578.6 L409,593 L409.7,604.7 L407.3,609 L409,618 L406.4,623.9 L408,631 L405,640 L406.7,647.7 L404.7,649.7 L398.7,649.7 L395.3,651.3 L393.7,654.1 L393.4,662.1 L396.9,671.1 L401.9,677.1 L405.1,684.9 L411.7,694.3 L411.6,700 L414,706 L412.9,712.7 L415,718 L414.6,726.7 L416.6,741.4 L416.1,743.1 L414,744 L306.9,743.1 L303,735 L304,705 L305.6,699.1 L303,692 L303.4,683.3 L302,676 L303.1,671.3 L301.4,667.6 L301.4,658 L300,653 L301.4,645 L299.4,640.6 L299.1,633.3 L254.1,568.9 L228,561 L222,557 L215.4,549.6 L200,552 L199,538 L201.9,526.9 L220.7,503.7 L229.3,497.3 L234.7,489.7 L240,487 L260,471 L271.9,475.1 L292,479 L300,479 L343,468 L349.9,460.9 L374.7,422.7 L394.6,414.6 Z"/>
+      <path class="district" data-id="11" data-label-x="527" data-label-y="449" fill="#3b332c" d="M417,382 L433.6,383.4 L461.4,391.6 L479.6,394.4 L537.1,409.3 L548.6,408.6 L560,404 L588,408 L611,408 L654,405 L669.4,406.6 L698.7,415.3 L704.7,419.3 L716,431 L714.3,434.3 L703,442 L697.3,451.3 L684.3,464.3 L680.4,466.4 L666,467 L654.7,464.3 L648,466 L631,463.6 L626,465 L610.3,464.3 L592.3,471.3 L572.9,476.9 L562.7,482.7 L556.4,490.4 L549.3,493.3 L500.3,499.3 L485,512 L476.4,492.6 L474.4,479.6 L467.3,466.7 L456.4,461.6 L415.6,451.4 L411.7,449.3 L406.4,439.6 L404.3,422.7 L399,414 L403,404 L412.1,392.1 Z"/>
+      <path class="district" data-id="12" data-label-x="739" data-label-y="322" fill="#403c36" d="M741,239 L743,239 L749.7,246.3 L756.4,250.6 L764,252 L786,252 L802,257 L795.4,270.4 L792,283 L793,303 L796,310 L794,321 L797,330 L795.6,336.4 L800,347 L800.9,363.9 L798.7,375.7 L792.3,385.3 L769.7,403.7 L758.3,418.3 L750.6,422.6 L742,423 L743,410 L741.6,403.4 L733.9,387.1 L727.3,378.7 L721.3,372.7 L713.9,368.1 L703.4,363.6 L680.6,358.4 L675.9,355.1 L672.1,342.9 L673.7,325.3 L672,314 L694,295 L706.3,269.3 L714.7,255.7 Z"/>
+      <path class="district" data-id="13" data-label-x="849" data-label-y="79" fill="#505050" d="M733,0 L918.9,0.1 L920.6,1.4 L921.7,11.3 L928.7,22.3 L929.6,32.4 L932.7,37.3 L932.9,42.4 L935.4,46.6 L936,52.6 L938.6,56.4 L939.4,67.4 L933,73 L920.3,80.3 L907,101 L905.4,105.4 L900.7,109.7 L890,126 L884.9,136.3 L886,141 L885.3,145.3 L874.1,167.1 L857.6,183.6 L850,196 L838.7,206.7 L835.3,212.3 L823.7,219.7 L814.7,227.7 L811,237 L805.9,242.9 L802,257 L786,252 L764,252 L756.4,250.6 L749.7,246.3 L743,239 L742,236 L743,230 L740.6,217.4 L735.7,207.3 L733.3,204.7 L719,200 L704,176 L700.7,166.3 L699.6,154.4 L691.7,142.9 L697.9,131.9 L700.3,122.3 L703.1,117.1 L712.7,106.7 L730.3,91.3 L736.9,82.9 L739.3,77.3 L741,66 L741,32 L738.6,17.4 Z"/>
+      <path class="district" data-id="capitol" data-label-x="297" data-label-y="242" fill="#505050" d="M315.4,196.6 L337.4,207.6 L358,210 L372,231 L375,251 L374,257 L376,278 L349,280 L324,279 L310,281 L272.9,280.7 L238,300 L233.7,297.3 L224.6,283.4 L217,276 L222.6,262.6 L222.6,256.6 L232.6,220.6 L235.9,212.9 L240.3,209.3 L277.9,201.9 L286.4,201.4 L293.6,198.6 Z"/>
+          </svg>
+  </div></div>
+
+  <aside id="panel">
+    <button class="panel-close" onclick="closePanel()">✕</button>
+    <h2 id="dName">District 12</h2>
+    <div class="industry" id="dIndustry">Coal Mining · Appalachia</div>
+    <div class="section-title">Victors</div>
+    <div id="dVictors"></div>
+    <div class="section-title">Latest Tributes</div>
+    <div id="dTributes"></div>
+    <div class="section-title">Notes</div>
+    <p id="dNotes" style="font-size:13px;color:var(--muted);line-height:1.6"></p>
+  </aside>
+
+  <div class="hint">DRAG TO PAN · SCROLL TO ZOOM · CLICK A DISTRICT</div>
+
+  <div id="disclaimer">
+    <b>Fan-made project.</b> Not affiliated with Suzanne Collins,
+    Scholastic, or Lionsgate. Content mixes book/film canon with
+    community fan theories:
+    <div class="legend">
+      <span><i class="badge canon"></i>Canon — books/films</span>
+      <span><i class="badge fanon"></i>Fanon — accepted fan lore</span>
+      <span><i class="badge theory"></i>Theory — community speculation</span>
+    </div>
+  </div>
+  <button id="infoBtn" onclick="toggleDisclaimer()">?</button>
+</main>
+
+<script>
+const DISTRICTS = {
+  "capitol": { name:"The Capitol", industry:"Seat of Power · Rockies",
+    victors:[["Gamemakers","canon","—"]], tributes:[["—","canon","—"]],
+    notes:"Technologically advanced utopia. Hosts the Hunger Games annually." },
+  "1": { name:"District 1", industry:"Luxury Goods",
+    victors:[["Cashmere","canon","~64th"],["Gloss","canon","~63rd"],["Augustus Braun","fanon","46th"]],
+    tributes:[["Glimmer","canon","74th — 12th, killed by Katniss"],["Marvel","canon","74th — 8th, killed by Katniss"]],
+    notes:"Career district. Makes luxury items for the Capitol." },
+  "2": { name:"District 2", industry:"Masonry & Defense · Rockies",
+    victors:[["Enobaria","canon","62nd"],["Brutus","fanon","~50s"],["Lyme","fanon","~52nd"]],
+    tributes:[["Cato","canon","74th — 3rd, killed by Katniss"],["Clove","canon","74th — 6th, killed by Thresh"]],
+    notes:"Career district. Supplies most Peacekeepers." },
+  "3": { name:"District 3", industry:"Technology & Electronics",
+    victors:[["Beetee Latier","canon","~34th"],["Wiress","canon","~49th"]],
+    tributes:[["Beetee","canon","75th — survived"],["Wiress","canon","75th — killed by Gloss"]],
+    notes:"Factories of circuitry and screens." },
+  "4": { name:"District 4", industry:"Fishing · Pacific Coast",
+    victors:[["Finnick Odair","canon","65th"],["Annie Cresta","canon","70th"],["Mags Flanagan","fanon","11th"]],
+    tributes:[["Finnick Odair","canon","75th — survived"],["Mags","canon","75th — sacrificed self"]],
+    notes:"Career district. Finnick won at 14 — youngest victor ever." },
+  "7": { name:"District 7", industry:"Lumber & Paper",
+    victors:[["Johanna Mason","canon","71st"],["Blight","fanon","~60s"]],
+    tributes:[["Johanna Mason","canon","75th — survived"]],
+    notes:"Forest district. Johanna won by feigning weakness." },
+  "12": { name:"District 12", industry:"Coal Mining · Appalachia",
+    victors:[["Katniss Everdeen","canon","74th, 75th"],["Peeta Mellark","canon","74th, 75th"],["Haymitch Abernathy","canon","50th"],["Lucy Gray Baird","canon","10th"]],
+    tributes:[["Katniss Everdeen","canon","74th — Victor"],["Peeta Mellark","canon","74th — Victor"]],
+    notes:"Poorest district. Produced four victors — more than any other." },
+};
+for (let i=1;i<=13;i++) {
+  if (!DISTRICTS[i]) DISTRICTS[i] = {
+    name:"District "+i, industry:"— · details pending",
+    victors:[["Data pending — scrape needed","theory",""]],
+    tributes:[["—","canon",""]],
+    notes:"Details to be populated from the archives."
+  };
+}
+
+// label positions (emblem circle center, number box next to it)
+const LABELS = {
+  "7":[236,44],"4":[55,224],"1":[303,148],"9":[436,237],"6":[650,144],
+  "13":[834,79],"capitol":[282,242],"2":[319,350],"3":[573,260],
+  "8":[578,360],"12":[724,322],"5":[164,406],"11":[512,449],"10":[320,538]
+};
+const ICON = { "1":"L","2":"M","3":"⚡","4":"F","5":"P","6":"T","7":"L","8":"T",
+  "9":"G","10":"L","11":"A","12":"C","13":"N","capitol":"C" };
+const NUM = { "capitol":"C" };
+
+const svg = document.getElementById('panemSvg');
+const wrap = document.getElementById('mapWrap');
+const inner = document.getElementById('mapInner');
+const stage = document.getElementById('stage');
+const panel = document.getElementById('panel');
+const infoBtn = document.getElementById('infoBtn');
+let selected = null;
+
+// build emblem+number labels
+for (const [id,[x,y]] of Object.entries(LABELS)) {
+  const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.setAttribute('class','dlabel');
+  g.dataset.for = id;
+  const num = NUM[id] || id;
+  g.innerHTML = `
+    <circle cx="${x}" cy="${y}" r="17"/>
+    <text class="icon" x="${x}" y="${y+1}">${ICON[id]||''}</text>
+    <rect x="${x+18}" y="${y-13}" width="30" height="26" rx="2"/>
+    <text class="num" x="${x+33}" y="${y+1}">${num}</text>`;
+  svg.appendChild(g);
+}
+
+function badge(cls){ return `<i class="badge ${cls||'canon'}"></i>`; }
+
+let scale = 1, tx = 0, ty = 0;
+function apply(){ inner.style.transform = `translate(${tx}px,${ty}px) scale(${scale})`; }
+
+function resetView(){
+  scale = 1; tx = 0; ty = 0; apply();
+}
+
+function closePanel(){
+  panel.classList.remove('open');
+  infoBtn.classList.remove('shifted');
+  svg.classList.remove('dimmed');
+  resetView();
+  if (selected) { selected.classList.remove('selected'); selected = null; }
+}
+
+function toggleDisclaimer(){
+  document.getElementById('disclaimer').classList.toggle('open');
+}
+
+svg.addEventListener('click', e => {
+  const d = e.target.closest('.district');
+  if (!d) return;
+  if (selected) selected.classList.remove('selected');
+  document.querySelectorAll('.dlabel.sel').forEach(l=>l.classList.remove('sel'));
+  selected = d;
+  d.classList.add('selected');
+  const lbl = document.querySelector(`.dlabel[data-for="${d.dataset.id}"]`);
+  if (lbl) lbl.classList.add('sel');
+  svg.classList.add('dimmed');
+
+  // fly to district
+  const b = d.getBBox();
+  const vb = svg.viewBox.baseVal;
+  const scaleTarget = Math.min(3, Math.max(1.6, 380 / Math.max(b.width,b.height)));
+  const cx = (b.x + b.width/2) * (svg.clientWidth / vb.width);
+  const cy = (b.y + b.height/2) * (svg.clientWidth / vb.width);
+  const stW = stage.clientWidth/2 - 90; // bias left of panel
+  const stH = stage.clientHeight/2;
+  scale = scaleTarget;
+  tx = stW - cx*scale;
+  ty = stH - cy*scale;
+  apply();
+
+  const data = DISTRICTS[d.dataset.id];
+  document.getElementById('dName').textContent = data.name;
+  document.getElementById('dIndustry').textContent = data.industry;
+  document.getElementById('dVictors').innerHTML = data.victors.map(v =>
+    `<div class="victor-row"><span>${badge(v[1])}${v[0]}</span><span class="games">${v[2]||''}</span></div>`).join('');
+  document.getElementById('dTributes').innerHTML = data.tributes.map(t =>
+    `<div class="tribute-row"><span>${badge(t[1])}${t[0]}</span><span class="games">${t[2]||''}</span></div>`).join('');
+  document.getElementById('dNotes').textContent = data.notes;
+  panel.classList.add('open');
+  infoBtn.classList.add('shifted');
+});
+
+// free pan (drag) + wheel zoom
+let drag = null;
+stage.addEventListener('pointerdown', e => {
+  if (e.target.closest('#panel,#infoBtn,#disclaimer,button')) return;
+  drag = { x: e.clientX - tx, y: e.clientY - ty };
+  stage.classList.add('dragging');
+});
+window.addEventListener('pointermove', e => {
+  if (!drag) return;
+  tx = e.clientX - drag.x; ty = e.clientY - drag.y; apply();
+});
+window.addEventListener('pointerup', () => { drag = null; stage.classList.remove('dragging'); });
+stage.addEventListener('wheel', e => {
+  e.preventDefault();
+  const f = e.deltaY < 0 ? 1.12 : 1/1.12;
+  scale = Math.min(5, Math.max(0.7, scale*f));
+  apply();
+}, { passive:false });
+</script>
+</body>
+</html>

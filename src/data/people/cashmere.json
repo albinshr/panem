@@ -1,0 +1,12 @@
+{
+  "id": "cashmere",
+  "name": "Cashmere",
+  "districtId": "1",
+  "gamesWon": [
+    64
+  ],
+  "source": "canon",
+  "uncertain": [
+    "gamesWon"
+  ]
+}

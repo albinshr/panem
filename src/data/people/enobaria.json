@@ -1,0 +1,12 @@
+{
+  "id": "enobaria",
+  "name": "Enobaria",
+  "districtId": "2",
+  "gamesWon": [
+    62
+  ],
+  "source": "canon",
+  "uncertain": [
+    "gamesWon"
+  ]
+}

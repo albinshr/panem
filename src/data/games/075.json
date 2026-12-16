@@ -1,0 +1,425 @@
+{
+  "id": 75,
+  "name": "75th Hunger Games (Third Quarter Quell)",
+  "era": "Third Quarter",
+  "year": 75,
+  "arena": "Clock arena",
+  "victorIds": [],
+  "placements": [
+    {
+      "tributeId": "075-katniss-everdeen",
+      "place": 1,
+      "causeOfDeath": "Survived; the Games ended with no victor",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "075-peeta-mellark",
+      "place": 1,
+      "causeOfDeath": "Survived; the Games ended with no victor",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "075-finnick-odair",
+      "place": 1,
+      "causeOfDeath": "Survived; the Games ended with no victor",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "075-johanna-mason",
+      "place": 1,
+      "causeOfDeath": "Survived; the Games ended with no victor",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "075-beetee-latier",
+      "place": 1,
+      "causeOfDeath": "Survived; the Games ended with no victor",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "075-enobaria",
+      "place": 1,
+      "causeOfDeath": "Survived; the Games ended with no victor",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "075-brutus",
+      "place": 7,
+      "killedBy": "075-peeta-mellark",
+      "causeOfDeath": "Stabbed with a spear"
+    },
+    {
+      "tributeId": "075-chaff",
+      "place": 8,
+      "killedBy": "075-brutus",
+      "causeOfDeath": "Killed in a fight",
+      "uncertain": [
+        "killedBy"
+      ]
+    },
+    {
+      "tributeId": "075-d10-male",
+      "place": 9,
+      "causeOfDeath": "Killed by a mutt"
+    },
+    {
+      "tributeId": "075-cashmere",
+      "place": 10,
+      "killedBy": "075-johanna-mason",
+      "causeOfDeath": "Struck by a thrown axe"
+    },
+    {
+      "tributeId": "075-gloss",
+      "place": 11,
+      "killedBy": "075-katniss-everdeen",
+      "causeOfDeath": "Shot with an arrow"
+    },
+    {
+      "tributeId": "075-wiress",
+      "place": 12,
+      "killedBy": "075-gloss",
+      "causeOfDeath": "Throat cut"
+    },
+    {
+      "tributeId": "075-d5-female",
+      "place": 13,
+      "causeOfDeath": "Drowned in the tidal wave"
+    },
+    {
+      "tributeId": "075-female-morphling",
+      "place": 14,
+      "causeOfDeath": "Mauled by monkey mutts"
+    },
+    {
+      "tributeId": "075-mags-flanagan",
+      "place": 15,
+      "causeOfDeath": "Walked into the poison fog"
+    },
+    {
+      "tributeId": "075-blight",
+      "place": 16,
+      "causeOfDeath": "Ran into the force field"
+    },
+    {
+      "tributeId": "075-male-morphling",
+      "place": 17,
+      "causeOfDeath": "Killed in the Cornucopia bloodbath",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "075-woof",
+      "place": 17,
+      "causeOfDeath": "Killed in the Cornucopia bloodbath",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "075-cecelia",
+      "place": 17,
+      "causeOfDeath": "Killed in the Cornucopia bloodbath",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "075-d9-female",
+      "place": 17,
+      "causeOfDeath": "Killed in the Cornucopia bloodbath",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "075-d10-female",
+      "place": 17,
+      "causeOfDeath": "Killed in the Cornucopia bloodbath",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "075-seeder",
+      "place": 17,
+      "causeOfDeath": "Killed in the Cornucopia bloodbath",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "075-d9-male",
+      "place": 17,
+      "killedBy": "075-finnick-odair",
+      "causeOfDeath": "Killed in the Cornucopia bloodbath",
+      "uncertain": [
+        "place",
+        "killedBy"
+      ]
+    },
+    {
+      "tributeId": "075-d5-male",
+      "place": 17,
+      "killedBy": "075-finnick-odair",
+      "causeOfDeath": "Killed in the Cornucopia bloodbath",
+      "uncertain": [
+        "place",
+        "killedBy"
+      ]
+    }
+  ],
+  "tributes": [
+    {
+      "id": "075-gloss",
+      "name": "Gloss",
+      "districtId": "1",
+      "gameId": 75,
+      "age": 27,
+      "personId": "gloss",
+      "source": "canon",
+      "uncertain": [
+        "age"
+      ]
+    },
+    {
+      "id": "075-cashmere",
+      "name": "Cashmere",
+      "districtId": "1",
+      "gameId": 75,
+      "age": 26,
+      "personId": "cashmere",
+      "source": "canon",
+      "uncertain": [
+        "age"
+      ]
+    },
+    {
+      "id": "075-brutus",
+      "name": "Brutus",
+      "districtId": "2",
+      "gameId": 75,
+      "personId": "brutus",
+      "source": "canon"
+    },
+    {
+      "id": "075-enobaria",
+      "name": "Enobaria",
+      "districtId": "2",
+      "gameId": 75,
+      "personId": "enobaria",
+      "source": "canon"
+    },
+    {
+      "id": "075-beetee-latier",
+      "name": "Beetee Latier",
+      "districtId": "3",
+      "gameId": 75,
+      "personId": "beetee-latier",
+      "source": "canon"
+    },
+    {
+      "id": "075-wiress",
+      "name": "Wiress",
+      "districtId": "3",
+      "gameId": 75,
+      "personId": "wiress",
+      "source": "canon"
+    },
+    {
+      "id": "075-finnick-odair",
+      "name": "Finnick Odair",
+      "districtId": "4",
+      "gameId": 75,
+      "age": 24,
+      "personId": "finnick-odair",
+      "source": "canon"
+    },
+    {
+      "id": "075-mags-flanagan",
+      "name": "Mags Flanagan",
+      "districtId": "4",
+      "gameId": 75,
+      "age": 80,
+      "personId": "mags-flanagan",
+      "source": "canon",
+      "uncertain": [
+        "age"
+      ]
+    },
+    {
+      "id": "075-d5-male",
+      "name": "District 5 male",
+      "districtId": "5",
+      "gameId": 75,
+      "personId": "d5-male-victor",
+      "source": "canon",
+      "uncertain": [
+        "name"
+      ]
+    },
+    {
+      "id": "075-d5-female",
+      "name": "District 5 female",
+      "districtId": "5",
+      "gameId": 75,
+      "personId": "d5-female-victor",
+      "source": "canon",
+      "uncertain": [
+        "name"
+      ]
+    },
+    {
+      "id": "075-male-morphling",
+      "name": "Male morphling",
+      "districtId": "6",
+      "gameId": 75,
+      "personId": "male-morphling",
+      "source": "canon",
+      "uncertain": [
+        "name"
+      ]
+    },
+    {
+      "id": "075-female-morphling",
+      "name": "Female morphling",
+      "districtId": "6",
+      "gameId": 75,
+      "personId": "female-morphling",
+      "source": "canon",
+      "uncertain": [
+        "name"
+      ]
+    },
+    {
+      "id": "075-blight",
+      "name": "Blight",
+      "districtId": "7",
+      "gameId": 75,
+      "personId": "blight",
+      "source": "canon"
+    },
+    {
+      "id": "075-johanna-mason",
+      "name": "Johanna Mason",
+      "districtId": "7",
+      "gameId": 75,
+      "age": 21,
+      "personId": "johanna-mason",
+      "source": "canon",
+      "uncertain": [
+        "age"
+      ]
+    },
+    {
+      "id": "075-woof",
+      "name": "Woof",
+      "districtId": "8",
+      "gameId": 75,
+      "personId": "woof",
+      "source": "canon"
+    },
+    {
+      "id": "075-cecelia",
+      "name": "Cecelia",
+      "districtId": "8",
+      "gameId": 75,
+      "personId": "cecelia",
+      "source": "canon"
+    },
+    {
+      "id": "075-d9-male",
+      "name": "District 9 male",
+      "districtId": "9",
+      "gameId": 75,
+      "personId": "d9-male-victor",
+      "source": "canon",
+      "uncertain": [
+        "name"
+      ]
+    },
+    {
+      "id": "075-d9-female",
+      "name": "District 9 female",
+      "districtId": "9",
+      "gameId": 75,
+      "personId": "d9-female-victor",
+      "source": "canon",
+      "uncertain": [
+        "name"
+      ]
+    },
+    {
+      "id": "075-d10-male",
+      "name": "District 10 male",
+      "districtId": "10",
+      "gameId": 75,
+      "personId": "d10-male-victor",
+      "source": "canon",
+      "uncertain": [
+        "name"
+      ]
+    },
+    {
+      "id": "075-d10-female",
+      "name": "District 10 female",
+      "districtId": "10",
+      "gameId": 75,
+      "personId": "d10-female-victor",
+      "source": "canon",
+      "uncertain": [
+        "name"
+      ]
+    },
+    {
+      "id": "075-chaff",
+      "name": "Chaff",
+      "districtId": "11",
+      "gameId": 75,
+      "personId": "chaff",
+      "source": "canon"
+    },
+    {
+      "id": "075-seeder",
+      "name": "Seeder",
+      "districtId": "11",
+      "gameId": 75,
+      "personId": "seeder",
+      "source": "canon"
+    },
+    {
+      "id": "075-peeta-mellark",
+      "name": "Peeta Mellark",
+      "districtId": "12",
+      "gameId": 75,
+      "age": 17,
+      "personId": "peeta-mellark",
+      "source": "canon"
+    },
+    {
+      "id": "075-katniss-everdeen",
+      "name": "Katniss Everdeen",
+      "districtId": "12",
+      "gameId": 75,
+      "age": 17,
+      "personId": "katniss-everdeen",
+      "source": "canon"
+    }
+  ],
+  "source": "canon",
+  "uncertain": [
+    "year"
+  ]
+}

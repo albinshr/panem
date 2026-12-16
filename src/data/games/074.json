@@ -1,0 +1,449 @@
+{
+  "id": 74,
+  "name": "74th Hunger Games",
+  "era": "Third Quarter",
+  "year": 74,
+  "arena": "Forest, lake and wheat field",
+  "victorIds": [
+    "katniss-everdeen",
+    "peeta-mellark"
+  ],
+  "placements": [
+    {
+      "tributeId": "074-katniss-everdeen",
+      "place": 1
+    },
+    {
+      "tributeId": "074-peeta-mellark",
+      "place": 1
+    },
+    {
+      "tributeId": "074-cato",
+      "place": 3,
+      "killedBy": "074-katniss-everdeen",
+      "causeOfDeath": "Mauled by wolf mutts, then shot by Katniss"
+    },
+    {
+      "tributeId": "074-foxface",
+      "place": 4,
+      "causeOfDeath": "Ate nightlock berries"
+    },
+    {
+      "tributeId": "074-thresh",
+      "place": 5,
+      "killedBy": "074-cato",
+      "causeOfDeath": "Killed in a fight, presumed to be with Cato",
+      "uncertain": [
+        "killedBy"
+      ]
+    },
+    {
+      "tributeId": "074-clove",
+      "place": 6,
+      "killedBy": "074-thresh",
+      "causeOfDeath": "Head struck with a rock at the feast"
+    },
+    {
+      "tributeId": "074-rue",
+      "place": 7,
+      "killedBy": "074-marvel",
+      "causeOfDeath": "Speared"
+    },
+    {
+      "tributeId": "074-marvel",
+      "place": 8,
+      "killedBy": "074-katniss-everdeen",
+      "causeOfDeath": "Shot with an arrow"
+    },
+    {
+      "tributeId": "074-fila",
+      "place": 9,
+      "killedBy": "074-cato",
+      "causeOfDeath": "Neck broken"
+    },
+    {
+      "tributeId": "074-drove",
+      "place": 10,
+      "causeOfDeath": "Unknown; presumed killed by the Careers"
+    },
+    {
+      "tributeId": "074-tippet",
+      "place": 11,
+      "causeOfDeath": "Tracker jacker stings"
+    },
+    {
+      "tributeId": "074-glimmer",
+      "place": 12,
+      "causeOfDeath": "Tracker jacker stings"
+    },
+    {
+      "tributeId": "074-heddle",
+      "place": 13,
+      "killedBy": "074-peeta-mellark",
+      "causeOfDeath": "Wounded by the Careers, then mercy-killed by Peeta"
+    },
+    {
+      "tributeId": "074-d3-female",
+      "place": 14,
+      "causeOfDeath": "Killed in the Cornucopia bloodbath",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "074-bravura",
+      "place": 14,
+      "causeOfDeath": "Killed in the Cornucopia bloodbath",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "074-d5-male",
+      "place": 14,
+      "causeOfDeath": "Killed in the Cornucopia bloodbath",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "074-jason",
+      "place": 14,
+      "causeOfDeath": "Killed in the Cornucopia bloodbath",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "074-d6-female",
+      "place": 14,
+      "causeOfDeath": "Killed in the Cornucopia bloodbath",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "074-stele",
+      "place": 14,
+      "causeOfDeath": "Killed in the Cornucopia bloodbath",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "074-d7-female",
+      "place": 14,
+      "causeOfDeath": "Killed in the Cornucopia bloodbath",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "074-d8-male",
+      "place": 14,
+      "causeOfDeath": "Killed in the Cornucopia bloodbath",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "074-d9-female",
+      "place": 14,
+      "causeOfDeath": "Killed in the Cornucopia bloodbath",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "074-d10-female",
+      "place": 14,
+      "causeOfDeath": "Killed in the Cornucopia bloodbath",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "074-d9-male",
+      "place": 24,
+      "killedBy": "074-clove",
+      "causeOfDeath": "Thrown knife in the back"
+    }
+  ],
+  "tributes": [
+    {
+      "id": "074-marvel",
+      "name": "Marvel",
+      "districtId": "1",
+      "gameId": 74,
+      "age": 17,
+      "source": "canon",
+      "uncertain": [
+        "age"
+      ]
+    },
+    {
+      "id": "074-glimmer",
+      "name": "Glimmer",
+      "districtId": "1",
+      "gameId": 74,
+      "age": 17,
+      "source": "canon",
+      "uncertain": [
+        "age"
+      ]
+    },
+    {
+      "id": "074-cato",
+      "name": "Cato",
+      "districtId": "2",
+      "gameId": 74,
+      "age": 18,
+      "source": "canon",
+      "uncertain": [
+        "age"
+      ]
+    },
+    {
+      "id": "074-clove",
+      "name": "Clove",
+      "districtId": "2",
+      "gameId": 74,
+      "age": 15,
+      "source": "canon",
+      "uncertain": [
+        "age"
+      ]
+    },
+    {
+      "id": "074-fila",
+      "name": "Fila",
+      "districtId": "3",
+      "gameId": 74,
+      "age": 14,
+      "source": "canon",
+      "uncertain": [
+        "name",
+        "age"
+      ]
+    },
+    {
+      "id": "074-d3-female",
+      "name": "District 3 female",
+      "districtId": "3",
+      "gameId": 74,
+      "age": 13,
+      "source": "canon",
+      "uncertain": [
+        "name",
+        "age"
+      ]
+    },
+    {
+      "id": "074-bravura",
+      "name": "Bravura",
+      "districtId": "4",
+      "gameId": 74,
+      "source": "canon",
+      "uncertain": [
+        "name"
+      ]
+    },
+    {
+      "id": "074-tippet",
+      "name": "Tippet",
+      "districtId": "4",
+      "gameId": 74,
+      "age": 16,
+      "source": "canon",
+      "uncertain": [
+        "name",
+        "age"
+      ]
+    },
+    {
+      "id": "074-d5-male",
+      "name": "District 5 male",
+      "districtId": "5",
+      "gameId": 74,
+      "age": 15,
+      "source": "canon",
+      "uncertain": [
+        "name",
+        "age"
+      ]
+    },
+    {
+      "id": "074-foxface",
+      "name": "Foxface",
+      "districtId": "5",
+      "gameId": 74,
+      "age": 14,
+      "source": "canon",
+      "uncertain": [
+        "name",
+        "age"
+      ]
+    },
+    {
+      "id": "074-jason",
+      "name": "Jason",
+      "districtId": "6",
+      "gameId": 74,
+      "age": 16,
+      "source": "canon",
+      "uncertain": [
+        "name",
+        "age"
+      ]
+    },
+    {
+      "id": "074-d6-female",
+      "name": "District 6 female",
+      "districtId": "6",
+      "gameId": 74,
+      "age": 15,
+      "source": "canon",
+      "uncertain": [
+        "name",
+        "age"
+      ]
+    },
+    {
+      "id": "074-stele",
+      "name": "Stele",
+      "districtId": "7",
+      "gameId": 74,
+      "age": 17,
+      "source": "canon",
+      "uncertain": [
+        "name",
+        "age"
+      ]
+    },
+    {
+      "id": "074-d7-female",
+      "name": "District 7 female",
+      "districtId": "7",
+      "gameId": 74,
+      "age": 16,
+      "source": "canon",
+      "uncertain": [
+        "name",
+        "age"
+      ]
+    },
+    {
+      "id": "074-d8-male",
+      "name": "District 8 male",
+      "districtId": "8",
+      "gameId": 74,
+      "age": 14,
+      "source": "canon",
+      "uncertain": [
+        "name",
+        "age"
+      ]
+    },
+    {
+      "id": "074-heddle",
+      "name": "Heddle",
+      "districtId": "8",
+      "gameId": 74,
+      "age": 13,
+      "source": "canon",
+      "uncertain": [
+        "name",
+        "age"
+      ]
+    },
+    {
+      "id": "074-d9-male",
+      "name": "District 9 male",
+      "districtId": "9",
+      "gameId": 74,
+      "age": 14,
+      "source": "canon",
+      "uncertain": [
+        "name",
+        "age"
+      ]
+    },
+    {
+      "id": "074-d9-female",
+      "name": "District 9 female",
+      "districtId": "9",
+      "gameId": 74,
+      "age": 14,
+      "source": "canon",
+      "uncertain": [
+        "name",
+        "age"
+      ]
+    },
+    {
+      "id": "074-drove",
+      "name": "Drove",
+      "districtId": "10",
+      "gameId": 74,
+      "age": 18,
+      "source": "canon",
+      "uncertain": [
+        "name",
+        "age"
+      ]
+    },
+    {
+      "id": "074-d10-female",
+      "name": "District 10 female",
+      "districtId": "10",
+      "gameId": 74,
+      "age": 16,
+      "source": "canon",
+      "uncertain": [
+        "name",
+        "age"
+      ]
+    },
+    {
+      "id": "074-thresh",
+      "name": "Thresh",
+      "districtId": "11",
+      "gameId": 74,
+      "age": 18,
+      "source": "canon",
+      "uncertain": [
+        "age"
+      ]
+    },
+    {
+      "id": "074-rue",
+      "name": "Rue",
+      "districtId": "11",
+      "gameId": 74,
+      "age": 12,
+      "source": "canon"
+    },
+    {
+      "id": "074-peeta-mellark",
+      "name": "Peeta Mellark",
+      "districtId": "12",
+      "gameId": 74,
+      "age": 16,
+      "personId": "peeta-mellark",
+      "source": "canon"
+    },
+    {
+      "id": "074-katniss-everdeen",
+      "name": "Katniss Everdeen",
+      "districtId": "12",
+      "gameId": 74,
+      "age": 16,
+      "personId": "katniss-everdeen",
+      "source": "canon"
+    }
+  ],
+  "source": "canon",
+  "uncertain": [
+    "year"
+  ]
+}
