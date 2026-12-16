@@ -6,10 +6,11 @@ import Breadcrumbs from '../../components/Breadcrumbs';
 import CopyLinkButton from '../../components/CopyLinkButton';
 import Uncertain from '../../components/Uncertain';
 import RecordSources from '../../components/RecordSources';
+import PlayerMark from '../../components/PlayerMark';
 import RecordLink from '../../components/RecordLink';
 import { placementFor, selectionForTribute, tributeById } from '../archive/derive';
 import { gameLabel, placementLabel } from '../archive/format';
-import type { ArchiveSelection } from '../archive/selection';
+import { selectionKey, type ArchiveSelection } from '../archive/selection';
 import FanChroniclePanel from '../fan-chronicle/FanChroniclePanel';
 import './dossier.scss';
 
@@ -64,9 +65,10 @@ const mark = <Uncertain />;
 
 export default function GamePanel({ game, districts, people, onOpen, onClose }: Props) {
   const districtName = (id: string) => districts.find(d => d.id === id)?.name ?? `District ${id}`;
+  const peopleById = new Map(people.map(p => [p.id, p]));
   const groups = new Map<string, Tribute[]>();
   for (const t of game.tributes) groups.set(t.districtId, [...(groups.get(t.districtId) ?? []), t]);
-  const victors = game.victorIds.map(id => people.find(p => p.id === id)).filter((p): p is Person => !!p);
+  const victors = game.victorIds.map(id => peopleById.get(id)).filter((p): p is Person => !!p);
   const primary = evidenceFor(game);
   const rosterBasis = evidenceFor(game, 'tributes');
   const mentorBasis = evidenceFor(game, 'mentors');
@@ -115,12 +117,20 @@ export default function GamePanel({ game, districts, people, onOpen, onClose }: 
           const nameBasis = evidenceFor(t, 'name');
           const entryBasis = evidenceFor(t, 'gameId');
           const districtBasis = t.fieldBasis?.districtId;
-          return <RecordLink key={t.id} className="file-tribute" selection={selectionForTribute(t)} onOpen={onOpen}>
-          <span>{t.name} {different(nameBasis, rosterBasis)}{t.uncertain?.includes('name') && mark}
-            {!nameBasis && entryBasis && entryBasis !== rosterBasis && <small> Entry: <EvidenceBadge basis={entryBasis} /></small>}
-            {districtBasis && districtBasis !== nameBasis && districtBasis !== rosterBasis && <small> District: <EvidenceBadge basis={districtBasis} /></small>}
-          </span><small>{placementLabel(place)} {rankBadges(place, rosterBasis)}{rankUncertain(place) && mark}</small>
-        </RecordLink>; })}
+          const selection = selectionForTribute(t);
+          const person = t.personId ? peopleById.get(t.personId) : undefined;
+          return <RecordLink key={t.id} className="file-tribute" selection={selection} onOpen={onOpen}>
+            <span className="file-tribute-mark" aria-hidden="true">
+              <PlayerMark recordKey={selectionKey(selection)} name={person?.name ?? t.name}
+                districtId={person?.districtId ?? t.districtId} gameId={t.personId ? undefined : t.gameId} />
+            </span>
+            <span className="file-tribute-name">{t.name} {different(nameBasis, rosterBasis)}{t.uncertain?.includes('name') && mark}
+              {!nameBasis && entryBasis && entryBasis !== rosterBasis && <small> Entry: <EvidenceBadge basis={entryBasis} /></small>}
+              {districtBasis && districtBasis !== nameBasis && districtBasis !== rosterBasis && <small> District: <EvidenceBadge basis={districtBasis} /></small>}
+            </span>
+            <small>{placementLabel(place)} {rankBadges(place, rosterBasis)}{rankUncertain(place) && mark}</small>
+          </RecordLink>;
+        })}
       </section>)}
     </Register>}
     {!!game.mentors?.length && <Register label="Mentors" basis={mentorBasis !== primary ? mentorBasis : undefined} count={game.mentors.length}>

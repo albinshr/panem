@@ -1,0 +1,15 @@
+.player-mark { display: inline-block; flex: none; width: 1.8rem; height: 1.8rem; padding: 2px; vertical-align: middle; border: 1px solid #8d846953; background: #2a322a; color: #d8c591; }
+.character-illustration {
+  margin: 1rem 0 1.25rem;
+  border: 1px solid #77775e;
+  background: #1c2823;
+  .character-plate-svg { display: block; width: 100%; height: auto; }
+  figcaption { border-top: 1px solid #77775e; padding: .65rem .85rem .75rem; }
+  .art-caption-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .22rem .55rem; }
+  .art-caption-title strong { color: #f1e9cd; font: 500 1.05rem/1.35 Georgia, serif; }
+  .art-credit { color: #c4c5ae; font: 600 .62rem/1.5 system-ui; letter-spacing: .09em; text-transform: uppercase; }
+  p { color: #d4d7c8; font: .83rem/1.55 system-ui; margin: .32rem 0 0; }
+  .art-links { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .7rem; margin-top: .45rem; font: .75rem/1.5 system-ui; }
+  .art-links a { color: #dec997; text-underline-offset: .15em; }
+  .art-links .evidence-tag { margin-left: 0; }
+}

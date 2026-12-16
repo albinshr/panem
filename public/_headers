@@ -47,3 +47,7 @@
 /manifest.webmanifest
   ! Cache-Control
   Cache-Control: public, max-age=86400
+
+/images/characters/*
+  ! Cache-Control
+  Cache-Control: public, max-age=3600

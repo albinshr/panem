@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { EvidenceBadge } from '../../components/Badge';
 import { EVIDENCE_LABELS, evidenceFor } from '../../components/evidence';
+import PlayerMark from '../../components/PlayerMark';
 import RecordLink from '../../components/RecordLink';
 import Breadcrumbs from '../../components/Breadcrumbs';
-import type { ArchiveSelection } from '../archive/selection';
+import { selectionKey, type ArchiveSelection } from '../archive/selection';
 import { unlinkedTributes } from '../archive/derive';
 import { gameLabel } from '../archive/format';
 import { gameYears } from '../game/game-register';
@@ -11,7 +12,7 @@ import type { District, EvidenceBasis, GameFile, Person } from '../../types/sche
 import './register.scss';
 
 export type IndexKind = 'districts' | 'games' | 'people';
-interface Row { basis?: EvidenceBasis; detailBasis?: EvidenceBasis; label: string; meta: string; order: number; number?: string; selection: ArchiveSelection }
+interface Row { districtId?: string; gameId?: number; basis?: EvidenceBasis; detailBasis?: EvidenceBasis; label: string; meta: string; order: number; number?: string; selection: ArchiveSelection }
 const headings = { districts: 'Districts', games: 'Games', people: 'People' };
 
 export default function IndexPage({ kind, districts, games, people, onOpen, onClose }: {
@@ -41,10 +42,10 @@ export default function IndexPage({ kind, districts, games, people, onOpen, onCl
         meta += ` · Victor, Games ${p.gamesWon.join(', ')}${source}`;
       } else if (p.uncertain?.includes('gamesWon')) meta += ' · Victor, year unknown';
       else if (appearances.length) meta += ` · Tribute, Games ${appearances.join(', ')}`;
-      return { label: p.name, basis: evidenceFor(p, 'name') ?? evidenceFor(p), detailBasis: evidenceFor(p, p.gamesWon.length ? 'gamesWon' : 'districtId'), meta, order: Math.min(...p.gamesWon, ...appearances), selection: { type: 'person', id: p.id } };
+      return { label: p.name, districtId: p.districtId, basis: evidenceFor(p, 'name') ?? evidenceFor(p), detailBasis: evidenceFor(p, p.gamesWon.length ? 'gamesWon' : 'districtId'), meta, order: Math.min(...p.gamesWon, ...appearances), selection: { type: 'person', id: p.id } };
     });
     return [...profiles, ...unlinkedTributes(games).map(({ game, tribute }): Row => ({
-      label: tribute.name, basis: evidenceFor(tribute, 'name') ?? evidenceFor(tribute), detailBasis: evidenceFor(tribute, 'gameId'), meta: `${districtName.get(tribute.districtId) ?? `District ${tribute.districtId}`} · Tribute, Games ${game.id}`,
+      label: tribute.name, districtId: tribute.districtId, gameId: game.id, basis: evidenceFor(tribute, 'name') ?? evidenceFor(tribute), detailBasis: evidenceFor(tribute, 'gameId'), meta: `${districtName.get(tribute.districtId) ?? `District ${tribute.districtId}`} · Tribute, Games ${game.id}`,
       order: game.id, selection: { type: 'tribute', id: tribute.id },
     }))];
   }, [kind, districts, games, people]);
@@ -64,6 +65,9 @@ export default function IndexPage({ kind, districts, games, people, onOpen, onCl
     <p className="index-count" role="status">{visible.length} of {rows.length} {kind === 'games' ? 'years' : 'entries'}</p>
     {visible.length === 0 && <p className="register-empty">No matches. <button type="button" onClick={() => setFilter('')}>Clear filter</button></p>}
     <ul className="index-list">{visible.map(r => <li key={`${r.selection.type}-${r.selection.id}`}><RecordLink selection={r.selection} onOpen={onOpen}>
+      {kind === 'people' && <span className="register-mark" aria-hidden="true">
+        <PlayerMark recordKey={selectionKey(r.selection)} name={r.label} districtId={r.districtId} gameId={r.gameId} />
+      </span>}
       {r.number && <span aria-hidden="true" className="register-no">{r.number}</span>}
       <span className="register-entry"><span className="index-label">{r.label} <EvidenceBadge basis={r.basis} /></span><span className="index-meta">{r.meta} <EvidenceBadge basis={r.detailBasis} unless={r.basis} /></span></span>
       <span className="register-caret" aria-hidden="true">›</span>

@@ -20,7 +20,16 @@
   summary:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
   .file-district { margin: 8px 0 18px; }
   .file-district h3 { margin: 4px 0; font-size: 13px; }
-  .file-tribute { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; text-decoration: none; }
+  .file-tribute { display: grid; grid-template-columns: 28px minmax(0, 1fr) minmax(0, auto); gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; text-decoration: none; }
+  .file-tribute-mark { display: grid; width: 28px; height: 28px; place-items: center; }
+  .file-tribute-mark svg { display: block; width: 100%; height: 100%; }
+  .file-tribute-name { min-width: 0; overflow-wrap: anywhere; }
+  .file-tribute > small { max-width: 100px; text-align: end; }
+  @media (max-width: 420px) {
+    .file-tribute { grid-template-columns: 28px minmax(0, 1fr); gap: 2px 9px; }
+    .file-tribute-mark { grid-row: 1 / 3; }
+    .file-tribute > small { grid-column: 2; max-width: none; text-align: start; }
+  }
   .file-tribute > small, .file-list small { color: var(--muted-strong); font-size: 12px; }
   .file-list { list-style: none; margin: 0; padding: 0; }
   .file-list li { padding: 9px 0; border-top: 1px dotted var(--line); font-size: 14px; }

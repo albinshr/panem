@@ -9,6 +9,7 @@ export interface Page {
   parent?: { label: string; path: string };
   image: string;
   imageAlt: string;
+  illustration?: { path: string; caption: string };
   collection?: boolean;
   article?: boolean;
   noindex?: boolean;
@@ -50,6 +51,7 @@ export function renderHead(page: Page, origin: string, staging: boolean): string
         'query-input': 'required name=search_term_string' } } : {}) },
     { '@type': page.collection ? 'CollectionPage' : 'WebPage', '@id': `${url}#webpage`, url,
       name: page.title, description: page.description, inLanguage: 'en', isPartOf: { '@id': websiteId },
+      ...(page.illustration ? { primaryImageOfPage: { '@type': 'ImageObject', contentUrl: absoluteUrl(origin, page.illustration.path), caption: page.illustration.caption } } : {}),
       ...(page.lastmod ? { dateModified: page.lastmod } : {}),
       ...(page.entity ? { mainEntity: { '@id': `${url}#entity` } } : {}),
       ...(page.items?.length ? { mainEntity: { '@type': 'ItemList', numberOfItems: page.items.length,

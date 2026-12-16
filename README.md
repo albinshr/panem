@@ -1,8 +1,10 @@
 # Panem.io
 
+[![prompts](https://howmanyprompts.dev/github/albinshr/panem.svg)](https://howmanyprompts.dev/github/albinshr/panem)
+
 An illustrated fan atlas and reading guide to the Hunger Games. Switch between the original district map and an interpretation of inhabited North America. Browse all 75 Games years, follow a tribute from the reaping to their arena record, or open the Fan archive under Explore. A year without a sourced book or adaptation file stays marked as a gap, even when the fan wiki tells a full story.
 
-Small labels identify the source of a record or a particular detail: a released film, for example, is distinct from a screenplay draft or a reader’s inference. Explore → About explains the labels and the archive’s use of AI. The character plates are original district engravings, not portraits or film stills. Record links open directly and have share images.
+Small labels identify the source of a record or a particular detail: a released film, for example, is distinct from a screenplay draft or a reader’s inference. Explore → About explains the labels and the archive’s use of AI. Character records pair sourced object illustrations or individual archive marks with a small number of separately credited, licensed photographs of the film cast. Fan-written players have their own marks and never inherit a book character’s art. See [character art and photo permissions](docs/CHARACTER-ART.md) to add a representation. Record links open directly and have share images.
 
 ## Development
 

@@ -2,8 +2,10 @@ import type { District, GameFile, Person } from '../../types/schema';
 import { EvidenceBadge } from '../../components/Badge';
 import { evidenceFor } from '../../components/evidence';
 import Breadcrumbs from '../../components/Breadcrumbs';
-import IdentityPlate from '../../components/IdentityPlate';
+import CharacterIllustration from '../../components/CharacterIllustration';
+import '../../components/dossier.scss';
 import RecordLink from '../../components/RecordLink';
+import CastReference from '../../components/CastReference';
 import RecordSources from '../../components/RecordSources';
 import CopyLinkButton from '../../components/CopyLinkButton';
 import Uncertain from '../../components/Uncertain';
@@ -126,8 +128,9 @@ export default function PersonPanel({ selection, games, districts, people, onOpe
       <h1 id="panel-heading" tabIndex={-1}>{profile.name}{ownFlags.has('name') && <Uncertain />}</h1>
       {nameBasis && nameBasis !== basis && <p className="evidence-field">Name in this record <EvidenceBadge basis={nameBasis} /></p>}
       <div className="dossier-byline"><RecordLink selection={{ type: 'district', id: profile.districtId }} onOpen={onOpen}>{district?.name ?? `District ${profile.districtId}`}</RecordLink>{ownFlags.has('districtId') && <Uncertain />}<EvidenceBadge basis={evidenceFor(record, 'districtId')} unless={basis} /></div>
-      <IdentityPlate districtId={profile.districtId} industry={district?.industry ?? 'Industry unknown'} industryEvidence={<EvidenceBadge basis={evidenceFor(district, 'industry')} unless={evidenceFor(district)} />} industryUncertain={district?.uncertain?.includes('industry')} recordKey={profile.key} name={profile.name} />
+      <CharacterIllustration recordKey={profile.person ? `person:${profile.person.id}` : `tribute:${profile.key}`} name={profile.name} districtId={profile.districtId} gameId={profile.tribute?.gameId} />
       {(profile.person?.bio ?? profile.tribute?.bio) && <p className="person-bio">{profile.person?.bio ?? profile.tribute?.bio}{ownFlags.has('bio') && <Uncertain />} <EvidenceBadge basis={evidenceFor(record, 'bio')} unless={basis} /></p>}
+      {profile.person && <CastReference personId={profile.person.id} />}
       {(profile.appearances.length > 0 || isVictorRecord) && <dl className="dossier-ledger">
         <div><dt>Game files</dt><dd>{profile.appearances.length}</dd></div>
         <div><dt>Victory record</dt><dd>{unknownWin ? <>Victor<small>Year unknown</small></> : profile.gamesWon.length ? <>{profile.gamesWon.length}<small>{profile.gamesWon.length === 1 ? 'victory' : 'victories'}</small></> : <small>None recorded</small>}</dd></div>

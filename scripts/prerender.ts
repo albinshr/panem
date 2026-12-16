@@ -5,6 +5,8 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { Resvg } from '@resvg/resvg-js';
+import { primaryArtUrl } from '../src/features/character-art/urls.ts';
+import { characterArtFor } from '../src/data/character-art.ts';
 import { pageHeadUrl, type PageHeadPayload } from '../src/config/seo.ts';
 import { absoluteUrl, esc, renderHead, siteOrigin, type Page } from './seo/head.ts';
 import { gameLabel } from '../src/features/archive/format.ts';
@@ -34,7 +36,11 @@ const parent = { game: { label: 'Games', path: '/games/' }, district: { label: '
 
 function selectionPage(selection: Selection, description: string, image: string, title?: string, noindex = false, extra: Partial<Page> = {}): Page {
   const label = server.selectionLabel(selection, games, districts, people);
-  return { ...extra,
+  const identity = selection.type === 'person' || selection.type === 'tribute';
+  const motif = identity ? characterArtFor(String(selection.id)) : undefined;
+  const illustration = identity ? { path: primaryArtUrl(`${selection.type}:${selection.id}`),
+    caption: motif ? `${motif.label}, an original illustration for ${label}. ${motif.reason}` : `Archive mark for ${label}; not a portrait.` } : undefined;
+  return { ...extra, illustration,
     path: server.selectionToPath(selection), label, title: pageTitle(title ?? label), description: clip(description), image,
     imageAlt: image === '/og/gaps.png' ? 'Missing Hunger Games record.' : `${title ?? label}, ${SITE_NAME} archive card.`,
     parent: parent[selection.type], article: true, noindex,
@@ -105,8 +111,8 @@ const pages: Page[] = [
       (() => {
         const tributes = games.flatMap(g => g.tributes).filter(t => t.districtId === d.id).length;
         const victors = people.filter(p => p.districtId === d.id && p.gamesWon.length).map(p => p.name);
-        return fit(describe(d, 'industry', `${d.name}: ${d.industry}.`), `Region: ${d.region}.`,
-          victors.length ? `Victors: ${list(victors.slice(0, 3))}${victors.length > 3 ? ' and more' : ''}.` : undefined,
+        return fit(describe(d, 'industry', `${d.name}: ${d.industry}.`), !/^unknown$/i.test(d.region) && `Region: ${d.region}.`,
+          victors.length ? `${victors.length > 3 ? 'Victors include' : victors.length > 1 ? 'Victors:' : 'Victor:'} ${list(victors.slice(0, 3))}.` : undefined,
           tributes ? `${tributes} recorded tributes.` : undefined, 'Open the district map and its Games records.');
       })(),
       `/og/district/${d.id}.png`, `${d.name} of Panem`, false,

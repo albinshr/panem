@@ -67,3 +67,8 @@ $rule: #585d4b;
   ul { list-style: none; margin-top: .5rem; }
   li { display: flex; flex-wrap: wrap; gap: .15rem .6rem; justify-content: space-between; padding: .4rem 0; border-bottom: 1px solid #696d563d; font-size: .85rem; }
 }
+
+.panel.dossier .roster-identity {
+  display: inline-flex; align-items: center; gap: .5rem; min-width: 0;
+  > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+}

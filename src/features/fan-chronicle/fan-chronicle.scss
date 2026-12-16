@@ -20,6 +20,9 @@
   .fan-facts { display: grid; grid-template-columns: max-content 1fr; gap: 5px 12px; margin: 0 0 10px; }
   .fan-story { margin: 0 0 10px; font-size: 14px; line-height: 1.6; }
   .fan-register { border-top: 1px solid var(--line); }
+  .fan-player-name { display: inline-flex; align-items: center; gap: .4em; max-inline-size: 100%; vertical-align: middle; }
+  .fan-player-name > :first-child { flex: 0 0 1.5rem; width: 1.5rem; height: 1.5rem; }
+  .fan-player-name > span:last-child { min-inline-size: 0; overflow-wrap: anywhere; }
   table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
   th, td { padding: 6px 3px; text-align: end; border-bottom: 1px solid var(--line); }
   th:first-child { text-align: start; }

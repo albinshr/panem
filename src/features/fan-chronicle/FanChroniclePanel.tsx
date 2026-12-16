@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { getFanChronicle, hasFanChronicle } from '../../data/api';
 import type { FanChronicle } from '../../data/fan-chronicle/schema';
 import { EvidenceBadge } from '../../components/Badge';
+import PlayerMark from '../../components/PlayerMark';
 import CopyLinkButton from '../../components/CopyLinkButton';
 import { ordinal } from '../archive/format';
 import './fan-chronicle.scss';
@@ -9,13 +10,25 @@ import './fan-chronicle.scss';
 const wiki = 'The Hunger Games Archives Wiki';
 const missingValue = <><span aria-hidden="true">—</span><span className="sr-only">Not listed</span></>;
 
+function FanPlayer({ id, name, year, district }: { id: string; name: string; year: number; district?: number }) {
+  return <span className="fan-player-name">
+    <PlayerMark recordKey={`fan:${year}:${id}`} name={name} districtId={district?.toString()} gameId={year} />
+    <span>{name}</span>
+  </span>;
+}
+
 export function FanEntry({ entry, standalone = false }: { entry: FanChronicle; standalone?: boolean }) {
   const indexOnly = entry.coverage === 'victor-index';
   return <div className="fan-entry">
     {indexOnly && <p className="fan-story">Only the wiki’s victor list is on file for this year.</p>}
     <dl className="fan-facts">
       <dt>{entry.victors.length > 1 ? 'Fan victors' : 'Fan victor'}</dt>
-      <dd>{entry.victors.length ? entry.victors.join(' and ') : 'No victor listed in this entry.'}</dd>
+      <dd>{entry.victors.length ? entry.victors.map((name, i) => {
+        const row = entry.roster.find(tribute => tribute.name === name);
+        // Rostered players get their mark in the table. Never guess a missing district from a similar name.
+        return <span key={name}>{i > 0 && ' and '}{row && !indexOnly ? name :
+          <FanPlayer id={row?.id ?? `${entry.id}-victor-${i + 1}`} name={name} year={entry.year} district={row?.district} />}</span>;
+      }) : 'No victor listed in this entry.'}</dd>
       {indexOnly && entry.roster.length === 1 && <><dt>Home district</dt><dd>District {entry.roster[0].district}</dd>
         {entry.roster[0].age != null && <><dt>Age</dt><dd>{entry.roster[0].age}</dd></>}</>}
       {entry.arena && <><dt>Fan arena</dt><dd>{entry.arena}</dd></>}
@@ -26,7 +39,7 @@ export function FanEntry({ entry, standalone = false }: { entry: FanChronicle; s
       <table><caption className="sr-only">Tributes in the fan account</caption>
         <thead><tr><th scope="col">Tribute</th><th scope="col">District</th><th scope="col">Age</th><th scope="col">Place</th></tr></thead>
         <tbody>{entry.roster.map(tribute => <tr key={tribute.id}>
-          <th scope="row">{tribute.name}</th><td>{tribute.district}</td>
+          <th scope="row"><FanPlayer id={tribute.id} name={tribute.name} year={entry.year} district={tribute.district} /></th><td>{tribute.district}</td>
           <td>{tribute.age ?? missingValue}</td><td>{tribute.placement != null ? ordinal(tribute.placement) : tribute.placementRange?.join('–') ?? missingValue}</td>
         </tr>)}</tbody>
       </table>

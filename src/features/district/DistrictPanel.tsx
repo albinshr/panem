@@ -2,6 +2,7 @@ import type { District, EvidenceBasis, GameFile, Person, Tribute } from '../../t
 import Breadcrumbs from '../../components/Breadcrumbs';
 import { EvidenceBadge } from '../../components/Badge';
 import { evidenceFor } from '../../components/evidence';
+import PlayerMark from '../../components/PlayerMark';
 import IdentityPlate from '../../components/IdentityPlate';
 import RecordSources from '../../components/RecordSources';
 import RecordLink from '../../components/RecordLink';
@@ -26,11 +27,12 @@ interface Props {
 function RosterName({ record, districtBasis }: { record: Person | Tribute; districtBasis?: EvidenceBasis }) {
   const basis = evidenceFor(record);
   const nameBasis = evidenceFor(record, 'name');
-  return <span>{record.name}{record.uncertain?.includes('name') && <Uncertain />}
+  const selection = 'gameId' in record ? selectionForTribute(record) : { type: 'person' as const, id: record.id };
+  return <span className="roster-identity"><PlayerMark recordKey={selectionKey(selection)} name={record.name} districtId={record.districtId} /><span>{record.name}{record.uncertain?.includes('name') && <Uncertain />}
     {nameBasis && (nameBasis !== basis || (record.fieldBasis?.name && nameBasis !== 'book'))
       ? <small className="evidence-field"> Name: <EvidenceBadge basis={nameBasis} /></small>
       : <EvidenceBadge basis={basis} unless={districtBasis} />}
-  </span>;
+  </span></span>;
 }
 
 export default function DistrictPanel({ district, games, people, onOpen, onClose }: Props) {

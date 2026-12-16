@@ -1,7 +1,11 @@
 // Renders share images for the static archive. Vite resolves the data layer's glob imports.
-import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { primaryArtUrl } from '../../src/features/character-art/urls.ts';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import { createServer } from 'vite';
@@ -19,7 +23,9 @@ const displayFont = join(root, 'src/assets/fonts/science-gothic-latin.woff2');
 const bodyFont = join(root, 'scripts/og/assets/source-sans-3-latin.woff2');
 const seal = join(root, 'public/atlas-seal.svg');
 const ink = '#18201d', brass = '#d6b777', paper = '#efe5ce', rule = '#647064';
-type Card = { file: string; collection: string; kicker: string; title: string; field: string; value: string };
+type CharacterIdentity = { recordKey: string; name: string; districtId: string; gameId?: number };
+const artPath = (recordKey: string) => join(root, 'public', primaryArtUrl(recordKey));
+type Card = { identity?: CharacterIdentity; file: string; collection: string; kicker: string; title: string; field: string; value: string };
 
 // Put a field-specific source beside the fact rather than applying it to the whole card.
 function qualified(text: string, basis: EvidenceBasis | undefined, primary: EvidenceBasis | undefined) {
@@ -66,11 +72,11 @@ function cardsFor(districts: District[], games: GameFile[], people: Person[]): C
       const yearUncertain = p.uncertain?.includes('gamesWon');
       const win = p.gamesWon.length ? qualified(`${p.gamesWon.map(ordinal).join(' and ')} Hunger Games`, basis, primary)
         + (yearUncertain && basis !== 'inference' ? ' (year uncertain)' : '') : undefined;
-      return { file: `person/${p.id}.png`, collection: qualified('People', primary, undefined), kicker: nameKicker(p, districtName(p.districtId)), title: p.name, field: win || yearUncertain ? 'Victor' : 'Home', value: win ?? (yearUncertain ? 'Games number unknown' : districtName(p.districtId)) };
+      return { identity: { recordKey: `person:${p.id}`, name: p.name, districtId: p.districtId }, file: `person/${p.id}.png`, collection: qualified('People', primary, undefined), kicker: nameKicker(p, districtName(p.districtId)), title: p.name, field: win || yearUncertain ? 'Victor' : 'Home', value: win ?? (yearUncertain ? 'Games number unknown' : districtName(p.districtId)) };
     }),
     // Tributes linked to a person share that person's page and image.
     ...games.flatMap((g) => g.tributes.filter((t) => !t.personId).map((t) => ({
-      file: `tribute/${t.id}.png`, collection: qualified('Tributes', evidenceFor(t), undefined),
+      identity: { recordKey: `tribute:${t.id}`, name: t.name, districtId: t.districtId, gameId: g.id }, file: `tribute/${t.id}.png`, collection: qualified('Tributes', evidenceFor(t), undefined),
       kicker: nameKicker(t, districtName(t.districtId)), title: t.name, field: 'Tribute',
       value: qualified(gameLabel(g.id), evidenceFor(t, 'gameId'), evidenceFor(t)),
     }))),
@@ -90,11 +96,11 @@ function cardTree(card: Card, sealUrl: string) {
       h(label, card.collection),
     ]),
     h({ flexGrow: 1, alignItems: 'center', justifyContent: 'space-between' }, [
-      h({ width: 765, flexDirection: 'column' }, [
+      h({ width: card.identity ? 650 : 765, flexDirection: 'column' }, [
         h({ ...label, marginBottom: 16 }, card.kicker),
         h({ fontFamily: 'Science Gothic', fontWeight: 500, textTransform: 'uppercase', fontSize: titleSize, letterSpacing: '0.08em', lineHeight: 1.06 }, card.title),
       ]),
-      { type: 'img', props: { src: sealUrl, width: 282, height: 282 } },
+      { type: 'img', props: { src: sealUrl, width: card.identity ? 420 : 282, height: card.identity ? 196 : 282 } },
     ]),
     h({ padding: '24px 30px', alignItems: 'center', backgroundColor: paper, color: ink, minHeight: 100 }, [
       h({ ...label, color: '#455044', fontSize: 23, paddingRight: 28, borderRight: '1px solid #a89f8b', flexShrink: 0 }, card.field),
@@ -111,6 +117,16 @@ async function main() {
     const api = await vite.ssrLoadModule('/src/data/api.ts');
     const { districts, games, people } = api.getArchiveSnapshot();
     cards = cardsFor(districts, games, people);
+    const { CharacterPlateSvg } = await vite.ssrLoadModule('/src/features/character-art/CharacterPlateSvg.tsx');
+    for (const { identity } of cards) {
+      if (!identity) continue;
+      const path = artPath(identity.recordKey);
+      const xml = renderToStaticMarkup(createElement(CharacterPlateSvg, identity));
+      // Compare content, so adding source art updates exactly the affected images.
+      if (existsSync(path) && readFileSync(path, 'utf8') === xml) continue;
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(path, xml);
+    }
   } finally {
     await vite.close();
   }
@@ -120,8 +136,8 @@ async function main() {
   });
   const inputs = [fileURLToPath(import.meta.url), displayFont, bodyFont, seal, join(root, 'src/features/archive/format.ts'), join(root, 'src/config/site.ts'), join(root, 'src/features/game/game-register.ts'), join(root, 'src/components/evidence.ts'), join(root, 'src/types/source-basis.ts'), ...data];
   const modified = Math.max(...inputs.map((file) => statSync(file).mtimeMs));
-  const stale = cards.filter(({ file }) => {
-    try { return statSync(join(outDir, file)).mtimeMs < modified; } catch { return true; }
+  const stale = cards.filter(({ file, identity }) => {
+    try { return statSync(join(outDir, file)).mtimeMs < Math.max(modified, identity ? statSync(artPath(identity.recordKey)).mtimeMs : 0); } catch { return true; }
   });
   if (stale.length) {
     const decode = async (path: string) => Buffer.from(await wawoff2.decompress(readFileSync(path)));
@@ -130,13 +146,27 @@ async function main() {
       { name: 'Source Sans 3', data: await decode(bodyFont), weight: 400 as const, style: 'normal' as const },
     ];
     const sealUrl = `data:image/svg+xml;base64,${readFileSync(seal).toString('base64')}`;
-    for (const card of stale) {
-      const svg = await satori(cardTree(card, sealUrl) as Parameters<typeof satori>[0], { width: 1200, height: 630, fonts });
-      const png = new Resvg(svg, { font: { loadSystemFonts: false } }).render().asPng();
-      const out = join(outDir, card.file);
-      mkdirSync(dirname(out), { recursive: true });
-      writeFileSync(out, png);
-    }
+    // Unlike Satori’s text paths, the individual illustrations contain selectable SVG text.
+    // Rasterize those with the bundled typeface, not fonts that happen to be on this machine.
+    const scratch = mkdtempSync(join(tmpdir(), 'panem-og-'));
+    try {
+      const typefile = join(scratch, 'source-sans-3.ttf');
+      writeFileSync(typefile, fonts[1].data);
+      for (const card of stale) {
+        let graphic = sealUrl;
+        if (card.identity) {
+          const family = 'Source Sans 3';
+          const plate = new Resvg(readFileSync(artPath(card.identity.recordKey)), { fitTo: { mode: 'width', value: 840 },
+            font: { loadSystemFonts: false, fontFiles: [typefile], defaultFontFamily: family, serifFamily: family, sansSerifFamily: family, monospaceFamily: family } });
+          graphic = `data:image/png;base64,${plate.render().asPng().toString('base64')}`;
+        }
+        const svg = await satori(cardTree(card, graphic) as Parameters<typeof satori>[0], { width: 1200, height: 630, fonts });
+        const png = new Resvg(svg, { font: { loadSystemFonts: false } }).render().asPng();
+        const out = join(outDir, card.file);
+        mkdirSync(dirname(out), { recursive: true });
+        writeFileSync(out, png);
+      }
+    } finally { rmSync(scratch, { recursive: true, force: true }); }
   }
   console.log(`og: ${stale.length} rendered, ${cards.length - stale.length} up to date (${Math.round(performance.now() - start)} ms)`);
 }
