@@ -1,40 +1,53 @@
-import {
-  DistrictSchema,
-  GameFileSchema,
-  PersonSchema,
-  type District,
-  type GameFile,
-  type Person,
-} from '../types/schema';
+import type { District, GameFile, Person } from '../types/schema';
+import archiveUrl from 'virtual:archive-url';
 
-function parseAll<T>(modules: Record<string, unknown>, schema: { parse: (v: unknown) => T }): T[] {
-  return Object.values(modules).map((raw) => schema.parse(raw));
+function all<T>(modules: Record<string, unknown>): T[] {
+  return Object.values(modules) as T[];
 }
 
-const districts = parseAll(
-  import.meta.glob('./districts/*.json', { eager: true, import: 'default' }),
-  DistrictSchema,
-);
-const games = parseAll(
-  import.meta.glob('./games/*.json', { eager: true, import: 'default' }),
-  GameFileSchema,
-);
-const people = parseAll(
-  import.meta.glob('./people/*.json', { eager: true, import: 'default' }),
-  PersonSchema,
-);
+let districts: District[] = [];
+let games: GameFile[] = [];
+let people: Person[] = [];
+let districtById = new Map<string, District>();
+let gameById = new Map<number, GameFile>();
+let personById = new Map<string, Person>();
 
-districts.sort((a, b) => {
-  const aKey = a.id === 'capitol' ? 99 : Number(a.id);
-  const bKey = b.id === 'capitol' ? 99 : Number(b.id);
-  return aKey - bKey;
-});
-games.sort((a, b) => a.id - b.id);
-people.sort((a, b) => a.name.localeCompare(b.name));
+function index() {
+  districts.sort((a, b) => {
+    const aKey = a.id === 'capitol' ? 99 : Number(a.id);
+    const bKey = b.id === 'capitol' ? 99 : Number(b.id);
+    return aKey - bKey;
+  });
+  games.sort((a, b) => a.id - b.id);
+  people.sort((a, b) => a.name.localeCompare(b.name));
 
-const districtById = new Map(districts.map((d) => [d.id, d]));
-const gameById = new Map(games.map((g) => [g.id, g]));
-const personById = new Map(people.map((p) => [p.id, p]));
+  districtById = new Map(districts.map((d) => [d.id, d]));
+  gameById = new Map(games.map((g) => [g.id, g]));
+  personById = new Map(people.map((p) => [p.id, p]));
+}
+
+// The data is validated against the zod schemas at build time (scripts/validate.ts),
+// so no runtime parsing happens here. The server build (SSR/prerender) inlines the
+// JSON; the client fetches one hashed, immutably cached JSON asset instead
+// (see scripts/vite-archive-data.mjs).
+if (import.meta.env.SSR) {
+  districts = all<District>(import.meta.glob('./districts/*.json', { eager: true, import: 'default' }));
+  games = all<GameFile>(import.meta.glob('./games/*.json', { eager: true, import: 'default' }));
+  people = all<Person>(import.meta.glob('./people/*.json', { eager: true, import: 'default' }));
+  index();
+}
+
+/** Client only: load the archive before the first render or hydration. */
+export async function loadArchive(): Promise<void> {
+  if (import.meta.env.SSR) return;
+  const data = (await (await fetch(archiveUrl)).json()) as {
+    districts: District[];
+    games: GameFile[];
+    people: Person[];
+  };
+  ({ districts, games, people } = data);
+  index();
+}
 
 export async function getGame(n: number): Promise<GameFile | undefined> {
   return gameById.get(n);
