@@ -1,0 +1,12 @@
+{
+  "id": "annie-cresta",
+  "name": "Annie Cresta",
+  "districtId": "4",
+  "gamesWon": [
+    70
+  ],
+  "source": "canon",
+  "uncertain": [
+    "gamesWon"
+  ]
+}

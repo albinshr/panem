@@ -7,7 +7,9 @@
     "dev": "vite",
     "validate": "tsx scripts/validate.ts",
     "build": "npm run validate && tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "scrape": "tsx scripts/scrape/index.ts",
+    "test:scrape": "tsx --test scripts/scrape/*.test.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

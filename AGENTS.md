@@ -20,6 +20,8 @@
 - `npm run dev`: start the Vite dev server at http://localhost:5173.
 - `npm run validate`: check every data file against the schema and cross-references (`scripts/validate.ts`).
 - `npm run build`: run validation, then `tsc -b`, then `vite build`. Bad data fails the build.
+- `npm run scrape`: import victors for Games 1–75 from the Fandom MediaWiki API into `src/data/people/`. It only creates new person files and never edits existing ones. Mismatches are printed as conflicts to resolve by hand. Flags: `--dry-run` writes nothing, `--refresh` ignores the cache in `scripts/scrape/cache/`.
+- `npm run test:scrape`: run the wikitext parser tests.
 
 ## Git workflow
 
