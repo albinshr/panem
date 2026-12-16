@@ -1,0 +1,166 @@
+{
+  "id": "fan-game-049",
+  "year": 49,
+  "title": "49th Hunger Games",
+  "source": {
+    "title": "49th Hunger Games",
+    "revisionId": 9422,
+    "timestamp": "2026-05-30T00:47:42Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/49th_Hunger_Games?oldid=9422"
+  },
+  "coverage": "edition",
+  "arena": "Glass Maze",
+  "victors": [
+    "Wiress Plummer"
+  ],
+  "roster": [
+    {
+      "id": "fan-g049-d01-1",
+      "name": "Lazarus Lane",
+      "district": 1,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g049-d01-2",
+      "name": "Sienna Whitney",
+      "district": 1,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g049-d02-1",
+      "name": "Claudius Mason",
+      "district": 2,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g049-d02-2",
+      "name": "Athenia Reynolds",
+      "district": 2,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g049-d03-1",
+      "name": "Link Masters",
+      "district": 3,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g049-d03-2",
+      "name": "Wiress Plummer",
+      "district": 3,
+      "age": 17,
+      "placement": 1
+    },
+    {
+      "id": "fan-g049-d04-1",
+      "name": "Nautilus Fontaine",
+      "district": 4,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g049-d04-2",
+      "name": "Nettie Lynch",
+      "district": 4,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g049-d05-1",
+      "name": "Cation Burnswell",
+      "district": 5,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g049-d05-2",
+      "name": "Alba Fletcher",
+      "district": 5,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g049-d06-1",
+      "name": "Spike Gailford",
+      "district": 6,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g049-d06-2",
+      "name": "Railee Mercer",
+      "district": 6,
+      "age": 14,
+      "placement": null
+    },
+    {
+      "id": "fan-g049-d07-1",
+      "name": "Leafrett Jordan",
+      "district": 7,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g049-d07-2",
+      "name": "Wood Neddy",
+      "district": 7,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g049-d08-1",
+      "name": "Ardor Winney",
+      "district": 8,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g049-d08-2",
+      "name": "Stitch Bluefield",
+      "district": 8,
+      "age": 14,
+      "placement": null
+    },
+    {
+      "id": "fan-g049-d09-1",
+      "name": "Pita Smith",
+      "district": 9,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g049-d09-2",
+      "name": "Reece Smith",
+      "district": 9,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g049-d10-1",
+      "name": "Farrier Macon",
+      "district": 10,
+      "age": 12,
+      "placement": null
+    },
+    {
+      "id": "fan-g049-d10-2",
+      "name": "Marey Fresco",
+      "district": 10,
+      "age": 17,
+      "placement": null
+    }
+  ],
+  "sections": [
+    {
+      "title": "The Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/49th_Hunger_Games?oldid=9422#The_Games"
+    }
+  ],
+  "summary": "Wiress Plummer of District 3 spent seven days in a maze of moving mirrors. The tributes faced flooding and jabberjays as well as the illusions created by the glass and lights."
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fan-game-048",
+  "year": 48,
+  "title": "48th Hunger Games",
+  "source": {
+    "title": "List of Victors",
+    "revisionId": 9567,
+    "timestamp": "2026-11-23T10:46:49Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/List_of_Victors?oldid=9567"
+  },
+  "coverage": "victor-index",
+  "arena": null,
+  "victors": [
+    "Brutus Gunn"
+  ],
+  "roster": [
+    {
+      "id": "fan-g048-d02-1",
+      "name": "Brutus Gunn",
+      "district": 2,
+      "age": 18,
+      "placement": 1
+    }
+  ],
+  "sections": [],
+  "summary": "The wiki’s victor index names a winner for this edition. No written Games article was available in the checked revisions."
+}

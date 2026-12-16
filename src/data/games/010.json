@@ -10,8 +10,7 @@
   "placements": [
     {
       "tributeId": "010-lucy-gray-baird",
-      "place": 1,
-      "causeOfDeath": "Survived and won."
+      "place": 1
     },
     {
       "tributeId": "010-reaper-ash",
@@ -22,11 +21,8 @@
     {
       "tributeId": "010-treech",
       "place": 3,
-      "causeOfDeath": "Bitten by a snake mutt after Lucy Gray drew it toward him.",
-      "killedBy": "010-lucy-gray-baird",
-      "uncertain": [
-        "killedBy"
-      ]
+      "causeOfDeath": "Bitten by a snake Lucy Gray carried.",
+      "killedBy": "010-lucy-gray-baird"
     },
     {
       "tributeId": "010-teslee",
@@ -172,14 +168,30 @@
       "name": "Facet",
       "districtId": "1",
       "gameId": 10,
-      "source": "canon"
+      "source": "canon",
+      "bio": "When bombs went off during the arena tour, Facet tried to get out. Neither he nor his district partner Velvereen lived to take part in the Games.",
+      "sources": [
+        {
+          "title": "Facet",
+          "url": "https://thehungergames.fandom.com/wiki/Facet",
+          "revisionId": 971154
+        }
+      ]
     },
     {
       "id": "010-velvereen",
       "name": "Velvereen",
       "districtId": "1",
       "gameId": 10,
-      "source": "canon"
+      "source": "canon",
+      "bio": "Palmyra Monty was assigned to mentor Velvereen. The Capitol paraded her body through the streets after Peacekeepers killed her during an escape attempt.",
+      "sources": [
+        {
+          "title": "Velvereen",
+          "url": "https://thehungergames.fandom.com/wiki/Velvereen",
+          "revisionId": 971156
+        }
+      ]
     },
     {
       "id": "010-marcus",
@@ -187,28 +199,60 @@
       "districtId": "2",
       "gameId": 10,
       "source": "canon",
-      "age": 18
+      "age": 18,
+      "bio": "His mentor, Sejanus Plinth, had been a classmate back in District 2. Marcus refused his offer of food at the zoo. He escaped during the bombing, but the Capitol caught him and displayed him in the arena.",
+      "sources": [
+        {
+          "title": "Marcus",
+          "url": "https://thehungergames.fandom.com/wiki/Marcus",
+          "revisionId": 975327
+        }
+      ]
     },
     {
       "id": "010-sabyn",
       "name": "Sabyn",
       "districtId": "2",
       "gameId": 10,
-      "source": "canon"
+      "source": "canon",
+      "bio": "Sabyn made a break for the river when bombs tore open the Capitol Arena. She died trying to get over a wall. Her mentor, Florus Friend, never got to send her into the Games.",
+      "sources": [
+        {
+          "title": "Sabyn",
+          "url": "https://thehungergames.fandom.com/wiki/Sabyn",
+          "revisionId": 971158
+        }
+      ]
     },
     {
       "id": "010-circ",
       "name": "Circ",
       "districtId": "3",
       "gameId": 10,
-      "source": "canon"
+      "source": "canon",
+      "bio": "At his interview, Circ explained that he could start a fire with his glasses. In the arena he and Teslee took an interest in the drones that delivered sponsor gifts.",
+      "sources": [
+        {
+          "title": "Circ",
+          "url": "https://thehungergames.fandom.com/wiki/Circ",
+          "revisionId": 971159
+        }
+      ]
     },
     {
       "id": "010-teslee",
       "name": "Teslee",
       "districtId": "3",
       "gameId": 10,
-      "source": "canon"
+      "source": "canon",
+      "bio": "Teslee kept away from the interviews. Inside the arena, she and Circ worked on the Capitol’s delivery drones. She turned them on Mizzen late in the Games.",
+      "sources": [
+        {
+          "title": "Teslee",
+          "url": "https://thehungergames.fandom.com/wiki/Teslee",
+          "revisionId": 969911
+        }
+      ]
     },
     {
       "id": "010-mizzen",
@@ -216,49 +260,105 @@
       "districtId": "4",
       "gameId": 10,
       "source": "canon",
-      "age": 13
+      "age": 13,
+      "bio": "At thirteen, Mizzen was one of the youngest tributes. He stayed with Coral, the other tribute from District 4, and hunted alongside her.",
+      "sources": [
+        {
+          "title": "Mizzen",
+          "url": "https://thehungergames.fandom.com/wiki/Mizzen",
+          "revisionId": 976056
+        }
+      ]
     },
     {
       "id": "010-coral",
       "name": "Coral",
       "districtId": "4",
       "gameId": 10,
-      "source": "canon"
+      "source": "canon",
+      "bio": "Capitol viewers first saw her handle a trident without ever seeing a trident: at her interview Coral did the demonstration with a broomstick.",
+      "sources": [
+        {
+          "title": "Coral",
+          "url": "https://thehungergames.fandom.com/wiki/Coral",
+          "revisionId": 976083
+        }
+      ]
     },
     {
       "id": "010-hy",
       "name": "Hy",
       "districtId": "5",
       "gameId": 10,
-      "source": "canon"
+      "source": "canon",
+      "bio": "Hy struggled to breathe before the Games started. He never reached the arena; his death left Sol as District 5’s only entrant on opening day.",
+      "sources": [
+        {
+          "title": "Hy",
+          "url": "https://thehungergames.fandom.com/wiki/Hy",
+          "revisionId": 971161
+        }
+      ]
     },
     {
       "id": "010-sol",
       "name": "Sol",
       "districtId": "5",
       "gameId": 10,
-      "source": "canon"
+      "source": "canon",
+      "bio": "Sol climbed the bleachers at the far end of the stadium. Her mentor tried to send her food as Coral, Mizzen and Tanner gave chase.",
+      "sources": [
+        {
+          "title": "Sol",
+          "url": "https://thehungergames.fandom.com/wiki/Sol",
+          "revisionId": 971547
+        }
+      ]
     },
     {
       "id": "010-otto",
       "name": "Otto",
       "districtId": "6",
       "gameId": 10,
-      "source": "canon"
+      "source": "canon",
+      "bio": "Otto and his district partner Ginnee died on the tour of the Capitol Arena. The bombing also killed their mentors, twins Apollo and Diana Ring.",
+      "sources": [
+        {
+          "title": "Otto",
+          "url": "https://thehungergames.fandom.com/wiki/Otto",
+          "revisionId": 971163
+        }
+      ]
     },
     {
       "id": "010-ginnee",
       "name": "Ginnee",
       "districtId": "6",
       "gameId": 10,
-      "source": "canon"
+      "source": "canon",
+      "bio": "Ginnee was assigned to Diana Ring. Neither survived the bombing during the tour the Capitol arranged before the Games.",
+      "sources": [
+        {
+          "title": "Ginnee",
+          "url": "https://thehungergames.fandom.com/wiki/Ginnee",
+          "revisionId": 971164
+        }
+      ]
     },
     {
       "id": "010-treech",
       "name": "Treech",
       "districtId": "7",
       "gameId": 10,
-      "source": "canon"
+      "source": "canon",
+      "bio": "A boy from the lumber district, Treech carried an axe. He was still alive on the last day and came upon Lucy Gray with one of Gaul’s snakes still in her pocket.",
+      "sources": [
+        {
+          "title": "Treech",
+          "url": "https://thehungergames.fandom.com/wiki/Treech",
+          "revisionId": 972807
+        }
+      ]
     },
     {
       "id": "010-lamina",
@@ -266,63 +366,135 @@
       "districtId": "7",
       "gameId": 10,
       "source": "canon",
-      "age": 15
+      "age": 15,
+      "bio": "Lamina climbed above the arena floor and held a narrow beam. Reaper traded her a piece of the Capitol flag for food; on a beam with no shade, the cloth gave her cover from the sun.",
+      "sources": [
+        {
+          "title": "Lamina",
+          "url": "https://thehungergames.fandom.com/wiki/Lamina",
+          "revisionId": 975328
+        }
+      ]
     },
     {
       "id": "010-bobbin",
       "name": "Bobbin",
       "districtId": "8",
       "gameId": 10,
-      "source": "canon"
+      "source": "canon",
+      "bio": "When Snow entered the arena to bring Sejanus back, Bobbin confronted him. It was Snow who killed him, although Snow had entered as a mentor rather than a tribute.",
+      "sources": [
+        {
+          "title": "Bobbin",
+          "url": "https://thehungergames.fandom.com/wiki/Bobbin",
+          "revisionId": 973477
+        }
+      ]
     },
     {
       "id": "010-wovey",
       "name": "Wovey",
       "districtId": "8",
       "gameId": 10,
-      "source": "canon"
+      "source": "canon",
+      "bio": "Wovey spent much of the contest out of sight in the tunnels. When she finally emerged, her own mentor seemed surprised she was still alive.",
+      "sources": [
+        {
+          "title": "Wovey",
+          "url": "https://thehungergames.fandom.com/wiki/Wovey",
+          "revisionId": 975493
+        }
+      ]
     },
     {
       "id": "010-panlo",
       "name": "Panlo",
       "districtId": "9",
       "gameId": 10,
-      "source": "canon"
+      "source": "canon",
+      "bio": "Panlo survived the initial explosion during the arena tour. A veterinarian asked to have him and his district partner Sheaf seen by a doctor, but permission never came.",
+      "sources": [
+        {
+          "title": "Panlo",
+          "url": "https://thehungergames.fandom.com/wiki/Panlo",
+          "revisionId": 971178
+        }
+      ]
     },
     {
       "id": "010-sheaf",
       "name": "Sheaf",
       "districtId": "9",
       "gameId": 10,
-      "source": "canon"
+      "source": "canon",
+      "bio": "Sheaf was hurt in the pre-Games bombing. She and Panlo died of their injuries before the stadium doors closed on the surviving tributes.",
+      "sources": [
+        {
+          "title": "Sheaf",
+          "url": "https://thehungergames.fandom.com/wiki/Sheaf",
+          "revisionId": 976267
+        }
+      ]
     },
     {
       "id": "010-tanner",
       "name": "Tanner",
       "districtId": "10",
       "gameId": 10,
-      "source": "canon"
+      "source": "canon",
+      "bio": "Tanner knew the slaughterhouses of District 10. When his mentor got him talking about his work on camera, his interview ran over time and drew loud applause.",
+      "sources": [
+        {
+          "title": "Tanner",
+          "url": "https://thehungergames.fandom.com/wiki/Tanner",
+          "revisionId": 971546
+        }
+      ]
     },
     {
       "id": "010-brandy",
       "name": "Brandy",
       "districtId": "10",
       "gameId": 10,
-      "source": "canon"
+      "source": "canon",
+      "bio": "At the zoo, Brandy’s mentor Arachne Crane taunted her with food. Brandy struck back and killed her. Peacekeepers shot Brandy before the Games could begin.",
+      "sources": [
+        {
+          "title": "Brandy",
+          "url": "https://thehungergames.fandom.com/wiki/Brandy",
+          "revisionId": 974944
+        }
+      ]
     },
     {
       "id": "010-reaper-ash",
       "name": "Reaper Ash",
       "districtId": "11",
       "gameId": 10,
-      "source": "canon"
+      "source": "canon",
+      "bio": "Reaper gathered the bodies of other tributes and covered them with pieces of the Capitol flag. By the end, keeping the dead covered mattered more to him than pursuing Lucy Gray.",
+      "sources": [
+        {
+          "title": "Reaper Ash",
+          "url": "https://thehungergames.fandom.com/wiki/Reaper_Ash",
+          "revisionId": 976093
+        }
+      ]
     },
     {
       "id": "010-dill",
       "name": "Dill",
       "districtId": "11",
       "gameId": 10,
-      "source": "canon"
+      "source": "canon",
+      "bio": "Dill arrived in the Capitol already ill with tuberculosis. She and Reaper shared the same district; in the novel the illness killed her early in the Games.",
+      "sources": [
+        {
+          "title": "Dill",
+          "url": "https://thehungergames.fandom.com/wiki/Dill",
+          "revisionId": 976081
+        }
+      ]
     },
     {
       "id": "010-jessup-diggs",
@@ -330,7 +502,18 @@
       "districtId": "12",
       "gameId": 10,
       "source": "canon",
-      "age": 18
+      "age": 18,
+      "bio": "Jessup and Lucy Gray looked after one another on the way from District 12. By the time he reached the arena, rabies had made him afraid of water.",
+      "sources": [
+        {
+          "title": "Jessup Diggs",
+          "url": "https://thehungergames.fandom.com/wiki/Jessup_Diggs",
+          "revisionId": 971176
+        }
+      ],
+      "uncertain": [
+        "age"
+      ]
     },
     {
       "id": "010-lucy-gray-baird",
@@ -339,13 +522,17 @@
       "gameId": 10,
       "source": "canon",
       "age": 16,
-      "personId": "lucy-gray-baird"
+      "personId": "lucy-gray-baird",
+      "sources": [
+        {
+          "title": "Lucy Gray Baird",
+          "url": "https://thehungergames.fandom.com/wiki/Lucy_Gray_Baird",
+          "revisionId": 976264
+        }
+      ]
     }
   ],
   "source": "canon",
-  "uncertain": [
-    "era"
-  ],
   "mentors": [
     {
       "name": "Livia Cardew",
@@ -441,7 +628,8 @@
     },
     {
       "name": "Coriolanus Snow",
-      "districtId": "12"
+      "districtId": "12",
+      "personId": "coriolanus-snow"
     }
   ],
   "sources": [
@@ -450,5 +638,8 @@
       "url": "https://thehungergames.fandom.com/wiki/10th_Hunger_Games",
       "revisionId": 976231
     }
-  ]
+  ],
+  "reaping": "When District 12 called Lucy Gray Baird, she slipped a snake down Mayfair Lipp’s dress. The mayor struck her. Her family, the Covey, started singing, and Lucy Gray sang back from the stage. Jessup Diggs was the other name drawn.",
+  "arenaAccount": "The Capitol Zoo held the tributes while Academy students learned to mentor them. A bombing tore open the sports arena before the Games began. The rubble and tunnels gave the survivors cover, and sponsor drones could reach them with food and water.",
+  "outcome": "Lucy Gray’s singing won her sponsors. Her mentor, Coriolanus Snow, secretly made sure Gaul’s snakes knew her scent. In the novel, the last tribute she faced was Reaper Ash. He drank from a puddle she had poisoned. Gaul later destroyed all but one recording of the Games."
 }

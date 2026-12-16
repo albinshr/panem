@@ -10,8 +10,7 @@
   "placements": [
     {
       "tributeId": "050-haymitch-abernathy",
-      "place": 1,
-      "causeOfDeath": "Survived and won."
+      "place": 1
     },
     {
       "tributeId": "050-silka-sharp",
@@ -396,56 +395,114 @@
       "name": "Panache Barker",
       "districtId": "1",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "bio": "Palladium Barker’s relative was one of the four District 1 tributes. When Kerna refused to pay him attention, he broke the sunflower she carried as her district token.",
+      "sources": [
+        {
+          "title": "Panache Barker",
+          "url": "https://thehungergames.fandom.com/wiki/Panache_Barker",
+          "revisionId": 976315
+        }
+      ]
     },
     {
       "id": "050-silka-sharp",
       "name": "Silka Sharp",
       "districtId": "1",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "bio": "Silka stayed with Maritte even late in the Games. She reached the last fight with an axe and a badly wounded opponent, but no idea what lay beyond the edge of the cliff.",
+      "sources": [
+        {
+          "title": "Silka Sharp",
+          "url": "https://thehungergames.fandom.com/wiki/Silka_Sharp",
+          "revisionId": 976011
+        }
+      ]
     },
     {
       "id": "050-loupe",
       "name": "Loupe",
       "districtId": "1",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Loupe",
+          "url": "https://thehungergames.fandom.com/wiki/Loupe",
+          "revisionId": 976131
+        }
+      ]
     },
     {
       "id": "050-carat",
       "name": "Carat",
       "districtId": "1",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Carat",
+          "url": "https://thehungergames.fandom.com/wiki/Carat",
+          "revisionId": 976271
+        }
+      ]
     },
     {
       "id": "050-alpheus",
       "name": "Alpheus",
       "districtId": "2",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Alpheus",
+          "url": "https://thehungergames.fandom.com/wiki/Alpheus",
+          "revisionId": 976106
+        }
+      ]
     },
     {
       "id": "050-camilla",
       "name": "Camilla",
       "districtId": "2",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Camilla",
+          "url": "https://thehungergames.fandom.com/wiki/Camilla",
+          "revisionId": 975057
+        }
+      ]
     },
     {
       "id": "050-janus",
       "name": "Janus",
       "districtId": "2",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Janus",
+          "url": "https://thehungergames.fandom.com/wiki/Janus",
+          "revisionId": 975056
+        }
+      ]
     },
     {
       "id": "050-nona",
       "name": "Nona",
       "districtId": "2",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Nona",
+          "url": "https://thehungergames.fandom.com/wiki/Nona",
+          "revisionId": 975212
+        }
+      ]
     },
     {
       "id": "050-ampert-latier",
@@ -461,84 +518,168 @@
       "name": "Dio",
       "districtId": "3",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Dio",
+          "url": "https://thehungergames.fandom.com/wiki/Dio",
+          "revisionId": 975475
+        }
+      ]
     },
     {
       "id": "050-lect",
       "name": "Lect",
       "districtId": "3",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Lect",
+          "url": "https://thehungergames.fandom.com/wiki/Lect",
+          "revisionId": 974334
+        }
+      ]
     },
     {
       "id": "050-coil",
       "name": "Coil",
       "districtId": "3",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Coil",
+          "url": "https://thehungergames.fandom.com/wiki/Coil",
+          "revisionId": 976320
+        }
+      ]
     },
     {
       "id": "050-urchin",
       "name": "Urchin",
       "districtId": "4",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Urchin",
+          "url": "https://thehungergames.fandom.com/wiki/Urchin",
+          "revisionId": 975048
+        }
+      ]
     },
     {
       "id": "050-barba",
       "name": "Barba",
       "districtId": "4",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Barba",
+          "url": "https://thehungergames.fandom.com/wiki/Barba",
+          "revisionId": 976269
+        }
+      ]
     },
     {
       "id": "050-angler",
       "name": "Angler",
       "districtId": "4",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Angler",
+          "url": "https://thehungergames.fandom.com/wiki/Angler",
+          "revisionId": 976247
+        }
+      ]
     },
     {
       "id": "050-maritte",
       "name": "Maritte",
       "districtId": "4",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Maritte",
+          "url": "https://thehungergames.fandom.com/wiki/Maritte",
+          "revisionId": 975803
+        }
+      ]
     },
     {
       "id": "050-hychel",
       "name": "Hychel",
       "districtId": "5",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Hychel",
+          "url": "https://thehungergames.fandom.com/wiki/Hychel",
+          "revisionId": 976159
+        }
+      ]
     },
     {
       "id": "050-anion",
       "name": "Anion",
       "districtId": "5",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Anion",
+          "url": "https://thehungergames.fandom.com/wiki/Anion",
+          "revisionId": 975962
+        }
+      ]
     },
     {
       "id": "050-fisser",
       "name": "Fisser",
       "districtId": "5",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Fisser",
+          "url": "https://thehungergames.fandom.com/wiki/Fisser",
+          "revisionId": 975458
+        }
+      ]
     },
     {
       "id": "050-potena",
       "name": "Potena",
       "districtId": "5",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Potena",
+          "url": "https://thehungergames.fandom.com/wiki/Potena",
+          "revisionId": 976145
+        }
+      ]
     },
     {
       "id": "050-miles",
       "name": "Miles",
       "districtId": "6",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Miles",
+          "url": "https://thehungergames.fandom.com/wiki/Miles",
+          "revisionId": 976242
+        }
+      ]
     },
     {
       "id": "050-wellie",
@@ -546,84 +687,175 @@
       "districtId": "6",
       "gameId": 50,
       "source": "canon",
-      "age": 12
+      "age": 12,
+      "bio": "The bicycle bell Wellie carried from District 6 let Haymitch recognize her by sound. She lived to see the last three, though the Capitol’s edited recap suggested otherwise.",
+      "sources": [
+        {
+          "title": "Wellie",
+          "url": "https://thehungergames.fandom.com/wiki/Wellie",
+          "revisionId": 976335
+        }
+      ],
+      "uncertain": [
+        "age"
+      ]
     },
     {
       "id": "050-atread",
       "name": "Atread",
       "districtId": "6",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Atread",
+          "url": "https://thehungergames.fandom.com/wiki/Atread",
+          "revisionId": 976142
+        }
+      ]
     },
     {
       "id": "050-velo",
       "name": "Velo",
       "districtId": "6",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Velo",
+          "url": "https://thehungergames.fandom.com/wiki/Velo",
+          "revisionId": 976259
+        }
+      ]
     },
     {
       "id": "050-bircher",
       "name": "Bircher",
       "districtId": "7",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Bircher",
+          "url": "https://thehungergames.fandom.com/wiki/Bircher",
+          "revisionId": 976152
+        }
+      ]
     },
     {
       "id": "050-autumn",
       "name": "Autumn",
       "districtId": "7",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Autumn",
+          "url": "https://thehungergames.fandom.com/wiki/Autumn",
+          "revisionId": 974521
+        }
+      ]
     },
     {
       "id": "050-heartwood",
       "name": "Heartwood",
       "districtId": "7",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Heartwood",
+          "url": "https://thehungergames.fandom.com/wiki/Heartwood",
+          "revisionId": 976150
+        }
+      ]
     },
     {
       "id": "050-ringina",
       "name": "Ringina",
       "districtId": "7",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "bio": "Ringina went to the second Quarter Quell wearing a small carved tree. It was her token from the lumber district.",
+      "sources": [
+        {
+          "title": "Ringina",
+          "url": "https://thehungergames.fandom.com/wiki/Ringina",
+          "revisionId": 973980
+        }
+      ]
     },
     {
       "id": "050-wefton",
       "name": "Wefton",
       "districtId": "8",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Wefton",
+          "url": "https://thehungergames.fandom.com/wiki/Wefton",
+          "revisionId": 976164
+        }
+      ]
     },
     {
       "id": "050-notion",
       "name": "Notion",
       "districtId": "8",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "bio": "The detail Haymitch noticed about Notion’s little doll was its clothing: the stitching was beautiful. Alawna, the other District 8 girl, carried one too.",
+      "sources": [
+        {
+          "title": "Notion",
+          "url": "https://thehungergames.fandom.com/wiki/Notion",
+          "revisionId": 976154
+        }
+      ]
     },
     {
       "id": "050-ripman",
       "name": "Ripman",
       "districtId": "8",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Ripman",
+          "url": "https://thehungergames.fandom.com/wiki/Ripman",
+          "revisionId": 975541
+        }
+      ]
     },
     {
       "id": "050-alawna",
       "name": "Alawna",
       "districtId": "8",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "bio": "Alawna and Notion both carried small dolls in carefully sewn clothes. The tokens came from District 8, where the Capitol’s textiles were made.",
+      "sources": [
+        {
+          "title": "Alawna",
+          "url": "https://thehungergames.fandom.com/wiki/Alawna",
+          "revisionId": 975964
+        }
+      ]
     },
     {
       "id": "050-ryan",
       "name": "Ryan",
       "districtId": "9",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Ryan",
+          "url": "https://thehungergames.fandom.com/wiki/Ryan",
+          "revisionId": 976153
+        }
+      ]
     },
     {
       "id": "050-kerna",
@@ -631,77 +863,162 @@
       "districtId": "9",
       "gameId": 50,
       "source": "canon",
-      "age": 12
+      "age": 12,
+      "bio": "Kerna brought a sunflower from District 9. Panache broke it in front of the other tributes; Haymitch remembered the flower long after the quarrel.",
+      "sources": [
+        {
+          "title": "Kerna",
+          "url": "https://thehungergames.fandom.com/wiki/Kerna",
+          "revisionId": 976149
+        }
+      ],
+      "uncertain": [
+        "age"
+      ]
     },
     {
       "id": "050-clayton",
       "name": "Clayton",
       "districtId": "9",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Clayton",
+          "url": "https://thehungergames.fandom.com/wiki/Clayton",
+          "revisionId": 976155
+        }
+      ]
     },
     {
       "id": "050-midge",
       "name": "Midge",
       "districtId": "9",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Midge",
+          "url": "https://thehungergames.fandom.com/wiki/Midge",
+          "revisionId": 974790
+        }
+      ]
     },
     {
       "id": "050-buck",
       "name": "Buck",
       "districtId": "10",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "bio": "Buck gave Ampert a lariat. By the time the tributes left training, the District 10 contingent had joined forces with the Newcomers.",
+      "sources": [
+        {
+          "title": "Buck",
+          "url": "https://thehungergames.fandom.com/wiki/Buck",
+          "revisionId": 976191
+        }
+      ]
     },
     {
       "id": "050-lannie",
       "name": "Lannie",
       "districtId": "10",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Lannie",
+          "url": "https://thehungergames.fandom.com/wiki/Lannie",
+          "revisionId": 976187
+        }
+      ]
     },
     {
       "id": "050-stamp",
       "name": "Stamp",
       "districtId": "10",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Stamp",
+          "url": "https://thehungergames.fandom.com/wiki/Stamp",
+          "revisionId": 976189
+        }
+      ]
     },
     {
       "id": "050-peeler",
       "name": "Peeler",
       "districtId": "10",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "bio": "Peeler carried a horseshoe from District 10. She joined the Newcomers, the alliance Ampert helped build during training.",
+      "sources": [
+        {
+          "title": "Peeler",
+          "url": "https://thehungergames.fandom.com/wiki/Peeler",
+          "revisionId": 976175
+        }
+      ]
     },
     {
       "id": "050-hull",
       "name": "Hull",
       "districtId": "11",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "bio": "Hull stood up to Panache before the Games. Haymitch found him still trying to shield his companions after porcupine mutts attacked them.",
+      "sources": [
+        {
+          "title": "Hull",
+          "url": "https://thehungergames.fandom.com/wiki/Hull",
+          "revisionId": 974837
+        }
+      ]
     },
     {
       "id": "050-chicory",
       "name": "Chicory",
       "districtId": "11",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "bio": "Chicory carried a flower woven from grass. On the way to the arena, Lou Lou recognized a District 11 harvest song, startling Chicory, who knew her only as a girl from District 12.",
+      "sources": [
+        {
+          "title": "Chicory",
+          "url": "https://thehungergames.fandom.com/wiki/Chicory",
+          "revisionId": 976272
+        }
+      ]
     },
     {
       "id": "050-tile",
       "name": "Tile",
       "districtId": "11",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Tile",
+          "url": "https://thehungergames.fandom.com/wiki/Tile",
+          "revisionId": 976237
+        }
+      ]
     },
     {
       "id": "050-blossom",
       "name": "Blossom",
       "districtId": "11",
       "gameId": 50,
-      "source": "canon"
+      "source": "canon",
+      "sources": [
+        {
+          "title": "Blossom",
+          "url": "https://thehungergames.fandom.com/wiki/Blossom",
+          "revisionId": 974554
+        }
+      ]
     },
     {
       "id": "050-wyatt-callow",
@@ -728,7 +1045,14 @@
       "gameId": 50,
       "source": "canon",
       "age": 16,
-      "personId": "haymitch-abernathy"
+      "personId": "haymitch-abernathy",
+      "sources": [
+        {
+          "title": "Haymitch Abernathy",
+          "url": "https://thehungergames.fandom.com/wiki/Haymitch_Abernathy",
+          "revisionId": 975799
+        }
+      ]
     },
     {
       "id": "050-lou-lou",
@@ -760,9 +1084,6 @@
     }
   ],
   "source": "canon",
-  "uncertain": [
-    "arena"
-  ],
   "mentors": [
     {
       "name": "Palladium Barker",
@@ -830,5 +1151,8 @@
       "url": "https://thehungergames.fandom.com/wiki/50th_Hunger_Games",
       "revisionId": 976251
     }
-  ]
+  ],
+  "reaping": "The second Quarter Quell required two girls and two boys from every district. In District 12, Peacekeepers shot Woodbine Chance when he tried to run. The escort picked Haymitch Abernathy to take his place beside Wyatt Callow, Maysilee Donner and Louella McCoy. Louella died in the chariot parade; the Capitol sent a double into the arena under her name.",
+  "arenaAccount": "Fruit hung from trees and a snowcapped mountain rose over a meadow. The fruit was poisonous and the mountain was a volcano. Haymitch and Maysilee made their way to a cliff where falling objects bounced back from an invisible boundary.",
+  "outcome": "At that cliff, Silka Sharp threw her axe. It missed Haymitch, struck the force field and came back at her. The Capitol’s broadcast made Haymitch look as though he had used his allies and abandoned them. Sunrise on the Reaping tells the parts the cameras left out, including his attempt to bring down the arena."
 }

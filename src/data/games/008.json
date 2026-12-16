@@ -1,0 +1,25 @@
+{
+  "id": 8,
+  "name": "8th Hunger Games",
+  "era": "Early Games",
+  "year": 8,
+  "arena": "Capitol Arena",
+  "arenaAccount": "This was the eighth year the Capitol used the same stadium. In the Ballad film, Arachne Crane looks back two years as she complains about being assigned a tribute from a poor district. She remembers girls dying within minutes.",
+  "theory": "The wiki reads Arachne’s remark as a possible reference to Districts 8 and 12 in both the eighth and ninth Games. She never identifies the girls, and the film gives no victor for this year.",
+  "victorIds": [],
+  "placements": [],
+  "tributes": [],
+  "source": "adaptation",
+  "sources": [
+    {
+      "title": "List of Hunger Games",
+      "url": "https://thehungergames.fandom.com/wiki/List_of_Hunger_Games",
+      "revisionId": 976204
+    },
+    {
+      "title": "Capitol Arena",
+      "url": "https://thehungergames.fandom.com/wiki/Capitol_Arena",
+      "revisionId": 966310
+    }
+  ]
+}

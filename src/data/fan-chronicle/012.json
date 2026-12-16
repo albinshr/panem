@@ -1,0 +1,219 @@
+{
+  "id": "fan-game-012",
+  "year": 12,
+  "title": "12th Hunger Games",
+  "source": {
+    "title": "12th Hunger Games",
+    "revisionId": 7164,
+    "timestamp": "2024-08-28T17:42:29Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/12th_Hunger_Games?oldid=7164"
+  },
+  "coverage": "edition",
+  "arena": "Arctic Island",
+  "victors": [
+    "Ivory Auclair"
+  ],
+  "roster": [
+    {
+      "id": "fan-g012-d01-1",
+      "name": "Cullinan Braun",
+      "district": 1,
+      "age": 17,
+      "placement": 5
+    },
+    {
+      "id": "fan-g012-d01-2",
+      "name": "Ivory Auclair",
+      "district": 1,
+      "age": 16,
+      "placement": 1
+    },
+    {
+      "id": "fan-g012-d02-1",
+      "name": "Cicero Edouard",
+      "district": 2,
+      "age": 16,
+      "placement": 6
+    },
+    {
+      "id": "fan-g012-d02-2",
+      "name": "Floria Rosso",
+      "district": 2,
+      "age": 14,
+      "placement": 7
+    },
+    {
+      "id": "fan-g012-d03-1",
+      "name": "Kaydoyu Babage",
+      "district": 3,
+      "age": 17,
+      "placement": 13
+    },
+    {
+      "id": "fan-g012-d03-2",
+      "name": "Perl Bell",
+      "district": 3,
+      "age": 15,
+      "placement": 20
+    },
+    {
+      "id": "fan-g012-d04-1",
+      "name": "Marinus Carib",
+      "district": 4,
+      "age": 12,
+      "placement": 15
+    },
+    {
+      "id": "fan-g012-d04-2",
+      "name": "Rusalka Umi",
+      "district": 4,
+      "age": 15,
+      "placement": 21
+    },
+    {
+      "id": "fan-g012-d05-1",
+      "name": "Marcellus Bhanot",
+      "district": 5,
+      "age": 15,
+      "placement": 16
+    },
+    {
+      "id": "fan-g012-d05-2",
+      "name": "Augusta Mark",
+      "district": 5,
+      "age": 12,
+      "placement": 17
+    },
+    {
+      "id": "fan-g012-d06-1",
+      "name": "Atlas Hayes",
+      "district": 6,
+      "age": 16,
+      "placement": 3
+    },
+    {
+      "id": "fan-g012-d06-2",
+      "name": "Astana Hayes",
+      "district": 6,
+      "age": 18,
+      "placement": 4
+    },
+    {
+      "id": "fan-g012-d07-1",
+      "name": "Douglas Lo",
+      "district": 7,
+      "age": 14,
+      "placement": 9
+    },
+    {
+      "id": "fan-g012-d07-2",
+      "name": "Laurel Nguyen",
+      "district": 7,
+      "age": 17,
+      "placement": 10
+    },
+    {
+      "id": "fan-g012-d08-1",
+      "name": "Braiden Mendez",
+      "district": 8,
+      "age": 14,
+      "placement": 12
+    },
+    {
+      "id": "fan-g012-d08-2",
+      "name": "Virago Kramer",
+      "district": 8,
+      "age": 18,
+      "placement": 11
+    },
+    {
+      "id": "fan-g012-d09-1",
+      "name": "Biskit Ressler",
+      "district": 9,
+      "age": 18,
+      "placement": 19
+    },
+    {
+      "id": "fan-g012-d09-2",
+      "name": "Piadina Rice",
+      "district": 9,
+      "age": 16,
+      "placement": 23
+    },
+    {
+      "id": "fan-g012-d10-1",
+      "name": "Bronco Mares",
+      "district": 10,
+      "age": 16,
+      "placement": 2
+    },
+    {
+      "id": "fan-g012-d10-2",
+      "name": "Bessie Munyoz",
+      "district": 10,
+      "age": 16,
+      "placement": 8
+    },
+    {
+      "id": "fan-g012-d11-1",
+      "name": "Indio Reid",
+      "district": 11,
+      "age": 17,
+      "placement": 18
+    },
+    {
+      "id": "fan-g012-d11-2",
+      "name": "Ortley Hall",
+      "district": 11,
+      "age": 14,
+      "placement": 14
+    },
+    {
+      "id": "fan-g012-d12-1",
+      "name": "Whinny Snidow",
+      "district": 12,
+      "age": 13,
+      "placement": 24
+    },
+    {
+      "id": "fan-g012-d12-2",
+      "name": "Annis Wilburn",
+      "district": 12,
+      "age": 15,
+      "placement": 22
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/12th_Hunger_Games?oldid=7164#Tributes"
+    },
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/12th_Hunger_Games?oldid=7164#Summary"
+    },
+    {
+      "title": "The Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/12th_Hunger_Games?oldid=7164#The_Games"
+    },
+    {
+      "title": "Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/12th_Hunger_Games?oldid=7164#Arena"
+    },
+    {
+      "title": "Placements",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/12th_Hunger_Games?oldid=7164#Placements"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/12th_Hunger_Games?oldid=7164#Victor"
+    }
+  ],
+  "summary": "A carnivorous rabbit killed the District 2 girl who was chasing Ivory Auclair across the arctic island. Ivory turned the rabbits against other opponents and won on the eighth day."
+}

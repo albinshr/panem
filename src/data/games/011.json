@@ -10,6 +10,9 @@
     {
       "tributeId": "011-mags-flanagan",
       "place": 1
+    },
+    {
+      "tributeId": "011-d4-male"
     }
   ],
   "source": "canon",
@@ -28,6 +31,20 @@
       "gameId": 11,
       "personId": "mags-flanagan",
       "source": "canon"
+    },
+    {
+      "id": "011-d4-male",
+      "name": "District 4 male",
+      "districtId": "4",
+      "gameId": 11,
+      "source": "canon",
+      "uncertain": [
+        "name"
+      ],
+      "bio": "When Mags told Haymitch about her first Games, the person she remembered wanting to protect was the boy who went with her."
     }
-  ]
+  ],
+  "arena": "Wilderness",
+  "arenaAccount": "For the first time, the Capitol sent the tributes out into the wild. Mags remembered taking turns on watch so her allies could sleep. She wanted to keep the boy from District 4 alive.",
+  "outcome": "Mags came home to District 4. Capitol Couture identifies her as the first victor sent around Panem on a Victory Tour; it does not say what happened in the final contest."
 }

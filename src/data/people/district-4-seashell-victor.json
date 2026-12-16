@@ -1,0 +1,19 @@
+{
+  "id": "district-4-seashell-victor",
+  "name": "District 4 boy in the seashell suit",
+  "districtId": "4",
+  "gamesWon": [],
+  "bio": "As a child, Haymitch saw a newly crowned boy from District 4 watching the recap of his Games. When the boy broke down, Mags held him and tried to block the cameras. Haymitch remembered his seashell suit, but never gave his name or year.",
+  "source": "canon",
+  "sources": [
+    {
+      "title": "District 4 male victor (Sunrise on the Reaping)",
+      "url": "https://thehungergames.fandom.com/wiki/District_4_male_victor_%28Sunrise_on_the_Reaping%29",
+      "revisionId": 971832
+    }
+  ],
+  "uncertain": [
+    "name",
+    "gamesWon"
+  ]
+}

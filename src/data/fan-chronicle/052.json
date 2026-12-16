@@ -1,0 +1,219 @@
+{
+  "id": "fan-game-052",
+  "year": 52,
+  "title": "52nd Hunger Games",
+  "source": {
+    "title": "52nd Hunger Games",
+    "revisionId": 9551,
+    "timestamp": "2026-11-07T13:45:41Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/52nd_Hunger_Games?oldid=9551"
+  },
+  "coverage": "edition",
+  "arena": "Meadow forest with plains",
+  "victors": [
+    "Tristan Terrace"
+  ],
+  "roster": [
+    {
+      "id": "fan-g052-d01-1",
+      "name": "Ares Moushey",
+      "district": 1,
+      "age": 18,
+      "placement": 3
+    },
+    {
+      "id": "fan-g052-d01-2",
+      "name": "Jewel Hundven",
+      "district": 1,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g052-d02-1",
+      "name": "Mason Beck",
+      "district": 2,
+      "age": 17,
+      "placement": 7
+    },
+    {
+      "id": "fan-g052-d02-2",
+      "name": "Ti Pleticha",
+      "district": 2,
+      "age": 18,
+      "placement": 4
+    },
+    {
+      "id": "fan-g052-d03-1",
+      "name": "Javen Poling",
+      "district": 3,
+      "age": 15,
+      "placement": 9
+    },
+    {
+      "id": "fan-g052-d03-2",
+      "name": "Mac Branson",
+      "district": 3,
+      "age": 16,
+      "placement": 23
+    },
+    {
+      "id": "fan-g052-d04-1",
+      "name": "Jonah Stanforth",
+      "district": 4,
+      "age": 15,
+      "placement": 13
+    },
+    {
+      "id": "fan-g052-d04-2",
+      "name": "Skipper Waters",
+      "district": 4,
+      "age": 17,
+      "placement": 11
+    },
+    {
+      "id": "fan-g052-d05-1",
+      "name": "Pylon Dam",
+      "district": 5,
+      "age": 17,
+      "placement": 24
+    },
+    {
+      "id": "fan-g052-d05-2",
+      "name": "Alba Lama",
+      "district": 5,
+      "age": 16,
+      "placement": 17
+    },
+    {
+      "id": "fan-g052-d06-1",
+      "name": "Jason Westerbeck",
+      "district": 6,
+      "age": 13,
+      "placement": 19
+    },
+    {
+      "id": "fan-g052-d06-2",
+      "name": "Annalecia Lyn",
+      "district": 6,
+      "age": 15,
+      "placement": 10
+    },
+    {
+      "id": "fan-g052-d07-1",
+      "name": "Tristan Terrace",
+      "district": 7,
+      "age": 17,
+      "placement": 1
+    },
+    {
+      "id": "fan-g052-d07-2",
+      "name": "Willow Terrace",
+      "district": 7,
+      "age": 12,
+      "placement": 2
+    },
+    {
+      "id": "fan-g052-d08-1",
+      "name": "Taylor Dolman",
+      "district": 8,
+      "age": 16,
+      "placement": 14
+    },
+    {
+      "id": "fan-g052-d08-2",
+      "name": "Muffeem Connelly",
+      "district": 8,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g052-d09-1",
+      "name": "Roman Springworth",
+      "district": 9,
+      "age": 14,
+      "placement": 18
+    },
+    {
+      "id": "fan-g052-d09-2",
+      "name": "Syndra Elworth",
+      "district": 9,
+      "age": 16,
+      "placement": 5
+    },
+    {
+      "id": "fan-g052-d10-1",
+      "name": "Hux Skipworth",
+      "district": 10,
+      "age": 18,
+      "placement": 12
+    },
+    {
+      "id": "fan-g052-d10-2",
+      "name": "Cassie William",
+      "district": 10,
+      "age": 15,
+      "placement": 21
+    },
+    {
+      "id": "fan-g052-d11-1",
+      "name": "Morello Swet",
+      "district": 11,
+      "age": 14,
+      "placement": 20
+    },
+    {
+      "id": "fan-g052-d11-2",
+      "name": "Summer Valezquez",
+      "district": 11,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g052-d12-1",
+      "name": "Cinder Hardtide",
+      "district": 12,
+      "age": 16,
+      "placement": 22
+    },
+    {
+      "id": "fan-g052-d12-2",
+      "name": "Raven Blanken",
+      "district": 12,
+      "age": 15,
+      "placement": 15
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/52nd_Hunger_Games?oldid=9551#Tributes"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/52nd_Hunger_Games?oldid=9551#Day_1"
+    },
+    {
+      "title": "Placement",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/52nd_Hunger_Games?oldid=9551#Placement"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/52nd_Hunger_Games?oldid=9551#Victor"
+    },
+    {
+      "title": "Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/52nd_Hunger_Games?oldid=9551#Arena"
+    },
+    {
+      "title": "Events in chronological order",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/52nd_Hunger_Games?oldid=9551#Events_in_chronological_order"
+    }
+  ],
+  "summary": "District 7 sent siblings Tristan and Willow Terrace, and both reached the end together. Willow died of her wounds before Tristan could give up his life for hers."
+}

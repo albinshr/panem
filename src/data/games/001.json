@@ -1,0 +1,30 @@
+{
+  "id": 1,
+  "name": "1st Hunger Games",
+  "era": "Early Games",
+  "year": 1,
+  "arena": "Capitol Arena",
+  "reaping": "At the end of the Dark Days, the Capitol imposed the Treaty of Treason on the twelve defeated districts. Each now owed a girl and a boy to the Capitol every year. The first names drawn have not come down to us.",
+  "arenaAccount": "The first arena had once sold tickets to sporting events. Peacekeepers locked the tributes inside it with weapons, and the Capitol audience watched from home. When the fighting ended, the dead were carried out and the doors shut until the following year.",
+  "victorIds": [],
+  "placements": [],
+  "tributes": [],
+  "source": "canon",
+  "sources": [
+    {
+      "title": "Treaty of Treason",
+      "url": "https://thehungergames.fandom.com/wiki/Treaty_of_Treason",
+      "revisionId": 970821
+    },
+    {
+      "title": "Capitol Arena",
+      "url": "https://thehungergames.fandom.com/wiki/Capitol_Arena",
+      "revisionId": 966310
+    },
+    {
+      "title": "List of Hunger Games",
+      "url": "https://thehungergames.fandom.com/wiki/List_of_Hunger_Games",
+      "revisionId": 976204
+    }
+  ]
+}

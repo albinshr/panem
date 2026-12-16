@@ -1,0 +1,229 @@
+{
+  "id": "fan-game-070",
+  "year": 70,
+  "title": "70th Hunger Games",
+  "source": {
+    "title": "70th Hunger Games",
+    "revisionId": 9403,
+    "timestamp": "2026-05-11T18:22:38Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/70th_Hunger_Games?oldid=9403"
+  },
+  "coverage": "edition",
+  "arena": "Forest Valley",
+  "victors": [
+    "Annie Cresta"
+  ],
+  "roster": [
+    {
+      "id": "fan-g070-d01-1",
+      "name": "Antonius Borone",
+      "district": 1,
+      "age": 17,
+      "placement": 6
+    },
+    {
+      "id": "fan-g070-d01-2",
+      "name": "Miracle Hsu",
+      "district": 1,
+      "age": 17,
+      "placement": 14
+    },
+    {
+      "id": "fan-g070-d02-1",
+      "name": "Quintus Stallard",
+      "district": 2,
+      "age": 18,
+      "placement": 2
+    },
+    {
+      "id": "fan-g070-d02-2",
+      "name": "Lazara Ritz",
+      "district": 2,
+      "age": 18,
+      "placement": 5
+    },
+    {
+      "id": "fan-g070-d03-1",
+      "name": "Elecio Voss",
+      "district": 3,
+      "age": 14,
+      "placement": 16
+    },
+    {
+      "id": "fan-g070-d03-2",
+      "name": "Di Metharon",
+      "district": 3,
+      "age": 16,
+      "placement": 17
+    },
+    {
+      "id": "fan-g070-d04-1",
+      "name": "Tritan De Lafuente",
+      "district": 4,
+      "age": 17,
+      "placement": 13
+    },
+    {
+      "id": "fan-g070-d04-2",
+      "name": "Annie Cresta",
+      "district": 4,
+      "age": 18,
+      "placement": 1
+    },
+    {
+      "id": "fan-g070-d05-1",
+      "name": "Boron Atridge",
+      "district": 5,
+      "age": 18,
+      "placement": 10
+    },
+    {
+      "id": "fan-g070-d05-2",
+      "name": "Ampeera Milintica Tripp",
+      "district": 5,
+      "age": 16,
+      "placement": 3
+    },
+    {
+      "id": "fan-g070-d06-1",
+      "name": "Austin Montgomery",
+      "district": 6,
+      "age": 13,
+      "placement": 18
+    },
+    {
+      "id": "fan-g070-d06-2",
+      "name": "Elva Kroll",
+      "district": 6,
+      "age": 18,
+      "placement": 8
+    },
+    {
+      "id": "fan-g070-d07-1",
+      "name": "Kye Delaney",
+      "district": 7,
+      "age": 17,
+      "placement": 19
+    },
+    {
+      "id": "fan-g070-d07-2",
+      "name": "Elyvia Woodman",
+      "district": 7,
+      "age": 14,
+      "placement": 12
+    },
+    {
+      "id": "fan-g070-d08-1",
+      "name": "Jacquard Wells",
+      "district": 8,
+      "age": 18,
+      "placement": 23
+    },
+    {
+      "id": "fan-g070-d08-2",
+      "name": "Fleecy Rodriguez",
+      "district": 8,
+      "age": 15,
+      "placement": 21
+    },
+    {
+      "id": "fan-g070-d09-1",
+      "name": "Matzo Boothby",
+      "district": 9,
+      "age": 17,
+      "placement": 15
+    },
+    {
+      "id": "fan-g070-d09-2",
+      "name": "Tilly Wu",
+      "district": 9,
+      "age": 12,
+      "placement": 11
+    },
+    {
+      "id": "fan-g070-d10-1",
+      "name": "Damascus Basaldo",
+      "district": 10,
+      "age": 15,
+      "placement": 9
+    },
+    {
+      "id": "fan-g070-d10-2",
+      "name": "Panela Fillas",
+      "district": 10,
+      "age": 15,
+      "placement": 22
+    },
+    {
+      "id": "fan-g070-d11-1",
+      "name": "Geranio Haufpauir",
+      "district": 11,
+      "age": 16,
+      "placement": 4
+    },
+    {
+      "id": "fan-g070-d11-2",
+      "name": "Meg Wyble",
+      "district": 11,
+      "age": 18,
+      "placement": 7
+    },
+    {
+      "id": "fan-g070-d12-1",
+      "name": "Bryson Skaggs",
+      "district": 12,
+      "age": 15,
+      "placement": 20
+    },
+    {
+      "id": "fan-g070-d12-2",
+      "name": "Brie Ashworth",
+      "district": 12,
+      "age": 18,
+      "placement": 24
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/70th_Hunger_Games?oldid=9403#Tributes"
+    },
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/70th_Hunger_Games?oldid=9403#Summary"
+    },
+    {
+      "title": "Pre-Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/70th_Hunger_Games?oldid=9403#Pre-Games"
+    },
+    {
+      "title": "The Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/70th_Hunger_Games?oldid=9403#The_Games"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/70th_Hunger_Games?oldid=9403#The_Arena"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/70th_Hunger_Games?oldid=9403#Day_1"
+    },
+    {
+      "title": "Aftermath",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/70th_Hunger_Games?oldid=9403#Aftermath"
+    },
+    {
+      "title": "Placements",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/70th_Hunger_Games?oldid=9403#Placements"
+    }
+  ],
+  "summary": "An earthquake broke the dam above the wooded valley and flooded most of the arena. Annie Cresta swam underwater to reach Quintus and defeated him when she surfaced."
+}

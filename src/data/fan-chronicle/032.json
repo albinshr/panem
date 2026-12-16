@@ -1,0 +1,209 @@
+{
+  "id": "fan-game-032",
+  "year": 32,
+  "title": "32nd Hunger Games",
+  "source": {
+    "title": "32nd Hunger Games",
+    "revisionId": 9518,
+    "timestamp": "2026-09-15T12:09:55Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/32nd_Hunger_Games?oldid=9518"
+  },
+  "coverage": "edition",
+  "arena": "Linked Pylon Network",
+  "victors": [
+    "Cooper Millrow"
+  ],
+  "roster": [
+    {
+      "id": "fan-g032-d01-1",
+      "name": "Annubis",
+      "district": 1,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g032-d01-2",
+      "name": "Glisten",
+      "district": 1,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g032-d02-1",
+      "name": "Endymion",
+      "district": 2,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g032-d02-2",
+      "name": "Yvenia",
+      "district": 2,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g032-d03-1",
+      "name": "Licron",
+      "district": 3,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g032-d03-2",
+      "name": "Cache Lambda",
+      "district": 3,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g032-d04-1",
+      "name": "Sanak",
+      "district": 4,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g032-d04-2",
+      "name": "Grindle",
+      "district": 4,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g032-d05-1",
+      "name": "Cooper Millrow",
+      "district": 5,
+      "age": 18,
+      "placement": 1
+    },
+    {
+      "id": "fan-g032-d05-2",
+      "name": "Joule Barkhausen",
+      "district": 5,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g032-d06-1",
+      "name": "Wolsey",
+      "district": 6,
+      "age": 12,
+      "placement": null
+    },
+    {
+      "id": "fan-g032-d06-2",
+      "name": "Revek",
+      "district": 6,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g032-d07-1",
+      "name": "Cambium Chatoy",
+      "district": 7,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g032-d07-2",
+      "name": "Mycelia Spalt",
+      "district": 7,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g032-d08-1",
+      "name": "Dacron",
+      "district": 8,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g032-d08-2",
+      "name": "Branzillia",
+      "district": 8,
+      "age": 13,
+      "placement": null
+    },
+    {
+      "id": "fan-g032-d09-1",
+      "name": "Willoughby Pert",
+      "district": 9,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g032-d09-2",
+      "name": "Nimame",
+      "district": 9,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g032-d10-1",
+      "name": "Roffer Galloway",
+      "district": 10,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g032-d10-2",
+      "name": "Sterling",
+      "district": 10,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g032-d11-1",
+      "name": "Tressel",
+      "district": 11,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g032-d11-2",
+      "name": "Kisania",
+      "district": 11,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g032-d12-1",
+      "name": "Silvius",
+      "district": 12,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g032-d12-2",
+      "name": "Lytope",
+      "district": 12,
+      "age": 14,
+      "placement": null
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/32nd_Hunger_Games?oldid=9518#Tributes"
+    },
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/32nd_Hunger_Games?oldid=9518#Summary"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/32nd_Hunger_Games?oldid=9518#Day_1"
+    },
+    {
+      "title": "Placing",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/32nd_Hunger_Games?oldid=9518#Placing"
+    }
+  ],
+  "summary": "The tributes competed high above the ground on a network of electrical pylons. Skills Cooper Millrow had learned at home in District 5 helped him win there."
+}

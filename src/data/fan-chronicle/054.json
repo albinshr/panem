@@ -1,0 +1,214 @@
+{
+  "id": "fan-game-054",
+  "year": 54,
+  "title": "54th Hunger Games",
+  "source": {
+    "title": "54th Hunger Games",
+    "revisionId": 9570,
+    "timestamp": "2026-11-27T09:24:34Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/54th_Hunger_Games?oldid=9570"
+  },
+  "coverage": "edition",
+  "arena": "Giant Pool Table",
+  "victors": [
+    "Hellon Timpson"
+  ],
+  "roster": [
+    {
+      "id": "fan-g054-d01-1",
+      "name": "Coture",
+      "district": 1,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g054-d01-2",
+      "name": "Velvetter",
+      "district": 1,
+      "age": 18,
+      "placement": 20
+    },
+    {
+      "id": "fan-g054-d02-1",
+      "name": "Marvio Borch",
+      "district": 2,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g054-d02-2",
+      "name": "Ashlar",
+      "district": 2,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g054-d03-1",
+      "name": "Vetil",
+      "district": 3,
+      "age": 18,
+      "placement": 11
+    },
+    {
+      "id": "fan-g054-d03-2",
+      "name": "Ornilia",
+      "district": 3,
+      "age": 15,
+      "placement": 22
+    },
+    {
+      "id": "fan-g054-d04-1",
+      "name": "Verdon",
+      "district": 4,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g054-d04-2",
+      "name": "Natera Lear",
+      "district": 4,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g054-d05-1",
+      "name": "Shozlin",
+      "district": 5,
+      "age": 16,
+      "placement": 21
+    },
+    {
+      "id": "fan-g054-d05-2",
+      "name": "Beemer",
+      "district": 5,
+      "age": 17,
+      "placement": 19
+    },
+    {
+      "id": "fan-g054-d06-1",
+      "name": "Gauge",
+      "district": 6,
+      "age": 12,
+      "placement": null
+    },
+    {
+      "id": "fan-g054-d06-2",
+      "name": "Xillia",
+      "district": 6,
+      "age": 16,
+      "placement": 14
+    },
+    {
+      "id": "fan-g054-d07-1",
+      "name": "Sawn",
+      "district": 7,
+      "age": 16,
+      "placement": 23
+    },
+    {
+      "id": "fan-g054-d07-2",
+      "name": "Dahlea",
+      "district": 7,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g054-d08-1",
+      "name": "Geosef",
+      "district": 8,
+      "age": 18,
+      "placement": 18
+    },
+    {
+      "id": "fan-g054-d08-2",
+      "name": "Satin Phemtilia",
+      "district": 8,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g054-d09-1",
+      "name": "Cerel",
+      "district": 9,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g054-d09-2",
+      "name": "Endomara",
+      "district": 9,
+      "age": 18,
+      "placement": 16
+    },
+    {
+      "id": "fan-g054-d10-1",
+      "name": "Loteran Eriatwint",
+      "district": 10,
+      "age": 18,
+      "placement": 13
+    },
+    {
+      "id": "fan-g054-d10-2",
+      "name": "Hellon Timpson",
+      "district": 10,
+      "age": 18,
+      "placement": 1
+    },
+    {
+      "id": "fan-g054-d11-1",
+      "name": "Mercer",
+      "district": 11,
+      "age": 17,
+      "placement": 17
+    },
+    {
+      "id": "fan-g054-d11-2",
+      "name": "Kylene",
+      "district": 11,
+      "age": 15,
+      "placement": 15
+    },
+    {
+      "id": "fan-g054-d12-1",
+      "name": "Inbyne",
+      "district": 12,
+      "age": 18,
+      "placement": 12
+    },
+    {
+      "id": "fan-g054-d12-2",
+      "name": "Vugaria",
+      "district": 12,
+      "age": 17,
+      "placement": 24
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/54th_Hunger_Games?oldid=9570#Tributes"
+    },
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/54th_Hunger_Games?oldid=9570#Summary"
+    },
+    {
+      "title": "Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/54th_Hunger_Games?oldid=9570#Arena"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/54th_Hunger_Games?oldid=9570#Day_1"
+    },
+    {
+      "title": "Placing",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/54th_Hunger_Games?oldid=9570#Placing"
+    }
+  ],
+  "summary": "The arena resembled a giant pool table. When eight tributes remained, each had a numbered ball rolling after them across the green. Hellon Timpson of District 10 won on the ninth day."
+}

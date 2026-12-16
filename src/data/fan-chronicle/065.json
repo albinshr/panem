@@ -1,0 +1,214 @@
+{
+  "id": "fan-game-065",
+  "year": 65,
+  "title": "65th Hunger Games",
+  "source": {
+    "title": "65th Hunger Games",
+    "revisionId": 8945,
+    "timestamp": "2025-12-26T16:07:27Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/65th_Hunger_Games?oldid=8945"
+  },
+  "coverage": "edition",
+  "arena": "Tropical Bamboo Island",
+  "victors": [
+    "Finnick Odair"
+  ],
+  "roster": [
+    {
+      "id": "fan-g065-d01-1",
+      "name": "Onyx Thakrar",
+      "district": 1,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g065-d01-2",
+      "name": "Amora Hill",
+      "district": 1,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g065-d02-1",
+      "name": "Tiberius McKnight",
+      "district": 2,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g065-d02-2",
+      "name": "Vivian Sobers",
+      "district": 2,
+      "age": 16,
+      "placement": 20
+    },
+    {
+      "id": "fan-g065-d03-1",
+      "name": "Yuesbee Chislett",
+      "district": 3,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g065-d03-2",
+      "name": "Lucelle Alves",
+      "district": 3,
+      "age": 13,
+      "placement": 17
+    },
+    {
+      "id": "fan-g065-d04-1",
+      "name": "Finnick Odair",
+      "district": 4,
+      "age": 14,
+      "placement": 1
+    },
+    {
+      "id": "fan-g065-d04-2",
+      "name": "Sinker Vermeer",
+      "district": 4,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g065-d05-1",
+      "name": "Azimuth Tracy",
+      "district": 5,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g065-d05-2",
+      "name": "Dahlia Pagett",
+      "district": 5,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g065-d06-1",
+      "name": "Monroe Vokey",
+      "district": 6,
+      "age": 18,
+      "placement": 19
+    },
+    {
+      "id": "fan-g065-d06-2",
+      "name": "Reverra MacKinnen",
+      "district": 6,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g065-d07-1",
+      "name": "Oaken Watanabe",
+      "district": 7,
+      "age": 12,
+      "placement": 21
+    },
+    {
+      "id": "fan-g065-d07-2",
+      "name": "Absintia Phan",
+      "district": 7,
+      "age": 12,
+      "placement": null
+    },
+    {
+      "id": "fan-g065-d08-1",
+      "name": "Dart Florescu",
+      "district": 8,
+      "age": 14,
+      "placement": null
+    },
+    {
+      "id": "fan-g065-d08-2",
+      "name": "Georgette Pop",
+      "district": 8,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g065-d09-1",
+      "name": "Teff Richter",
+      "district": 9,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g065-d09-2",
+      "name": "Grainie Tucker",
+      "district": 9,
+      "age": 15,
+      "placement": 22
+    },
+    {
+      "id": "fan-g065-d10-1",
+      "name": "Derry Guerra",
+      "district": 10,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g065-d10-2",
+      "name": "Curine Garrido",
+      "district": 10,
+      "age": 15,
+      "placement": 23
+    },
+    {
+      "id": "fan-g065-d11-1",
+      "name": "Pomelo Mell",
+      "district": 11,
+      "age": 17,
+      "placement": 18
+    },
+    {
+      "id": "fan-g065-d11-2",
+      "name": "Melonie Kulczynska",
+      "district": 11,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g065-d12-1",
+      "name": "Shanklin Ladi",
+      "district": 12,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g065-d12-2",
+      "name": "Tulla Gibbins",
+      "district": 12,
+      "age": 17,
+      "placement": 24
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/65th_Hunger_Games?oldid=8945#Tributes"
+    },
+    {
+      "title": "Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/65th_Hunger_Games?oldid=8945#Arena"
+    },
+    {
+      "title": "Placements",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/65th_Hunger_Games?oldid=8945#Placements"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/65th_Hunger_Games?oldid=8945#The_Arena"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/65th_Hunger_Games?oldid=8945#Victor"
+    }
+  ],
+  "summary": "Finnick Odair’s name was drawn the day after he turned fourteen. A sponsor sent him a trident on the bamboo island, where he became the youngest victor yet."
+}

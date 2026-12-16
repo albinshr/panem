@@ -1,0 +1,243 @@
+{
+  "id": "fan-game-039",
+  "year": 39,
+  "title": "39th Hunger Games",
+  "source": {
+    "title": "39th Hunger Games",
+    "revisionId": 9146,
+    "timestamp": "2026-02-25T17:03:34Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/39th_Hunger_Games?oldid=9146"
+  },
+  "coverage": "edition",
+  "arena": "Foggy Marshlands",
+  "victors": [
+    "Beetee Latier"
+  ],
+  "roster": [
+    {
+      "id": "fan-g039-d01-1",
+      "name": "Cristatus",
+      "district": 1,
+      "age": 18,
+      "placement": null,
+      "placementRange": [
+        2,
+        7
+      ]
+    },
+    {
+      "id": "fan-g039-d01-2",
+      "name": "Iridia",
+      "district": 1,
+      "age": 18,
+      "placement": null,
+      "placementRange": [
+        2,
+        7
+      ]
+    },
+    {
+      "id": "fan-g039-d02-1",
+      "name": "Virgil",
+      "district": 2,
+      "age": 16,
+      "placement": null,
+      "placementRange": [
+        2,
+        7
+      ]
+    },
+    {
+      "id": "fan-g039-d02-2",
+      "name": "Claytia",
+      "district": 2,
+      "age": 17,
+      "placement": 9
+    },
+    {
+      "id": "fan-g039-d03-1",
+      "name": "Beetee Latier",
+      "district": 3,
+      "age": 15,
+      "placement": 1
+    },
+    {
+      "id": "fan-g039-d03-2",
+      "name": "Mobile",
+      "district": 3,
+      "age": 16,
+      "placement": 11
+    },
+    {
+      "id": "fan-g039-d04-1",
+      "name": "Pompano",
+      "district": 4,
+      "age": 18,
+      "placement": null,
+      "placementRange": [
+        2,
+        7
+      ]
+    },
+    {
+      "id": "fan-g039-d04-2",
+      "name": "Bleau",
+      "district": 4,
+      "age": 17,
+      "placement": null,
+      "placementRange": [
+        2,
+        7
+      ]
+    },
+    {
+      "id": "fan-g039-d05-1",
+      "name": "Ohman",
+      "district": 5,
+      "age": 12,
+      "placement": 18
+    },
+    {
+      "id": "fan-g039-d05-2",
+      "name": "Turbina",
+      "district": 5,
+      "age": 14,
+      "placement": 16
+    },
+    {
+      "id": "fan-g039-d06-1",
+      "name": "Cleveland",
+      "district": 6,
+      "age": 15,
+      "placement": 19
+    },
+    {
+      "id": "fan-g039-d06-2",
+      "name": "Julia",
+      "district": 6,
+      "age": 17,
+      "placement": 10
+    },
+    {
+      "id": "fan-g039-d07-1",
+      "name": "Laurel",
+      "district": 7,
+      "age": 15,
+      "placement": 12
+    },
+    {
+      "id": "fan-g039-d07-2",
+      "name": "Hazil",
+      "district": 7,
+      "age": 12,
+      "placement": 15
+    },
+    {
+      "id": "fan-g039-d08-1",
+      "name": "Fustian",
+      "district": 8,
+      "age": 13,
+      "placement": 24
+    },
+    {
+      "id": "fan-g039-d08-2",
+      "name": "Dotty",
+      "district": 8,
+      "age": 18,
+      "placement": 22
+    },
+    {
+      "id": "fan-g039-d09-1",
+      "name": "Acre",
+      "district": 9,
+      "age": 16,
+      "placement": 17
+    },
+    {
+      "id": "fan-g039-d09-2",
+      "name": "Farlena",
+      "district": 9,
+      "age": 17,
+      "placement": 21
+    },
+    {
+      "id": "fan-g039-d10-1",
+      "name": "Salvador",
+      "district": 10,
+      "age": 18,
+      "placement": 14
+    },
+    {
+      "id": "fan-g039-d10-2",
+      "name": "Maria",
+      "district": 10,
+      "age": 17,
+      "placement": 13
+    },
+    {
+      "id": "fan-g039-d11-1",
+      "name": "Quincey",
+      "district": 11,
+      "age": 14,
+      "placement": 8
+    },
+    {
+      "id": "fan-g039-d11-2",
+      "name": "Alice",
+      "district": 11,
+      "age": 15,
+      "placement": 23
+    },
+    {
+      "id": "fan-g039-d12-1",
+      "name": "Dirk",
+      "district": 12,
+      "age": 18,
+      "placement": null,
+      "placementRange": [
+        2,
+        7
+      ]
+    },
+    {
+      "id": "fan-g039-d12-2",
+      "name": "Suzanah",
+      "district": 12,
+      "age": 16,
+      "placement": 20
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/39th_Hunger_Games?oldid=9146#Tributes"
+    },
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/39th_Hunger_Games?oldid=9146#Summary"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/39th_Hunger_Games?oldid=9146#Day_1"
+    },
+    {
+      "title": "Placement",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/39th_Hunger_Games?oldid=9146#Placement"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/39th_Hunger_Games?oldid=9146#The_Arena"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/39th_Hunger_Games?oldid=9146#Victor"
+    }
+  ],
+  "summary": "Beetee Latier of District 3 survived a week in the foggy marshes. On the seventh day, he electrocuted the six other tributes still in the arena."
+}

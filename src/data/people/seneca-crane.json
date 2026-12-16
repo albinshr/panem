@@ -1,0 +1,15 @@
+{
+  "id": "seneca-crane",
+  "name": "Seneca Crane",
+  "districtId": "capitol",
+  "gamesWon": [],
+  "bio": "Seneca Crane was Head Gamemaker when Katniss and Peeta threatened to eat nightlock berries at the end of the 74th Hunger Games. He let both leave the arena as victors.",
+  "source": "canon",
+  "sources": [
+    {
+      "title": "Seneca Crane",
+      "url": "https://thehungergames.fandom.com/wiki/Seneca_Crane",
+      "revisionId": 971715
+    }
+  ]
+}

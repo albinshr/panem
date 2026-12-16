@@ -3,16 +3,62 @@
   "name": "51st Hunger Games",
   "era": "Third Quarter",
   "year": 51,
-  "arena": "Unknown",
   "victorIds": [],
-  "placements": [],
-  "source": "canon",
+  "placements": [
+    {
+      "tributeId": "051-d12-male"
+    },
+    {
+      "tributeId": "051-d12-female"
+    }
+  ],
+  "source": "adaptation",
   "sources": [
     {
       "title": "51st Hunger Games",
       "url": "https://thehungergames.fandom.com/wiki/51st_Hunger_Games",
       "revisionId": 976216
+    },
+    {
+      "title": "The Hunger Games: Sunrise on the Reaping",
+      "url": "https://thehungergames.fandom.com/wiki/The_Hunger_Games%3A_Sunrise_on_the_Reaping",
+      "revisionId": 976180
     }
   ],
-  "tributes": []
+  "tributes": [
+    {
+      "id": "051-d12-male",
+      "name": "District 12 male",
+      "districtId": "12",
+      "gameId": 51,
+      "source": "adaptation",
+      "uncertain": [
+        "name"
+      ]
+    },
+    {
+      "id": "051-d12-female",
+      "name": "District 12 female",
+      "districtId": "12",
+      "gameId": 51,
+      "source": "adaptation",
+      "uncertain": [
+        "name"
+      ]
+    }
+  ],
+  "reaping": "The wiki identifies a pair of unnamed children from District 12 in a film montage as Haymitch’s first tributes after his victory. It does not give either child a name.",
+  "outcome": "Haymitch brings his first two tributes home in coffins. The film follows him back to District 12 rather than showing the child who won.",
+  "uncertain": [
+    "reaping",
+    "outcome",
+    "tributes"
+  ],
+  "mentors": [
+    {
+      "name": "Haymitch Abernathy",
+      "districtId": "12",
+      "personId": "haymitch-abernathy"
+    }
+  ]
 }

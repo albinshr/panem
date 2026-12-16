@@ -1,0 +1,28 @@
+{
+  "id": 72,
+  "name": "72nd Hunger Games",
+  "era": "Third Quarter",
+  "year": 72,
+  "notes": "Seneca Crane’s first year as Head Gamemaker, counting back from his interview in The Hunger Games film.",
+  "outcome": "In an early screenplay, Caesar tells Cato that the last two victors came from District 2. That would put a District 2 winner here. The finished film omits the line and the draft gives no name.",
+  "uncertain": [
+    "notes",
+    "outcome"
+  ],
+  "victorIds": [],
+  "placements": [],
+  "tributes": [],
+  "source": "adaptation",
+  "sources": [
+    {
+      "title": "List of Hunger Games",
+      "url": "https://thehungergames.fandom.com/wiki/List_of_Hunger_Games",
+      "revisionId": 976204
+    },
+    {
+      "title": "List of victors",
+      "url": "https://thehungergames.fandom.com/wiki/List_of_victors",
+      "revisionId": 976308
+    }
+  ]
+}

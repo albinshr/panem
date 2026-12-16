@@ -91,3 +91,23 @@ test('tributeIsLocal maps unnamed wiki tributes to local district+gender ids', a
   assert.equal(tributeIsLocal({ target: 'District 4 female (74th Hunger Games)' }, '4', local, norm), false);
   assert.equal(tributeIsLocal({ target: 'Marvel' }, '1', local, norm), true);
 });
+
+test('prose roster reads names but not mentor, source or status links', async () => {
+  const { parseListedTributes } = await import('./wikitext.ts');
+  const rows = parseListedTributes(`===Known tributes===
+* [[A]] - [[District 7]] ([[victor]]) - mentored by [[B]]
+* [[District 12 female (73rd HG)|District 12 female]] and [[District 12 male (73rd HG)|Sage Blanken]] - [[District 12]]
+* District 4 male - District 4
+* 22 unknown tributes from Districts 1-12
+===Arena===
+* [[Not a tribute]] - District 8`);
+  assert.deepEqual(rows.map(r => [r.districtId, r.link.text ?? r.link.target]), [
+    ['7', 'A'], ['12', 'District 12 female'], ['12', 'Sage Blanken'], ['4', 'District 4 male'],
+  ]);
+});
+
+test('an unknown arena is absent, not a landscape named Unknown', async () => {
+  const { knownValue } = await import('./wikitext.ts');
+  for (const value of [' Unknown ', 'None', '?', '']) assert.equal(knownValue(value), undefined);
+  assert.equal(knownValue('[[Capitol Arena]]'), 'Capitol Arena');
+});

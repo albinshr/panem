@@ -63,8 +63,7 @@
     },
     {
       "tributeId": "074-drove",
-      "place": 10,
-      "causeOfDeath": "Unknown; presumed killed by the Careers"
+      "place": 10
     },
     {
       "tributeId": "074-tippet",
@@ -201,6 +200,14 @@
       "source": "canon",
       "uncertain": [
         "age"
+      ],
+      "bio": "Glimmer carried the bow Katniss wanted. After the tracker jackers drove the Careers from their campsite, Katniss came back for it.",
+      "sources": [
+        {
+          "title": "Glimmer",
+          "url": "https://thehungergames.fandom.com/wiki/Glimmer",
+          "revisionId": 975912
+        }
       ]
     },
     {
@@ -233,10 +240,18 @@
       "districtId": "3",
       "gameId": 74,
       "age": 14,
-      "source": "canon",
+      "source": "adaptation",
       "uncertain": [
         "name",
         "age"
+      ],
+      "bio": "The stage adaptation names the boy from District 3 Fila. In the novel, his skill with electronics earns him a place with the Careers.",
+      "sources": [
+        {
+          "title": "Fila",
+          "url": "https://thehungergames.fandom.com/wiki/Fila",
+          "revisionId": 975923
+        }
       ]
     },
     {
@@ -256,9 +271,17 @@
       "name": "Bravura",
       "districtId": "4",
       "gameId": 74,
-      "source": "canon",
+      "source": "adaptation",
       "uncertain": [
         "name"
+      ],
+      "bio": "An early screenplay calls the District 4 boy Bravura. Neither the novel nor the released film uses that name.",
+      "sources": [
+        {
+          "title": "Bravura",
+          "url": "https://thehungergames.fandom.com/wiki/Bravura",
+          "revisionId": 976030
+        }
       ]
     },
     {
@@ -267,10 +290,18 @@
       "districtId": "4",
       "gameId": 74,
       "age": 16,
-      "source": "canon",
+      "source": "adaptation",
       "uncertain": [
         "name",
         "age"
+      ],
+      "bio": "Tippet is the stage name for District 4’s girl. In the book she runs with the Careers and dies alongside Glimmer after the tracker jacker attack.",
+      "sources": [
+        {
+          "title": "Tippet",
+          "url": "https://thehungergames.fandom.com/wiki/Tippet",
+          "revisionId": 975920
+        }
       ]
     },
     {
@@ -303,10 +334,18 @@
       "districtId": "6",
       "gameId": 74,
       "age": 16,
-      "source": "canon",
+      "source": "adaptation",
       "uncertain": [
         "name",
         "age"
+      ],
+      "bio": "The film gives the District 6 boy a name during training. The book does not name him.",
+      "sources": [
+        {
+          "title": "Jason",
+          "url": "https://thehungergames.fandom.com/wiki/Jason",
+          "revisionId": 976118
+        }
       ]
     },
     {
@@ -327,10 +366,18 @@
       "districtId": "7",
       "gameId": 74,
       "age": 17,
-      "source": "canon",
+      "source": "adaptation",
       "uncertain": [
         "name",
         "age"
+      ],
+      "bio": "Stele is the name used on stage for District 7’s boy. The novel never gives him a name.",
+      "sources": [
+        {
+          "title": "Stele",
+          "url": "https://thehungergames.fandom.com/wiki/Stele",
+          "revisionId": 976119
+        }
       ]
     },
     {
@@ -363,10 +410,18 @@
       "districtId": "8",
       "gameId": 74,
       "age": 13,
-      "source": "canon",
+      "source": "adaptation",
       "uncertain": [
         "name",
         "age"
+      ],
+      "bio": "The stage adaptation calls District 8’s girl Heddle. In the book the Careers find her after she lights a fire to keep warm.",
+      "sources": [
+        {
+          "title": "Heddle",
+          "url": "https://thehungergames.fandom.com/wiki/Heddle",
+          "revisionId": 973878
+        }
       ]
     },
     {
@@ -399,10 +454,18 @@
       "districtId": "10",
       "gameId": 74,
       "age": 18,
-      "source": "canon",
+      "source": "adaptation",
       "uncertain": [
         "name",
         "age"
+      ],
+      "bio": "Drove is the stage name for the District 10 boy. Katniss notices him in training because he walks with a limp.",
+      "sources": [
+        {
+          "title": "Drove",
+          "url": "https://thehungergames.fandom.com/wiki/Drove",
+          "revisionId": 976063
+        }
       ]
     },
     {
@@ -458,9 +521,6 @@
     }
   ],
   "source": "canon",
-  "uncertain": [
-    "year"
-  ],
   "mentors": [
     {
       "name": "Cashmere",
@@ -538,5 +598,8 @@
       "url": "https://thehungergames.fandom.com/wiki/74th_Hunger_Games",
       "revisionId": 975989
     }
-  ]
+  ],
+  "reaping": "Twelve-year-old Primrose Everdeen had just one slip in the bowl. When Effie read it, her older sister Katniss volunteered. The boys’ draw was Peeta Mellark, the baker’s son who had once given a starving Katniss bread.",
+  "arenaAccount": "Katniss hunted in the woods and slept in trees. Rue helped her turn the Career tributes’ attention away from their supplies. After Rue died, Katniss covered her in flowers before the hovercraft arrived. An announcement that two tributes from the same district could win sent Katniss looking for Peeta.",
+  "outcome": "Once Cato was dead, the Gamemakers withdrew the promise of two victors. Katniss held out nightlock berries to Peeta. Faced with the prospect of no one left to crown, the announcer stopped them and declared both tributes from District 12 the winners."
 }

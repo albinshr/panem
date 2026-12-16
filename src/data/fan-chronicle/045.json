@@ -1,0 +1,27 @@
+{
+  "id": "fan-game-045",
+  "year": 45,
+  "title": "45th Hunger Games",
+  "source": {
+    "title": "List of Victors",
+    "revisionId": 9567,
+    "timestamp": "2026-11-23T10:46:49Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/List_of_Victors?oldid=9567"
+  },
+  "coverage": "victor-index",
+  "arena": null,
+  "victors": [
+    "Chaff Mitchell"
+  ],
+  "roster": [
+    {
+      "id": "fan-g045-d11-1",
+      "name": "Chaff Mitchell",
+      "district": 11,
+      "age": 17,
+      "placement": 1
+    }
+  ],
+  "sections": [],
+  "summary": "The wiki’s victor index names a winner for this edition. No written Games article was available in the checked revisions."
+}

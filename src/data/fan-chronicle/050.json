@@ -1,0 +1,411 @@
+{
+  "id": "fan-game-050",
+  "year": 50,
+  "title": "50th Hunger Games",
+  "source": {
+    "title": "50th Hunger Games",
+    "revisionId": 9605,
+    "timestamp": "2026-12-03T19:41:45Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/50th_Hunger_Games?oldid=9605"
+  },
+  "coverage": "edition",
+  "arena": "Poison Paradise",
+  "victors": [
+    "Haymitch Abernathy"
+  ],
+  "roster": [
+    {
+      "id": "fan-g050-d01-1",
+      "name": "Panache Barker",
+      "district": 1,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d01-2",
+      "name": "Silka Sharp",
+      "district": 1,
+      "age": 18,
+      "placement": 2
+    },
+    {
+      "id": "fan-g050-d01-3",
+      "name": "Loupe",
+      "district": 1,
+      "age": 17,
+      "placement": 28
+    },
+    {
+      "id": "fan-g050-d01-4",
+      "name": "Carat",
+      "district": 1,
+      "age": 17,
+      "placement": 30
+    },
+    {
+      "id": "fan-g050-d02-1",
+      "name": "Alpheus",
+      "district": 2,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d02-2",
+      "name": "Camilla",
+      "district": 2,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d02-3",
+      "name": "Janus",
+      "district": 2,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d02-4",
+      "name": "Nona",
+      "district": 2,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d03-1",
+      "name": "Ampert Latier",
+      "district": 3,
+      "age": 12,
+      "placement": 26
+    },
+    {
+      "id": "fan-g050-d03-2",
+      "name": "Dio",
+      "district": 3,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d03-3",
+      "name": "Lect",
+      "district": 3,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d03-4",
+      "name": "Coil",
+      "district": 3,
+      "age": 13,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d04-1",
+      "name": "Urchin",
+      "district": 4,
+      "age": 17,
+      "placement": 29
+    },
+    {
+      "id": "fan-g050-d04-2",
+      "name": "Barba",
+      "district": 4,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d04-3",
+      "name": "Angler",
+      "district": 4,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d04-4",
+      "name": "Maritte",
+      "district": 4,
+      "age": 17,
+      "placement": 5
+    },
+    {
+      "id": "fan-g050-d05-1",
+      "name": "Hychel",
+      "district": 5,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d05-2",
+      "name": "Anion",
+      "district": 5,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d05-3",
+      "name": "Fisser",
+      "district": 5,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d05-4",
+      "name": "Potena",
+      "district": 5,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d06-1",
+      "name": "Miles",
+      "district": 6,
+      "age": 14,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d06-2",
+      "name": "Wellie",
+      "district": 6,
+      "age": 12,
+      "placement": 3
+    },
+    {
+      "id": "fan-g050-d06-3",
+      "name": "Atread",
+      "district": 6,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d06-4",
+      "name": "Velo",
+      "district": 6,
+      "age": 14,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d07-1",
+      "name": "Bircher",
+      "district": 7,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d07-2",
+      "name": "Autumn",
+      "district": 7,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d07-3",
+      "name": "Heartwood",
+      "district": 7,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d07-4",
+      "name": "Ringina",
+      "district": 7,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d08-1",
+      "name": "Wefton",
+      "district": 8,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d08-2",
+      "name": "Notion",
+      "district": 8,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d08-3",
+      "name": "Ripman",
+      "district": 8,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d08-4",
+      "name": "Alawna",
+      "district": 8,
+      "age": 14,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d09-1",
+      "name": "Ryan",
+      "district": 9,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d09-2",
+      "name": "Kerna",
+      "district": 9,
+      "age": 13,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d09-3",
+      "name": "Clayton",
+      "district": 9,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d09-4",
+      "name": "Midge",
+      "district": 9,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d10-1",
+      "name": "Buck",
+      "district": 10,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d10-2",
+      "name": "Lannie",
+      "district": 10,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d10-3",
+      "name": "Stamp",
+      "district": 10,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d10-4",
+      "name": "Peeler",
+      "district": 10,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d11-1",
+      "name": "Hull",
+      "district": 11,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d11-2",
+      "name": "Chicory",
+      "district": 11,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d11-3",
+      "name": "Tile",
+      "district": 11,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d11-4",
+      "name": "Blossom",
+      "district": 11,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d12-1",
+      "name": "Wyatt Callow",
+      "district": 12,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g050-d12-2",
+      "name": "Maysilee Donner",
+      "district": 12,
+      "age": 16,
+      "placement": 4
+    },
+    {
+      "id": "fan-g050-d12-3",
+      "name": "Haymitch Abernathy",
+      "district": 12,
+      "age": 16,
+      "placement": 1
+    },
+    {
+      "id": "fan-g050-d12-4",
+      "name": "Louella McCoy",
+      "district": 12,
+      "age": 13,
+      "placement": 49
+    },
+    {
+      "id": "fan-g050-d12-5",
+      "name": "Woodbine Chance",
+      "district": 12,
+      "age": null,
+      "placement": 50
+    },
+    {
+      "id": "fan-g050-d12-6",
+      "name": "Lou Lou",
+      "district": 12,
+      "age": null,
+      "placement": 27
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/50th_Hunger_Games?oldid=9605#Tributes"
+    },
+    {
+      "title": "Pre Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/50th_Hunger_Games?oldid=9605#Pre_Games"
+    },
+    {
+      "title": "Reaping",
+      "kind": "reaping",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/50th_Hunger_Games?oldid=9605#Reaping"
+    },
+    {
+      "title": "Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/50th_Hunger_Games?oldid=9605#Arena"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/50th_Hunger_Games?oldid=9605#Day_1"
+    },
+    {
+      "title": "Placements Book",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/50th_Hunger_Games?oldid=9605#Placements_Book"
+    },
+    {
+      "title": "Placements Film",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/50th_Hunger_Games?oldid=9605#Placements_Film"
+    },
+    {
+      "title": "Aftermath",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/50th_Hunger_Games?oldid=9605#Aftermath"
+    }
+  ],
+  "summary": "Each district owed four tributes for the second Quarter Quell. In District 12, Drusilla Sickle chose Haymitch Abernathy from the crowd after a Peacekeeper shot Woodbine Chance as he tried to flee. Haymitch won when the arena’s force field sent Silka Sharp’s axe back at her."
+}

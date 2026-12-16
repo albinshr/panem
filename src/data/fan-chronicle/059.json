@@ -1,0 +1,263 @@
+{
+  "id": "fan-game-059",
+  "year": 59,
+  "title": "59th Hunger Games",
+  "source": {
+    "title": "59th Hunger Games",
+    "revisionId": 7338,
+    "timestamp": "2024-09-19T22:18:29Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/59th_Hunger_Games?oldid=7338"
+  },
+  "coverage": "edition",
+  "arena": "Ruined Forest Town",
+  "victors": [
+    "Thatch Flater"
+  ],
+  "roster": [
+    {
+      "id": "fan-g059-d01-1",
+      "name": "Argyros Graff",
+      "district": 1,
+      "age": 16,
+      "placement": 5
+    },
+    {
+      "id": "fan-g059-d01-2",
+      "name": "Faustine Givenchy",
+      "district": 1,
+      "age": 15,
+      "placement": null,
+      "placementRange": [
+        13,
+        24
+      ]
+    },
+    {
+      "id": "fan-g059-d02-1",
+      "name": "Claudius Salzman",
+      "district": 2,
+      "age": 17,
+      "placement": 4
+    },
+    {
+      "id": "fan-g059-d02-2",
+      "name": "Hermagoras \"Agora\" Rosso",
+      "district": 2,
+      "age": 13,
+      "placement": null
+    },
+    {
+      "id": "fan-g059-d03-1",
+      "name": "Jobe Driscoll",
+      "district": 3,
+      "age": 16,
+      "placement": 3
+    },
+    {
+      "id": "fan-g059-d03-2",
+      "name": "Codine Meylour",
+      "district": 3,
+      "age": 18,
+      "placement": null,
+      "placementRange": [
+        13,
+        24
+      ]
+    },
+    {
+      "id": "fan-g059-d04-1",
+      "name": "Oscar Sanderson",
+      "district": 4,
+      "age": 17,
+      "placement": 8
+    },
+    {
+      "id": "fan-g059-d04-2",
+      "name": "Dory Trough",
+      "district": 4,
+      "age": 16,
+      "placement": null,
+      "placementRange": [
+        13,
+        24
+      ]
+    },
+    {
+      "id": "fan-g059-d05-1",
+      "name": "Nicolas Chiou",
+      "district": 5,
+      "age": 13,
+      "placement": null,
+      "placementRange": [
+        13,
+        24
+      ]
+    },
+    {
+      "id": "fan-g059-d05-2",
+      "name": "Dahlia Von Gris",
+      "district": 5,
+      "age": 18,
+      "placement": 12
+    },
+    {
+      "id": "fan-g059-d06-1",
+      "name": "Greason Vorst",
+      "district": 6,
+      "age": 16,
+      "placement": 6
+    },
+    {
+      "id": "fan-g059-d06-2",
+      "name": "Anna Parnell",
+      "district": 6,
+      "age": 12,
+      "placement": null,
+      "placementRange": [
+        13,
+        24
+      ]
+    },
+    {
+      "id": "fan-g059-d07-1",
+      "name": "Faunus Rowe",
+      "district": 7,
+      "age": 17,
+      "placement": 9
+    },
+    {
+      "id": "fan-g059-d07-2",
+      "name": "Linnea Fellowes",
+      "district": 7,
+      "age": 17,
+      "placement": 2
+    },
+    {
+      "id": "fan-g059-d08-1",
+      "name": "Moire Alexander",
+      "district": 8,
+      "age": 15,
+      "placement": null,
+      "placementRange": [
+        13,
+        24
+      ]
+    },
+    {
+      "id": "fan-g059-d08-2",
+      "name": "Paisley Sheach",
+      "district": 8,
+      "age": 15,
+      "placement": null,
+      "placementRange": [
+        13,
+        24
+      ]
+    },
+    {
+      "id": "fan-g059-d09-1",
+      "name": "Graham Mueller",
+      "district": 9,
+      "age": 18,
+      "placement": 7
+    },
+    {
+      "id": "fan-g059-d09-2",
+      "name": "Madeleine Stewarts",
+      "district": 9,
+      "age": 14,
+      "placement": null,
+      "placementRange": [
+        13,
+        24
+      ]
+    },
+    {
+      "id": "fan-g059-d10-1",
+      "name": "Rumen Peltier",
+      "district": 10,
+      "age": 17,
+      "placement": 10
+    },
+    {
+      "id": "fan-g059-d10-2",
+      "name": "Ophal Rosas",
+      "district": 10,
+      "age": 15,
+      "placement": null,
+      "placementRange": [
+        13,
+        24
+      ]
+    },
+    {
+      "id": "fan-g059-d11-1",
+      "name": "Thatch Flater",
+      "district": 11,
+      "age": 17,
+      "placement": 1
+    },
+    {
+      "id": "fan-g059-d11-2",
+      "name": "Ginger Feldman",
+      "district": 11,
+      "age": 16,
+      "placement": 11
+    },
+    {
+      "id": "fan-g059-d12-1",
+      "name": "Bennett Kohler",
+      "district": 12,
+      "age": 12,
+      "placement": null,
+      "placementRange": [
+        13,
+        24
+      ]
+    },
+    {
+      "id": "fan-g059-d12-2",
+      "name": "Alby Milliner",
+      "district": 12,
+      "age": 15,
+      "placement": null,
+      "placementRange": [
+        13,
+        24
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/59th_Hunger_Games?oldid=7338#Tributes"
+    },
+    {
+      "title": "Placement",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/59th_Hunger_Games?oldid=7338#Placement"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/59th_Hunger_Games?oldid=7338#Victor"
+    },
+    {
+      "title": "Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/59th_Hunger_Games?oldid=7338#Arena"
+    },
+    {
+      "title": "Events in chronological order",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/59th_Hunger_Games?oldid=7338#Events_in_chronological_order"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/59th_Hunger_Games?oldid=7338#Day_1"
+    }
+  ],
+  "summary": "Ginger fought off Ophal long enough for her district partner Thatch Flater to escape into the rain. Thatch won nine days into the Games when he pushed Linnea from a rooftop in the ruined town."
+}

@@ -1,0 +1,217 @@
+{
+  "id": "fan-game-075",
+  "year": 75,
+  "title": "75th Hunger Games",
+  "source": {
+    "title": "75th Hunger Games",
+    "revisionId": 7833,
+    "timestamp": "2025-01-11T04:15:42Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/75th_Hunger_Games?oldid=7833"
+  },
+  "coverage": "edition",
+  "arena": "Crater Island (Clock Arena)",
+  "victors": [],
+  "roster": [
+    {
+      "id": "fan-g075-d01-1",
+      "name": "Gloss Ritschlund",
+      "district": 1,
+      "age": 30,
+      "placement": 11
+    },
+    {
+      "id": "fan-g075-d01-2",
+      "name": "Cashmere Ritschlund",
+      "district": 1,
+      "age": 28,
+      "placement": 10
+    },
+    {
+      "id": "fan-g075-d02-1",
+      "name": "Brutus Gunn",
+      "district": 2,
+      "age": 46,
+      "placement": 7
+    },
+    {
+      "id": "fan-g075-d02-2",
+      "name": "Enobaria Golding",
+      "district": 2,
+      "age": 30,
+      "placement": null
+    },
+    {
+      "id": "fan-g075-d03-1",
+      "name": "Beetee Latier",
+      "district": 3,
+      "age": 51,
+      "placement": null
+    },
+    {
+      "id": "fan-g075-d03-2",
+      "name": "Wiress Plummer",
+      "district": 3,
+      "age": 44,
+      "placement": 12
+    },
+    {
+      "id": "fan-g075-d04-1",
+      "name": "Finnick Odair",
+      "district": 4,
+      "age": 24,
+      "placement": null
+    },
+    {
+      "id": "fan-g075-d04-2",
+      "name": "Mags Flanagan",
+      "district": 4,
+      "age": 80,
+      "placement": 15
+    },
+    {
+      "id": "fan-g075-d05-1",
+      "name": "Petro Logan",
+      "district": 5,
+      "age": 42,
+      "placement": 24
+    },
+    {
+      "id": "fan-g075-d05-2",
+      "name": "Iona Li",
+      "district": 5,
+      "age": 33,
+      "placement": 13
+    },
+    {
+      "id": "fan-g075-d06-1",
+      "name": "Justin Mech",
+      "district": 6,
+      "age": 23,
+      "placement": 19
+    },
+    {
+      "id": "fan-g075-d06-2",
+      "name": "Matera Hayes",
+      "district": 6,
+      "age": 34,
+      "placement": 14
+    },
+    {
+      "id": "fan-g075-d07-1",
+      "name": "Blight Jordan",
+      "district": 7,
+      "age": 47,
+      "placement": 16
+    },
+    {
+      "id": "fan-g075-d07-2",
+      "name": "Johanna Mason",
+      "district": 7,
+      "age": 21,
+      "placement": null
+    },
+    {
+      "id": "fan-g075-d08-1",
+      "name": "Woof Casino",
+      "district": 8,
+      "age": 76,
+      "placement": 23
+    },
+    {
+      "id": "fan-g075-d08-2",
+      "name": "Cecelia Sanchez",
+      "district": 8,
+      "age": 33,
+      "placement": 20
+    },
+    {
+      "id": "fan-g075-d09-1",
+      "name": "Branson Bernhardt",
+      "district": 9,
+      "age": 49,
+      "placement": 21
+    },
+    {
+      "id": "fan-g075-d09-2",
+      "name": "Sylva Mayleaf",
+      "district": 9,
+      "age": 52,
+      "placement": 17
+    },
+    {
+      "id": "fan-g075-d10-1",
+      "name": "Jackson Sadell",
+      "district": 10,
+      "age": 27,
+      "placement": 9
+    },
+    {
+      "id": "fan-g075-d10-2",
+      "name": "Taura Waxler",
+      "district": 10,
+      "age": 24,
+      "placement": 18
+    },
+    {
+      "id": "fan-g075-d11-1",
+      "name": "Chaff Mitchell",
+      "district": 11,
+      "age": 47,
+      "placement": 8
+    },
+    {
+      "id": "fan-g075-d11-2",
+      "name": "Seeder Howell",
+      "district": 11,
+      "age": 57,
+      "placement": 22
+    },
+    {
+      "id": "fan-g075-d12-1",
+      "name": "Peeta Mellark",
+      "district": 12,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g075-d12-2",
+      "name": "Katniss Everdeen",
+      "district": 12,
+      "age": 17,
+      "placement": null
+    }
+  ],
+  "sections": [
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/75th_Hunger_Games?oldid=7833#Summary"
+    },
+    {
+      "title": "The Reaping",
+      "kind": "reaping",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/75th_Hunger_Games?oldid=7833#The_Reaping"
+    },
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/75th_Hunger_Games?oldid=7833#Tributes"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/75th_Hunger_Games?oldid=7833#The_Arena"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/75th_Hunger_Games?oldid=7833#Day_1"
+    },
+    {
+      "title": "Placements",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/75th_Hunger_Games?oldid=7833#Placements"
+    }
+  ],
+  "summary": "The third Quarter Quell drew its tributes from the surviving victors. A different danger came due each hour in one of the island’s twelve sectors, and the Cornucopia held weapons but no food or water. The Games ended without a victor."
+}

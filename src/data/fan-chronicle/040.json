@@ -1,0 +1,204 @@
+{
+  "id": "fan-game-040",
+  "year": 40,
+  "title": "40th Hunger Games",
+  "source": {
+    "title": "40th Hunger Games",
+    "revisionId": 8805,
+    "timestamp": "2025-11-24T19:07:21Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/40th_Hunger_Games?oldid=8805"
+  },
+  "coverage": "edition",
+  "arena": "Sprawling Grasslands",
+  "victors": [
+    "Sylva Mayleaf"
+  ],
+  "roster": [
+    {
+      "id": "fan-g040-d01-1",
+      "name": "Dimandon",
+      "district": 1,
+      "age": 17,
+      "placement": 6
+    },
+    {
+      "id": "fan-g040-d01-2",
+      "name": "Opal",
+      "district": 1,
+      "age": 16,
+      "placement": 8
+    },
+    {
+      "id": "fan-g040-d02-1",
+      "name": "Pantheo",
+      "district": 2,
+      "age": 16,
+      "placement": 11
+    },
+    {
+      "id": "fan-g040-d02-2",
+      "name": "Brutalla",
+      "district": 2,
+      "age": 18,
+      "placement": 3
+    },
+    {
+      "id": "fan-g040-d03-1",
+      "name": "Aluminio",
+      "district": 3,
+      "age": 18,
+      "placement": 9
+    },
+    {
+      "id": "fan-g040-d03-2",
+      "name": "Yuesbe",
+      "district": 3,
+      "age": 16,
+      "placement": 19
+    },
+    {
+      "id": "fan-g040-d04-1",
+      "name": "Trent",
+      "district": 4,
+      "age": 16,
+      "placement": 22
+    },
+    {
+      "id": "fan-g040-d04-2",
+      "name": "Nasuta",
+      "district": 4,
+      "age": 18,
+      "placement": 10
+    },
+    {
+      "id": "fan-g040-d05-1",
+      "name": "Faren",
+      "district": 5,
+      "age": 17,
+      "placement": 24
+    },
+    {
+      "id": "fan-g040-d05-2",
+      "name": "Florentina",
+      "district": 5,
+      "age": 15,
+      "placement": 4
+    },
+    {
+      "id": "fan-g040-d06-1",
+      "name": "Gage",
+      "district": 6,
+      "age": 14,
+      "placement": 17
+    },
+    {
+      "id": "fan-g040-d06-2",
+      "name": "Alina",
+      "district": 6,
+      "age": 17,
+      "placement": 2
+    },
+    {
+      "id": "fan-g040-d07-1",
+      "name": "Oak",
+      "district": 7,
+      "age": 18,
+      "placement": 5
+    },
+    {
+      "id": "fan-g040-d07-2",
+      "name": "Pulaska",
+      "district": 7,
+      "age": 17,
+      "placement": 18
+    },
+    {
+      "id": "fan-g040-d08-1",
+      "name": "Darnin",
+      "district": 8,
+      "age": 17,
+      "placement": 15
+    },
+    {
+      "id": "fan-g040-d08-2",
+      "name": "Georgette",
+      "district": 8,
+      "age": 13,
+      "placement": 16
+    },
+    {
+      "id": "fan-g040-d09-1",
+      "name": "Herman Wright",
+      "district": 9,
+      "age": 14,
+      "placement": 12
+    },
+    {
+      "id": "fan-g040-d09-2",
+      "name": "Sylva Mayleaf",
+      "district": 9,
+      "age": 17,
+      "placement": 1
+    },
+    {
+      "id": "fan-g040-d10-1",
+      "name": "Alejandro",
+      "district": 10,
+      "age": 17,
+      "placement": 14
+    },
+    {
+      "id": "fan-g040-d10-2",
+      "name": "Morticia",
+      "district": 10,
+      "age": 18,
+      "placement": 23
+    },
+    {
+      "id": "fan-g040-d11-1",
+      "name": "Boyson",
+      "district": 11,
+      "age": 16,
+      "placement": 20
+    },
+    {
+      "id": "fan-g040-d11-2",
+      "name": "Dula",
+      "district": 11,
+      "age": 13,
+      "placement": 21
+    },
+    {
+      "id": "fan-g040-d12-1",
+      "name": "Vinsin",
+      "district": 12,
+      "age": 12,
+      "placement": 7
+    },
+    {
+      "id": "fan-g040-d12-2",
+      "name": "Kristyne",
+      "district": 12,
+      "age": 17,
+      "placement": 13
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/40th_Hunger_Games?oldid=8805#Tributes"
+    },
+    {
+      "title": "Placements",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/40th_Hunger_Games?oldid=8805#Placements"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/40th_Hunger_Games?oldid=8805#The_Arena"
+    }
+  ],
+  "summary": "When parasites spread through the grasslands, three tributes died looking for the pills Sylva Mayleaf had hidden in the grass. A flash flood swept through the next day, and Sylva defeated Alina to win for District 9."
+}

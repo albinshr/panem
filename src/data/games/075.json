@@ -1,7 +1,7 @@
 {
   "id": 75,
   "name": "75th Hunger Games (Third Quarter Quell)",
-  "era": "Third Quarter",
+  "era": "Third Quarter Quell",
   "year": 75,
   "arena": "Clock arena",
   "victorIds": [],
@@ -10,16 +10,13 @@
       "tributeId": "075-brutus",
       "place": 7,
       "killedBy": "075-peeta-mellark",
-      "causeOfDeath": "Stabbed with a spear"
+      "causeOfDeath": "Killed by Peeta after Chaff died."
     },
     {
       "tributeId": "075-chaff",
       "place": 8,
       "killedBy": "075-brutus",
-      "causeOfDeath": "Killed in a fight",
-      "uncertain": [
-        "killedBy"
-      ]
+      "causeOfDeath": "Killed in a fight"
     },
     {
       "tributeId": "075-d10-male",
@@ -142,27 +139,27 @@
     },
     {
       "tributeId": "075-katniss-everdeen",
-      "causeOfDeath": "Survived; the Games ended with no victor"
+      "causeOfDeath": "Survived; no victor was crowned."
     },
     {
       "tributeId": "075-peeta-mellark",
-      "causeOfDeath": "Survived; the Games ended with no victor"
+      "causeOfDeath": "Survived; no victor was crowned."
     },
     {
       "tributeId": "075-finnick-odair",
-      "causeOfDeath": "Survived; the Games ended with no victor"
+      "causeOfDeath": "Survived; no victor was crowned."
     },
     {
       "tributeId": "075-johanna-mason",
-      "causeOfDeath": "Survived; the Games ended with no victor"
+      "causeOfDeath": "Survived; no victor was crowned."
     },
     {
       "tributeId": "075-beetee-latier",
-      "causeOfDeath": "Survived; the Games ended with no victor"
+      "causeOfDeath": "Survived; no victor was crowned."
     },
     {
       "tributeId": "075-enobaria",
-      "causeOfDeath": "Survived; the Games ended with no victor"
+      "causeOfDeath": "Survived; no victor was crowned."
     }
   ],
   "tributes": [
@@ -403,9 +400,6 @@
     }
   ],
   "source": "canon",
-  "uncertain": [
-    "year"
-  ],
   "mentors": [
     {
       "name": "Haymitch Abernathy",
@@ -419,5 +413,8 @@
       "url": "https://thehungergames.fandom.com/wiki/75th_Hunger_Games",
       "revisionId": 975971
     }
-  ]
+  ],
+  "reaping": "For the third Quarter Quell, the districts drew names from their living victors. Katniss was the only woman in District 12’s pool. Peeta volunteered when Haymitch’s name came up. In District 4, Mags took Annie Cresta’s place.",
+  "arenaAccount": "The Cornucopia stood in salt water, ringed by a beach and twelve wedges of jungle. Wiress realized the hazards kept time: each hour brought an attack in a different wedge. Knowing the pattern let the survivors anticipate the next one.",
+  "outcome": "No one won. Katniss sent an arrow trailing Beetee’s wire into the force field as lightning struck. Rebels lifted Katniss, Finnick and Beetee out of the ruined arena. Peeta, Johanna and Enobaria ended up in Capitol hands."
 }

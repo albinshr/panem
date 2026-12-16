@@ -3,9 +3,16 @@
   "name": "Blight",
   "districtId": "7",
   "gamesWon": [],
-  "bio": "District 7 victor who joined the rebel alliance in the third Quarter Quell and died in the Cornucopia bloodbath.",
+  "bio": "Blight came back to the arena with Johanna Mason for the third Quarter Quell. A downpour of blood blinded him; he ran into the force field and died.",
   "source": "canon",
   "uncertain": [
     "gamesWon"
+  ],
+  "sources": [
+    {
+      "title": "Blight",
+      "url": "https://thehungergames.fandom.com/wiki/Blight",
+      "revisionId": 975182
+    }
   ]
 }

@@ -6,7 +6,7 @@
   "arena": "Burning desert",
   "victorIds": [],
   "placements": [],
-  "source": "canon",
+  "source": "adaptation",
   "sources": [
     {
       "title": "69th Hunger Games",
@@ -14,5 +14,7 @@
       "revisionId": 972858
     }
   ],
-  "tributes": []
+  "tributes": [],
+  "arenaAccount": "The Hunger Games: Tribute Guide identifies this arena as a desert. It gives no name for the victor.",
+  "theory": "Katniss remembered a sandy arena where tributes suffered from thirst and snakebite. The wiki suggests this may have been the same desert, but she never gives the year."
 }

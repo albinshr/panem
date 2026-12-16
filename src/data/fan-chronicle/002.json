@@ -1,0 +1,239 @@
+{
+  "id": "fan-game-002",
+  "year": 2,
+  "title": "2nd Hunger Games",
+  "source": {
+    "title": "2nd Hunger Games",
+    "revisionId": 9394,
+    "timestamp": "2026-04-25T16:39:03Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/2nd_Hunger_Games?oldid=9394"
+  },
+  "coverage": "edition",
+  "arena": "Capitol Arena",
+  "victors": [
+    "Ficus Acciai"
+  ],
+  "roster": [
+    {
+      "id": "fan-g002-d01-1",
+      "name": "Aureum Shaffer",
+      "district": 1,
+      "age": 16,
+      "placement": 2
+    },
+    {
+      "id": "fan-g002-d01-2",
+      "name": "Jewel Valencia",
+      "district": 1,
+      "age": 16,
+      "placement": 18
+    },
+    {
+      "id": "fan-g002-d02-1",
+      "name": "Morter Caballero",
+      "district": 2,
+      "age": 13,
+      "placement": 11
+    },
+    {
+      "id": "fan-g002-d02-2",
+      "name": "Lucerne Ritter",
+      "district": 2,
+      "age": 18,
+      "placement": 4
+    },
+    {
+      "id": "fan-g002-d03-1",
+      "name": "Buffer Rannoch",
+      "district": 3,
+      "age": 14,
+      "placement": 10
+    },
+    {
+      "id": "fan-g002-d03-2",
+      "name": "Modelica Torrid",
+      "district": 3,
+      "age": 14,
+      "placement": 17
+    },
+    {
+      "id": "fan-g002-d04-1",
+      "name": "Gaff Saeling",
+      "district": 4,
+      "age": 18,
+      "placement": 21
+    },
+    {
+      "id": "fan-g002-d04-2",
+      "name": "Magella Callahan",
+      "district": 4,
+      "age": 18,
+      "placement": 5
+    },
+    {
+      "id": "fan-g002-d05-1",
+      "name": "Nikola Bozzelli",
+      "district": 5,
+      "age": 16,
+      "placement": 6
+    },
+    {
+      "id": "fan-g002-d05-2",
+      "name": "Ionna Vanadis",
+      "district": 5,
+      "age": 14,
+      "placement": 23
+    },
+    {
+      "id": "fan-g002-d06-1",
+      "name": "Oto Montgomery",
+      "district": 6,
+      "age": 18,
+      "placement": 22
+    },
+    {
+      "id": "fan-g002-d06-2",
+      "name": "Nairobi Didsbury",
+      "district": 6,
+      "age": 13,
+      "placement": 24
+    },
+    {
+      "id": "fan-g002-d07-1",
+      "name": "Ficus Acciai",
+      "district": 7,
+      "age": 17,
+      "placement": 1
+    },
+    {
+      "id": "fan-g002-d07-2",
+      "name": "Pithia Woodward",
+      "district": 7,
+      "age": 17,
+      "placement": 16
+    },
+    {
+      "id": "fan-g002-d08-1",
+      "name": "Merino Cooley",
+      "district": 8,
+      "age": 12,
+      "placement": 20
+    },
+    {
+      "id": "fan-g002-d08-2",
+      "name": "Kelsi Cortez",
+      "district": 8,
+      "age": 15,
+      "placement": 8
+    },
+    {
+      "id": "fan-g002-d09-1",
+      "name": "Rueben Mulder",
+      "district": 9,
+      "age": 12,
+      "placement": 14
+    },
+    {
+      "id": "fan-g002-d09-2",
+      "name": "Semolina Marija",
+      "district": 9,
+      "age": 17,
+      "placement": 19
+    },
+    {
+      "id": "fan-g002-d10-1",
+      "name": "Tartare Huescas",
+      "district": 10,
+      "age": 17,
+      "placement": 15
+    },
+    {
+      "id": "fan-g002-d10-2",
+      "name": "Skinner Bale",
+      "district": 10,
+      "age": 14,
+      "placement": 7
+    },
+    {
+      "id": "fan-g002-d11-1",
+      "name": "Charce Sheels",
+      "district": 11,
+      "age": 15,
+      "placement": 9
+    },
+    {
+      "id": "fan-g002-d11-2",
+      "name": "Primicia Swet",
+      "district": 11,
+      "age": 18,
+      "placement": 3
+    },
+    {
+      "id": "fan-g002-d12-1",
+      "name": "Gove Cartwright",
+      "district": 12,
+      "age": 18,
+      "placement": 13
+    },
+    {
+      "id": "fan-g002-d12-2",
+      "name": "Ophra Dell",
+      "district": 12,
+      "age": 16,
+      "placement": 12
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/2nd_Hunger_Games?oldid=9394#Tributes"
+    },
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/2nd_Hunger_Games?oldid=9394#Summary"
+    },
+    {
+      "title": "Pre-Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/2nd_Hunger_Games?oldid=9394#Pre-Games"
+    },
+    {
+      "title": "The Reaping",
+      "kind": "reaping",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/2nd_Hunger_Games?oldid=9394#The_Reaping"
+    },
+    {
+      "title": "The Capitol",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/2nd_Hunger_Games?oldid=9394#The_Capitol"
+    },
+    {
+      "title": "The Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/2nd_Hunger_Games?oldid=9394#The_Games"
+    },
+    {
+      "title": "Placements",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/2nd_Hunger_Games?oldid=9394#Placements"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/2nd_Hunger_Games?oldid=9394#The_Arena"
+    },
+    {
+      "title": "Pre-Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/2nd_Hunger_Games?oldid=9394#Pre-Games_2"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/2nd_Hunger_Games?oldid=9394#Victor"
+    }
+  ],
+  "summary": "Ficus Acciai outlasted Aureum, but their fight left him beyond the paramedics’ help. A Peacekeeper shot Ficus on Gaul’s orders. After spectators interfered in these Games, the Capitol closed the stands to the public."
+}

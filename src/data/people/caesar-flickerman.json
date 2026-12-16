@@ -1,0 +1,15 @@
+{
+  "id": "caesar-flickerman",
+  "name": "Caesar Flickerman",
+  "districtId": "capitol",
+  "gamesWon": [],
+  "bio": "Caesar interviewed tributes on television the night before they entered the arena. For each year’s broadcast, he dyed his hair a different color and wore matching makeup on his eyelids and lips.",
+  "source": "canon",
+  "sources": [
+    {
+      "title": "Caesar Flickerman",
+      "url": "https://thehungergames.fandom.com/wiki/Caesar_Flickerman",
+      "revisionId": 976265
+    }
+  ]
+}

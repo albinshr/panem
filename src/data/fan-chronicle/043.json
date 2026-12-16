@@ -1,0 +1,209 @@
+{
+  "id": "fan-game-043",
+  "year": 43,
+  "title": "43rd Hunger Games",
+  "source": {
+    "title": "43rd Hunger Games",
+    "revisionId": 9623,
+    "timestamp": "2026-12-14T11:46:46Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/43rd_Hunger_Games?oldid=9623"
+  },
+  "coverage": "edition",
+  "arena": "Snowy Forest",
+  "victors": [
+    "Amoria Bird"
+  ],
+  "roster": [
+    {
+      "id": "fan-g043-d01-1",
+      "name": "Trevor",
+      "district": 1,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g043-d01-2",
+      "name": "Melissa",
+      "district": 1,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g043-d02-1",
+      "name": "Silvius",
+      "district": 2,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g043-d02-2",
+      "name": "Peggy",
+      "district": 2,
+      "age": 12,
+      "placement": null
+    },
+    {
+      "id": "fan-g043-d03-1",
+      "name": "Carlos",
+      "district": 3,
+      "age": 12,
+      "placement": null
+    },
+    {
+      "id": "fan-g043-d03-2",
+      "name": "Juniper",
+      "district": 3,
+      "age": 14,
+      "placement": null
+    },
+    {
+      "id": "fan-g043-d04-1",
+      "name": "Wilson",
+      "district": 4,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g043-d04-2",
+      "name": "Mari Ibarra",
+      "district": 4,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g043-d05-1",
+      "name": "Jace",
+      "district": 5,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g043-d05-2",
+      "name": "Amoria Bird",
+      "district": 5,
+      "age": 18,
+      "placement": 1
+    },
+    {
+      "id": "fan-g043-d06-1",
+      "name": "Piggy",
+      "district": 6,
+      "age": 12,
+      "placement": null
+    },
+    {
+      "id": "fan-g043-d06-2",
+      "name": "Criana",
+      "district": 6,
+      "age": 14,
+      "placement": null
+    },
+    {
+      "id": "fan-g043-d07-1",
+      "name": "Connor",
+      "district": 7,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g043-d07-2",
+      "name": "Cecilia",
+      "district": 7,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g043-d08-1",
+      "name": "Koran",
+      "district": 8,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g043-d08-2",
+      "name": "Lorence",
+      "district": 8,
+      "age": 14,
+      "placement": null
+    },
+    {
+      "id": "fan-g043-d09-1",
+      "name": "Michael Serons",
+      "district": 9,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g043-d09-2",
+      "name": "Mary Serons",
+      "district": 9,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g043-d10-1",
+      "name": "Jones",
+      "district": 10,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g043-d10-2",
+      "name": "Laura Marcilius",
+      "district": 10,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g043-d11-1",
+      "name": "Dean",
+      "district": 11,
+      "age": 13,
+      "placement": null
+    },
+    {
+      "id": "fan-g043-d11-2",
+      "name": "Lavinia Snow",
+      "district": 11,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g043-d12-1",
+      "name": "Winchester",
+      "district": 12,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g043-d12-2",
+      "name": "Wyllow",
+      "district": 12,
+      "age": 12,
+      "placement": null
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/43rd_Hunger_Games?oldid=9623#Tributes"
+    },
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/43rd_Hunger_Games?oldid=9623#Summary"
+    },
+    {
+      "title": "Pre Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/43rd_Hunger_Games?oldid=9623#Pre_Games"
+    },
+    {
+      "title": "Reaping day",
+      "kind": "reaping",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/43rd_Hunger_Games?oldid=9623#Reaping_day"
+    }
+  ],
+  "summary": "Lamora Leeks drew Amoria Bird’s name at the District 5 reaping. Amoria survived twelve days in a pine forest where blizzards and avalanches struck the arena."
+}

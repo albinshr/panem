@@ -113,10 +113,12 @@ export function parseDistrict(districtValue: string): string | null {
   return bare ? bare[1] : null;
 }
 
-export function parseSource(params: Map<string, string>): 'canon' | 'fanon' {
+export function parseSource(params: Map<string, string>): 'canon' | 'adaptation' | 'fanon' {
   const haystack = [params.get('appears') ?? '', params.get('mention') ?? '']
     .join(' ')
     .toLowerCase();
+  // An infobox is a starting point for review, not proof of every detail on its page.
+  if (/capitol couture|tribute guide|\(film\)|on stage|\[\[the hunger games:/.test(haystack)) return 'adaptation';
   return CANON_TITLES.some((t) => haystack.includes(t)) ? 'canon' : 'fanon';
 }
 
@@ -256,6 +258,31 @@ export function parseTributeTable(wikitext: string): TributeTable {
   return result;
 }
 
+// Some shorter pages use a "Known tributes" bullet list instead of a table.
+// Read only the name side of each bullet: later links can be a mentor or a killer.
+export function parseListedTributes(wikitext: string): TributeRow[] {
+  const section = stripRefs(wikitext).split(/^=+\s*Known tributes\s*=+[ \t]*$/im)[1]?.split(/^=/m)[0];
+  if (!section) return [];
+  const rows: TributeRow[] = [];
+  for (const line of section.split('\n')) {
+    if (!/^\*\s*(?:\[\[|District \d+ (?:male|female)\b)/i.test(line)) continue;
+    const [names, detail] = line.slice(1).trim().split(/\s+[-–—]\s+/, 2);
+    const districtId = /\bDistrict (\d+)\b/i.exec(plainText(detail ?? ''))?.[1]
+      ?? /\bDistrict (\d+) (?:male|female)\b/i.exec(names)?.[1];
+    if (!districtId) continue;
+    const links = extractLinks(names);
+    for (const link of links.length ? links : [{ target: names.trim(), text: null }]) {
+      if (!/^(?:File|Image):/i.test(link.target)) rows.push({ districtId, link });
+    }
+  }
+  return rows;
+}
+
+export function knownValue(value: string): string | undefined {
+  const text = plainText(value);
+  return text && !/^(?:unknown|none|n\/a|\?)$/i.test(text) ? text : undefined;
+}
+
 export function eraFor(n: number): string {
   if (n % 25 === 0) return `${['First', 'Second', 'Third'][n / 25 - 1]} Quarter Quell`;
   if (n < 25) return 'Early Games';
@@ -278,5 +305,7 @@ export function tributeIsLocal(
   const unnamed = /^District (\d+) (male|female)\b/i.exec(link.text ?? link.target);
   if (!unnamed) return false;
   const suffix = `-d${unnamed[1]}-${unnamed[2].toLowerCase()}`;
-  return unnamed[1] === districtId && local.some((t) => t.id.endsWith(suffix));
+  const generic = `district ${unnamed[1]} ${unnamed[2]}`;
+  return unnamed[1] === districtId && local.some((t) => t.id.endsWith(suffix) ||
+    norm(t.name) === norm(generic) || norm(t.name) === norm(`${generic} victor`));
 }

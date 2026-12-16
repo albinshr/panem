@@ -12,7 +12,7 @@
       "place": 1
     }
   ],
-  "source": "canon",
+  "source": "adaptation",
   "sources": [
     {
       "title": "71st Hunger Games",
@@ -27,7 +27,8 @@
       "districtId": "7",
       "gameId": 71,
       "personId": "johanna-mason",
-      "source": "canon"
+      "source": "adaptation"
     }
-  ]
+  ],
+  "outcome": "Johanna Mason acted frightened and helpless. The stronger tributes ignored her until there were only a few of them left; by then she could fight them on her own terms. Capitol Couture supplies the year of her victory."
 }

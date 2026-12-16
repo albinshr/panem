@@ -10,7 +10,7 @@ import {
   ordinal,
 } from './wikitext.ts';
 
-test('capitol couture victor: links, district, fanon source', () => {
+test('capitol couture victor: links, district, adaptation source', () => {
   const wikitext = `{{Games
 |victor=[[Porter Millicent Tripp]]
 |district=[[District 5]]
@@ -22,7 +22,7 @@ test('capitol couture victor: links, district, fanon source', () => {
   assert.equal(victors.length, 1);
   assert.equal(victors[0].target, 'Porter Millicent Tripp');
   assert.equal(parseDistrict(params.get('district')!), '5');
-  assert.equal(parseSource(params), 'fanon');
+  assert.equal(parseSource(params), 'adaptation');
 });
 
 test('74th-style two victors; ref with pipe and nested template in other params', () => {

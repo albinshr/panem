@@ -12,7 +12,6 @@
       "place": 1
     }
   ],
-  "notes": "Duration: About 10-12 days.",
   "source": "canon",
   "sources": [
     {
@@ -29,6 +28,16 @@
       "gameId": 65,
       "personId": "finnick-odair",
       "source": "canon"
+    }
+  ],
+  "reaping": "Finnick Odair went into the Games for District 4 at fourteen. Mags, another victor from the fishing district, was his mentor.",
+  "arenaAccount": "Finnick could already handle the weapons at the Cornucopia. His sponsors kept him supplied while other tributes struggled to get a gift at all.",
+  "outcome": "A sponsor sent Finnick a trident. He knew what to do with it from fishing back home. Using nets he wove from vines, he caught the remaining tributes and won within days.",
+  "mentors": [
+    {
+      "name": "Mags Flanagan",
+      "districtId": "4",
+      "personId": "mags-flanagan"
     }
   ]
 }

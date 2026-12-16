@@ -1,0 +1,15 @@
+{
+  "id": "titus",
+  "name": "Titus",
+  "districtId": "6",
+  "gamesWon": [],
+  "bio": "A boy from District 6 whom Katniss remembered from an earlier Games. The audience recoiled when he tried to eat the dead. An avalanche killed him; Katniss suspected the Gamemakers had arranged it.",
+  "source": "canon",
+  "sources": [
+    {
+      "title": "Titus",
+      "url": "https://thehungergames.fandom.com/wiki/Titus",
+      "revisionId": 975798
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { FanChronicleSchema } from '../src/data/fan-chronicle/schema';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
@@ -137,6 +138,16 @@ for (const { file, parsed } of people) {
 }
 
 function checkGame(file: string, game: GameFile) {
+  if (game.year !== game.id) errors.push(`${file}: year must match the Games number`);
+  if (!game.tributes.length && !game.arena && !game.reaping && !game.arenaAccount && !game.outcome && !game.notes) {
+    errors.push(`${file}: empty Games records belong in the chronological index, not the archive`);
+  }
+  if (!game.sources?.length) errors.push(`${file}: Games records must identify a source`);
+  for (const mentor of game.mentors ?? []) {
+    // This district identifies the assigned tribute, not the mentor's birthplace.
+    if (!districtIdSet.has(mentor.districtId)) errors.push(`${file}: unknown mentor district ${mentor.districtId}`);
+    if (mentor.personId && !personIdSet.has(mentor.personId)) errors.push(`${file}: unknown mentor person ${mentor.personId}`);
+  }
   const tributeIds = new Set<string>();
   for (const t of game.tributes) {
     if (tributeIds.has(t.id)) errors.push(`${file}: duplicate tribute id "${t.id}"`);
@@ -273,9 +284,21 @@ for (const { file, parsed } of games) {
   }
 }
 
+// A fan-authored edition has no authority over any victory or roster above.
+const fanYears = new Set<number>();
+for (const { file, data } of readJson('fan-chronicle')) {
+  const record = parseWith(FanChronicleSchema, file, data);
+  if (!record) continue;
+  if (!file.endsWith(`/${String(record.year).padStart(3, '0')}.json`) || fanYears.has(record.year)) {
+    errors.push(`${file}: duplicate or mismatched fan edition year ${record.year}`);
+  }
+  fanYears.add(record.year);
+}
+if (fanYears.size !== 75) errors.push(`Expected 75 sourced fan edition or victor-index records; found ${fanYears.size}`);
+
 if (errors.length > 0) {
   console.error(`validation failed with ${errors.length} error(s):`);
   for (const e of errors) console.error(`  ${e}`);
   process.exit(1);
 }
-console.log(`validation ok: ${validDistricts.length} districts, ${games.length} games, ${people.length} people`);
+console.log(`validation ok: ${validDistricts.length} districts, ${games.length} games, ${people.length} people; ${fanYears.size} separately sourced fan years`);

@@ -3,16 +3,62 @@
   "name": "57th Hunger Games",
   "era": "Third Quarter",
   "year": 57,
-  "arena": "Unknown",
   "victorIds": [],
-  "placements": [],
-  "source": "canon",
+  "placements": [
+    {
+      "tributeId": "057-d12-male"
+    },
+    {
+      "tributeId": "057-d12-female"
+    }
+  ],
+  "source": "adaptation",
   "sources": [
     {
       "title": "57th Hunger Games",
       "url": "https://thehungergames.fandom.com/wiki/57th_Hunger_Games",
       "revisionId": 976217
+    },
+    {
+      "title": "The Hunger Games: Sunrise on the Reaping",
+      "url": "https://thehungergames.fandom.com/wiki/The_Hunger_Games%3A_Sunrise_on_the_Reaping",
+      "revisionId": 976180
     }
   ],
-  "tributes": []
+  "tributes": [
+    {
+      "id": "057-d12-male",
+      "name": "District 12 male",
+      "districtId": "12",
+      "gameId": 57,
+      "source": "adaptation",
+      "uncertain": [
+        "name"
+      ]
+    },
+    {
+      "id": "057-d12-female",
+      "name": "District 12 female",
+      "districtId": "12",
+      "gameId": 57,
+      "source": "adaptation",
+      "uncertain": [
+        "name"
+      ]
+    }
+  ],
+  "reaping": "The wiki assigns another District 12 reaping in the film montage to the 57th Games. Effie stands with two young tributes; neither is named.",
+  "outcome": "The montage cuts from reaping stages to coffins. Haymitch keeps coming home to District 12; the film never follows the victors home to theirs.",
+  "uncertain": [
+    "reaping",
+    "outcome",
+    "tributes"
+  ],
+  "mentors": [
+    {
+      "name": "Haymitch Abernathy",
+      "districtId": "12",
+      "personId": "haymitch-abernathy"
+    }
+  ]
 }

@@ -1,0 +1,265 @@
+{
+  "id": "fan-game-074",
+  "year": 74,
+  "title": "74th Hunger Games",
+  "source": {
+    "title": "74th Hunger Games",
+    "revisionId": 9616,
+    "timestamp": "2026-12-13T15:50:25Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/74th_Hunger_Games?oldid=9616"
+  },
+  "coverage": "edition",
+  "arena": "Forest, lake, and wheat field.",
+  "victors": [
+    "Katniss Everdeen",
+    "Peeta Mellark"
+  ],
+  "roster": [
+    {
+      "id": "fan-g074-d01-1",
+      "name": "Marvel Braun",
+      "district": 1,
+      "age": 17,
+      "placement": 8
+    },
+    {
+      "id": "fan-g074-d01-2",
+      "name": "Glimmer Belcourt",
+      "district": 1,
+      "age": 17,
+      "placement": 12
+    },
+    {
+      "id": "fan-g074-d02-1",
+      "name": "Cato Hadley",
+      "district": 2,
+      "age": 18,
+      "placement": 3
+    },
+    {
+      "id": "fan-g074-d02-2",
+      "name": "Clove Kentwell",
+      "district": 2,
+      "age": 15,
+      "placement": 6
+    },
+    {
+      "id": "fan-g074-d03-1",
+      "name": "Fila",
+      "district": 3,
+      "age": 14,
+      "placement": null
+    },
+    {
+      "id": "fan-g074-d03-2",
+      "name": "Amber Prescott",
+      "district": 3,
+      "age": 13,
+      "placement": null,
+      "placementRange": [
+        14,
+        24
+      ]
+    },
+    {
+      "id": "fan-g074-d04-1",
+      "name": "Bravura Jamieson",
+      "district": 4,
+      "age": 12,
+      "placement": null,
+      "placementRange": [
+        14,
+        24
+      ]
+    },
+    {
+      "id": "fan-g074-d04-2",
+      "name": "Tippett Macken",
+      "district": 4,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g074-d05-1",
+      "name": "Dean Mark",
+      "district": 5,
+      "age": 15,
+      "placement": null,
+      "placementRange": [
+        14,
+        24
+      ]
+    },
+    {
+      "id": "fan-g074-d05-2",
+      "name": "Finch Crossley",
+      "district": 5,
+      "age": 15,
+      "placement": 4
+    },
+    {
+      "id": "fan-g074-d06-1",
+      "name": "Jason Moio",
+      "district": 6,
+      "age": 16,
+      "placement": null,
+      "placementRange": [
+        14,
+        24
+      ]
+    },
+    {
+      "id": "fan-g074-d06-2",
+      "name": "Tamora Peterson",
+      "district": 6,
+      "age": 15,
+      "placement": null,
+      "placementRange": [
+        14,
+        24
+      ]
+    },
+    {
+      "id": "fan-g074-d07-1",
+      "name": "Stele Ly",
+      "district": 7,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g074-d07-2",
+      "name": "Maple Hancock",
+      "district": 7,
+      "age": 16,
+      "placement": null,
+      "placementRange": [
+        14,
+        24
+      ]
+    },
+    {
+      "id": "fan-g074-d08-1",
+      "name": "Lee Tan",
+      "district": 8,
+      "age": 14,
+      "placement": null,
+      "placementRange": [
+        14,
+        24
+      ]
+    },
+    {
+      "id": "fan-g074-d08-2",
+      "name": "Heddle Lintz",
+      "district": 8,
+      "age": 13,
+      "placement": null
+    },
+    {
+      "id": "fan-g074-d09-1",
+      "name": "Rye Yepez-Frias",
+      "district": 9,
+      "age": 14,
+      "placement": null,
+      "placementRange": [
+        14,
+        24
+      ]
+    },
+    {
+      "id": "fan-g074-d09-2",
+      "name": "Rosie Thurman",
+      "district": 9,
+      "age": 14,
+      "placement": null,
+      "placementRange": [
+        14,
+        24
+      ]
+    },
+    {
+      "id": "fan-g074-d10-1",
+      "name": "Drove Marinas",
+      "district": 10,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g074-d10-2",
+      "name": "Susan Hood",
+      "district": 10,
+      "age": 16,
+      "placement": null,
+      "placementRange": [
+        14,
+        24
+      ]
+    },
+    {
+      "id": "fan-g074-d11-1",
+      "name": "Thresh Morrowson",
+      "district": 11,
+      "age": 18,
+      "placement": 5
+    },
+    {
+      "id": "fan-g074-d11-2",
+      "name": "Rue Stenberg",
+      "district": 11,
+      "age": 12,
+      "placement": 7
+    },
+    {
+      "id": "fan-g074-d12-1",
+      "name": "Peeta Mellark",
+      "district": 12,
+      "age": 16,
+      "placement": 1
+    },
+    {
+      "id": "fan-g074-d12-2",
+      "name": "Katniss Everdeen",
+      "district": 12,
+      "age": 16,
+      "placement": 1
+    }
+  ],
+  "sections": [
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/74th_Hunger_Games?oldid=9616#Summary"
+    },
+    {
+      "title": "Pre-Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/74th_Hunger_Games?oldid=9616#Pre-Games"
+    },
+    {
+      "title": "Reaping",
+      "kind": "reaping",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/74th_Hunger_Games?oldid=9616#Reaping"
+    },
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/74th_Hunger_Games?oldid=9616#Tributes"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/74th_Hunger_Games?oldid=9616#The_Arena"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/74th_Hunger_Games?oldid=9616#Day_1"
+    },
+    {
+      "title": "Placement",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/74th_Hunger_Games?oldid=9616#Placement"
+    }
+  ],
+  "summary": "Katniss Everdeen volunteered when her younger sister Primrose’s name was drawn. Eighteen days into the Games, Katniss and her district partner Peeta Mellark became the first tributes to share a victory."
+}

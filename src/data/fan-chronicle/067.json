@@ -1,0 +1,234 @@
+{
+  "id": "fan-game-067",
+  "year": 67,
+  "title": "67th Hunger Games",
+  "source": {
+    "title": "67th Hunger Games",
+    "revisionId": 9083,
+    "timestamp": "2026-02-11T00:11:53Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/67th_Hunger_Games?oldid=9083"
+  },
+  "coverage": "edition",
+  "arena": "Red Rock Canyon",
+  "victors": [
+    "Augustus Braun"
+  ],
+  "roster": [
+    {
+      "id": "fan-g067-d01-1",
+      "name": "Augustus Braun",
+      "district": 1,
+      "age": 18,
+      "placement": 1
+    },
+    {
+      "id": "fan-g067-d01-2",
+      "name": "Precious",
+      "district": 1,
+      "age": 17,
+      "placement": 3
+    },
+    {
+      "id": "fan-g067-d02-1",
+      "name": "Tercius",
+      "district": 2,
+      "age": 17,
+      "placement": 9
+    },
+    {
+      "id": "fan-g067-d02-2",
+      "name": "Cleo",
+      "district": 2,
+      "age": 18,
+      "placement": 12
+    },
+    {
+      "id": "fan-g067-d03-1",
+      "name": "Ayoel",
+      "district": 3,
+      "age": 15,
+      "placement": 5
+    },
+    {
+      "id": "fan-g067-d03-2",
+      "name": "Fraime",
+      "district": 3,
+      "age": 14,
+      "placement": 24
+    },
+    {
+      "id": "fan-g067-d04-1",
+      "name": "Tyde",
+      "district": 4,
+      "age": 17,
+      "placement": 6
+    },
+    {
+      "id": "fan-g067-d04-2",
+      "name": "Agunua",
+      "district": 4,
+      "age": 15,
+      "placement": 4
+    },
+    {
+      "id": "fan-g067-d05-1",
+      "name": "Kepler",
+      "district": 5,
+      "age": 17,
+      "placement": 2
+    },
+    {
+      "id": "fan-g067-d05-2",
+      "name": "Gennifer",
+      "district": 5,
+      "age": 17,
+      "placement": 18
+    },
+    {
+      "id": "fan-g067-d06-1",
+      "name": "Gage",
+      "district": 6,
+      "age": 15,
+      "placement": 17
+    },
+    {
+      "id": "fan-g067-d06-2",
+      "name": "Felocity",
+      "district": 6,
+      "age": 13,
+      "placement": 15
+    },
+    {
+      "id": "fan-g067-d07-1",
+      "name": "Lyndon",
+      "district": 7,
+      "age": 14,
+      "placement": 19
+    },
+    {
+      "id": "fan-g067-d07-2",
+      "name": "Ruta",
+      "district": 7,
+      "age": 12,
+      "placement": 13
+    },
+    {
+      "id": "fan-g067-d08-1",
+      "name": "Corduroy",
+      "district": 8,
+      "age": 18,
+      "placement": 11
+    },
+    {
+      "id": "fan-g067-d08-2",
+      "name": "Claudia",
+      "district": 8,
+      "age": 16,
+      "placement": 8
+    },
+    {
+      "id": "fan-g067-d09-1",
+      "name": "Miller",
+      "district": 9,
+      "age": 18,
+      "placement": 22
+    },
+    {
+      "id": "fan-g067-d09-2",
+      "name": "Achlys",
+      "district": 9,
+      "age": 16,
+      "placement": 10
+    },
+    {
+      "id": "fan-g067-d10-1",
+      "name": "Lasson",
+      "district": 10,
+      "age": 16,
+      "placement": 16
+    },
+    {
+      "id": "fan-g067-d10-2",
+      "name": "Lyra",
+      "district": 10,
+      "age": 18,
+      "placement": 20
+    },
+    {
+      "id": "fan-g067-d11-1",
+      "name": "Thatcher",
+      "district": 11,
+      "age": 17,
+      "placement": 23
+    },
+    {
+      "id": "fan-g067-d11-2",
+      "name": "Malinae",
+      "district": 11,
+      "age": 18,
+      "placement": 7
+    },
+    {
+      "id": "fan-g067-d12-1",
+      "name": "Gabbro",
+      "district": 12,
+      "age": 14,
+      "placement": 14
+    },
+    {
+      "id": "fan-g067-d12-2",
+      "name": "Galena",
+      "district": 12,
+      "age": 14,
+      "placement": 21
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/67th_Hunger_Games?oldid=9083#Tributes"
+    },
+    {
+      "title": "Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/67th_Hunger_Games?oldid=9083#Arena"
+    },
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/67th_Hunger_Games?oldid=9083#Summary"
+    },
+    {
+      "title": "Pre-Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/67th_Hunger_Games?oldid=9083#Pre-Games"
+    },
+    {
+      "title": "The Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/67th_Hunger_Games?oldid=9083#The_Games"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/67th_Hunger_Games?oldid=9083#Day_1"
+    },
+    {
+      "title": "Placements",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/67th_Hunger_Games?oldid=9083#Placements"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/67th_Hunger_Games?oldid=9083#The_Arena"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/67th_Hunger_Games?oldid=9083#Victor"
+    }
+  ],
+  "summary": "Bottled water lay in a single pile at the Cornucopia; away from it, tributes in the red-rock canyons depended on sponsors or the few streams they could find. Augustus Braun defeated Kepler on the fifteenth day."
+}

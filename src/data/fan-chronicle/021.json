@@ -1,0 +1,224 @@
+{
+  "id": "fan-game-021",
+  "year": 21,
+  "title": "21st Hunger Games",
+  "source": {
+    "title": "21st Hunger Games",
+    "revisionId": 9259,
+    "timestamp": "2026-03-11T15:37:28Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/21st_Hunger_Games?oldid=9259"
+  },
+  "coverage": "edition",
+  "arena": "Grassy Orchard Fields",
+  "victors": [
+    "Marjorie Pruitt"
+  ],
+  "roster": [
+    {
+      "id": "fan-g021-d01-1",
+      "name": "Oliander Hawthorne",
+      "district": 1,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g021-d01-2",
+      "name": "Sienna Seine",
+      "district": 1,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g021-d02-1",
+      "name": "Mortor Klink",
+      "district": 2,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g021-d02-2",
+      "name": "Mortara Klink",
+      "district": 2,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g021-d03-1",
+      "name": "Light Nielson",
+      "district": 3,
+      "age": 13,
+      "placement": null
+    },
+    {
+      "id": "fan-g021-d03-2",
+      "name": "Corvo Jinks",
+      "district": 3,
+      "age": 14,
+      "placement": null
+    },
+    {
+      "id": "fan-g021-d04-1",
+      "name": "Midus Trench",
+      "district": 4,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g021-d04-2",
+      "name": "Reefra Shell",
+      "district": 4,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g021-d05-1",
+      "name": "Vince Yura",
+      "district": 5,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g021-d05-2",
+      "name": "Lisa Ulva",
+      "district": 5,
+      "age": 12,
+      "placement": null
+    },
+    {
+      "id": "fan-g021-d06-1",
+      "name": "Finely Suntop",
+      "district": 6,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g021-d06-2",
+      "name": "Nia Ling",
+      "district": 6,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g021-d07-1",
+      "name": "Barson Hennelton",
+      "district": 7,
+      "age": 14,
+      "placement": null
+    },
+    {
+      "id": "fan-g021-d07-2",
+      "name": "Xi-Li Song",
+      "district": 7,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g021-d08-1",
+      "name": "Gilson Russell",
+      "district": 8,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g021-d08-2",
+      "name": "Linda Cotton",
+      "district": 8,
+      "age": 14,
+      "placement": null
+    },
+    {
+      "id": "fan-g021-d09-1",
+      "name": "Ben Schmidt",
+      "district": 9,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g021-d09-2",
+      "name": "Hera Sink",
+      "district": 9,
+      "age": 13,
+      "placement": null
+    },
+    {
+      "id": "fan-g021-d10-1",
+      "name": "Jayce Faulter",
+      "district": 10,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g021-d10-2",
+      "name": "Ren Langston",
+      "district": 10,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g021-d11-1",
+      "name": "Ackens Unwin",
+      "district": 11,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g021-d11-2",
+      "name": "Marjorie Pruitt",
+      "district": 11,
+      "age": 16,
+      "placement": 1
+    },
+    {
+      "id": "fan-g021-d12-1",
+      "name": "Royd Hause",
+      "district": 12,
+      "age": 12,
+      "placement": null
+    },
+    {
+      "id": "fan-g021-d12-2",
+      "name": "Lapis Flora",
+      "district": 12,
+      "age": 18,
+      "placement": null
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/21st_Hunger_Games?oldid=9259#Tributes"
+    },
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/21st_Hunger_Games?oldid=9259#Summary"
+    },
+    {
+      "title": "Pre-games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/21st_Hunger_Games?oldid=9259#Pre-games"
+    },
+    {
+      "title": "The Reaping",
+      "kind": "reaping",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/21st_Hunger_Games?oldid=9259#The_Reaping"
+    },
+    {
+      "title": "The Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/21st_Hunger_Games?oldid=9259#The_Games"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/21st_Hunger_Games?oldid=9259#The_Arena"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/21st_Hunger_Games?oldid=9259#Day_1"
+    }
+  ],
+  "summary": "Poisonous fruit hung among the edible crops in an orchard outside District 11. The two local tributes could tell the fruit apart, and Marjorie Pruitt used the poisonous fruit against her last opponent."
+}

@@ -1,0 +1,204 @@
+{
+  "id": "fan-game-019",
+  "year": 19,
+  "title": "19th Hunger Games",
+  "source": {
+    "title": "19th Hunger Games",
+    "revisionId": 8377,
+    "timestamp": "2025-07-30T02:32:08Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/19th_Hunger_Games?oldid=8377"
+  },
+  "coverage": "edition",
+  "arena": "Sweltering Archipelago",
+  "victors": [
+    "Tacita Reuter"
+  ],
+  "roster": [
+    {
+      "id": "fan-g019-d01-1",
+      "name": "Domitille",
+      "district": 1,
+      "age": 18,
+      "placement": 14
+    },
+    {
+      "id": "fan-g019-d01-2",
+      "name": "Rouge",
+      "district": 1,
+      "age": 16,
+      "placement": 8
+    },
+    {
+      "id": "fan-g019-d02-1",
+      "name": "Prism",
+      "district": 2,
+      "age": 15,
+      "placement": 6
+    },
+    {
+      "id": "fan-g019-d02-2",
+      "name": "Tacita Reuter",
+      "district": 2,
+      "age": 17,
+      "placement": 1
+    },
+    {
+      "id": "fan-g019-d03-1",
+      "name": "Sable",
+      "district": 3,
+      "age": 18,
+      "placement": 11
+    },
+    {
+      "id": "fan-g019-d03-2",
+      "name": "Talia",
+      "district": 3,
+      "age": 18,
+      "placement": 20
+    },
+    {
+      "id": "fan-g019-d04-1",
+      "name": "Tidus",
+      "district": 4,
+      "age": 18,
+      "placement": 2
+    },
+    {
+      "id": "fan-g019-d04-2",
+      "name": "Parana",
+      "district": 4,
+      "age": 17,
+      "placement": 3
+    },
+    {
+      "id": "fan-g019-d05-1",
+      "name": "Lasier",
+      "district": 5,
+      "age": 18,
+      "placement": 12
+    },
+    {
+      "id": "fan-g019-d05-2",
+      "name": "Geah",
+      "district": 5,
+      "age": 16,
+      "placement": 5
+    },
+    {
+      "id": "fan-g019-d06-1",
+      "name": "Boe",
+      "district": 6,
+      "age": 18,
+      "placement": 7
+    },
+    {
+      "id": "fan-g019-d06-2",
+      "name": "Petrola",
+      "district": 6,
+      "age": 16,
+      "placement": 4
+    },
+    {
+      "id": "fan-g019-d07-1",
+      "name": "Alder",
+      "district": 7,
+      "age": 12,
+      "placement": 15
+    },
+    {
+      "id": "fan-g019-d07-2",
+      "name": "Gardenia",
+      "district": 7,
+      "age": 18,
+      "placement": 10
+    },
+    {
+      "id": "fan-g019-d08-1",
+      "name": "Paylon",
+      "district": 8,
+      "age": 17,
+      "placement": 24
+    },
+    {
+      "id": "fan-g019-d08-2",
+      "name": "Tainia",
+      "district": 8,
+      "age": 15,
+      "placement": 19
+    },
+    {
+      "id": "fan-g019-d09-1",
+      "name": "Adberg",
+      "district": 9,
+      "age": 15,
+      "placement": 23
+    },
+    {
+      "id": "fan-g019-d09-2",
+      "name": "Tritina",
+      "district": 9,
+      "age": 13,
+      "placement": 18
+    },
+    {
+      "id": "fan-g019-d10-1",
+      "name": "Brandon",
+      "district": 10,
+      "age": 16,
+      "placement": 21
+    },
+    {
+      "id": "fan-g019-d10-2",
+      "name": "Dolly",
+      "district": 10,
+      "age": 17,
+      "placement": 13
+    },
+    {
+      "id": "fan-g019-d11-1",
+      "name": "Clayton",
+      "district": 11,
+      "age": 15,
+      "placement": 9
+    },
+    {
+      "id": "fan-g019-d11-2",
+      "name": "Rosigold",
+      "district": 11,
+      "age": 14,
+      "placement": 22
+    },
+    {
+      "id": "fan-g019-d12-1",
+      "name": "Jenkin",
+      "district": 12,
+      "age": 18,
+      "placement": 17
+    },
+    {
+      "id": "fan-g019-d12-2",
+      "name": "Flava",
+      "district": 12,
+      "age": 17,
+      "placement": 16
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/19th_Hunger_Games?oldid=8377#Tributes"
+    },
+    {
+      "title": "Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/19th_Hunger_Games?oldid=8377#Arena"
+    },
+    {
+      "title": "Placements",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/19th_Hunger_Games?oldid=8377#Placements"
+    }
+  ],
+  "summary": "The tides opened paths between islands in the Games’ first water arena. Tacita Reuter won on the fifteenth day, fighting Tidus as they tumbled down the side of an island."
+}

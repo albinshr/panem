@@ -3,7 +3,7 @@ import { z } from 'zod';
 // `uncertain` lists fields whose value comes from fandom inference rather than
 // the books; `year` is the Games number (the in-universe calendar is unknown).
 
-export const SourceSchema = z.enum(['canon', 'fanon', 'theory']);
+export const SourceSchema = z.enum(['canon', 'adaptation', 'fanon', 'theory']);
 export type Source = z.infer<typeof SourceSchema>;
 
 const idString = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'id must be kebab-case lowercase');
@@ -61,6 +61,7 @@ const tributeShape = {
   bio: z.string().optional(),
   personId: idString.optional(),
   source: SourceSchema,
+  sources: sourcesField,
   uncertain: uncertainField,
 };
 export const TributeSchema = strictWithUncertain(tributeShape);
@@ -71,7 +72,12 @@ const gameShape = {
   name: z.string().min(1),
   era: z.string().min(1),
   year: z.number().int().positive(),
-  arena: z.string().optional(),
+  arena: z.string().min(1).optional(),
+  reaping: z.string().min(1).optional(),
+  arenaAccount: z.string().min(1).optional(),
+  outcome: z.string().min(1).optional(),
+  // A sourced conjecture; do not mix interpretations into the factual outcome.
+  theory: z.string().min(1).optional(),
   victorIds: z.array(idString),
   placements: z.array(PlacementSchema),
   notes: z.string().optional(),

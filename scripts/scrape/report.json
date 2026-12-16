@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T21:44:33.861Z",
+  "generatedAt": "2026-12-16T22:04:12.742Z",
   "mode": "update",
   "created": {
     "people": [],
@@ -45,5 +45,27 @@
     "66th: no own page (redirects to \"List of Hunger Games\")",
     "68th: no own page (redirects to \"List of Hunger Games\")",
     "72nd: no own page (redirects to \"List of Hunger Games\")"
+  ],
+  "missingPages": [
+    19,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    36,
+    40,
+    41,
+    42,
+    43,
+    52,
+    56,
+    58
+  ],
+  "editorialYearsWithoutPage": [
+    1,
+    8,
+    72
   ]
 }

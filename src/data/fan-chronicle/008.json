@@ -1,0 +1,219 @@
+{
+  "id": "fan-game-008",
+  "year": 8,
+  "title": "8th Hunger Games",
+  "source": {
+    "title": "8th Hunger Games",
+    "revisionId": 7594,
+    "timestamp": "2024-11-14T23:02:13Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/8th_Hunger_Games?oldid=7594"
+  },
+  "coverage": "edition",
+  "arena": "Capitol Arena",
+  "victors": [
+    "Adamas Langston"
+  ],
+  "roster": [
+    {
+      "id": "fan-g008-d01-1",
+      "name": "Adamas Langston",
+      "district": 1,
+      "age": 15,
+      "placement": 1
+    },
+    {
+      "id": "fan-g008-d01-2",
+      "name": "Vindemia Ebersol",
+      "district": 1,
+      "age": 17,
+      "placement": 8
+    },
+    {
+      "id": "fan-g008-d02-1",
+      "name": "Priscus Hays",
+      "district": 2,
+      "age": 16,
+      "placement": 7
+    },
+    {
+      "id": "fan-g008-d02-2",
+      "name": "Nerva Stallard",
+      "district": 2,
+      "age": 17,
+      "placement": 3
+    },
+    {
+      "id": "fan-g008-d03-1",
+      "name": "Dibit Cerf",
+      "district": 3,
+      "age": 18,
+      "placement": 23
+    },
+    {
+      "id": "fan-g008-d03-2",
+      "name": "Tera Rousseau",
+      "district": 3,
+      "age": 14,
+      "placement": 9
+    },
+    {
+      "id": "fan-g008-d04-1",
+      "name": "Finnian Shimizu",
+      "district": 4,
+      "age": 18,
+      "placement": 5
+    },
+    {
+      "id": "fan-g008-d04-2",
+      "name": "Nixie Bantz",
+      "district": 4,
+      "age": 14,
+      "placement": 2
+    },
+    {
+      "id": "fan-g008-d05-1",
+      "name": "Genero Mulvany",
+      "district": 5,
+      "age": 14,
+      "placement": 18
+    },
+    {
+      "id": "fan-g008-d05-2",
+      "name": "Gravitatia Allison",
+      "district": 5,
+      "age": 16,
+      "placement": 17
+    },
+    {
+      "id": "fan-g008-d06-1",
+      "name": "Oli Moio",
+      "district": 6,
+      "age": 13,
+      "placement": 13
+    },
+    {
+      "id": "fan-g008-d06-2",
+      "name": "Nia Young",
+      "district": 6,
+      "age": 14,
+      "placement": 14
+    },
+    {
+      "id": "fan-g008-d07-1",
+      "name": "Douglas Woodman",
+      "district": 7,
+      "age": 15,
+      "placement": 4
+    },
+    {
+      "id": "fan-g008-d07-2",
+      "name": "Thuja Delaney",
+      "district": 7,
+      "age": 16,
+      "placement": 11
+    },
+    {
+      "id": "fan-g008-d08-1",
+      "name": "Clasper Delgato",
+      "district": 8,
+      "age": 17,
+      "placement": 21
+    },
+    {
+      "id": "fan-g008-d08-2",
+      "name": "Lycra Guitierrez",
+      "district": 8,
+      "age": 13,
+      "placement": 20
+    },
+    {
+      "id": "fan-g008-d09-1",
+      "name": "Johnny Hudson",
+      "district": 9,
+      "age": 14,
+      "placement": 19
+    },
+    {
+      "id": "fan-g008-d09-2",
+      "name": "Rylie Bolic",
+      "district": 9,
+      "age": 15,
+      "placement": 12
+    },
+    {
+      "id": "fan-g008-d10-1",
+      "name": "Carnifex Roque",
+      "district": 10,
+      "age": 18,
+      "placement": 10
+    },
+    {
+      "id": "fan-g008-d10-2",
+      "name": "Oveja Duran",
+      "district": 10,
+      "age": 15,
+      "placement": 16
+    },
+    {
+      "id": "fan-g008-d11-1",
+      "name": "Defodio Breaux",
+      "district": 11,
+      "age": 12,
+      "placement": 15
+    },
+    {
+      "id": "fan-g008-d11-2",
+      "name": "Colli Turner",
+      "district": 11,
+      "age": 16,
+      "placement": 6
+    },
+    {
+      "id": "fan-g008-d12-1",
+      "name": "Murrel Ashworth",
+      "district": 12,
+      "age": 17,
+      "placement": 24
+    },
+    {
+      "id": "fan-g008-d12-2",
+      "name": "Hattie Mynes",
+      "district": 12,
+      "age": 18,
+      "placement": 22
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/8th_Hunger_Games?oldid=7594#Tributes"
+    },
+    {
+      "title": "Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/8th_Hunger_Games?oldid=7594#Arena"
+    },
+    {
+      "title": "Placements",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/8th_Hunger_Games?oldid=7594#Placements"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/8th_Hunger_Games?oldid=7594#The_Arena"
+    },
+    {
+      "title": "Pre-Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/8th_Hunger_Games?oldid=7594#Pre-Games"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/8th_Hunger_Games?oldid=7594#Victor"
+    }
+  ],
+  "summary": "The announcer started to name Adamas Langston the victor after Nerva died, then cut off. Nixie had spent most of the Games pretending to be dead; Adamas still had to face her to win."
+}

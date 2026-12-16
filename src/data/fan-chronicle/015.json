@@ -1,0 +1,214 @@
+{
+  "id": "fan-game-015",
+  "year": 15,
+  "title": "15th Hunger Games",
+  "source": {
+    "title": "15th Hunger Games",
+    "revisionId": 7128,
+    "timestamp": "2024-08-26T22:06:32Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/15th_Hunger_Games?oldid=7128"
+  },
+  "coverage": "edition",
+  "arena": "Palm Desert",
+  "victors": [
+    "Tilley Cutler"
+  ],
+  "roster": [
+    {
+      "id": "fan-g015-d01-1",
+      "name": "Luster",
+      "district": 1,
+      "age": 17,
+      "placement": 12
+    },
+    {
+      "id": "fan-g015-d01-2",
+      "name": "Belle",
+      "district": 1,
+      "age": 15,
+      "placement": 24
+    },
+    {
+      "id": "fan-g015-d02-1",
+      "name": "Magnus",
+      "district": 2,
+      "age": 17,
+      "placement": 16
+    },
+    {
+      "id": "fan-g015-d02-2",
+      "name": "Calista",
+      "district": 2,
+      "age": 14,
+      "placement": 22
+    },
+    {
+      "id": "fan-g015-d03-1",
+      "name": "Marcio",
+      "district": 3,
+      "age": 12,
+      "placement": 13
+    },
+    {
+      "id": "fan-g015-d03-2",
+      "name": "Oghma",
+      "district": 3,
+      "age": 13,
+      "placement": 5
+    },
+    {
+      "id": "fan-g015-d04-1",
+      "name": "Roe",
+      "district": 4,
+      "age": 15,
+      "placement": 19
+    },
+    {
+      "id": "fan-g015-d04-2",
+      "name": "Shelline",
+      "district": 4,
+      "age": 14,
+      "placement": 20
+    },
+    {
+      "id": "fan-g015-d05-1",
+      "name": "Tameo",
+      "district": 5,
+      "age": 18,
+      "placement": 14
+    },
+    {
+      "id": "fan-g015-d05-2",
+      "name": "Curie",
+      "district": 5,
+      "age": 14,
+      "placement": 8
+    },
+    {
+      "id": "fan-g015-d06-1",
+      "name": "Peston",
+      "district": 6,
+      "age": 12,
+      "placement": 15
+    },
+    {
+      "id": "fan-g015-d06-2",
+      "name": "Armada",
+      "district": 6,
+      "age": 14,
+      "placement": 11
+    },
+    {
+      "id": "fan-g015-d07-1",
+      "name": "Jeffrey",
+      "district": 7,
+      "age": 15,
+      "placement": 6
+    },
+    {
+      "id": "fan-g015-d07-2",
+      "name": "Chun",
+      "district": 7,
+      "age": 17,
+      "placement": 17
+    },
+    {
+      "id": "fan-g015-d08-1",
+      "name": "Gusset",
+      "district": 8,
+      "age": 16,
+      "placement": 21
+    },
+    {
+      "id": "fan-g015-d08-2",
+      "name": "Eolienne",
+      "district": 8,
+      "age": 16,
+      "placement": 23
+    },
+    {
+      "id": "fan-g015-d09-1",
+      "name": "Harrow Cutler",
+      "district": 9,
+      "age": 18,
+      "placement": 4
+    },
+    {
+      "id": "fan-g015-d09-2",
+      "name": "Tilley Cutler",
+      "district": 9,
+      "age": 18,
+      "placement": 1
+    },
+    {
+      "id": "fan-g015-d10-1",
+      "name": "Senner",
+      "district": 10,
+      "age": 16,
+      "placement": 18
+    },
+    {
+      "id": "fan-g015-d10-2",
+      "name": "Agnes",
+      "district": 10,
+      "age": 18,
+      "placement": 3
+    },
+    {
+      "id": "fan-g015-d11-1",
+      "name": "Kale",
+      "district": 11,
+      "age": 17,
+      "placement": 9
+    },
+    {
+      "id": "fan-g015-d11-2",
+      "name": "Grenadilla",
+      "district": 11,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g015-d12-1",
+      "name": "Manon",
+      "district": 12,
+      "age": 13,
+      "placement": 7
+    },
+    {
+      "id": "fan-g015-d12-2",
+      "name": "Chrys",
+      "district": 12,
+      "age": 18,
+      "placement": 10
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/15th_Hunger_Games?oldid=7128#Tributes"
+    },
+    {
+      "title": "Placement",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/15th_Hunger_Games?oldid=7128#Placement"
+    },
+    {
+      "title": "Events in chronological order",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/15th_Hunger_Games?oldid=7128#Events_in_chronological_order"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/15th_Hunger_Games?oldid=7128#Day_1"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/15th_Hunger_Games?oldid=7128#Victor"
+    }
+  ],
+  "summary": "District 9 drew twins Tilley and Harrow Cutler at the reaping. They stayed together until the girl from District 10 killed Harrow. Tilley defeated her and one last opponent to become her district’s first victor."
+}

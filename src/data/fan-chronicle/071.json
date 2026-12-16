@@ -1,0 +1,234 @@
+{
+  "id": "fan-game-071",
+  "year": 71,
+  "title": "71st Hunger Games",
+  "source": {
+    "title": "71st Hunger Games",
+    "revisionId": 8561,
+    "timestamp": "2025-09-18T15:20:51Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/71st_Hunger_Games?oldid=8561"
+  },
+  "coverage": "edition",
+  "arena": "Boreal forest & lake",
+  "victors": [
+    "Johanna Mason"
+  ],
+  "roster": [
+    {
+      "id": "fan-g071-d01-1",
+      "name": "Jasper Auclair",
+      "district": 1,
+      "age": 18,
+      "placement": 5
+    },
+    {
+      "id": "fan-g071-d01-2",
+      "name": "Gleam Malone",
+      "district": 1,
+      "age": 18,
+      "placement": 6
+    },
+    {
+      "id": "fan-g071-d02-1",
+      "name": "Albus Jackson",
+      "district": 2,
+      "age": 18,
+      "placement": 8
+    },
+    {
+      "id": "fan-g071-d02-2",
+      "name": "Crassa Becker",
+      "district": 2,
+      "age": 17,
+      "placement": 4
+    },
+    {
+      "id": "fan-g071-d03-1",
+      "name": "Signiall Brandt",
+      "district": 3,
+      "age": 17,
+      "placement": 3
+    },
+    {
+      "id": "fan-g071-d03-2",
+      "name": "Radia Harris",
+      "district": 3,
+      "age": 14,
+      "placement": 14
+    },
+    {
+      "id": "fan-g071-d04-1",
+      "name": "Bruinen Forsberg",
+      "district": 4,
+      "age": 18,
+      "placement": 7
+    },
+    {
+      "id": "fan-g071-d04-2",
+      "name": "Marinie Sulzbach",
+      "district": 4,
+      "age": 15,
+      "placement": 23
+    },
+    {
+      "id": "fan-g071-d05-1",
+      "name": "Astrid Turing",
+      "district": 5,
+      "age": 15,
+      "placement": 19
+    },
+    {
+      "id": "fan-g071-d05-2",
+      "name": "Yuvee Watson",
+      "district": 5,
+      "age": 16,
+      "placement": 22
+    },
+    {
+      "id": "fan-g071-d06-1",
+      "name": "Titus Lamia",
+      "district": 6,
+      "age": 16,
+      "placement": 11
+    },
+    {
+      "id": "fan-g071-d06-2",
+      "name": "Darcia Young",
+      "district": 6,
+      "age": 13,
+      "placement": 15
+    },
+    {
+      "id": "fan-g071-d07-1",
+      "name": "Spruce Bulley",
+      "district": 7,
+      "age": 17,
+      "placement": 10
+    },
+    {
+      "id": "fan-g071-d07-2",
+      "name": "Johanna Mason",
+      "district": 7,
+      "age": 17,
+      "placement": 1
+    },
+    {
+      "id": "fan-g071-d08-1",
+      "name": "Thulian Thimonnier",
+      "district": 8,
+      "age": 13,
+      "placement": 18
+    },
+    {
+      "id": "fan-g071-d08-2",
+      "name": "Moira Howe",
+      "district": 8,
+      "age": 18,
+      "placement": 17
+    },
+    {
+      "id": "fan-g071-d09-1",
+      "name": "Bushel Cairo",
+      "district": 9,
+      "age": 18,
+      "placement": 12
+    },
+    {
+      "id": "fan-g071-d09-2",
+      "name": "Soya Mayleaf",
+      "district": 9,
+      "age": 16,
+      "placement": 13
+    },
+    {
+      "id": "fan-g071-d10-1",
+      "name": "Oxson Biseell",
+      "district": 10,
+      "age": 17,
+      "placement": 9
+    },
+    {
+      "id": "fan-g071-d10-2",
+      "name": "Animelle Cassidy",
+      "district": 10,
+      "age": 16,
+      "placement": 24
+    },
+    {
+      "id": "fan-g071-d11-1",
+      "name": "Demetrius Marie",
+      "district": 11,
+      "age": 14,
+      "placement": 16
+    },
+    {
+      "id": "fan-g071-d11-2",
+      "name": "Hull Dlamini",
+      "district": 11,
+      "age": 16,
+      "placement": 2
+    },
+    {
+      "id": "fan-g071-d12-1",
+      "name": "Pal Belcher",
+      "district": 12,
+      "age": 18,
+      "placement": 21
+    },
+    {
+      "id": "fan-g071-d12-2",
+      "name": "Flora Undergrove",
+      "district": 12,
+      "age": 12,
+      "placement": 20
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/71st_Hunger_Games?oldid=8561#Tributes"
+    },
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/71st_Hunger_Games?oldid=8561#Summary"
+    },
+    {
+      "title": "Pre-Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/71st_Hunger_Games?oldid=8561#Pre-Games"
+    },
+    {
+      "title": "Reaping",
+      "kind": "reaping",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/71st_Hunger_Games?oldid=8561#Reaping"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/71st_Hunger_Games?oldid=8561#The_Arena"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/71st_Hunger_Games?oldid=8561#Day_1"
+    },
+    {
+      "title": "Placement",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/71st_Hunger_Games?oldid=8561#Placement"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/71st_Hunger_Games?oldid=8561#The_Arena_2"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/71st_Hunger_Games?oldid=8561#Victor"
+    }
+  ],
+  "summary": "Johanna Mason spent much of the Games in the snowy forest pretending to be too frightened to fight. By the time she faced Hull on day twelve, she had dropped the act and fought him with an axe."
+}

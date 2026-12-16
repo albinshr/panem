@@ -1,0 +1,219 @@
+{
+  "id": "fan-game-024",
+  "year": 24,
+  "title": "24th Hunger Games",
+  "source": {
+    "title": "24th Hunger Games",
+    "revisionId": 9258,
+    "timestamp": "2026-03-11T15:34:39Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/24th_Hunger_Games?oldid=9258"
+  },
+  "coverage": "edition",
+  "arena": "Sweltering Charappel",
+  "victors": [
+    "Kaine Berrick"
+  ],
+  "roster": [
+    {
+      "id": "fan-g024-d01-1",
+      "name": "Azure",
+      "district": 1,
+      "age": 16,
+      "placement": 8
+    },
+    {
+      "id": "fan-g024-d01-2",
+      "name": "Regina",
+      "district": 1,
+      "age": 17,
+      "placement": 14
+    },
+    {
+      "id": "fan-g024-d02-1",
+      "name": "Julius",
+      "district": 2,
+      "age": 17,
+      "placement": 2
+    },
+    {
+      "id": "fan-g024-d02-2",
+      "name": "Petra",
+      "district": 2,
+      "age": 15,
+      "placement": 20
+    },
+    {
+      "id": "fan-g024-d03-1",
+      "name": "Nano",
+      "district": 3,
+      "age": 18,
+      "placement": 7
+    },
+    {
+      "id": "fan-g024-d03-2",
+      "name": "Viva",
+      "district": 3,
+      "age": 18,
+      "placement": 24
+    },
+    {
+      "id": "fan-g024-d04-1",
+      "name": "Murray",
+      "district": 4,
+      "age": 13,
+      "placement": 17
+    },
+    {
+      "id": "fan-g024-d04-2",
+      "name": "Trita",
+      "district": 4,
+      "age": 16,
+      "placement": 6
+    },
+    {
+      "id": "fan-g024-d05-1",
+      "name": "Ned",
+      "district": 5,
+      "age": 16,
+      "placement": 4
+    },
+    {
+      "id": "fan-g024-d05-2",
+      "name": "Voile Ramirez",
+      "district": 5,
+      "age": 17,
+      "placement": 22
+    },
+    {
+      "id": "fan-g024-d06-1",
+      "name": "Arden",
+      "district": 6,
+      "age": 12,
+      "placement": 19
+    },
+    {
+      "id": "fan-g024-d06-2",
+      "name": "Raven",
+      "district": 6,
+      "age": 15,
+      "placement": 23
+    },
+    {
+      "id": "fan-g024-d07-1",
+      "name": "Thicket",
+      "district": 7,
+      "age": 13,
+      "placement": 18
+    },
+    {
+      "id": "fan-g024-d07-2",
+      "name": "Everah",
+      "district": 7,
+      "age": 18,
+      "placement": 10
+    },
+    {
+      "id": "fan-g024-d08-1",
+      "name": "Kaine Berrick",
+      "district": 8,
+      "age": 18,
+      "placement": 1
+    },
+    {
+      "id": "fan-g024-d08-2",
+      "name": "Miltie",
+      "district": 8,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g024-d09-1",
+      "name": "Buck",
+      "district": 9,
+      "age": 18,
+      "placement": 13
+    },
+    {
+      "id": "fan-g024-d09-2",
+      "name": "Milleene",
+      "district": 9,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g024-d10-1",
+      "name": "Brood",
+      "district": 10,
+      "age": 14,
+      "placement": 12
+    },
+    {
+      "id": "fan-g024-d10-2",
+      "name": "MMabel Militan",
+      "district": 10,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g024-d11-1",
+      "name": "Lingon",
+      "district": 11,
+      "age": 15,
+      "placement": 3
+    },
+    {
+      "id": "fan-g024-d11-2",
+      "name": "Reanda",
+      "district": 11,
+      "age": 17,
+      "placement": 11
+    },
+    {
+      "id": "fan-g024-d12-1",
+      "name": "Bevin",
+      "district": 12,
+      "age": 17,
+      "placement": 21
+    },
+    {
+      "id": "fan-g024-d12-2",
+      "name": "Vivian",
+      "district": 12,
+      "age": 15,
+      "placement": 16
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/24th_Hunger_Games?oldid=9258#Tributes"
+    },
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/24th_Hunger_Games?oldid=9258#Summary"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/24th_Hunger_Games?oldid=9258#Day_1"
+    },
+    {
+      "title": "Placements",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/24th_Hunger_Games?oldid=9258#Placements"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/24th_Hunger_Games?oldid=9258#The_Arena"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/24th_Hunger_Games?oldid=9258#Victor"
+    }
+  ],
+  "summary": "Mabel, the daughter of a former victor, drew gifts from sponsors while her ally Kaine Berrick received almost nothing. After she stopped sharing, Kaine turned on her. He went on to defeat another Capitol favorite in the final fight."
+}

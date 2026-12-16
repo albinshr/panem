@@ -1,0 +1,269 @@
+{
+  "id": "fan-game-013",
+  "year": 13,
+  "title": "13th Hunger Games",
+  "source": {
+    "title": "13th Hunger Games",
+    "revisionId": 9395,
+    "timestamp": "2026-04-26T16:11:33Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/13th_Hunger_Games?oldid=9395"
+  },
+  "coverage": "edition",
+  "arena": "Prison Island",
+  "victors": [
+    "Hadrian Banks"
+  ],
+  "roster": [
+    {
+      "id": "fan-g013-d01-1",
+      "name": "Vulcan",
+      "district": 1,
+      "age": 18,
+      "placement": null,
+      "placementRange": [
+        10,
+        24
+      ]
+    },
+    {
+      "id": "fan-g013-d01-2",
+      "name": "Velvet",
+      "district": 1,
+      "age": 14,
+      "placement": 9
+    },
+    {
+      "id": "fan-g013-d02-1",
+      "name": "Hadrian Banks",
+      "district": 2,
+      "age": 18,
+      "placement": 1
+    },
+    {
+      "id": "fan-g013-d02-2",
+      "name": "Gloria Thread",
+      "district": 2,
+      "age": 16,
+      "placement": 3
+    },
+    {
+      "id": "fan-g013-d03-1",
+      "name": "Cord",
+      "district": 3,
+      "age": 15,
+      "placement": null,
+      "placementRange": [
+        10,
+        24
+      ]
+    },
+    {
+      "id": "fan-g013-d03-2",
+      "name": "Pixelle",
+      "district": 3,
+      "age": 13,
+      "placement": null,
+      "placementRange": [
+        10,
+        24
+      ]
+    },
+    {
+      "id": "fan-g013-d04-1",
+      "name": "Dorado",
+      "district": 4,
+      "age": 15,
+      "placement": null,
+      "placementRange": [
+        10,
+        24
+      ]
+    },
+    {
+      "id": "fan-g013-d04-2",
+      "name": "Pearl",
+      "district": 4,
+      "age": 18,
+      "placement": null,
+      "placementRange": [
+        10,
+        24
+      ]
+    },
+    {
+      "id": "fan-g013-d05-1",
+      "name": "Newton",
+      "district": 5,
+      "age": 17,
+      "placement": null,
+      "placementRange": [
+        10,
+        24
+      ]
+    },
+    {
+      "id": "fan-g013-d05-2",
+      "name": "Mecha",
+      "district": 5,
+      "age": 15,
+      "placement": 4
+    },
+    {
+      "id": "fan-g013-d06-1",
+      "name": "Fueller",
+      "district": 6,
+      "age": 15,
+      "placement": 6
+    },
+    {
+      "id": "fan-g013-d06-2",
+      "name": "Silvia",
+      "district": 6,
+      "age": 16,
+      "placement": 5
+    },
+    {
+      "id": "fan-g013-d07-1",
+      "name": "Timbo Sandoval",
+      "district": 7,
+      "age": 14,
+      "placement": 2
+    },
+    {
+      "id": "fan-g013-d07-2",
+      "name": "Prisca",
+      "district": 7,
+      "age": 18,
+      "placement": 7
+    },
+    {
+      "id": "fan-g013-d08-1",
+      "name": "Tweed",
+      "district": 8,
+      "age": 13,
+      "placement": null,
+      "placementRange": [
+        10,
+        24
+      ]
+    },
+    {
+      "id": "fan-g013-d08-2",
+      "name": "Steppea",
+      "district": 8,
+      "age": 18,
+      "placement": 8
+    },
+    {
+      "id": "fan-g013-d09-1",
+      "name": "Matton",
+      "district": 9,
+      "age": 16,
+      "placement": null,
+      "placementRange": [
+        10,
+        24
+      ]
+    },
+    {
+      "id": "fan-g013-d09-2",
+      "name": "Sila",
+      "district": 9,
+      "age": 16,
+      "placement": null,
+      "placementRange": [
+        10,
+        24
+      ]
+    },
+    {
+      "id": "fan-g013-d10-1",
+      "name": "Clyde",
+      "district": 10,
+      "age": 18,
+      "placement": null,
+      "placementRange": [
+        10,
+        24
+      ]
+    },
+    {
+      "id": "fan-g013-d10-2",
+      "name": "Pamela",
+      "district": 10,
+      "age": 15,
+      "placement": null,
+      "placementRange": [
+        10,
+        24
+      ]
+    },
+    {
+      "id": "fan-g013-d11-1",
+      "name": "Huck",
+      "district": 11,
+      "age": 15,
+      "placement": null,
+      "placementRange": [
+        10,
+        24
+      ]
+    },
+    {
+      "id": "fan-g013-d11-2",
+      "name": "Rutabaga",
+      "district": 11,
+      "age": 16,
+      "placement": null,
+      "placementRange": [
+        10,
+        24
+      ]
+    },
+    {
+      "id": "fan-g013-d12-1",
+      "name": "Greu Ruble",
+      "district": 12,
+      "age": 14,
+      "placement": null,
+      "placementRange": [
+        10,
+        24
+      ]
+    },
+    {
+      "id": "fan-g013-d12-2",
+      "name": "Dehlia Groseclose",
+      "district": 12,
+      "age": 17,
+      "placement": null,
+      "placementRange": [
+        10,
+        24
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/13th_Hunger_Games?oldid=9395#Tributes"
+    },
+    {
+      "title": "Placement",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/13th_Hunger_Games?oldid=9395#Placement"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/13th_Hunger_Games?oldid=9395#Victor"
+    },
+    {
+      "title": "Events in chronological order",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/13th_Hunger_Games?oldid=9395#Events_in_chronological_order"
+    }
+  ],
+  "summary": "On the former prison island of Alcatraz, the Capitol issued firearms to tributes, many of whom had never handled one. Hadrian Banks had already started Peacekeeper training and won the four-day Games."
+}

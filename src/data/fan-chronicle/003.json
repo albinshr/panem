@@ -1,0 +1,214 @@
+{
+  "id": "fan-game-003",
+  "year": 3,
+  "title": "3rd Hunger Games",
+  "source": {
+    "title": "3rd Hunger Games",
+    "revisionId": 8732,
+    "timestamp": "2025-10-13T02:55:15Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/3rd_Hunger_Games?oldid=8732"
+  },
+  "coverage": "edition",
+  "arena": "Capitol Arena",
+  "victors": [
+    "Silvra de Laurier"
+  ],
+  "roster": [
+    {
+      "id": "fan-g003-d01-1",
+      "name": "Caius Moreau",
+      "district": 1,
+      "age": 15,
+      "placement": 7
+    },
+    {
+      "id": "fan-g003-d01-2",
+      "name": "Silvra de Laurier",
+      "district": 1,
+      "age": 16,
+      "placement": 1
+    },
+    {
+      "id": "fan-g003-d02-1",
+      "name": "Roman Heath",
+      "district": 2,
+      "age": 17,
+      "placement": 15
+    },
+    {
+      "id": "fan-g003-d02-2",
+      "name": "Adhera Murton",
+      "district": 2,
+      "age": 14,
+      "placement": 16
+    },
+    {
+      "id": "fan-g003-d03-1",
+      "name": "Galvano Bissette",
+      "district": 3,
+      "age": 18,
+      "placement": 5
+    },
+    {
+      "id": "fan-g003-d03-2",
+      "name": "Savvy Badeaux",
+      "district": 3,
+      "age": 18,
+      "placement": 4
+    },
+    {
+      "id": "fan-g003-d04-1",
+      "name": "Bastion Orellana",
+      "district": 4,
+      "age": 16,
+      "placement": 13
+    },
+    {
+      "id": "fan-g003-d04-2",
+      "name": "Marise Yan",
+      "district": 4,
+      "age": 16,
+      "placement": 10
+    },
+    {
+      "id": "fan-g003-d05-1",
+      "name": "Cassius Daley",
+      "district": 5,
+      "age": 17,
+      "placement": 2
+    },
+    {
+      "id": "fan-g003-d05-2",
+      "name": "Daminia Watts",
+      "district": 5,
+      "age": 15,
+      "placement": 6
+    },
+    {
+      "id": "fan-g003-d06-1",
+      "name": "Miles Trinh",
+      "district": 6,
+      "age": 16,
+      "placement": 17
+    },
+    {
+      "id": "fan-g003-d06-2",
+      "name": "Carla Paredes",
+      "district": 6,
+      "age": 15,
+      "placement": 8
+    },
+    {
+      "id": "fan-g003-d07-1",
+      "name": "Jack Woodslow",
+      "district": 7,
+      "age": 18,
+      "placement": 20
+    },
+    {
+      "id": "fan-g003-d07-2",
+      "name": "Maple Acera Cheung",
+      "district": 7,
+      "age": 18,
+      "placement": 22
+    },
+    {
+      "id": "fan-g003-d08-1",
+      "name": "Ascot Rubio",
+      "district": 8,
+      "age": 17,
+      "placement": 24
+    },
+    {
+      "id": "fan-g003-d08-2",
+      "name": "Georgette Garza",
+      "district": 8,
+      "age": 18,
+      "placement": 9
+    },
+    {
+      "id": "fan-g003-d09-1",
+      "name": "Lurch Collins",
+      "district": 9,
+      "age": 13,
+      "placement": 12
+    },
+    {
+      "id": "fan-g003-d09-2",
+      "name": "Cornelia Contadino",
+      "district": 9,
+      "age": 16,
+      "placement": 11
+    },
+    {
+      "id": "fan-g003-d10-1",
+      "name": "Friar Mancilla",
+      "district": 10,
+      "age": 17,
+      "placement": 19
+    },
+    {
+      "id": "fan-g003-d10-2",
+      "name": "Eponas Deluna",
+      "district": 10,
+      "age": 14,
+      "placement": 14
+    },
+    {
+      "id": "fan-g003-d11-1",
+      "name": "Chives Cormier",
+      "district": 11,
+      "age": 18,
+      "placement": 3
+    },
+    {
+      "id": "fan-g003-d11-2",
+      "name": "Kaline Apluente",
+      "district": 11,
+      "age": 17,
+      "placement": 23
+    },
+    {
+      "id": "fan-g003-d12-1",
+      "name": "Fitter Nash",
+      "district": 12,
+      "age": 18,
+      "placement": 21
+    },
+    {
+      "id": "fan-g003-d12-2",
+      "name": "Shosha Straley",
+      "district": 12,
+      "age": 16,
+      "placement": 18
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/3rd_Hunger_Games?oldid=8732#Tributes"
+    },
+    {
+      "title": "Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/3rd_Hunger_Games?oldid=8732#Arena"
+    },
+    {
+      "title": "Placements",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/3rd_Hunger_Games?oldid=8732#Placements"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/3rd_Hunger_Games?oldid=8732#The_Arena"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/3rd_Hunger_Games?oldid=8732#Victor"
+    }
+  ],
+  "summary": "The Capitol kept the districts apart until the tributes entered the arena, and the stands were empty. Silvra de Laurier spent most of the Games in hiding, coming out to face her last opponent nearly a day after the start."
+}

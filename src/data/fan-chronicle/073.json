@@ -1,0 +1,234 @@
+{
+  "id": "fan-game-073",
+  "year": 73,
+  "title": "73rd Hunger Games",
+  "source": {
+    "title": "73rd Hunger Games",
+    "revisionId": 9076,
+    "timestamp": "2026-02-10T01:47:00Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/73rd_Hunger_Games?oldid=9076"
+  },
+  "coverage": "edition",
+  "arena": "Ruined City, snowy mountains",
+  "victors": [
+    "Lucius Galliard"
+  ],
+  "roster": [
+    {
+      "id": "fan-g073-d01-1",
+      "name": "Admiral Fairweather",
+      "district": 1,
+      "age": 18,
+      "placement": 6
+    },
+    {
+      "id": "fan-g073-d01-2",
+      "name": "Glamour Audhild",
+      "district": 1,
+      "age": 18,
+      "placement": 5
+    },
+    {
+      "id": "fan-g073-d02-1",
+      "name": "Lucius Galliard",
+      "district": 2,
+      "age": 16,
+      "placement": 1
+    },
+    {
+      "id": "fan-g073-d02-2",
+      "name": "Celia Gnight",
+      "district": 2,
+      "age": 17,
+      "placement": 3
+    },
+    {
+      "id": "fan-g073-d03-1",
+      "name": "Prospero Ford",
+      "district": 3,
+      "age": 17,
+      "placement": 9
+    },
+    {
+      "id": "fan-g073-d03-2",
+      "name": "Memory Boulanger",
+      "district": 3,
+      "age": 14,
+      "placement": 4
+    },
+    {
+      "id": "fan-g073-d04-1",
+      "name": "Trammel Bass",
+      "district": 4,
+      "age": 18,
+      "placement": 12
+    },
+    {
+      "id": "fan-g073-d04-2",
+      "name": "Barb Amana",
+      "district": 4,
+      "age": 16,
+      "placement": 21
+    },
+    {
+      "id": "fan-g073-d05-1",
+      "name": "Fritz Schuman",
+      "district": 5,
+      "age": 17,
+      "placement": 20
+    },
+    {
+      "id": "fan-g073-d05-2",
+      "name": "Sunnie Tanks",
+      "district": 5,
+      "age": 13,
+      "placement": 17
+    },
+    {
+      "id": "fan-g073-d06-1",
+      "name": "Motoro Montgomery",
+      "district": 6,
+      "age": 16,
+      "placement": 8
+    },
+    {
+      "id": "fan-g073-d06-2",
+      "name": "Aria Providence",
+      "district": 6,
+      "age": 16,
+      "placement": 11
+    },
+    {
+      "id": "fan-g073-d07-1",
+      "name": "Aspen Shu",
+      "district": 7,
+      "age": 18,
+      "placement": 7
+    },
+    {
+      "id": "fan-g073-d07-2",
+      "name": "Holly Newman",
+      "district": 7,
+      "age": 14,
+      "placement": 16
+    },
+    {
+      "id": "fan-g073-d08-1",
+      "name": "Dobby Forchester",
+      "district": 8,
+      "age": 16,
+      "placement": 24
+    },
+    {
+      "id": "fan-g073-d08-2",
+      "name": "Denise Mendez",
+      "district": 8,
+      "age": 15,
+      "placement": 14
+    },
+    {
+      "id": "fan-g073-d09-1",
+      "name": "Bran Durban",
+      "district": 9,
+      "age": 15,
+      "placement": 10
+    },
+    {
+      "id": "fan-g073-d09-2",
+      "name": "Demetria Cooper",
+      "district": 9,
+      "age": 14,
+      "placement": 19
+    },
+    {
+      "id": "fan-g073-d10-1",
+      "name": "Shepard Yu",
+      "district": 10,
+      "age": 16,
+      "placement": 2
+    },
+    {
+      "id": "fan-g073-d10-2",
+      "name": "Brielle Tanner",
+      "district": 10,
+      "age": 17,
+      "placement": 22
+    },
+    {
+      "id": "fan-g073-d11-1",
+      "name": "Dustin Alarie",
+      "district": 11,
+      "age": 13,
+      "placement": 15
+    },
+    {
+      "id": "fan-g073-d11-2",
+      "name": "Gerania Marsh",
+      "district": 11,
+      "age": 18,
+      "placement": 13
+    },
+    {
+      "id": "fan-g073-d12-1",
+      "name": "Sage Blanken",
+      "district": 12,
+      "age": 15,
+      "placement": 18
+    },
+    {
+      "id": "fan-g073-d12-2",
+      "name": "May Ritter",
+      "district": 12,
+      "age": 14,
+      "placement": 23
+    }
+  ],
+  "sections": [
+    {
+      "title": "Background",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/73rd_Hunger_Games?oldid=9076#Background"
+    },
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/73rd_Hunger_Games?oldid=9076#Summary"
+    },
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/73rd_Hunger_Games?oldid=9076#Tributes"
+    },
+    {
+      "title": "Pre-Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/73rd_Hunger_Games?oldid=9076#Pre-Games"
+    },
+    {
+      "title": "The Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/73rd_Hunger_Games?oldid=9076#The_Games"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/73rd_Hunger_Games?oldid=9076#The_Arena"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/73rd_Hunger_Games?oldid=9076#Day_1"
+    },
+    {
+      "title": "Placement",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/73rd_Hunger_Games?oldid=9076#Placement"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/73rd_Hunger_Games?oldid=9076#Victor"
+    }
+  ],
+  "summary": "Whole blocks of the ruined city lay underwater, and the Cornucopia looked like another heap of scrap in an overgrown park. Lucius Galliard won his final fight against Shepard with a brick."
+}

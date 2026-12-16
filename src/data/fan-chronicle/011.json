@@ -1,0 +1,234 @@
+{
+  "id": "fan-game-011",
+  "year": 11,
+  "title": "11th Hunger Games",
+  "source": {
+    "title": "11th Hunger Games",
+    "revisionId": 8143,
+    "timestamp": "2025-04-20T15:42:12Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/11th_Hunger_Games?oldid=8143"
+  },
+  "coverage": "edition",
+  "arena": "Mountainous Island",
+  "victors": [
+    "Mags Flanagan"
+  ],
+  "roster": [
+    {
+      "id": "fan-g011-d01-1",
+      "name": "Or Merrick",
+      "district": 1,
+      "age": 16,
+      "placement": 2
+    },
+    {
+      "id": "fan-g011-d01-2",
+      "name": "Aphrodite Moreau",
+      "district": 1,
+      "age": 16,
+      "placement": 23
+    },
+    {
+      "id": "fan-g011-d02-1",
+      "name": "Janus Ewen",
+      "district": 2,
+      "age": 16,
+      "placement": 4
+    },
+    {
+      "id": "fan-g011-d02-2",
+      "name": "Athena Opheline",
+      "district": 2,
+      "age": 18,
+      "placement": 14
+    },
+    {
+      "id": "fan-g011-d03-1",
+      "name": "Flint Harris",
+      "district": 3,
+      "age": 14,
+      "placement": 18
+    },
+    {
+      "id": "fan-g011-d03-2",
+      "name": "Violet Machien",
+      "district": 3,
+      "age": 15,
+      "placement": 5
+    },
+    {
+      "id": "fan-g011-d04-1",
+      "name": "Silas Trough",
+      "district": 4,
+      "age": 17,
+      "placement": 3
+    },
+    {
+      "id": "fan-g011-d04-2",
+      "name": "Mags Flanagan",
+      "district": 4,
+      "age": 16,
+      "placement": 1
+    },
+    {
+      "id": "fan-g011-d05-1",
+      "name": "Merriko Watson",
+      "district": 5,
+      "age": 13,
+      "placement": 16
+    },
+    {
+      "id": "fan-g011-d05-2",
+      "name": "Azaelea Berrick",
+      "district": 5,
+      "age": 16,
+      "placement": 7
+    },
+    {
+      "id": "fan-g011-d06-1",
+      "name": "Chief Lohman",
+      "district": 6,
+      "age": 16,
+      "placement": 17
+    },
+    {
+      "id": "fan-g011-d06-2",
+      "name": "Locomotia Right",
+      "district": 6,
+      "age": 14,
+      "placement": 22
+    },
+    {
+      "id": "fan-g011-d07-1",
+      "name": "Ainsley Woods",
+      "district": 7,
+      "age": 18,
+      "placement": 10
+    },
+    {
+      "id": "fan-g011-d07-2",
+      "name": "Eucalyptus Langley",
+      "district": 7,
+      "age": 16,
+      "placement": 13
+    },
+    {
+      "id": "fan-g011-d08-1",
+      "name": "Zephyr Chiou",
+      "district": 8,
+      "age": 17,
+      "placement": 24
+    },
+    {
+      "id": "fan-g011-d08-2",
+      "name": "Satin Alexander",
+      "district": 8,
+      "age": 18,
+      "placement": 15
+    },
+    {
+      "id": "fan-g011-d09-1",
+      "name": "Norman Alcorn",
+      "district": 9,
+      "age": 17,
+      "placement": 8
+    },
+    {
+      "id": "fan-g011-d09-2",
+      "name": "Lyka Klein",
+      "district": 9,
+      "age": 14,
+      "placement": 20
+    },
+    {
+      "id": "fan-g011-d10-1",
+      "name": "Georgius Becerra",
+      "district": 10,
+      "age": 18,
+      "placement": 11
+    },
+    {
+      "id": "fan-g011-d10-2",
+      "name": "Carolina Bale",
+      "district": 10,
+      "age": 17,
+      "placement": 12
+    },
+    {
+      "id": "fan-g011-d11-1",
+      "name": "Grover Marrows",
+      "district": 11,
+      "age": 18,
+      "placement": 19
+    },
+    {
+      "id": "fan-g011-d11-2",
+      "name": "Daffodil Swet",
+      "district": 11,
+      "age": 15,
+      "placement": 21
+    },
+    {
+      "id": "fan-g011-d12-1",
+      "name": "Colton Elsington",
+      "district": 12,
+      "age": 17,
+      "placement": 6
+    },
+    {
+      "id": "fan-g011-d12-2",
+      "name": "Iris Cartwright",
+      "district": 12,
+      "age": 18,
+      "placement": 9
+    }
+  ],
+  "sections": [
+    {
+      "title": "Background",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/11th_Hunger_Games?oldid=8143#Background"
+    },
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/11th_Hunger_Games?oldid=8143#Tributes"
+    },
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/11th_Hunger_Games?oldid=8143#Summary"
+    },
+    {
+      "title": "Pre-Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/11th_Hunger_Games?oldid=8143#Pre-Games"
+    },
+    {
+      "title": "Reaping - July 4th",
+      "kind": "reaping",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/11th_Hunger_Games?oldid=8143#Reaping_-_July_4th"
+    },
+    {
+      "title": "The Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/11th_Hunger_Games?oldid=8143#The_Games"
+    },
+    {
+      "title": "Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/11th_Hunger_Games?oldid=8143#Arena"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/11th_Hunger_Games?oldid=8143#Victor"
+    },
+    {
+      "title": "Placements",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/11th_Hunger_Games?oldid=8143#Placements"
+    }
+  ],
+  "summary": "The Capitol moved the Games from its damaged arena to a mountainous island. Mags Flanagan’s knack for making fishhooks helped her win the final fight after her ally Silas died."
+}

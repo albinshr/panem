@@ -1,0 +1,18 @@
+{
+  "id": "lyme",
+  "name": "Lyme",
+  "districtId": "2",
+  "gamesWon": [],
+  "bio": "Katniss recognized Lyme from the victors’ broadcasts. By the time they met in District 2, Lyme was commanding rebels in the fight for the mountain stronghold known as the Nut. Her Games are never dated.",
+  "source": "canon",
+  "sources": [
+    {
+      "title": "Lyme",
+      "url": "https://thehungergames.fandom.com/wiki/Lyme",
+      "revisionId": 968844
+    }
+  ],
+  "uncertain": [
+    "gamesWon"
+  ]
+}

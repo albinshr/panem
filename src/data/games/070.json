@@ -11,6 +11,10 @@
     {
       "tributeId": "070-annie-cresta",
       "place": 1
+    },
+    {
+      "tributeId": "070-d4-male",
+      "causeOfDeath": "Killed in front of his district partner, Annie Cresta."
     }
   ],
   "source": "canon",
@@ -29,6 +33,18 @@
       "gameId": 70,
       "personId": "annie-cresta",
       "source": "canon"
+    },
+    {
+      "id": "070-d4-male",
+      "name": "District 4 male",
+      "districtId": "4",
+      "gameId": 70,
+      "source": "canon",
+      "uncertain": [
+        "name"
+      ]
     }
-  ]
+  ],
+  "arenaAccount": "Annie Cresta saw her district partner killed and went into hiding. An earthquake broke a dam, leaving most of the arena underwater.",
+  "outcome": "Annie had grown up in District 4. When there was almost no dry land left, she could swim longer than any of her opponents."
 }

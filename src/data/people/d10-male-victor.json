@@ -7,5 +7,13 @@
   "uncertain": [
     "name",
     "gamesWon"
-  ]
+  ],
+  "sources": [
+    {
+      "title": "District 10 male (75th HG)",
+      "url": "https://thehungergames.fandom.com/wiki/District_10_male_%2875th_HG%29",
+      "revisionId": 971999
+    }
+  ],
+  "bio": "A victor from District 10 who returned for the third Quarter Quell. He survived the opening rush and died in the jungle the following day."
 }

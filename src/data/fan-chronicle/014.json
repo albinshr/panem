@@ -1,0 +1,255 @@
+{
+  "id": "fan-game-014",
+  "year": 14,
+  "title": "14th Hunger Games",
+  "source": {
+    "title": "14th Hunger Games",
+    "revisionId": 6916,
+    "timestamp": "2024-07-20T19:57:53Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/14th_Hunger_Games?oldid=6916"
+  },
+  "coverage": "edition",
+  "arena": "Dense Forest",
+  "victors": [
+    "Bruce Baumhauer"
+  ],
+  "roster": [
+    {
+      "id": "fan-g014-d01-1",
+      "name": "Ardor",
+      "district": 1,
+      "age": 16,
+      "placement": null,
+      "placementRange": [
+        16,
+        24
+      ]
+    },
+    {
+      "id": "fan-g014-d01-2",
+      "name": "Pennie",
+      "district": 1,
+      "age": 16,
+      "placement": 7
+    },
+    {
+      "id": "fan-g014-d02-1",
+      "name": "Tiberius",
+      "district": 2,
+      "age": 18,
+      "placement": 6
+    },
+    {
+      "id": "fan-g014-d02-2",
+      "name": "Freya",
+      "district": 2,
+      "age": 17,
+      "placement": 15
+    },
+    {
+      "id": "fan-g014-d03-1",
+      "name": "Flick",
+      "district": 3,
+      "age": 16,
+      "placement": 3
+    },
+    {
+      "id": "fan-g014-d03-2",
+      "name": "Della",
+      "district": 3,
+      "age": 13,
+      "placement": null,
+      "placementRange": [
+        16,
+        24
+      ]
+    },
+    {
+      "id": "fan-g014-d04-1",
+      "name": "Bait",
+      "district": 4,
+      "age": 15,
+      "placement": null,
+      "placementRange": [
+        16,
+        24
+      ]
+    },
+    {
+      "id": "fan-g014-d04-2",
+      "name": "Koia",
+      "district": 4,
+      "age": 16,
+      "placement": 8
+    },
+    {
+      "id": "fan-g014-d05-1",
+      "name": "Astro",
+      "district": 5,
+      "age": 13,
+      "placement": 10
+    },
+    {
+      "id": "fan-g014-d05-2",
+      "name": "Myrtle",
+      "district": 5,
+      "age": 16,
+      "placement": 2
+    },
+    {
+      "id": "fan-g014-d06-1",
+      "name": "Dundee",
+      "district": 6,
+      "age": 17,
+      "placement": 13
+    },
+    {
+      "id": "fan-g014-d06-2",
+      "name": "Jessica",
+      "district": 6,
+      "age": 15,
+      "placement": 5
+    },
+    {
+      "id": "fan-g014-d07-1",
+      "name": "Bruce Baumhauer",
+      "district": 7,
+      "age": 18,
+      "placement": 1
+    },
+    {
+      "id": "fan-g014-d07-2",
+      "name": "Ebony Hargreaves",
+      "district": 7,
+      "age": 16,
+      "placement": 4
+    },
+    {
+      "id": "fan-g014-d08-1",
+      "name": "Net",
+      "district": 8,
+      "age": 16,
+      "placement": null,
+      "placementRange": [
+        16,
+        24
+      ]
+    },
+    {
+      "id": "fan-g014-d08-2",
+      "name": "Bobbi",
+      "district": 8,
+      "age": 16,
+      "placement": 12
+    },
+    {
+      "id": "fan-g014-d09-1",
+      "name": "Emmer",
+      "district": 9,
+      "age": 17,
+      "placement": null,
+      "placementRange": [
+        16,
+        24
+      ]
+    },
+    {
+      "id": "fan-g014-d09-2",
+      "name": "Rylee",
+      "district": 9,
+      "age": 15,
+      "placement": null,
+      "placementRange": [
+        16,
+        24
+      ]
+    },
+    {
+      "id": "fan-g014-d10-1",
+      "name": "Henson",
+      "district": 10,
+      "age": 17,
+      "placement": null,
+      "placementRange": [
+        16,
+        24
+      ]
+    },
+    {
+      "id": "fan-g014-d10-2",
+      "name": "Rhea",
+      "district": 10,
+      "age": 18,
+      "placement": 9
+    },
+    {
+      "id": "fan-g014-d11-1",
+      "name": "Jaffa",
+      "district": 11,
+      "age": 18,
+      "placement": null,
+      "placementRange": [
+        16,
+        24
+      ]
+    },
+    {
+      "id": "fan-g014-d11-2",
+      "name": "Honeycrisp",
+      "district": 11,
+      "age": 12,
+      "placement": null,
+      "placementRange": [
+        16,
+        24
+      ]
+    },
+    {
+      "id": "fan-g014-d12-1",
+      "name": "Ristle",
+      "district": 12,
+      "age": 17,
+      "placement": 11
+    },
+    {
+      "id": "fan-g014-d12-2",
+      "name": "Jewel",
+      "district": 12,
+      "age": 14,
+      "placement": 14
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/14th_Hunger_Games?oldid=6916#Tributes"
+    },
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/14th_Hunger_Games?oldid=6916#Summary"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/14th_Hunger_Games?oldid=6916#Day_1"
+    },
+    {
+      "title": "Placements",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/14th_Hunger_Games?oldid=6916#Placements"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/14th_Hunger_Games?oldid=6916#The_Arena"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/14th_Hunger_Games?oldid=6916#Victor"
+    }
+  ],
+  "summary": "An electric barrier enclosed the forest arena after three years of island Games. On the last day, Myrtle climbed a tree to escape a bear mutt. Bruce Baumhauer won after he knocked her from the tree and the bear caught her."
+}

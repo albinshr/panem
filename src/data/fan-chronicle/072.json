@@ -1,0 +1,234 @@
+{
+  "id": "fan-game-072",
+  "year": 72,
+  "title": "72nd Hunger Games",
+  "source": {
+    "title": "72nd Hunger Games",
+    "revisionId": 8974,
+    "timestamp": "2026-01-10T20:13:03Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/72nd_Hunger_Games?oldid=8974"
+  },
+  "coverage": "edition",
+  "arena": "Swampy Marshland",
+  "victors": [
+    "Regimo Banks"
+  ],
+  "roster": [
+    {
+      "id": "fan-g072-d01-1",
+      "name": "Dazzle Chopard",
+      "district": 1,
+      "age": 17,
+      "placement": 12
+    },
+    {
+      "id": "fan-g072-d01-2",
+      "name": "Jade Auclair",
+      "district": 1,
+      "age": 18,
+      "placement": 3
+    },
+    {
+      "id": "fan-g072-d02-1",
+      "name": "Regimo Banks",
+      "district": 2,
+      "age": 18,
+      "placement": 1
+    },
+    {
+      "id": "fan-g072-d02-2",
+      "name": "Marcia Jackson",
+      "district": 2,
+      "age": 16,
+      "placement": 5
+    },
+    {
+      "id": "fan-g072-d03-1",
+      "name": "Rod Anning",
+      "district": 3,
+      "age": 16,
+      "placement": 22
+    },
+    {
+      "id": "fan-g072-d03-2",
+      "name": "Jinx Rannoch",
+      "district": 3,
+      "age": 14,
+      "placement": 4
+    },
+    {
+      "id": "fan-g072-d04-1",
+      "name": "Guppy Lagunov",
+      "district": 4,
+      "age": 18,
+      "placement": 10
+    },
+    {
+      "id": "fan-g072-d04-2",
+      "name": "Nori Wells",
+      "district": 4,
+      "age": 17,
+      "placement": 7
+    },
+    {
+      "id": "fan-g072-d05-1",
+      "name": "Voltin Bohr",
+      "district": 5,
+      "age": 14,
+      "placement": 18
+    },
+    {
+      "id": "fan-g072-d05-2",
+      "name": "Dyna Faraday",
+      "district": 5,
+      "age": 16,
+      "placement": 14
+    },
+    {
+      "id": "fan-g072-d06-1",
+      "name": "Rocky Larimer",
+      "district": 6,
+      "age": 17,
+      "placement": 6
+    },
+    {
+      "id": "fan-g072-d06-2",
+      "name": "Claudia Mechanik",
+      "district": 6,
+      "age": 18,
+      "placement": 8
+    },
+    {
+      "id": "fan-g072-d07-1",
+      "name": "Faller Woods",
+      "district": 7,
+      "age": 15,
+      "placement": 15
+    },
+    {
+      "id": "fan-g072-d07-2",
+      "name": "Phloem Garland",
+      "district": 7,
+      "age": 18,
+      "placement": 24
+    },
+    {
+      "id": "fan-g072-d08-1",
+      "name": "Woolly Abbott",
+      "district": 8,
+      "age": 15,
+      "placement": 2
+    },
+    {
+      "id": "fan-g072-d08-2",
+      "name": "Intarsia Sewell",
+      "district": 8,
+      "age": 16,
+      "placement": 21
+    },
+    {
+      "id": "fan-g072-d09-1",
+      "name": "Teff Bernhardt",
+      "district": 9,
+      "age": 15,
+      "placement": 13
+    },
+    {
+      "id": "fan-g072-d09-2",
+      "name": "Mila Yao",
+      "district": 9,
+      "age": 17,
+      "placement": 23
+    },
+    {
+      "id": "fan-g072-d10-1",
+      "name": "Chopp Huescas",
+      "district": 10,
+      "age": 16,
+      "placement": 11
+    },
+    {
+      "id": "fan-g072-d10-2",
+      "name": "Charlotte Butcher",
+      "district": 10,
+      "age": 12,
+      "placement": 17
+    },
+    {
+      "id": "fan-g072-d11-1",
+      "name": "Guava Houston",
+      "district": 11,
+      "age": 15,
+      "placement": 20
+    },
+    {
+      "id": "fan-g072-d11-2",
+      "name": "Plum Marrows",
+      "district": 11,
+      "age": 15,
+      "placement": 9
+    },
+    {
+      "id": "fan-g072-d12-1",
+      "name": "Dusty Colbait",
+      "district": 12,
+      "age": 14,
+      "placement": 16
+    },
+    {
+      "id": "fan-g072-d12-2",
+      "name": "Tansily Brannigan",
+      "district": 12,
+      "age": 16,
+      "placement": 19
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/72nd_Hunger_Games?oldid=8974#Tributes"
+    },
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/72nd_Hunger_Games?oldid=8974#Summary"
+    },
+    {
+      "title": "Pre-Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/72nd_Hunger_Games?oldid=8974#Pre-Games"
+    },
+    {
+      "title": "The Reapings",
+      "kind": "reaping",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/72nd_Hunger_Games?oldid=8974#The_Reapings"
+    },
+    {
+      "title": "The Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/72nd_Hunger_Games?oldid=8974#The_Games"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/72nd_Hunger_Games?oldid=8974#The_Arena"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/72nd_Hunger_Games?oldid=8974#Day_1"
+    },
+    {
+      "title": "Placement",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/72nd_Hunger_Games?oldid=8974#Placement"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/72nd_Hunger_Games?oldid=8974#Victor"
+    }
+  ],
+  "summary": "Regimo Banks, grandson of former victor Hadrian Banks, volunteered for District 2. The Careers crossed the marshes on a raft they built, and Regimo went home a victor like his grandfather."
+}

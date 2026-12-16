@@ -8,5 +8,12 @@
   "uncertain": [
     "name",
     "gamesWon"
+  ],
+  "sources": [
+    {
+      "title": "Male morphling",
+      "url": "https://thehungergames.fandom.com/wiki/Male_morphling",
+      "revisionId": 976123
+    }
   ]
 }

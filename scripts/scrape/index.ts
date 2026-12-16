@@ -7,6 +7,8 @@ import {
   parseDistrict,
   parseSource,
   parseTributeTable,
+  parseListedTributes,
+  knownValue,
   victorIdentity,
   plainText,
   slugify,
@@ -66,6 +68,7 @@ async function fetchBatch(titles: string[]): Promise<BatchResponse> {
   const res = await fetch(url, { headers: { 'User-Agent': UA } });
   if (!res.ok) throw new Error(`API request failed: ${res.status} ${res.statusText}`);
   const json = (await res.json()) as BatchResponse;
+  if (!Array.isArray(json.query?.pages)) throw new Error('MediaWiki returned no pages array; refusing to cache an incomplete response');
   writeFileSync(cacheFile, JSON.stringify(json));
   return json;
 }
@@ -101,6 +104,9 @@ const report = {
   diffs: [] as Array<{ file: string; field: string; local: unknown; wiki: unknown; source?: string }>,
   conflicts: [] as string[],
   skipped: [] as string[],
+  missingPages: [] as number[],
+  // Redirects and missing pages are gaps in the API, not proof a Games is undocumented.
+  editorialYearsWithoutPage: [] as number[],
 };
 const diff = (file: string, field: string, local: unknown, wiki: unknown, source?: Src) =>
   report.diffs.push({ file, field, local, wiki, source: source?.url });
@@ -115,7 +121,7 @@ interface VictorEntry {
   name: string;
   target: string;
   districtId: string;
-  source: 'canon' | 'fanon';
+  source: ReturnType<typeof parseSource>;
   uncertainName: boolean;
   years: Set<number>;
 }
@@ -135,6 +141,7 @@ for (let n = 1; n <= N; n++) {
   const page = gamePages.get(gameTitles[n - 1]);
   if (!page) {
     missingPages.push(n);
+    report.missingPages.push(n);
     continue;
   }
   if (page.title !== gameTitles[n - 1]) {
@@ -148,6 +155,7 @@ for (let n = 1; n <= N; n++) {
     continue;
   }
   const info: GameInfo = { n, src: srcOf(page), params, victorIds: [], roster: parseTributeTable(content) };
+  if (!info.roster.tributes.length) info.roster.tributes = parseListedTributes(content);
   games.push(info);
   const links = parseVictorLinks(params.get('victor') ?? '');
   if (links.length === 0) continue;
@@ -258,7 +266,7 @@ function notesOf(params: Map<string, string>): string | undefined {
 for (const g of games) {
   const fileName = `${String(g.n).padStart(3, '0')}.json`;
   const path = join(gamesDir, fileName);
-  const arena = plainText(g.params.get('arena') ?? '') || undefined;
+  const arena = knownValue(g.params.get('arena') ?? '');
   const victorIds = g.victorIds.map((id) => resolvedId.get(id)).filter((id): id is string => !!id && personIds.has(id));
   const mentors = mentorsOf(g);
 
@@ -277,6 +285,10 @@ for (const g of games) {
     continue;
   }
 
+  if (!victorIds.length && !arena && !g.roster.tributes.length) {
+    report.skipped.push(`${ordinal(g.n)}: prose needs editorial review; no supported structured result`);
+    continue;
+  }
   report.created.games.push(`${fileName} (${victorIds.join(', ') || 'no victor'})`);
   if (write) {
     const record: Record<string, unknown> = {
@@ -295,13 +307,24 @@ for (const g of games) {
       const name = peopleById.get(pid)?.name ?? v!.name;
       return { id: `${pad}-${pid}`, name, districtId, gameId: g.n, personId: pid, source: parseSource(g.params) };
     });
-    record.placements = tributes.map((t) => ({ tributeId: t.id, place: 1 }));
+    const placements: Array<{ tributeId: string; place?: number }> = tributes.map((t) => ({ tributeId: t.id, place: 1 }));
+    const roster: Array<Record<string, unknown>> = [...tributes];
+    for (const row of g.roster.tributes) {
+      const name = row.link.text ?? row.link.target;
+      const id = `${pad}-${slugify(row.link.target)}`;
+      if (roster.some(t => t.id === id || (norm(String(t.name)) === norm(name) && t.districtId === row.districtId))) continue;
+      // Roster tables combine book, draft and stage names. Never promote a newly
+      // scraped name to book canon or assign a death or a placing from row order.
+      roster.push({ id, name, gameId: g.n, districtId: row.districtId, source: 'fanon', uncertain: ['name'] });
+      placements.push({ tributeId: id });
+    }
+    record.placements = placements;
     const notes = notesOf(g.params);
     if (notes) record.notes = notes;
     if (mentors.length) record.mentors = mentors;
     record.source = parseSource(g.params);
     record.sources = [g.src];
-    record.tributes = tributes;
+    record.tributes = roster;
     writeFileSync(path, JSON.stringify(record, null, 2) + '\n');
   }
 }
@@ -313,6 +336,10 @@ for (const p of existingPeople) {
   const data = JSON.parse(readFileSync(join(peopleDir, `${p.id}.json`), 'utf8'));
   if (page && !data.sources) diff(p.file, 'sources', undefined, [srcOf(page)], srcOf(page));
 }
+
+const parsedYearSet = new Set(games.map(g => g.n));
+report.editorialYearsWithoutPage = readdirSync(gamesDir).filter(f => /^\d{3}\.json$/.test(f))
+  .map(f => Number(f.slice(0, 3))).filter(n => !parsedYearSet.has(n)).sort((a,b) => a-b);
 
 writeFileSync(reportFile, JSON.stringify(report, null, 2) + '\n');
 console.log(`pages: ${games.length} games parsed, ${missingPages.length} missing (${missingPages.map(ordinal).join(', ')})`);

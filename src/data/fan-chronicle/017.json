@@ -1,0 +1,224 @@
+{
+  "id": "fan-game-017",
+  "year": 17,
+  "title": "17th Hunger Games",
+  "source": {
+    "title": "17th Hunger Games",
+    "revisionId": 6903,
+    "timestamp": "2024-07-20T19:30:22Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/17th_Hunger_Games?oldid=6903"
+  },
+  "coverage": "edition",
+  "arena": "Salt Marsh",
+  "victors": [
+    "Reef Stafford"
+  ],
+  "roster": [
+    {
+      "id": "fan-g017-d01-1",
+      "name": "Lord",
+      "district": 1,
+      "age": 15,
+      "placement": 9
+    },
+    {
+      "id": "fan-g017-d01-2",
+      "name": "Miracle",
+      "district": 1,
+      "age": 17,
+      "placement": 4
+    },
+    {
+      "id": "fan-g017-d02-1",
+      "name": "Castor",
+      "district": 2,
+      "age": 18,
+      "placement": 12
+    },
+    {
+      "id": "fan-g017-d02-2",
+      "name": "Jerica",
+      "district": 2,
+      "age": 16,
+      "placement": 6
+    },
+    {
+      "id": "fan-g017-d03-1",
+      "name": "Garrison",
+      "district": 3,
+      "age": 17,
+      "placement": 2
+    },
+    {
+      "id": "fan-g017-d03-2",
+      "name": "Aspen",
+      "district": 3,
+      "age": 15,
+      "placement": 5
+    },
+    {
+      "id": "fan-g017-d04-1",
+      "name": "Reef Stafford",
+      "district": 4,
+      "age": 18,
+      "placement": 1
+    },
+    {
+      "id": "fan-g017-d04-2",
+      "name": "Bay",
+      "district": 4,
+      "age": 16,
+      "placement": 10
+    },
+    {
+      "id": "fan-g017-d05-1",
+      "name": "Drill",
+      "district": 5,
+      "age": 14,
+      "placement": 21
+    },
+    {
+      "id": "fan-g017-d05-2",
+      "name": "Linnet",
+      "district": 5,
+      "age": 14,
+      "placement": 22
+    },
+    {
+      "id": "fan-g017-d06-1",
+      "name": "Bronx",
+      "district": 6,
+      "age": 16,
+      "placement": 15
+    },
+    {
+      "id": "fan-g017-d06-2",
+      "name": "London",
+      "district": 6,
+      "age": 14,
+      "placement": 7
+    },
+    {
+      "id": "fan-g017-d07-1",
+      "name": "Atwood",
+      "district": 7,
+      "age": 18,
+      "placement": 3
+    },
+    {
+      "id": "fan-g017-d07-2",
+      "name": "Mist",
+      "district": 7,
+      "age": 18,
+      "placement": 14
+    },
+    {
+      "id": "fan-g017-d08-1",
+      "name": "Jacquard",
+      "district": 8,
+      "age": 17,
+      "placement": 8
+    },
+    {
+      "id": "fan-g017-d08-2",
+      "name": "Evelyn",
+      "district": 8,
+      "age": 18,
+      "placement": 18
+    },
+    {
+      "id": "fan-g017-d09-1",
+      "name": "Garner",
+      "district": 9,
+      "age": 18,
+      "placement": 11
+    },
+    {
+      "id": "fan-g017-d09-2",
+      "name": "Panla",
+      "district": 9,
+      "age": 15,
+      "placement": 20
+    },
+    {
+      "id": "fan-g017-d10-1",
+      "name": "Ray",
+      "district": 10,
+      "age": 15,
+      "placement": 16
+    },
+    {
+      "id": "fan-g017-d10-2",
+      "name": "Agnes",
+      "district": 10,
+      "age": 17,
+      "placement": 24
+    },
+    {
+      "id": "fan-g017-d11-1",
+      "name": "Morello",
+      "district": 11,
+      "age": 16,
+      "placement": 17
+    },
+    {
+      "id": "fan-g017-d11-2",
+      "name": "Lavander",
+      "district": 11,
+      "age": 16,
+      "placement": 13
+    },
+    {
+      "id": "fan-g017-d12-1",
+      "name": "Clover",
+      "district": 12,
+      "age": 17,
+      "placement": 19
+    },
+    {
+      "id": "fan-g017-d12-2",
+      "name": "Bess",
+      "district": 12,
+      "age": 15,
+      "placement": 23
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/17th_Hunger_Games?oldid=6903#Tributes"
+    },
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/17th_Hunger_Games?oldid=6903#Summary"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/17th_Hunger_Games?oldid=6903#Day_1"
+    },
+    {
+      "title": "Placements",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/17th_Hunger_Games?oldid=6903#Placements"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/17th_Hunger_Games?oldid=6903#The_Arena"
+    },
+    {
+      "title": "Pre-Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/17th_Hunger_Games?oldid=6903#Pre-Games"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/17th_Hunger_Games?oldid=6903#Victor"
+    }
+  ],
+  "summary": "The tributes faced both drought and driving rain in the salt marsh. On the ninth day, Reef Stafford defeated Atwood and then Garrison to win for District 4."
+}

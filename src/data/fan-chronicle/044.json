@@ -1,0 +1,41 @@
+{
+  "id": "fan-game-044",
+  "year": 44,
+  "title": "44th Hunger Games",
+  "source": {
+    "title": "44th Hunger Games",
+    "revisionId": 9632,
+    "timestamp": "2026-12-15T02:34:55Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/44th_Hunger_Games?oldid=9632"
+  },
+  "coverage": "edition",
+  "arena": "Seaside Cliffs/ Pine forests and mountains",
+  "victors": [
+    "Brant Hale"
+  ],
+  "roster": [
+    {
+      "id": "fan-g044-d01-1",
+      "name": "Caleb",
+      "district": 1,
+      "age": null,
+      "placement": null
+    },
+    {
+      "id": "fan-g044-d08-1",
+      "name": "Brant Hale",
+      "district": 8,
+      "age": null,
+      "placement": 1
+    },
+    {
+      "id": "fan-g044-d08-2",
+      "name": "Ella",
+      "district": 8,
+      "age": null,
+      "placement": null
+    }
+  ],
+  "sections": [],
+  "summary": "Early in the Games, the tributes heard a false announcement that someone had already won. An asteroid later destroyed much of the coastal arena. The victor was Brant Hale of District 8, whose friend and district partner Ella had died in the Games."
+}

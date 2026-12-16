@@ -1,0 +1,199 @@
+{
+  "id": "fan-game-028",
+  "year": 28,
+  "title": "28th Hunger Games",
+  "source": {
+    "title": "28th Hunger Games",
+    "revisionId": 9607,
+    "timestamp": "2026-12-08T02:18:23Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/28th_Hunger_Games?oldid=9607"
+  },
+  "coverage": "edition",
+  "arena": "Black Crag Mountains",
+  "victors": [
+    "Trinity Brennar"
+  ],
+  "roster": [
+    {
+      "id": "fan-g028-d01-1",
+      "name": "Merlot Ainsley",
+      "district": 1,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g028-d01-2",
+      "name": "Milan Grand",
+      "district": 1,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g028-d02-1",
+      "name": "Steven Dubois",
+      "district": 2,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g028-d02-2",
+      "name": "Donna Bruhacher",
+      "district": 2,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g028-d03-1",
+      "name": "Micheal Prime",
+      "district": 3,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g028-d03-2",
+      "name": "Trinity Brennar",
+      "district": 3,
+      "age": 16,
+      "placement": 1
+    },
+    {
+      "id": "fan-g028-d04-1",
+      "name": "Eman Hesperides",
+      "district": 4,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g028-d04-2",
+      "name": "Rhea Larson",
+      "district": 4,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g028-d05-1",
+      "name": "Ion Gingham",
+      "district": 5,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g028-d05-2",
+      "name": "Karolyn Adder",
+      "district": 5,
+      "age": 13,
+      "placement": null
+    },
+    {
+      "id": "fan-g028-d06-1",
+      "name": "Ingine Hicks",
+      "district": 6,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g028-d06-2",
+      "name": "Axle Heliosa",
+      "district": 6,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g028-d07-1",
+      "name": "Evermore Birchley",
+      "district": 7,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g028-d07-2",
+      "name": "Crystal Fleury",
+      "district": 7,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g028-d08-1",
+      "name": "Kennedy Whitt",
+      "district": 8,
+      "age": 12,
+      "placement": null
+    },
+    {
+      "id": "fan-g028-d08-2",
+      "name": "Violet Henderson",
+      "district": 8,
+      "age": 14,
+      "placement": null
+    },
+    {
+      "id": "fan-g028-d09-1",
+      "name": "Angus Taffy",
+      "district": 9,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g028-d09-2",
+      "name": "Stymphia Sharma",
+      "district": 9,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g028-d10-1",
+      "name": "Nestor Everlark",
+      "district": 10,
+      "age": 13,
+      "placement": null
+    },
+    {
+      "id": "fan-g028-d10-2",
+      "name": "Miriam Livingstone",
+      "district": 10,
+      "age": 17,
+      "placement": null
+    },
+    {
+      "id": "fan-g028-d11-1",
+      "name": "Jordan Reynosa",
+      "district": 11,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g028-d11-2",
+      "name": "Geannina Wilbur",
+      "district": 11,
+      "age": 15,
+      "placement": null
+    },
+    {
+      "id": "fan-g028-d12-1",
+      "name": "Lupe Denning",
+      "district": 12,
+      "age": 16,
+      "placement": null
+    },
+    {
+      "id": "fan-g028-d12-2",
+      "name": "Resina Conway",
+      "district": 12,
+      "age": 16,
+      "placement": null
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/28th_Hunger_Games?oldid=9607#Tributes"
+    },
+    {
+      "title": "The Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/28th_Hunger_Games?oldid=9607#The_Games"
+    }
+  ],
+  "summary": "Fog hung over the Black Crag Mountains, where water was easier to find than food. District 3’s Trinity Brennar won by setting off a rockslide that caught the last tribute."
+}

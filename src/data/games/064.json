@@ -12,7 +12,7 @@
       "place": 1
     }
   ],
-  "source": "fanon",
+  "source": "adaptation",
   "sources": [
     {
       "title": "64th Hunger Games",
@@ -27,7 +27,8 @@
       "districtId": "1",
       "gameId": 64,
       "personId": "cashmere",
-      "source": "fanon"
+      "source": "adaptation"
     }
-  ]
+  ],
+  "outcome": "Capitol Couture dates Cashmere’s victory for District 1 to the 64th Games. The books tell us she and her brother Gloss won a year apart, but say little about what she did in her first arena."
 }

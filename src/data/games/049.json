@@ -11,6 +11,11 @@
     {
       "tributeId": "049-wiress",
       "place": 1
+    },
+    {
+      "tributeId": "049-d6-male",
+      "place": 2,
+      "causeOfDeath": "Drowned after striking his head at the lake."
     }
   ],
   "source": "canon",
@@ -29,6 +34,25 @@
       "gameId": 49,
       "personId": "wiress",
       "source": "canon"
+    },
+    {
+      "id": "049-d6-male",
+      "name": "District 6 male",
+      "districtId": "6",
+      "gameId": 49,
+      "source": "canon",
+      "uncertain": [
+        "name"
+      ]
+    }
+  ],
+  "arenaAccount": "Mirrors covered the rocks and cliffs. From the starting platforms the tributes could see weapons that were only reflections. Wiress followed the light to a spot above a lake where even the Gamemakers lost sight of her.",
+  "outcome": "The last boy, from District 6, lunged at a reflection, struck his head and drowned. The hovercraft looking for Wiress had to wait until she walked back to the Cornucopia to collect her.",
+  "mentors": [
+    {
+      "name": "Beetee Latier",
+      "districtId": "3",
+      "personId": "beetee-latier"
     }
   ]
 }

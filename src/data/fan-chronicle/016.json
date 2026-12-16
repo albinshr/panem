@@ -1,0 +1,224 @@
+{
+  "id": "fan-game-016",
+  "year": 16,
+  "title": "16th Hunger Games",
+  "source": {
+    "title": "16th Hunger Games",
+    "revisionId": 9400,
+    "timestamp": "2026-04-26T20:17:49Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/16th_Hunger_Games?oldid=9400"
+  },
+  "coverage": "edition",
+  "arena": "Large cage with tunnels underneath",
+  "victors": [
+    "Woof Casino"
+  ],
+  "roster": [
+    {
+      "id": "fan-g016-d01-1",
+      "name": "Tanzano",
+      "district": 1,
+      "age": 17,
+      "placement": 10
+    },
+    {
+      "id": "fan-g016-d01-2",
+      "name": "Jadyn",
+      "district": 1,
+      "age": 16,
+      "placement": 9
+    },
+    {
+      "id": "fan-g016-d02-1",
+      "name": "Morter",
+      "district": 2,
+      "age": 15,
+      "placement": 15
+    },
+    {
+      "id": "fan-g016-d02-2",
+      "name": "Pargica",
+      "district": 2,
+      "age": 16,
+      "placement": 5
+    },
+    {
+      "id": "fan-g016-d03-1",
+      "name": "Zeno",
+      "district": 3,
+      "age": 15,
+      "placement": 21
+    },
+    {
+      "id": "fan-g016-d03-2",
+      "name": "Fibre",
+      "district": 3,
+      "age": 16,
+      "placement": 14
+    },
+    {
+      "id": "fan-g016-d04-1",
+      "name": "Flannan",
+      "district": 4,
+      "age": 18,
+      "placement": 7
+    },
+    {
+      "id": "fan-g016-d04-2",
+      "name": "Oceania",
+      "district": 4,
+      "age": 18,
+      "placement": 3
+    },
+    {
+      "id": "fan-g016-d05-1",
+      "name": "Terry",
+      "district": 5,
+      "age": 13,
+      "placement": 19
+    },
+    {
+      "id": "fan-g016-d05-2",
+      "name": "Klytie",
+      "district": 5,
+      "age": 17,
+      "placement": 20
+    },
+    {
+      "id": "fan-g016-d06-1",
+      "name": "Gage",
+      "district": 6,
+      "age": 18,
+      "placement": 24
+    },
+    {
+      "id": "fan-g016-d06-2",
+      "name": "Elaine",
+      "district": 6,
+      "age": 18,
+      "placement": 6
+    },
+    {
+      "id": "fan-g016-d07-1",
+      "name": "Forrest",
+      "district": 7,
+      "age": 17,
+      "placement": 11
+    },
+    {
+      "id": "fan-g016-d07-2",
+      "name": "Chloris",
+      "district": 7,
+      "age": 15,
+      "placement": 12
+    },
+    {
+      "id": "fan-g016-d08-1",
+      "name": "Woof Casino",
+      "district": 8,
+      "age": 17,
+      "placement": 1
+    },
+    {
+      "id": "fan-g016-d08-2",
+      "name": "Ramona Mont",
+      "district": 8,
+      "age": 18,
+      "placement": 2
+    },
+    {
+      "id": "fan-g016-d09-1",
+      "name": "Sigmund",
+      "district": 9,
+      "age": 13,
+      "placement": 4
+    },
+    {
+      "id": "fan-g016-d09-2",
+      "name": "Millie",
+      "district": 9,
+      "age": 16,
+      "placement": 22
+    },
+    {
+      "id": "fan-g016-d10-1",
+      "name": "Clyde",
+      "district": 10,
+      "age": 12,
+      "placement": 16
+    },
+    {
+      "id": "fan-g016-d10-2",
+      "name": "Grace",
+      "district": 10,
+      "age": 15,
+      "placement": 17
+    },
+    {
+      "id": "fan-g016-d11-1",
+      "name": "Tobascon",
+      "district": 11,
+      "age": 15,
+      "placement": 23
+    },
+    {
+      "id": "fan-g016-d11-2",
+      "name": "Peony",
+      "district": 11,
+      "age": 18,
+      "placement": 18
+    },
+    {
+      "id": "fan-g016-d12-1",
+      "name": "Judd",
+      "district": 12,
+      "age": 15,
+      "placement": 8
+    },
+    {
+      "id": "fan-g016-d12-2",
+      "name": "Sapphure",
+      "district": 12,
+      "age": 17,
+      "placement": 13
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/16th_Hunger_Games?oldid=9400#Tributes"
+    },
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/16th_Hunger_Games?oldid=9400#Summary"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/16th_Hunger_Games?oldid=9400#The_Arena"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/16th_Hunger_Games?oldid=9400#Day_1"
+    },
+    {
+      "title": "Placements",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/16th_Hunger_Games?oldid=9400#Placements"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/16th_Hunger_Games?oldid=9400#Day_1_2"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/16th_Hunger_Games?oldid=9400#Victor"
+    }
+  ],
+  "summary": "Woof Casino and Ramona had just broken up when District 8 drew both their names. They survived together while Capitol television interviewed their families about the relationship. The former couple were the last two tributes alive; Ramona took her own life, leaving Woof the victor."
+}

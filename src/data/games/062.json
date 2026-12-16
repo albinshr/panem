@@ -12,7 +12,7 @@
       "place": 1
     }
   ],
-  "source": "canon",
+  "source": "adaptation",
   "sources": [
     {
       "title": "62nd Hunger Games",
@@ -27,7 +27,9 @@
       "districtId": "2",
       "gameId": 62,
       "personId": "enobaria",
-      "source": "canon"
+      "source": "adaptation"
     }
-  ]
+  ],
+  "reaping": "Capitol Couture identifies Enobaria as a volunteer from District 2 and dates her victory to the 62nd Games.",
+  "outcome": "Katniss remembered one fight in particular: Enobaria killed a boy with her teeth. After winning she had her teeth filed into points and inlaid with gold. The novel never says that boy was her final opponent."
 }

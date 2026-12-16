@@ -1,0 +1,219 @@
+{
+  "id": "fan-game-018",
+  "year": 18,
+  "title": "18th Hunger Games",
+  "source": {
+    "title": "18th Hunger Games",
+    "revisionId": 9546,
+    "timestamp": "2026-09-21T08:22:18Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/18th_Hunger_Games?oldid=9546"
+  },
+  "coverage": "edition",
+  "arena": "Rocky Forest",
+  "victors": [
+    "Persika Allens"
+  ],
+  "roster": [
+    {
+      "id": "fan-g018-d01-1",
+      "name": "Vassilios",
+      "district": 1,
+      "age": 17,
+      "placement": 10
+    },
+    {
+      "id": "fan-g018-d01-2",
+      "name": "Diamanda",
+      "district": 1,
+      "age": 14,
+      "placement": 21
+    },
+    {
+      "id": "fan-g018-d02-1",
+      "name": "Pierre",
+      "district": 2,
+      "age": 16,
+      "placement": 13
+    },
+    {
+      "id": "fan-g018-d02-2",
+      "name": "Kamila",
+      "district": 2,
+      "age": 13,
+      "placement": 4
+    },
+    {
+      "id": "fan-g018-d03-1",
+      "name": "Deecee",
+      "district": 3,
+      "age": 18,
+      "placement": 22
+    },
+    {
+      "id": "fan-g018-d03-2",
+      "name": "Seraphine",
+      "district": 3,
+      "age": 16,
+      "placement": 23
+    },
+    {
+      "id": "fan-g018-d04-1",
+      "name": "Goby",
+      "district": 4,
+      "age": 18,
+      "placement": 5
+    },
+    {
+      "id": "fan-g018-d04-2",
+      "name": "Asherah",
+      "district": 4,
+      "age": 18,
+      "placement": 3
+    },
+    {
+      "id": "fan-g018-d05-1",
+      "name": "Quanto",
+      "district": 5,
+      "age": 14,
+      "placement": 14
+    },
+    {
+      "id": "fan-g018-d05-2",
+      "name": "Thermise",
+      "district": 5,
+      "age": 13,
+      "placement": 20
+    },
+    {
+      "id": "fan-g018-d06-1",
+      "name": "Lincoln",
+      "district": 6,
+      "age": 18,
+      "placement": 9
+    },
+    {
+      "id": "fan-g018-d06-2",
+      "name": "Diesa",
+      "district": 6,
+      "age": 16,
+      "placement": 8
+    },
+    {
+      "id": "fan-g018-d07-1",
+      "name": "Folern",
+      "district": 7,
+      "age": 12,
+      "placement": 24
+    },
+    {
+      "id": "fan-g018-d07-2",
+      "name": "Tori",
+      "district": 7,
+      "age": 18,
+      "placement": 7
+    },
+    {
+      "id": "fan-g018-d08-1",
+      "name": "Stitch",
+      "district": 8,
+      "age": 18,
+      "placement": 18
+    },
+    {
+      "id": "fan-g018-d08-2",
+      "name": "Velcarah",
+      "district": 8,
+      "age": 18,
+      "placement": 2
+    },
+    {
+      "id": "fan-g018-d09-1",
+      "name": "Benwill",
+      "district": 9,
+      "age": 16,
+      "placement": 15
+    },
+    {
+      "id": "fan-g018-d09-2",
+      "name": "Maizey",
+      "district": 9,
+      "age": 16,
+      "placement": 11
+    },
+    {
+      "id": "fan-g018-d10-1",
+      "name": "Pastor",
+      "district": 10,
+      "age": 18,
+      "placement": 6
+    },
+    {
+      "id": "fan-g018-d10-2",
+      "name": "Cassidy",
+      "district": 10,
+      "age": 12,
+      "placement": 19
+    },
+    {
+      "id": "fan-g018-d11-1",
+      "name": "Sprinter",
+      "district": 11,
+      "age": 14,
+      "placement": 17
+    },
+    {
+      "id": "fan-g018-d11-2",
+      "name": "Persika Allens",
+      "district": 11,
+      "age": 16,
+      "placement": 1
+    },
+    {
+      "id": "fan-g018-d12-1",
+      "name": "Nacoda",
+      "district": 12,
+      "age": 17,
+      "placement": 12
+    },
+    {
+      "id": "fan-g018-d12-2",
+      "name": "Caldia",
+      "district": 12,
+      "age": 15,
+      "placement": 16
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/18th_Hunger_Games?oldid=9546#Tributes"
+    },
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/18th_Hunger_Games?oldid=9546#Summary"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/18th_Hunger_Games?oldid=9546#Day_1"
+    },
+    {
+      "title": "Placements",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/18th_Hunger_Games?oldid=9546#Placements"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/18th_Hunger_Games?oldid=9546#The_Arena"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/18th_Hunger_Games?oldid=9546#Victor"
+    }
+  ],
+  "summary": "Two alliances formed during training. When they clashed on the fifth day, only Persika Allens and Kamila escaped from the group considered the weaker of the two. Persika later defeated the girl from District 8 in the final fight."
+}

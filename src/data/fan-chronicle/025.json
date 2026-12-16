@@ -1,0 +1,224 @@
+{
+  "id": "fan-game-025",
+  "year": 25,
+  "title": "25th Hunger Games",
+  "source": {
+    "title": "25th Hunger Games",
+    "revisionId": 9118,
+    "timestamp": "2026-02-14T21:01:55Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/25th_Hunger_Games?oldid=9118"
+  },
+  "coverage": "edition",
+  "arena": "The Maze Arena",
+  "victors": [
+    "Plutus Keene"
+  ],
+  "roster": [
+    {
+      "id": "fan-g025-d01-1",
+      "name": "Plutus Keene",
+      "district": 1,
+      "age": 18,
+      "placement": 1
+    },
+    {
+      "id": "fan-g025-d01-2",
+      "name": "Crysta",
+      "district": 1,
+      "age": 18,
+      "placement": 10
+    },
+    {
+      "id": "fan-g025-d02-1",
+      "name": "Licinius",
+      "district": 2,
+      "age": 18,
+      "placement": 4
+    },
+    {
+      "id": "fan-g025-d02-2",
+      "name": "Avia",
+      "district": 2,
+      "age": 17,
+      "placement": 3
+    },
+    {
+      "id": "fan-g025-d03-1",
+      "name": "Glitch",
+      "district": 3,
+      "age": 18,
+      "placement": 22
+    },
+    {
+      "id": "fan-g025-d03-2",
+      "name": "Fibra",
+      "district": 3,
+      "age": 16,
+      "placement": 11
+    },
+    {
+      "id": "fan-g025-d04-1",
+      "name": "Neptune",
+      "district": 4,
+      "age": 16,
+      "placement": 13
+    },
+    {
+      "id": "fan-g025-d04-2",
+      "name": "Pyxis",
+      "district": 4,
+      "age": 18,
+      "placement": 6
+    },
+    {
+      "id": "fan-g025-d05-1",
+      "name": "Thermon",
+      "district": 5,
+      "age": 17,
+      "placement": 19
+    },
+    {
+      "id": "fan-g025-d05-2",
+      "name": "Litz",
+      "district": 5,
+      "age": 15,
+      "placement": 20
+    },
+    {
+      "id": "fan-g025-d06-1",
+      "name": "Engino",
+      "district": 6,
+      "age": 17,
+      "placement": 15
+    },
+    {
+      "id": "fan-g025-d06-2",
+      "name": "Brooke",
+      "district": 6,
+      "age": 18,
+      "placement": 9
+    },
+    {
+      "id": "fan-g025-d07-1",
+      "name": "Holm",
+      "district": 7,
+      "age": 18,
+      "placement": 12
+    },
+    {
+      "id": "fan-g025-d07-2",
+      "name": "Delilah",
+      "district": 7,
+      "age": 17,
+      "placement": 8
+    },
+    {
+      "id": "fan-g025-d08-1",
+      "name": "Maverick",
+      "district": 8,
+      "age": 13,
+      "placement": 24
+    },
+    {
+      "id": "fan-g025-d08-2",
+      "name": "Brella",
+      "district": 8,
+      "age": 14,
+      "placement": 14
+    },
+    {
+      "id": "fan-g025-d09-1",
+      "name": "Triticale",
+      "district": 9,
+      "age": 18,
+      "placement": 7
+    },
+    {
+      "id": "fan-g025-d09-2",
+      "name": "Houska",
+      "district": 9,
+      "age": 18,
+      "placement": 23
+    },
+    {
+      "id": "fan-g025-d10-1",
+      "name": "Colby",
+      "district": 10,
+      "age": 17,
+      "placement": 18
+    },
+    {
+      "id": "fan-g025-d10-2",
+      "name": "Honey",
+      "district": 10,
+      "age": 16,
+      "placement": 16
+    },
+    {
+      "id": "fan-g025-d11-1",
+      "name": "Indio",
+      "district": 11,
+      "age": 15,
+      "placement": 21
+    },
+    {
+      "id": "fan-g025-d11-2",
+      "name": "Bil",
+      "district": 11,
+      "age": 18,
+      "placement": 2
+    },
+    {
+      "id": "fan-g025-d12-1",
+      "name": "Kerf",
+      "district": 12,
+      "age": 18,
+      "placement": 5
+    },
+    {
+      "id": "fan-g025-d12-2",
+      "name": "Liza",
+      "district": 12,
+      "age": 17,
+      "placement": 17
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/25th_Hunger_Games?oldid=9118#Tributes"
+    },
+    {
+      "title": "Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/25th_Hunger_Games?oldid=9118#Arena"
+    },
+    {
+      "title": "The Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/25th_Hunger_Games?oldid=9118#The_Games"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/25th_Hunger_Games?oldid=9118#Day_1"
+    },
+    {
+      "title": "Placements",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/25th_Hunger_Games?oldid=9118#Placements"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/25th_Hunger_Games?oldid=9118#The_Arena"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/25th_Hunger_Games?oldid=9118#Victor"
+    }
+  ],
+  "summary": "For the first Quarter Quell, each district voted on whom to send. District 1 chose Plutus Keene because voters thought he could win. In the maze he allied with tributes from Districts 1, 2 and 4, then turned on his allies as the field narrowed."
+}

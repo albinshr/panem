@@ -1,0 +1,252 @@
+{
+  "id": "fan-game-020",
+  "year": 20,
+  "title": "20th Hunger Games",
+  "source": {
+    "title": "20th Hunger Games",
+    "revisionId": 9608,
+    "timestamp": "2026-12-08T13:50:14Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/20th_Hunger_Games?oldid=9608"
+  },
+  "coverage": "edition",
+  "arena": "Snowy Forest",
+  "victors": [
+    "Ampia Bolt"
+  ],
+  "roster": [
+    {
+      "id": "fan-g020-d01-1",
+      "name": "Rubio",
+      "district": 1,
+      "age": 18,
+      "placement": 7
+    },
+    {
+      "id": "fan-g020-d01-2",
+      "name": "Selenine",
+      "district": 1,
+      "age": 14,
+      "placement": 8
+    },
+    {
+      "id": "fan-g020-d02-1",
+      "name": "CLEMATine rose Baird",
+      "district": 2,
+      "age": 18,
+      "placement": null
+    },
+    {
+      "id": "fan-g020-d02-2",
+      "name": "Agnes",
+      "district": 2,
+      "age": 18,
+      "placement": null,
+      "placementRange": [
+        17,
+        24
+      ]
+    },
+    {
+      "id": "fan-g020-d03-1",
+      "name": "Link",
+      "district": 3,
+      "age": 14,
+      "placement": 3
+    },
+    {
+      "id": "fan-g020-d03-2",
+      "name": "Ziya",
+      "district": 3,
+      "age": 12,
+      "placement": 15
+    },
+    {
+      "id": "fan-g020-d04-1",
+      "name": "Oshun",
+      "district": 4,
+      "age": 15,
+      "placement": null,
+      "placementRange": [
+        17,
+        24
+      ]
+    },
+    {
+      "id": "fan-g020-d04-2",
+      "name": "Ling",
+      "district": 4,
+      "age": 17,
+      "placement": 14
+    },
+    {
+      "id": "fan-g020-d05-1",
+      "name": "Allano",
+      "district": 5,
+      "age": 16,
+      "placement": null,
+      "placementRange": [
+        17,
+        24
+      ]
+    },
+    {
+      "id": "fan-g020-d05-2",
+      "name": "Ampia Bolt",
+      "district": 5,
+      "age": 14,
+      "placement": 1
+    },
+    {
+      "id": "fan-g020-d06-1",
+      "name": "Efwan",
+      "district": 6,
+      "age": 16,
+      "placement": 9
+    },
+    {
+      "id": "fan-g020-d06-2",
+      "name": "Caroline",
+      "district": 6,
+      "age": 18,
+      "placement": 13
+    },
+    {
+      "id": "fan-g020-d07-1",
+      "name": "Drangeo",
+      "district": 7,
+      "age": 12,
+      "placement": null
+    },
+    {
+      "id": "fan-g020-d07-2",
+      "name": "Lilac",
+      "district": 7,
+      "age": 13,
+      "placement": null,
+      "placementRange": [
+        17,
+        24
+      ]
+    },
+    {
+      "id": "fan-g020-d08-1",
+      "name": "Tulio",
+      "district": 8,
+      "age": 13,
+      "placement": 11
+    },
+    {
+      "id": "fan-g020-d08-2",
+      "name": "Lucy",
+      "district": 8,
+      "age": 18,
+      "placement": 4
+    },
+    {
+      "id": "fan-g020-d09-1",
+      "name": "Looper",
+      "district": 9,
+      "age": 14,
+      "placement": null,
+      "placementRange": [
+        17,
+        24
+      ]
+    },
+    {
+      "id": "fan-g020-d09-2",
+      "name": "Hebna",
+      "district": 9,
+      "age": 16,
+      "placement": 6
+    },
+    {
+      "id": "fan-g020-d10-1",
+      "name": "Dalton",
+      "district": 10,
+      "age": 18,
+      "placement": 5
+    },
+    {
+      "id": "fan-g020-d10-2",
+      "name": "Ines",
+      "district": 10,
+      "age": 14,
+      "placement": null,
+      "placementRange": [
+        17,
+        24
+      ]
+    },
+    {
+      "id": "fan-g020-d11-1",
+      "name": "Senecio",
+      "district": 11,
+      "age": 18,
+      "placement": 2
+    },
+    {
+      "id": "fan-g020-d11-2",
+      "name": "Shiloh",
+      "district": 11,
+      "age": 12,
+      "placement": 16
+    },
+    {
+      "id": "fan-g020-d12-1",
+      "name": "Spurce",
+      "district": 12,
+      "age": 13,
+      "placement": null,
+      "placementRange": [
+        17,
+        24
+      ]
+    },
+    {
+      "id": "fan-g020-d12-2",
+      "name": "Lil",
+      "district": 12,
+      "age": 13,
+      "placement": 12
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/20th_Hunger_Games?oldid=9608#Tributes"
+    },
+    {
+      "title": "Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/20th_Hunger_Games?oldid=9608#Arena"
+    },
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/20th_Hunger_Games?oldid=9608#Summary"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/20th_Hunger_Games?oldid=9608#Day_1"
+    },
+    {
+      "title": "Placements",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/20th_Hunger_Games?oldid=9608#Placements"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/20th_Hunger_Games?oldid=9608#The_Arena"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/20th_Hunger_Games?oldid=9608#Victor"
+    }
+  ],
+  "summary": "Ampia Bolt and her ally Selenine fell from a cliff while fleeing Senecio. Ampia survived with a broken wrist; Selenine died. In the final encounter, Senecio charged over a cliff and Ampia won."
+}

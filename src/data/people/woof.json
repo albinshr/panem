@@ -7,5 +7,12 @@
   "source": "canon",
   "uncertain": [
     "gamesWon"
+  ],
+  "sources": [
+    {
+      "title": "Woof",
+      "url": "https://thehungergames.fandom.com/wiki/Woof",
+      "revisionId": 969519
+    }
   ]
 }

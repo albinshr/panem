@@ -1,0 +1,219 @@
+{
+  "id": "fan-game-042",
+  "year": 42,
+  "title": "42nd Hunger Games",
+  "source": {
+    "title": "42nd Hunger Games",
+    "revisionId": 9074,
+    "timestamp": "2026-02-09T23:13:33Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/42nd_Hunger_Games?oldid=9074"
+  },
+  "coverage": "edition",
+  "arena": "Bamboo forest",
+  "victors": [
+    "Bronco White"
+  ],
+  "roster": [
+    {
+      "id": "fan-g042-d01-1",
+      "name": "Royal Dean",
+      "district": 1,
+      "age": 18,
+      "placement": 5
+    },
+    {
+      "id": "fan-g042-d01-2",
+      "name": "Emerald Prince",
+      "district": 1,
+      "age": 17,
+      "placement": 7
+    },
+    {
+      "id": "fan-g042-d02-1",
+      "name": "Lazarus Lance",
+      "district": 2,
+      "age": 18,
+      "placement": 6
+    },
+    {
+      "id": "fan-g042-d02-2",
+      "name": "Diana Lance",
+      "district": 2,
+      "age": 15,
+      "placement": 19
+    },
+    {
+      "id": "fan-g042-d03-1",
+      "name": "Nichrome Anouilh",
+      "district": 3,
+      "age": 13,
+      "placement": 10
+    },
+    {
+      "id": "fan-g042-d03-2",
+      "name": "Sable Yang",
+      "district": 3,
+      "age": 16,
+      "placement": 23
+    },
+    {
+      "id": "fan-g042-d04-1",
+      "name": "Poseidon Reyansh",
+      "district": 4,
+      "age": 16,
+      "placement": 9
+    },
+    {
+      "id": "fan-g042-d04-2",
+      "name": "Eliza Murphy",
+      "district": 4,
+      "age": 17,
+      "placement": 3
+    },
+    {
+      "id": "fan-g042-d05-1",
+      "name": "Polaris Daley",
+      "district": 5,
+      "age": 14,
+      "placement": 13
+    },
+    {
+      "id": "fan-g042-d05-2",
+      "name": "Emma Daley",
+      "district": 5,
+      "age": 15,
+      "placement": 4
+    },
+    {
+      "id": "fan-g042-d06-1",
+      "name": "Milo Milton",
+      "district": 6,
+      "age": 12,
+      "placement": 24
+    },
+    {
+      "id": "fan-g042-d06-2",
+      "name": "Sandra Mark",
+      "district": 6,
+      "age": 17,
+      "placement": 8
+    },
+    {
+      "id": "fan-g042-d07-1",
+      "name": "Bur Couer d’Alene",
+      "district": 7,
+      "age": 16,
+      "placement": 16
+    },
+    {
+      "id": "fan-g042-d07-2",
+      "name": "Martine Nellopie",
+      "district": 7,
+      "age": 13,
+      "placement": 20
+    },
+    {
+      "id": "fan-g042-d08-1",
+      "name": "Dacron O’Hara",
+      "district": 8,
+      "age": 17,
+      "placement": 2
+    },
+    {
+      "id": "fan-g042-d08-2",
+      "name": "Weave Frisk",
+      "district": 8,
+      "age": 15,
+      "placement": 14
+    },
+    {
+      "id": "fan-g042-d09-1",
+      "name": "Herb Laux",
+      "district": 9,
+      "age": 16,
+      "placement": 21
+    },
+    {
+      "id": "fan-g042-d09-2",
+      "name": "Mary Kelly",
+      "district": 9,
+      "age": 17,
+      "placement": 22
+    },
+    {
+      "id": "fan-g042-d10-1",
+      "name": "Bronco White",
+      "district": 10,
+      "age": 15,
+      "placement": 1
+    },
+    {
+      "id": "fan-g042-d10-2",
+      "name": "Oxen Lopez",
+      "district": 10,
+      "age": 18,
+      "placement": 11
+    },
+    {
+      "id": "fan-g042-d11-1",
+      "name": "Winnow Sheels",
+      "district": 11,
+      "age": 12,
+      "placement": 15
+    },
+    {
+      "id": "fan-g042-d11-2",
+      "name": "Melissa Keywood",
+      "district": 11,
+      "age": 12,
+      "placement": 17
+    },
+    {
+      "id": "fan-g042-d12-1",
+      "name": "Kwame Belsen",
+      "district": 12,
+      "age": 17,
+      "placement": 18
+    },
+    {
+      "id": "fan-g042-d12-2",
+      "name": "Opaline Metzger",
+      "district": 12,
+      "age": 16,
+      "placement": 12
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/42nd_Hunger_Games?oldid=9074#Tributes"
+    },
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/42nd_Hunger_Games?oldid=9074#Summary"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/42nd_Hunger_Games?oldid=9074#Day_1"
+    },
+    {
+      "title": "Placements",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/42nd_Hunger_Games?oldid=9074#Placements"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/42nd_Hunger_Games?oldid=9074#The_Arena"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/42nd_Hunger_Games?oldid=9074#Victor"
+    }
+  ],
+  "summary": "District 6 had to send a replacement after its female tribute died on the train to the Capitol. On the ninth day in the bamboo forest, Bronco White of District 10 defeated Eliza and Dacron, his last two opponents."
+}

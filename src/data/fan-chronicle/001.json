@@ -1,0 +1,244 @@
+{
+  "id": "fan-game-001",
+  "year": 1,
+  "title": "1st Hunger Games",
+  "source": {
+    "title": "1st Hunger Games",
+    "revisionId": 8376,
+    "timestamp": "2025-07-30T02:31:29Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/1st_Hunger_Games?oldid=8376"
+  },
+  "coverage": "edition",
+  "arena": "Capitol Arena",
+  "victors": [
+    "Semel Hunt"
+  ],
+  "roster": [
+    {
+      "id": "fan-g001-d01-1",
+      "name": "Onyx Belcourt",
+      "district": 1,
+      "age": 15,
+      "placement": 12
+    },
+    {
+      "id": "fan-g001-d01-2",
+      "name": "Titiana Jones",
+      "district": 1,
+      "age": 16,
+      "placement": 5
+    },
+    {
+      "id": "fan-g001-d02-1",
+      "name": "Semel Hunt",
+      "district": 2,
+      "age": 17,
+      "placement": 1
+    },
+    {
+      "id": "fan-g001-d02-2",
+      "name": "Zinnia Whaley",
+      "district": 2,
+      "age": 15,
+      "placement": 13
+    },
+    {
+      "id": "fan-g001-d03-1",
+      "name": "Deevee Anouilh",
+      "district": 3,
+      "age": 14,
+      "placement": 16
+    },
+    {
+      "id": "fan-g001-d03-2",
+      "name": "Grapheen Wood",
+      "district": 3,
+      "age": 13,
+      "placement": 20
+    },
+    {
+      "id": "fan-g001-d04-1",
+      "name": "Wade Leung",
+      "district": 4,
+      "age": 16,
+      "placement": 9
+    },
+    {
+      "id": "fan-g001-d04-2",
+      "name": "Mairead Vu",
+      "district": 4,
+      "age": 12,
+      "placement": 22
+    },
+    {
+      "id": "fan-g001-d05-1",
+      "name": "Watt Patterson",
+      "district": 5,
+      "age": 18,
+      "placement": 24
+    },
+    {
+      "id": "fan-g001-d05-2",
+      "name": "Lonsia Day",
+      "district": 5,
+      "age": 16,
+      "placement": 15
+    },
+    {
+      "id": "fan-g001-d06-1",
+      "name": "Auton Bigelow",
+      "district": 6,
+      "age": 17,
+      "placement": 6
+    },
+    {
+      "id": "fan-g001-d06-2",
+      "name": "Helen Stahl",
+      "district": 6,
+      "age": 13,
+      "placement": 18
+    },
+    {
+      "id": "fan-g001-d07-1",
+      "name": "Brier Woodard",
+      "district": 7,
+      "age": 17,
+      "placement": 21
+    },
+    {
+      "id": "fan-g001-d07-2",
+      "name": "Lareen Tang",
+      "district": 7,
+      "age": 17,
+      "placement": 8
+    },
+    {
+      "id": "fan-g001-d08-1",
+      "name": "Ike Moreno",
+      "district": 8,
+      "age": 14,
+      "placement": 19
+    },
+    {
+      "id": "fan-g001-d08-2",
+      "name": "Vee Tan",
+      "district": 8,
+      "age": 15,
+      "placement": 2
+    },
+    {
+      "id": "fan-g001-d09-1",
+      "name": "Fonio Yepez",
+      "district": 9,
+      "age": 13,
+      "placement": 23
+    },
+    {
+      "id": "fan-g001-d09-2",
+      "name": "Maida Frias",
+      "district": 9,
+      "age": 15,
+      "placement": 14
+    },
+    {
+      "id": "fan-g001-d10-1",
+      "name": "Angus Cecchini",
+      "district": 10,
+      "age": 18,
+      "placement": 7
+    },
+    {
+      "id": "fan-g001-d10-2",
+      "name": "Maxine Hood",
+      "district": 10,
+      "age": 15,
+      "placement": 11
+    },
+    {
+      "id": "fan-g001-d11-1",
+      "name": "Ash Crowe",
+      "district": 11,
+      "age": 16,
+      "placement": 10
+    },
+    {
+      "id": "fan-g001-d11-2",
+      "name": "Cicely Thrasher",
+      "district": 11,
+      "age": 17,
+      "placement": 3
+    },
+    {
+      "id": "fan-g001-d12-1",
+      "name": "Ganner Ruble",
+      "district": 12,
+      "age": 17,
+      "placement": 4
+    },
+    {
+      "id": "fan-g001-d12-2",
+      "name": "Mercy Compton",
+      "district": 12,
+      "age": 16,
+      "placement": 17
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/1st_Hunger_Games?oldid=8376#Tributes"
+    },
+    {
+      "title": "Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/1st_Hunger_Games?oldid=8376#Arena"
+    },
+    {
+      "title": "Summary",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/1st_Hunger_Games?oldid=8376#Summary"
+    },
+    {
+      "title": "The Reaping",
+      "kind": "reaping",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/1st_Hunger_Games?oldid=8376#The_Reaping"
+    },
+    {
+      "title": "The Capitol",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/1st_Hunger_Games?oldid=8376#The_Capitol"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/1st_Hunger_Games?oldid=8376#The_Arena"
+    },
+    {
+      "title": "Aftermath",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/1st_Hunger_Games?oldid=8376#Aftermath"
+    },
+    {
+      "title": "Placements",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/1st_Hunger_Games?oldid=8376#Placements"
+    },
+    {
+      "title": "The Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/1st_Hunger_Games?oldid=8376#The_Arena_2"
+    },
+    {
+      "title": "Pre-Games",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/1st_Hunger_Games?oldid=8376#Pre-Games"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/1st_Hunger_Games?oldid=8376#Victor"
+    }
+  ],
+  "summary": "Wealthy Capitol residents watched the first Games from inside the arena. When only Semel Hunt and Vee remained, Semel hesitated despite the shouts from the stands. He killed Vee only after the Peacekeepers raised the threat of gunfire."
+}

@@ -1,0 +1,239 @@
+{
+  "id": "fan-game-053",
+  "year": 53,
+  "title": "53rd Hunger Games",
+  "source": {
+    "title": "53rd Hunger Games",
+    "revisionId": 9524,
+    "timestamp": "2026-09-20T16:37:27Z",
+    "url": "https://the-hunger-games-archives.fandom.com/wiki/53rd_Hunger_Games?oldid=9524"
+  },
+  "coverage": "edition",
+  "arena": "Hurricane Fields",
+  "victors": [
+    "Amber Jackson"
+  ],
+  "roster": [
+    {
+      "id": "fan-g053-d01-1",
+      "name": "Griffin Tapper",
+      "district": 1,
+      "age": 18,
+      "placement": 9
+    },
+    {
+      "id": "fan-g053-d01-2",
+      "name": "Antilia Sterling",
+      "district": 1,
+      "age": 16,
+      "placement": 16
+    },
+    {
+      "id": "fan-g053-d02-1",
+      "name": "Barrett Arrowsmith",
+      "district": 2,
+      "age": 18,
+      "placement": 7
+    },
+    {
+      "id": "fan-g053-d02-2",
+      "name": "Amber Jackson",
+      "district": 2,
+      "age": 17,
+      "placement": 1
+    },
+    {
+      "id": "fan-g053-d03-1",
+      "name": "Macro Neith",
+      "district": 3,
+      "age": 15,
+      "placement": null,
+      "placementRange": [
+        20,
+        24
+      ]
+    },
+    {
+      "id": "fan-g053-d03-2",
+      "name": "Ada Russo",
+      "district": 3,
+      "age": 17,
+      "placement": 15
+    },
+    {
+      "id": "fan-g053-d04-1",
+      "name": "Aquitaine Vinci",
+      "district": 4,
+      "age": 17,
+      "placement": 4
+    },
+    {
+      "id": "fan-g053-d04-2",
+      "name": "Oceane Bligh",
+      "district": 4,
+      "age": 18,
+      "placement": 6
+    },
+    {
+      "id": "fan-g053-d05-1",
+      "name": "Ion Leite",
+      "district": 5,
+      "age": 14,
+      "placement": 14
+    },
+    {
+      "id": "fan-g053-d05-2",
+      "name": "Mollier McColl",
+      "district": 5,
+      "age": 15,
+      "placement": 3
+    },
+    {
+      "id": "fan-g053-d06-1",
+      "name": "Demo Vargas",
+      "district": 6,
+      "age": 18,
+      "placement": 8
+    },
+    {
+      "id": "fan-g053-d06-2",
+      "name": "Aycee Riesgraf",
+      "district": 6,
+      "age": 16,
+      "placement": 11
+    },
+    {
+      "id": "fan-g053-d07-1",
+      "name": "Danner Woodward",
+      "district": 7,
+      "age": 13,
+      "placement": null,
+      "placementRange": [
+        20,
+        24
+      ]
+    },
+    {
+      "id": "fan-g053-d07-2",
+      "name": "Ellery Turner",
+      "district": 7,
+      "age": 18,
+      "placement": 12
+    },
+    {
+      "id": "fan-g053-d08-1",
+      "name": "Mark Allaband",
+      "district": 8,
+      "age": 18,
+      "placement": 5
+    },
+    {
+      "id": "fan-g053-d08-2",
+      "name": "Hem Allen",
+      "district": 8,
+      "age": 13,
+      "placement": null,
+      "placementRange": [
+        20,
+        24
+      ]
+    },
+    {
+      "id": "fan-g053-d09-1",
+      "name": "Wheatslin Sower",
+      "district": 9,
+      "age": 18,
+      "placement": 2
+    },
+    {
+      "id": "fan-g053-d09-2",
+      "name": "Bucket Lapworth",
+      "district": 9,
+      "age": 15,
+      "placement": null,
+      "placementRange": [
+        20,
+        24
+      ]
+    },
+    {
+      "id": "fan-g053-d10-1",
+      "name": "Jack Longhorn",
+      "district": 10,
+      "age": 18,
+      "placement": 10
+    },
+    {
+      "id": "fan-g053-d10-2",
+      "name": "Jenny Longhorn",
+      "district": 10,
+      "age": 18,
+      "placement": 13
+    },
+    {
+      "id": "fan-g053-d11-1",
+      "name": "Fallow Wekesa",
+      "district": 11,
+      "age": 15,
+      "placement": 19
+    },
+    {
+      "id": "fan-g053-d11-2",
+      "name": "Silo Ekin",
+      "district": 11,
+      "age": 16,
+      "placement": 18
+    },
+    {
+      "id": "fan-g053-d12-1",
+      "name": "Ashter Goddard",
+      "district": 12,
+      "age": 12,
+      "placement": null,
+      "placementRange": [
+        20,
+        24
+      ]
+    },
+    {
+      "id": "fan-g053-d12-2",
+      "name": "Jonquil Baker",
+      "district": 12,
+      "age": 16,
+      "placement": 17
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tributes",
+      "kind": "roster",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/53rd_Hunger_Games?oldid=9524#Tributes"
+    },
+    {
+      "title": "Placement",
+      "kind": "placements",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/53rd_Hunger_Games?oldid=9524#Placement"
+    },
+    {
+      "title": "Victor",
+      "kind": "victor",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/53rd_Hunger_Games?oldid=9524#Victor"
+    },
+    {
+      "title": "Arena",
+      "kind": "arena",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/53rd_Hunger_Games?oldid=9524#Arena"
+    },
+    {
+      "title": "Events in chronological order",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/53rd_Hunger_Games?oldid=9524#Events_in_chronological_order"
+    },
+    {
+      "title": "Day 1",
+      "kind": "narrative",
+      "url": "https://the-hunger-games-archives.fandom.com/wiki/53rd_Hunger_Games?oldid=9524#Day_1"
+    }
+  ],
+  "summary": "After losing her ally Antilia, Amber Jackson turned to Wheatslin Sower, who knew his way through the grain fields. A tornado swept away Mollier in the finale, leaving Amber to face Wheatslin for the victory."
+}

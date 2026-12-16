@@ -12,7 +12,7 @@
       "place": 1
     }
   ],
-  "source": "fanon",
+  "source": "adaptation",
   "sources": [
     {
       "title": "38th Hunger Games",
@@ -27,7 +27,8 @@
       "districtId": "5",
       "gameId": 38,
       "personId": "porter-millicent-tripp",
-      "source": "fanon"
+      "source": "adaptation"
     }
-  ]
+  ],
+  "outcome": "A Capitol Couture Victory Tour poster names Porter Millicent Tripp of District 5. She injured her spine in the last fight and wore a halo brace on tour. Her opponent is not named."
 }
