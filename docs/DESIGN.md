@@ -19,18 +19,24 @@ Every data file validates at build time; bad data fails the build.
 type Source = "canon" | "fanon" | "theory";
 
 Game:     { id, name, era, year, victorIds: string[], arena?: string,
-            placements: Placement[], source }
-Placement:{ tributeId, place, timeOfDeath?, killedBy?: string, causeOfDeath? }
-Tribute:  { id, name, districtId, gameId, age?, source }
-District: { id, name, industry, region, svgPathId, source }
-Person:   { id, name, districtId, gamesWon: number[], kills?: number, bio?, source }
+            placements: Placement[], source, uncertain?: string[] }
+Placement:{ tributeId, place?, placeMin?, placeMax?, timeOfDeath?,
+            killedBy?: string, causeOfDeath?, uncertain?: string[] }
+Tribute:  { id, name, districtId, gameId, age?, bio?, personId?, source,
+            uncertain?: string[] }
+District: { id, name, industry, region, placementNote?, svgPathId, source,
+            uncertain?: string[] }
+Person:   { id, name, districtId, gamesWon: number[], bio?, source,
+            uncertain?: string[] }
 
 Search:   person/tribute names indexed at build time → client-side fuzzy search
           (data is small; no server needed). Person profile = "score sheet":
           games played, placement, kills list, kills received, district.
 ```
 
-- `Placement.place` — 1st = victor, down to 48th for the second Quarter Quell.
+- `Placement.place` — exact rank when canon gives one. Use `placeMin` and
+  `placeMax` when canon gives only a range, such as a Cornucopia bloodbath group.
+  Leave all three absent for survivors of the 75th Games and pre-arena deaths.
 - `killedBy` is a `tributeId` when known → lets the UI build a kill graph
   ("Semel killed Vee, Cicely, Ganner") and derive kill counts per tribute.
 - `timeOfDeath` as recorded ("1 hour, 39 minutes") — normalized to seconds in
@@ -104,7 +110,7 @@ src/
 
 ## Map interpretation
 
-The SVG polygons are broad Capitol control zones, not surveyed canon borders or exact settled footprints. The interface must keep that caveat visible near the map and repeat it in district records. Research basis and future layer guidance: `docs/MAP-BORDER-RESEARCH.md`.
+The inhabited map is interpretive. It shows altered coastlines, compact settled cores, production hinterlands for resource districts, rail corridors, and optional ruins or routes. It does not show surveyed canon borders. Exact district locations, flood extent, and wilderness features remain uncertain; labels and source badges must keep that visible. Research basis and future layer guidance: `docs/MAP-BORDER-RESEARCH.md`.
 
 ## Agent task split (no shared files → parallel work)
 
@@ -132,9 +138,11 @@ V1 loop:
 3. Reward — immediate feedback, a linked archive record, and a streak.
 4. Investment — the archive passport stores opened records in local storage. Unopened threads and random records point to the next click.
 
+The daily pool is generated from archive data and rotated by question type. Tribute, placement, killer, age, district, victor, and game-history questions appear on a weighted cycle so one format does not dominate. Questions skip facts marked as uncertain when the answer depends on them.
+
 Shareable hash URLs let fans send records to each other and use browser back through a rabbit hole. Community corrections, submissions, comments, and notifications need accounts or a backend later.
 
-The loop fails if the archive stays shallow. Content completeness is a retention feature: prioritize complete game files and person records before adding more gamification.
+The loop fails if the archive stays shallow. Content completeness is a retention feature. The canon-detailed game files are the 10th, 50th, 74th, and 75th Games; most other years are represented only through victor records until reliable data exists.
 
 ## Later (not v1)
 

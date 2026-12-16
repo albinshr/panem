@@ -9,7 +9,7 @@ export default function MapInsights() {
         Select a district to open its archive record. The default view shows inhabited
         Panem rather than a filled landmass: compact settlements, production hinterlands,
         rail corridors, wilderness, and ruins. Continuous borders belong to a Capitol
-        administrative overlay. Exact placements, routes, and boundaries remain uncertain.
+        administrative overlay. Exact district placement remains uncertain, and routes are approximate.
       </p>
 
       <div className="section-title">What the default shows</div>
@@ -38,8 +38,8 @@ export default function MapInsights() {
         </span>
       </div>
       <p className="guide-source">
-        Community reading from r/Hungergames. Canon fixes only a few locations, so
-        inferred placements and routes are marked as uncertain.
+        Canon is stated in the books. Fanon is community inference. Theory is disputed
+        guesswork. Community reading from r/Hungergames informs the placements and routes.
       </p>
     </>
   );

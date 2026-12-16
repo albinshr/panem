@@ -18,6 +18,13 @@ export interface RailLine {
   note: string;
 }
 
+export interface CapitolClaim {
+  districtId: string;
+  d: string;
+  source: Source;
+  note: string;
+}
+
 export type WildernessPoiKind = 'arena' | 'ruin' | 'dead-city';
 
 export interface WildernessPoi {

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "validate": "tsx scripts/validate.ts",
+    "generate:inhabited-geography": "tsx scripts/generate-inhabited-geography.ts",
     "build": "npm run validate && tsc -b && vite build",
     "preview": "vite preview",
     "scrape": "tsx scripts/scrape/index.ts",

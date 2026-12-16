@@ -11,7 +11,8 @@
 
 - The root holds only `README.md`, `AGENTS.md`, `LICENSE` and the Vite/TypeScript config files. Design docs, mocks and reference images live in `docs/`.
 - `src/types/schema.ts` defines the data contract (zod). `src/data/api.ts` is the only file that reads the JSON in `src/data/{districts,games,people}/`. Components must never import JSON directly.
-- `src/features/map/panem-map.svg` is the map geometry. Do not edit, redraw or simplify its paths, because neighbouring districts share border vertices.
+- `src/features/map/inhabited-geography.ts` is generated map geometry. Do not edit it by hand. Edit `scripts/generate-inhabited-geography.ts` and run `npm run generate:inhabited-geography` instead.
+- `src/features/map/panem-map.svg` is the legacy contiguous district map. Keep it unchanged for reference and validation; do not edit, redraw or simplify its paths, because neighbouring districts share border vertices.
 - `uncertain: string[]` on a record lists fields whose values come from fandom-wiki inference rather than the books.
 
 ## Commands
@@ -19,6 +20,7 @@
 - `npm install`: install dependencies.
 - `npm run dev`: start the Vite dev server at http://localhost:5173.
 - `npm run validate`: check every data file against the schema and cross-references (`scripts/validate.ts`).
+- `npm run generate:inhabited-geography`: regenerate `src/features/map/inhabited-geography.ts` from `scripts/generate-inhabited-geography.ts`.
 - `npm run build`: run validation, then `tsc -b`, then `vite build`. Bad data fails the build.
 - `npm run scrape`: import victors for Games 1–75 from the Fandom MediaWiki API into `src/data/people/`. It only creates new person files and never edits existing ones. Mismatches are printed as conflicts to resolve by hand. Flags: `--dry-run` writes nothing, `--refresh` ignores the cache in `scripts/scrape/cache/`.
 - `npm run test:scrape`: run the wikitext parser tests.
