@@ -21,9 +21,16 @@
 - `npm run dev`: start the Vite dev server at http://localhost:5173.
 - `npm run validate`: check every data file against the schema and cross-references (`scripts/validate.ts`).
 - `npm run generate:inhabited-geography`: regenerate `src/features/map/inhabited-geography.ts` from `scripts/generate-inhabited-geography.ts`.
-- `npm run build`: run validation, then `tsc -b`, then `vite build`. Bad data fails the build.
-- `npm run scrape`: import victors for Games 1–75 from the Fandom MediaWiki API into `src/data/people/`. It only creates new person files and never edits existing ones. Mismatches are printed as conflicts to resolve by hand. Flags: `--dry-run` writes nothing, `--refresh` ignores the cache in `scripts/scrape/cache/`.
+- `npm run generate:og`: generate Open Graph share images (`scripts/og/generate.ts`).
+- `npm run build`: run validation, generate OG images, run `tsc -b`, build the client and the SSR bundle (`src/entry-server.tsx`), then run `scripts/prerender.ts`. The prerender step writes one static HTML file per path URL into `dist/`, plus `sitemap.xml`, `robots.txt` and `404.html`. Bad data fails the build.
+- `npm run preview`: serve the production build locally.
+- `npm run typecheck:functions`: type-check the Cloudflare Pages Functions in `functions/` (`functions/api/event.ts` records anonymous events in Workers Analytics Engine).
+- `npm run scrape`: import victors for Games 1–75 from the Fandom MediaWiki API into `src/data/people/`. By default it only creates new person files. Every run writes `scripts/scrape/report.json`. Pass flags after `--`, for example `npm run scrape -- --update`. `--update` writes nothing to `src/data/` and reports differences between local records and the wiki. `--dry-run` writes nothing to `src/data/`. `--refresh` ignores the cache in `scripts/scrape/cache/`.
 - `npm run test:scrape`: run the wikitext parser tests.
+
+Imported records keep their wiki page in `sources` for CC BY-SA attribution. Keep that field when editing scraped records.
+
+Deployment to Cloudflare Pages is described in `docs/DEPLOY.md`. `wrangler.jsonc` holds the project name, output directory and the `METRICS` Analytics Engine binding.
 
 ## Git workflow
 
