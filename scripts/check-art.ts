@@ -3,7 +3,11 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { parse, parseFragment, type DefaultTreeAdapterTypes as DOM } from 'parse5';
 import { characterArtFor } from '../src/data/character-art.ts';
-import { castByPerson, CAST_SOURCE, PHOTO_LICENSE } from '../src/data/cast-references.ts';
+import { castPhotoFor, PHOTO_LICENSE } from '../src/data/cast-references.ts';
+import { portraitNotesForKey } from '../src/data/portrait-notes.ts';
+import { portraitUrl } from '../src/features/portraits/urls.ts';
+import { faceImageUrl } from '../src/features/portraits/face.ts';
+import { createHash } from 'node:crypto';
 import { DEFAULT_SITE_ORIGIN } from '../src/config/site.ts';
 import { markPath, markSeed } from '../src/features/character-art/mark.ts';
 import { primaryArtUrl } from '../src/features/character-art/urls.ts';
@@ -53,19 +57,62 @@ const hasGeometry = (els: El[]) => els.some(el => el.tagName === 'path' && /[MLC
   || el.tagName === 'circle' && Number(attr(el, 'r')) > 0 || el.tagName === 'rect' && Number(attr(el, 'width')) > 0 && Number(attr(el, 'height')) > 0);
 const keyFor = (t: Tribute) => t.personId ? `person:${t.personId}` : `tribute:${t.id}`;
 const keyRoute = (k: string) => `/${k.startsWith('person:') ? 'people' : 'tributes'}/${k.split(':')[1]}/`;
-// Compare the actual printed path to the stable identity key, not just its data attribute.
 let primaryRows = 0, fanRows = 0, motifs = 0, fallbacks = 0;
+const faces = new Set<string>(), photoKeys = new Set<string>();
+const drawings = new Map<string, string>();
+const parts = ['head', 'eyes', 'nose', 'mouth', 'hair'];
+function checkFace(img: El, key: string, where: string) {
+  const selected = faceImageUrl(key);
+  check(attr(img, 'src') === selected && Number(attr(img, 'width')) > 0 && Number(attr(img, 'height')) > 0, 'Wrong, missing or dimensionless face image', `${where} → ${key}`);
+  if (faces.has(key)) return;
+  faces.add(key);
+  const photo = castPhotoFor(key);
+  if (photo) {
+    const jpeg = localImage(selected, where);
+    check(!key.startsWith('fan:') && jpeg && readFileSync(jpeg).subarray(0, 3).equals(Buffer.from([255, 216, 255])), 'Cast face not a local credited JPEG or used for a fan character', key);
+    photoKeys.add(key);
+  }
+  const url = portraitUrl(key), file = localImage(url, where);
+  if (!file) return;
+  const svg = [...elements(parseFragment(readFileSync(file, 'utf8')))];
+  check(svg[0]?.tagName === 'svg' && attr(svg[0], 'data-face-key') === key && Number(attr(svg[0], 'width')) >= 96 && Number(attr(svg[0], 'height')) >= 96, 'Portrait asset has wrong identity or no usable drawing area', url);
+  const shape = createHash('sha256');
+  for (const part of parts) {
+    const group = svg.find(e => attr(e, 'data-face-part') === part);
+    const nodes = group ? [group, ...elements(group)] : [];
+    check(hasGeometry(nodes) || nodes.some(n => n.tagName === 'ellipse' && Number(attr(n, 'rx')) > 0 && Number(attr(n, 'ry')) > 0), `Portrait is missing rendered ${part} geometry`, url);
+    // Ignore titles, backgrounds, data-key, SVG IDs and filename: copying the same drawing to N URLs must fail.
+    for (const n of nodes) shape.update(JSON.stringify([n.tagName, n.attrs.filter(a => ['d','points','transform','x','y','x1','x2','y1','y2','width','height','cx','cy','r','rx','ry','fill','stroke'].includes(a.name)).map(a => [a.name, a.value.replace(/url\(#[^)]+\)/g, 'url(#paint)')])]));
+  }
+  const hash = shape.digest('hex');
+  check(!drawings.has(hash), 'Two identities share the same rendered facial features', `${drawings.get(hash)} and ${key}`);
+  drawings.set(hash, key);
+  for (const el of svg) {
+    check(!['script', 'foreignObject'].includes(el.tagName), 'Unexpected active content in face SVG', url);
+    for (const a of el.attrs) if (['href', 'src'].includes(a.name) && !a.value.startsWith('#')) localImage(a.value, url);
+  }
+}
+function ancestors(el: El) {
+  const result: El[] = [];
+  for (let p: DOM.ParentNode | null = el; p && 'tagName' in p; p = p.parentNode) result.push(p);
+  return result;
+}
 
-function markIn(row: El, key: string, where: string) {
-  const matches = [...elements(row)].filter(el => has(el, 'player-mark'));
-  check(matches.length === 1 && attr(matches[0], 'data-art-key') === key, 'Missing, duplicated or misassigned player mark', `${where} → ${key}`);
-  if (matches.length !== 1) return;
-  const mark = matches[0], nodes = [mark, ...elements(mark)];
-  check(mark.tagName === 'svg' && attr(mark, 'aria-hidden') === 'true' && hasGeometry(nodes), 'Mark is not a rendered decorative SVG', `${where} → ${key}`);
-  check(!nodes.some(el => (attr(el, 'tabindex') != null && Number(attr(el, 'tabindex')) >= 0) || attr(el, 'focusable') === 'true' || ['a', 'button', 'input', 'select'].includes(el.tagName)), 'Decorative art adds a focus stop', `${where} → ${key}`);
-  const shape = nodes.filter(n => n.tagName === 'path').map(n => attr(n, 'd')).join('|');
-  check(shape === markPath(markSeed(key)), 'Printed glyph does not match its deterministic player key', `${where} → ${key}`);
-  if (key.startsWith('fan:')) fanRows++; else primaryRows++;
+const isFaceThumb = (e: El) => e.tagName === 'img' && (attr(e, 'data-art-key') !== undefined || attr(e, 'data-face-key') !== undefined);
+function thumbnailIn(row: El, key: string, where: string) {
+  const images = [...elements(row)].filter(isFaceThumb);
+  const img = images[0], location = `${where} → ${key}`;
+  check(images.length === 1 && (attr(img, 'data-art-key') ?? attr(img, 'data-face-key')) === key, 'Missing, duplicated or misassigned human thumbnail', location);
+  if (!img || !key) return;
+  checkFace(img, key, where);
+  check(attr(img, 'aria-hidden') === 'true' && attr(img, 'alt') === '' && Number(attr(img, 'tabindex') ?? -1) < 0 && !attr(img, 'usemap'), 'Decorative face thumbnail changes player name or keyboard navigation', location);
+  const title = attr(img, 'title') ?? '';
+  const photo = castPhotoFor(key);
+  check(photo ? title.includes(photo.actor) && title.includes(photo.photographer) && /CC BY/i.test(title) : /artist.s interpretation/i.test(title), 'Face thumbnail lacks a cast credit or interpretation label', location);
+  if (key.startsWith('fan:')) {
+    check(ancestors(img).some(e => e.tagName === 'a' && attr(e, 'href') === faceImageUrl(key)), 'Fan player name and thumbnail do not open their own portrait', location);
+    fanRows++;
+  } else primaryRows++;
 }
 function verifyLinks(rows: El[], wanted: string[], route: string) {
   // Use a multiset: a district can list the same person as a victor and as a returning tribute.
@@ -75,7 +122,7 @@ function verifyLinks(rows: El[], wanted: string[], route: string) {
     const m = /^\/(people|tributes)\/([^/]+)\/$/.exec(attr(row, 'href') ?? '');
     const key = m ? `${m[1] === 'people' ? 'person' : 'tribute'}:${m[2]}` : '';
     counts.set(key, (counts.get(key) ?? 0) - 1);
-    markIn(row, key, route);
+    thumbnailIn(row, key, route);
   }
   for (const [key, count] of counts) check(!count, 'Wrong number of linked record rows', `${route} → ${key} (${count} missing)`);
 }
@@ -89,7 +136,22 @@ const creditsFile = join(dist, 'cast-references/CREDITS.txt');
 const credits = existsSync(creditsFile) ? readFileSync(creditsFile, 'utf8') : '';
 for (const { key, p } of records) {
   const route = keyRoute(key), page = documentAt(route);
-  const actor = key.startsWith('person:') && castByPerson[p.id];
+  const actor = castPhotoFor(key);
+  const heroes = page.filter(n => has(n, 'character-face'));
+  const hero = heroes[0];
+  check(heroes.length === 1 && attr(hero, 'data-art-key') === key && attr(hero, 'data-face-kind') === (actor ? 'cast-photo' : 'illustration'), 'Missing or misattributed primary face', route);
+  const heroImages = [...elements(hero ?? blank)].filter(n => n.tagName === 'img');
+  check(heroImages.length === 1, 'Dossier must show one primary human face', route);
+  if (heroImages.length === 1) {
+    const img = heroImages[0];
+    checkFace(img, key, route);
+    check(!ancestors(img).some(e => attr(e, 'hidden') !== undefined || attr(e, 'aria-hidden') === 'true' || (e.tagName === 'details' && attr(e, 'open') === undefined)) && !!attr(img, 'alt')?.trim(), 'Primary human face hidden, collapsed or lacks alt text', route);
+    if (!actor) {
+      check(/artist.s interpretation/i.test(text(hero)) && /not an official likeness/i.test(text(hero)), 'Imagined face presented without visible context', route);
+      const note = portraitNotesForKey(key);
+      if (note) check(text(hero).includes(note.context) && [...elements(hero)].some(e => e.tagName === 'a' && attr(e, 'href') === `${note.source.url}?oldid=${note.source.revisionId}`), 'Sourced appearance detail lacks its exact revision or context', route);
+    }
+  }
   const photos = page.filter(n => n.tagName === 'img' && attr(n, 'src')?.includes('/cast-references/'));
   check(photos.length === (actor ? 1 : 0), 'Unexpected or missing film cast photo', route);
   if (actor && photos.length) {
@@ -104,6 +166,7 @@ for (const { key, p } of records) {
   const f = figures[0];
   check(figures.length === 1 && attr(f, 'data-art-key') === key, 'Missing or misassigned dossier illustration', route);
   if (!f) continue;
+  check(hero && page.indexOf(hero) < page.indexOf(f) && ancestors(f).some(e => e.tagName === 'details' && attr(e, 'open') === undefined), 'Secondary archive art must not displace the primary face', route);
   const nodes = [...elements(f)], caption = nodes.find(e => e.tagName === 'figcaption');
   const label = caption ? text(caption) : '';
   const art = characterArtFor(p.id);
@@ -163,10 +226,11 @@ for (const fan of readRecords<FanChronicle>('src/data/fan-chronicle')) {
     check(rows.length === expected.length, 'Wrong fan roster or victor mark count', route);
     for (const [i, row] of rows.entries()) if (expected[i]) {
       check(text(row).includes(expected[i].name), 'Fan name not beside its mark', `${route} → ${expected[i].id}`);
-      markIn(row, fanKey(expected[i].id), route);
+      thumbnailIn(row, fanKey(expected[i].id), route);
     }
   }
-  check(els.filter(n => has(n, 'player-mark')).length === roster.length + facts.length, 'Extraneous fan art outside the roster or victor summary', route);
+  check(els.filter(isFaceThumb).length === roster.length + facts.length, 'Extraneous fan faces outside the roster or victor summary', route);
+  check(els.some(n => has(n, 'fan-portrait-note') && /interpretation/i.test(text(n)) && /not sourced likenesses|not official likenesses/i.test(text(n))), 'Fan faces lack a visible interpretation label', route);
 }
 // Also inspect image references on pages without a character roster (including the custom 404).
 function remainingPages(dir: string) {

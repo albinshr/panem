@@ -18,7 +18,8 @@
     "check:pages": "tsx scripts/check-pages.ts",
     "check:seo": "tsx scripts/check-seo.ts",
     "postbuild": "npm run check:pages && npm run check:seo && npm run check:art",
-    "check:art": "tsx scripts/check-art.ts"
+    "check:art": "tsx scripts/check-art.ts",
+    "predev": "npm run generate:og"
   },
   "dependencies": {
     "react": "^19.3.1",

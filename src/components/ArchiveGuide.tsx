@@ -13,7 +13,7 @@ function GuideContents({ inDialog = false }: { inDialog?: boolean }) {
     <SourceKey />
     <p>The <a href="https://thehungergames.fandom.com/wiki/The_Hunger_Games_Wiki">Hunger Games Wiki</a> collects references from the novels and adaptations. Source links in the records identify the wiki revisions used here.</p>
     <Heading>How to read the character art</Heading>
-    <p>A drawing can tell you something about a character without guessing what they look like. When a record supports a particular object, its caption explains the connection and links to the source. Otherwise, the figure carries an archive mark made from the record’s identity. The marks aren’t pictures of faces or emblems from the novels. Some dossiers also include a credited photograph of the actor who played the character. These are casting references, not film stills or evidence of how the books describe anyone.</p>
+    <p>Player portraits show either a credited film actor or an artist’s interpretation. A photograph identifies the casting, not how the novels describe the character. In a drawing, any documented appearance details are cited; the rest is imagined. Fan-written players have their own imagined portraits. You can also open the record’s object illustration or identifying mark. <a href="/cast-references/CREDITS.txt">Photo credits and licenses</a>.</p>
     <Heading>A separate fan history</Heading>
     <p>The <a href={FAN_WIKI_FIRST_GAMES_URL}>Hunger Games Archives Wiki</a> tells its own stories. Open “Fan account” on a Games page to read its version. Its victors never count toward book records or quiz answers. Both wikis publish their community text under <a href="https://www.fandom.com/licensing">Fandom’s community license</a>.</p>
     <Heading>Why two maps?</Heading>

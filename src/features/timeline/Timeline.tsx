@@ -75,7 +75,7 @@ export default function Timeline({ games, people, selectedGameId, onSelect }: Pr
   const yearsOnFile = new Set(games.map(g => g.id));
   const yearsWithVictor = new Set(people.flatMap(p => p.gamesWon));
   return <footer className="timeline year-ruler">
-    <div className="ruler-heading"><span>Games timeline</span><small>Years {FIRST_GAME}–{LAST_GAME}</small></div>
+    <div className="ruler-heading"><span>Games timeline</span></div>
     <div className="ruler-window">
       <button type="button" aria-label="Scroll to earlier Games" title="Scroll to earlier Games" aria-controls="games-year-track" aria-disabled={edges.first} onClick={() => movePage(-1)}><span aria-hidden="true">‹</span></button>
       <div id="games-year-track" className="ruler-track" ref={track} role="group" aria-label="Hunger Games timeline" aria-describedby="ruler-instructions">

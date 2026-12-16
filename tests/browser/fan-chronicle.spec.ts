@@ -17,8 +17,8 @@ test('fan outcome and roster stay apart from the book record', async ({ page }) 
   await expect(panel.locator('.file-facts')).not.toContainText('Semel Hunt');
   await expect(fan.locator('.fan-credit a').first()).toHaveAttribute('href', /the-hunger-games-archives\.fandom\.com\/wiki\/1st_Hunger_Games\?oldid=\d+$/);
   await fan.locator('summary').filter({ hasText: 'Fan roster' }).click();
-  await expect(fan.getByRole('rowheader', { name: 'Onyx Belcourt' })).toBeVisible();
-  await expect(fan.getByRole('link', { name: 'Onyx Belcourt' })).toHaveCount(0);
+  const onyx = fan.getByRole('rowheader').filter({ hasText: 'Onyx Belcourt' });
+  await expect(onyx.getByRole('link')).toHaveAttribute('href', '/images/faces/fan/1/fan-g001-d01-1.svg');
   await fan.locator(toggle).click();
   await expect(fan.getByText('Semel Hunt', { exact: true }).first()).toBeHidden();
 });

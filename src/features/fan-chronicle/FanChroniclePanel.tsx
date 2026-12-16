@@ -3,6 +3,7 @@ import { getFanChronicle, hasFanChronicle } from '../../data/api';
 import type { FanChronicle } from '../../data/fan-chronicle/schema';
 import { EvidenceBadge } from '../../components/Badge';
 import PlayerMark from '../../components/PlayerMark';
+import { portraitUrl } from '../portraits/urls';
 import CopyLinkButton from '../../components/CopyLinkButton';
 import { ordinal } from '../archive/format';
 import './fan-chronicle.scss';
@@ -11,10 +12,11 @@ const wiki = 'The Hunger Games Archives Wiki';
 const missingValue = <><span aria-hidden="true">—</span><span className="sr-only">Not listed</span></>;
 
 function FanPlayer({ id, name, year, district }: { id: string; name: string; year: number; district?: number }) {
-  return <span className="fan-player-name">
-    <PlayerMark recordKey={`fan:${year}:${id}`} name={name} districtId={district?.toString()} gameId={year} />
+  const recordKey = `fan:${year}:${id}`;
+  return <a className="fan-player-name" href={portraitUrl(recordKey)} aria-label={`View ${name}’s illustrated portrait`}>
+    <PlayerMark recordKey={recordKey} name={name} districtId={district?.toString()} gameId={year} />
     <span>{name}</span>
-  </span>;
+  </a>;
 }
 
 export function FanEntry({ entry, standalone = false }: { entry: FanChronicle; standalone?: boolean }) {
@@ -25,7 +27,7 @@ export function FanEntry({ entry, standalone = false }: { entry: FanChronicle; s
       <dt>{entry.victors.length > 1 ? 'Fan victors' : 'Fan victor'}</dt>
       <dd>{entry.victors.length ? entry.victors.map((name, i) => {
         const row = entry.roster.find(tribute => tribute.name === name);
-        // Rostered players get their mark in the table. Never guess a missing district from a similar name.
+        // Rostered players get their portrait in the table. Never guess a missing district from a similar name.
         return <span key={name}>{i > 0 && ' and '}{row && !indexOnly ? name :
           <FanPlayer id={row?.id ?? `${entry.id}-victor-${i + 1}`} name={name} year={entry.year} district={row?.district} />}</span>;
       }) : 'No victor listed in this entry.'}</dd>
@@ -34,6 +36,7 @@ export function FanEntry({ entry, standalone = false }: { entry: FanChronicle; s
       {entry.arena && <><dt>Fan arena</dt><dd>{entry.arena}</dd></>}
     </dl>
     {entry.summary && !indexOnly && <p className="fan-story">{entry.summary}</p>}
+    <p className="fan-portrait-note">The portraits are artistic interpretations, not sourced likenesses.</p>
     {entry.roster.length > 0 && !indexOnly && <details className="fan-register" open={standalone || undefined}>
       <summary>Fan roster <small>({entry.roster.length})</small></summary>
       <table><caption className="sr-only">Tributes in the fan account</caption>
