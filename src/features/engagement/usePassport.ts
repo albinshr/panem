@@ -45,15 +45,23 @@ function loadPassport(): PassportState {
 }
 
 export function usePassport() {
-  const [passport, setPassport] = useState<PassportState>(loadPassport);
+  // Start empty so server and first client render match; load storage after mount.
+  const [passport, setPassport] = useState<PassportState>(emptyPassport);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
+    setPassport(loadPassport());
+    setLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (!loaded) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(passport));
     } catch {
       return;
     }
-  }, [passport]);
+  }, [passport, loaded]);
 
   const markVisited = useCallback((selection: ArchiveSelection) => {
     const key = selectionKey(selection);

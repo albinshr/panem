@@ -3,7 +3,8 @@ import type { District, GameFile, Person, Source } from '../../types/schema';
 import Badge from '../../components/Badge';
 import { gameLabel } from '../archive/format';
 import { victorByUnarchivedGameYear } from '../archive/record-utils';
-import type { ArchiveSelection } from '../archive/selection';
+import { selectionToPath, type ArchiveSelection } from '../archive/selection';
+import { track } from '../../lib/metrics';
 
 interface SearchItem {
   key: string;
@@ -170,6 +171,8 @@ export default function SearchBar({ games, districts, people, onOpen }: Props) {
 
   const choose = (item: SearchItem) => {
     onOpen(item.selection);
+    // Record the chosen result's path, never the raw query text.
+    track('search', { path: `/search${selectionToPath(item.selection)}`.slice(0, 64) });
     setQuery('');
     setOpen(false);
   };

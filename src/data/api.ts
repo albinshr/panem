@@ -72,3 +72,8 @@ export async function listDistrictVictors(districtId: string): Promise<Person[]>
     return aYear - bYear;
   });
 }
+
+/** Synchronous snapshot of all records, used for prerendering and hydration. */
+export function getArchiveSnapshot(): { districts: District[]; games: GameFile[]; people: Person[] } {
+  return { districts, games, people };
+}

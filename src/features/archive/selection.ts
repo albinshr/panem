@@ -37,3 +37,18 @@ export function sameSelection(a: ArchiveSelection | null, b: ArchiveSelection | 
   if (!a || !b) return a === b;
   return a.type === b.type && String(a.id) === String(b.id);
 }
+
+const pathSegment = { district: 'districts', game: 'games', person: 'people', tribute: 'tributes' } as const;
+
+export function selectionToPath(selection: ArchiveSelection | null): string {
+  if (!selection) return '/';
+  return `/${pathSegment[selection.type]}/${encodeURIComponent(String(selection.id))}`;
+}
+
+export function selectionFromPath(pathname: string): ArchiveSelection | null {
+  const [segment, rawId] = pathname.replace(/^\/+|\/+$/g, '').split('/');
+  const type = (Object.keys(pathSegment) as ArchiveSelection['type'][]).find(
+    (key) => pathSegment[key] === segment,
+  );
+  return type && rawId ? selectionFromHash(`#/${type}/${rawId}`) : null;
+}

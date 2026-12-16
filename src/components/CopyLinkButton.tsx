@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { selectionKey, selectionToHash, type ArchiveSelection } from '../features/archive/selection';
+import { track } from '../lib/metrics';
+import { selectionKey, selectionToPath, type ArchiveSelection } from '../features/archive/selection';
 
 export default function CopyLinkButton({ selection }: { selection: ArchiveSelection }) {
   const [copied, setCopied] = useState(false);
   const timeoutRef = useRef<number | null>(null);
   const key = selectionKey(selection);
+  const [canCopy, setCanCopy] = useState(false);
+
+  useEffect(() => setCanCopy('clipboard' in navigator), []);
 
   useEffect(() => {
     setCopied(false);
@@ -21,13 +25,14 @@ export default function CopyLinkButton({ selection }: { selection: ArchiveSelect
     [],
   );
 
-  if (!('clipboard' in navigator)) return null;
+  if (!canCopy) return null;
 
   const copyLink = async () => {
     try {
-      const url = `${window.location.origin}${window.location.pathname}${window.location.search}${selectionToHash(selection)}`;
+      const url = `${import.meta.env.VITE_SITE_URL ?? 'https://panem.pages.dev'}${selectionToPath(selection)}`;
       await navigator.clipboard.writeText(url);
       setCopied(true);
+      track('share_copy', { path: selectionToPath(selection) });
       if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
       timeoutRef.current = window.setTimeout(() => {
         setCopied(false);

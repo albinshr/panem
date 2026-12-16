@@ -1,17 +1,19 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import PanemMap from './features/map/PanemMap';
 import DistrictPanel from './features/district/DistrictPanel';
 import GamePanel from './features/game/GamePanel';
 import PersonPanel from './features/person/PersonPanel';
 import HomePanel from './features/home/HomePanel';
+import { track } from './lib/metrics';
 import SearchBar from './features/search/SearchBar';
 import Timeline from './features/timeline/Timeline';
-import { listDistricts, listGames, listPeople } from './data/api';
+import { getArchiveSnapshot } from './data/api';
 import { findTributeAppearance, selectionForTribute, selectionLabel } from './features/archive/derive';
 import {
   sameSelection,
   selectionFromHash,
-  selectionToHash,
+  selectionFromPath,
+  selectionToPath,
   type ArchiveSelection,
 } from './features/archive/selection';
 import { getDailyQuestion } from './features/engagement/daily';
@@ -76,37 +78,45 @@ function highlightedSvgIdsForSelection(selection: ArchiveSelection, data: Archiv
   return svgIdsForDistrictIds(districtIds, data.districts);
 }
 
-export default function App() {
-  const [data, setData] = useState<ArchiveData | null>(null);
+function selectionFromLocation(): ArchiveSelection | null {
+  // Old shared links used #/type/id; keep them working.
+  return selectionFromHash(window.location.hash) ?? selectionFromPath(window.location.pathname);
+}
+
+export default function App({ initialPath }: { initialPath?: string }) {
+  const [data] = useState<ArchiveData | null>(getArchiveSnapshot);
   const [selection, setSelection] = useState<ArchiveSelection | null>(() =>
-    selectionFromHash(window.location.hash),
+    initialPath !== undefined ? selectionFromPath(initialPath) : selectionFromLocation(),
   );
   const { passport, markVisited, answerDaily } = usePassport();
 
   useEffect(() => {
-    Promise.all([listDistricts(), listGames(), listPeople()]).then(([districts, games, people]) => {
-      setData({ districts, games, people });
-    });
-  }, []);
-
-  useEffect(() => {
-    const syncFromLocation = () => setSelection(selectionFromHash(window.location.hash));
+    const syncFromLocation = () => setSelection(selectionFromLocation());
     window.addEventListener('popstate', syncFromLocation);
-    window.addEventListener('hashchange', syncFromLocation);
-    return () => {
-      window.removeEventListener('popstate', syncFromLocation);
-      window.removeEventListener('hashchange', syncFromLocation);
-    };
+    return () => window.removeEventListener('popstate', syncFromLocation);
   }, []);
 
   useEffect(() => {
-    const hash = selectionToHash(selection);
-    if (window.location.hash === hash) return;
-    const base = `${window.location.pathname}${window.location.search}`;
-    window.history.pushState(null, '', hash || base);
+    const path = selectionToPath(selection);
+    if (window.location.hash) {
+      window.history.replaceState(null, '', path);
+      return;
+    }
+    const current = window.location.pathname;
+    // /timeline and /search are landing aliases for the home view.
+    if (current === path || (!selection && !selectionFromPath(current))) return;
+    window.history.pushState(null, '', path);
   }, [selection]);
 
+  // Set when the user opens or closes a record, so focus moves only then.
+  const userNavigated = useRef(false);
+  const returnFocus = useRef<HTMLElement | null>(null);
+
   const openSelection = useCallback((next: ArchiveSelection | null) => {
+    userNavigated.current = true;
+    if (next && document.activeElement instanceof HTMLElement) {
+      returnFocus.current = document.activeElement;
+    }
     setSelection((current) => (sameSelection(current, next) ? current : next));
   }, []);
 
@@ -127,10 +137,15 @@ export default function App() {
     markVisited(validSelection);
   }, [data, validSelection, markVisited]);
 
-  const dailyQuestion = useMemo(
-    () => (data ? getDailyQuestion(data.games, data.districts) : null),
-    [data],
-  );
+  // Date-dependent: compute after mount so prerendered HTML hydrates cleanly.
+  const [dailyQuestion, setDailyQuestion] = useState<ReturnType<typeof getDailyQuestion>>(null);
+  useEffect(() => {
+    setDailyQuestion(data ? getDailyQuestion(data.games, data.districts) : null);
+  }, [data]);
+
+  useEffect(() => {
+    track('pageview', { path: selectionToPath(selection) });
+  }, [selection]);
 
   useEffect(() => {
     if (!data || !validSelection) {
@@ -140,6 +155,26 @@ export default function App() {
     const label = selectionLabel(validSelection, data.games, data.districts, data.people);
     document.title = `${label} — Panem Archives`;
   }, [data, validSelection]);
+
+  const announcement =
+    data && validSelection
+      ? selectionLabel(validSelection, data.games, data.districts, data.people)
+      : '';
+
+  useEffect(() => {
+    if (!userNavigated.current) return;
+    userNavigated.current = false;
+    if (validSelection) {
+      document.querySelector<HTMLElement>('#panel-heading')?.focus();
+      return;
+    }
+    const target =
+      returnFocus.current && returnFocus.current.isConnected && !returnFocus.current.closest('#archive-panel')
+        ? returnFocus.current
+        : document.querySelector<HTMLElement>('.map-stage');
+    returnFocus.current = null;
+    target?.focus();
+  }, [validSelection]);
 
   const highlightedIds = useMemo(() => {
     if (!data || !validSelection) return [];
@@ -153,7 +188,9 @@ export default function App() {
         return;
       }
       const district = data?.districts.find((candidate) => candidate.svgPathId === svgId);
-      if (district) openSelection({ type: 'district', id: district.id });
+      if (!district) return;
+      track('map_click', { path: `/districts/${district.id}` });
+      openSelection({ type: 'district', id: district.id });
     },
     [data, openSelection],
   );
@@ -162,7 +199,7 @@ export default function App() {
     return (
       <div className="shell">
         <header>
-          <div className="brand">PANEM ARCHIVES</div>
+          <h1 className="brand">PANEM ARCHIVES</h1>
         </header>
         <main className="loading-main">
           <div className="loading-note">Opening the archive…</div>
@@ -228,8 +265,10 @@ export default function App() {
 
   return (
     <div className="shell">
+      <a className="skip-link" href="#archive-panel">Skip to archive panel</a>
+      <div className="sr-only" aria-live="polite" aria-atomic="true">{announcement}</div>
       <header>
-        <div className="brand">PANEM ARCHIVES</div>
+        <h1 className="brand">PANEM ARCHIVES</h1>
         <SearchBar
           games={data.games}
           districts={data.districts}
