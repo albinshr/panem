@@ -1,4 +1,5 @@
 import type { District, GameFile, Person } from '../types/schema';
+import type { FanChronicle } from './fan-chronicle/schema';
 import archiveUrl from 'virtual:archive-url';
 
 function all<T>(modules: Record<string, unknown>): T[] {
@@ -40,7 +41,9 @@ if (import.meta.env.SSR) {
 /** Client only: load the archive before the first render or hydration. */
 export async function loadArchive(): Promise<void> {
   if (import.meta.env.SSR) return;
-  const data = (await (await fetch(archiveUrl)).json()) as {
+  const response = await fetch(archiveUrl);
+  if (!response.ok) throw new Error(`Archive data: HTTP ${response.status}`);
+  const data = (await response.json()) as {
     districts: District[];
     games: GameFile[];
     people: Person[];
@@ -89,4 +92,13 @@ export async function listDistrictVictors(districtId: string): Promise<Person[]>
 /** Synchronous snapshot of all records, used for prerendering and hydration. */
 export function getArchiveSnapshot(): { districts: District[]; games: GameFile[]; people: Person[] } {
   return { districts, games, people };
+}
+
+// This wiki tells an alternative history. Its records are loaded per year on
+// demand, and never enter the official rosters, victory counts or daily quiz.
+const fanFiles = import.meta.glob<FanChronicle>('./fan-chronicle/*.json', { import: 'default' });
+const fanPath = (year: number) => `./fan-chronicle/${String(year).padStart(3, '0')}.json`;
+export const hasFanChronicle = (year: number) => Object.hasOwn(fanFiles, fanPath(year));
+export async function getFanChronicle(year: number): Promise<FanChronicle | undefined> {
+  return fanFiles[fanPath(year)]?.();
 }

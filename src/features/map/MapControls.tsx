@@ -1,7 +1,10 @@
+import type { RefObject } from 'react';
 export type MapLayerKey = 'production' | 'rail' | 'ruins' | 'admin';
 export type MapLayerState = Record<MapLayerKey, boolean>;
+export type AtlasMode = 'districts' | 'geography';
 
-interface MapControlsProps {
+interface Props {
+  mode: AtlasMode;
   layers: MapLayerState;
   onToggleLayer: (layer: MapLayerKey) => void;
   onZoomIn: () => void;
@@ -9,66 +12,24 @@ interface MapControlsProps {
   onReset: () => void;
   canZoomIn: boolean;
   canZoomOut: boolean;
+  scaleBarRef: RefObject<HTMLSpanElement | null>;
+  scaleTextRef: RefObject<HTMLSpanElement | null>;
 }
-
-const layerButtons: Array<{ key: MapLayerKey; label: string }> = [
-  { key: 'production', label: 'Production zones' },
-  { key: 'rail', label: 'Rail' },
-  { key: 'ruins', label: 'Ruins + routes' },
-  { key: 'admin', label: 'Capitol administrative overlay' },
+const layerButtons: [MapLayerKey, string][] = [
+  ['production', 'Production zones'], ['rail', 'Rail corridors'], ['ruins', 'Ruins & routes'], ['admin', 'Capitol claims'],
 ];
 
-export default function MapControls({
-  layers,
-  onToggleLayer,
-  onZoomIn,
-  onZoomOut,
-  onReset,
-  canZoomIn,
-  canZoomOut,
-}: MapControlsProps) {
-  return (
-    <div
-      className="map-controls"
-      data-map-ui
-      onPointerDown={(event) => event.stopPropagation()}
-    >
-      <div className="control-cluster zoom-cluster" role="group" aria-label="Map zoom controls">
-        <button
-          type="button"
-          className="map-control-button zoom-button"
-          onClick={onZoomIn}
-          aria-label="Zoom in"
-          disabled={!canZoomIn}
-        >
-          +
-        </button>
-        <button
-          type="button"
-          className="map-control-button zoom-button"
-          onClick={onZoomOut}
-          aria-label="Zoom out"
-          disabled={!canZoomOut}
-        >
-          −
-        </button>
-        <button type="button" className="map-control-button reset-button" onClick={onReset}>
-          Reset
-        </button>
-      </div>
-      <div className="control-cluster layer-cluster" role="group" aria-label="Map layer controls">
-        {layerButtons.map((layer) => (
-          <button
-            key={layer.key}
-            type="button"
-            className="map-control-button layer-button"
-            aria-pressed={layers[layer.key]}
-            onClick={() => onToggleLayer(layer.key)}
-          >
-            {layer.label}
-          </button>
-        ))}
-      </div>
+export default function MapControls(p: Props) {
+  return <div className="atlas-controls" data-map-ui>
+    {p.mode === 'districts' ? <span className="atlas-key"><i aria-hidden="true"/> District boundary</span> :
+      <details className="atlas-layers"><summary>Map layers</summary><fieldset><legend>Show on map</legend>
+        {layerButtons.map(([key, name]) => <label key={key}><input type="checkbox" checked={p.layers[key]} onChange={() => p.onToggleLayer(key)}/>{name}</label>)}
+      </fieldset></details>}
+    {p.mode === 'geography' && <span className="atlas-scale"><span ref={p.scaleBarRef}/><span ref={p.scaleTextRef}>≈500 km</span></span>}
+    <div className="atlas-zoom" role="group" aria-label="Map zoom">
+      <button type="button" aria-label="Zoom out" disabled={!p.canZoomOut} onClick={p.onZoomOut}>−</button>
+      <button type="button" aria-label="Zoom in" disabled={!p.canZoomIn} onClick={p.onZoomIn}>+</button>
+      <button type="button" onClick={p.onReset} aria-label="Reset map view">Reset</button>
     </div>
-  );
+  </div>;
 }

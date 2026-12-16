@@ -42,22 +42,24 @@ const pathSegment = { district: 'districts', game: 'games', person: 'people', tr
 
 export function selectionToPath(selection: ArchiveSelection | null): string {
   if (!selection) return '/';
-  return `/${pathSegment[selection.type]}/${encodeURIComponent(String(selection.id))}`;
+  return `/${pathSegment[selection.type]}/${encodeURIComponent(String(selection.id))}/`;
 }
 
 export function selectionFromPath(pathname: string): ArchiveSelection | null {
-  const [segment, rawId] = pathname.replace(/^\/+|\/+$/g, '').split('/');
+  const [segment, rawId, extra] = pathname.replace(/^\/+|\/+$/g, '').split('/');
+  if (extra !== undefined) return null;
   const type = (Object.keys(pathSegment) as ArchiveSelection['type'][]).find(
     (key) => pathSegment[key] === segment,
   );
   return type && rawId ? selectionFromHash(`#/${type}/${rawId}`) : null;
 }
 
-export type IndexPath = 'districts' | 'games' | 'people';
+export type IndexPath = 'districts' | 'games' | 'people' | 'field-notes' | 'reading-room';
 
 export function indexFromPath(pathname: string): IndexPath | null {
   const path = pathname.replace(/^\/+|\/+$/g, '');
-  return path === 'districts' || path === 'games' || path === 'people' ? path : null;
+  if (path === 'timeline') return 'games';
+  return path === 'districts' || path === 'games' || path === 'people' || path === 'field-notes' || path === 'reading-room' ? path : null;
 }
 
 // Lets components outside App's tree (e.g. breadcrumbs) navigate in-app.

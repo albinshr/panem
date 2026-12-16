@@ -1,264 +1,115 @@
+import { Fragment, type ReactNode } from 'react';
 import type { District, GameFile, Person, Tribute } from '../../types/schema';
 import Breadcrumbs from '../../components/Breadcrumbs';
-import Badge from '../../components/Badge';
 import CopyLinkButton from '../../components/CopyLinkButton';
-import Uncertain from '../../components/Uncertain';
-import {
-  killsForTribute,
-  placementFor,
-  selectionForTribute,
-  selectionForTributeId,
-  tributeById,
-  tributeName,
-} from '../archive/derive';
-import { placementLabel } from '../archive/format';
-import {
-  interleaveRecordLinks,
-  uncertaintySummary,
-  uniqueRecordLinks,
-} from '../archive/record-utils';
-import { selectionKey, type ArchiveSelection } from '../archive/selection';
+import RecordSources from '../../components/RecordSources';
+import RecordLink from '../../components/RecordLink';
+import { placementFor, selectionForTribute, tributeById } from '../archive/derive';
+import { gameLabel, placementLabel } from '../archive/format';
+import type { ArchiveSelection } from '../archive/selection';
+import { confirmedVictor } from './game-register';
+import FanChroniclePanel from '../fan-chronicle/FanChroniclePanel';
+import './dossier.scss';
 
-interface Props {
-  game: GameFile;
-  districts: District[];
-  people: Person[];
-  onOpen: (selection: ArchiveSelection) => void;
-  onClose: () => void;
+type Actions = { onOpen: (s: ArchiveSelection) => void; onClose: () => void };
+type Props = Actions & { game: GameFile; districts: District[]; people: Person[] };
+
+function FileHeading({ year, name, onClose, stamp }: { year: number; name: string; onClose: () => void; stamp: string }) {
+  return <>
+    <button className="panel-close" onClick={onClose} aria-label={`Close ${name} panel`}>✕</button>
+    <CopyLinkButton selection={{ type: 'game', id: year }} />
+    <Breadcrumbs items={[{ label: 'Panem', href: '/', onClick: onClose }, { label: 'Games' }, { label: name }]} />
+    <div className="file-caption"><span>Games register</span><span>No. {String(year).padStart(3, '0')}</span></div>
+    <h2 id="panel-heading" tabIndex={-1}>{name}</h2>
+    <p className="file-stamp">{stamp}</p>
+  </>;
 }
 
-function districtSortKey(id: string): number {
-  return id === 'capitol' ? 99 : Number(id);
+function PageTurns({ year, onOpen }: { year: number; onOpen: Actions['onOpen'] }) {
+  return <nav aria-label="Adjacent Games" className="file-turns">
+    {year > 1 && <RecordLink selection={{ type: 'game', id: year - 1 }} onOpen={onOpen}>‹ Games {year - 1}</RecordLink>}
+    {year < 75 && <RecordLink selection={{ type: 'game', id: year + 1 }} onOpen={onOpen}>Games {year + 1} ›</RecordLink>}
+  </nav>;
 }
+
+export function MissingGamePanel({ year, people, onOpen, onClose }: Actions & { year: number; people: Person[] }) {
+  const victors = people.filter(p => p.gamesWon.includes(year));
+  return <aside className="panel record-panel game-dossier" id="archive-panel" tabIndex={-1} aria-labelledby="panel-heading">
+    <FileHeading year={year} name={gameLabel(year)} stamp="No game file" onClose={onClose} />
+    <p className="file-copy">The archive has no book or adaptation file for these Games.</p>
+    {year >= 2 && year <= 7 && <section className="file-section"><h3>The early Games</h3>
+      <p>For the first nine Games, the tributes waited in the Peacekeepers’ stables before entering the Capitol Arena. The <a href="https://thehungergames.fandom.com/wiki/List_of_Hunger_Games?oldid=976204">wiki’s chronology</a> describes these years together.</p>
+    </section>}
+    {victors.length > 0 && <section className="file-section"><h3>Related victor records</h3>
+      {victors.map(p => <p key={p.id}><RecordLink selection={{ type: 'person', id: p.id }} onOpen={onOpen}>{p.name}</RecordLink>{' '}
+        {p.source === 'canon' && !p.uncertain?.includes('gamesWon') ? 'is listed for this year.' : 'is linked to this year in a secondary account.'}</p>)}
+    </section>}
+    <FanChroniclePanel year={year} />
+    <PageTurns year={year} onOpen={onOpen} />
+  </aside>;
+}
+
+function Register({ label, count, children }: { label: string; count: number; children: ReactNode }) {
+  return <details className="file-register"><summary>{label} <span>{count}</span></summary>{children}</details>;
+}
+
+const mark = <small className="file-qualifier">Unconfirmed</small>;
 
 export default function GamePanel({ game, districts, people, onOpen, onClose }: Props) {
-  const districtById = new Map(districts.map((district) => [district.id, district]));
-  const gameUncertain = new Set(game.uncertain ?? []);
-  const grouped = new Map<string, Tribute[]>();
-
-  for (const tribute of game.tributes) {
-    const group = grouped.get(tribute.districtId) ?? [];
-    group.push(tribute);
-    grouped.set(tribute.districtId, group);
-  }
-
-  const groups = [...grouped.entries()].sort(
-    ([a], [b]) => districtSortKey(a) - districtSortKey(b),
-  );
-  const victors = game.victorIds.map((id) => people.find((person) => person.id === id)?.name ?? id);
-  const eliminationOrder = [...game.placements].sort(
-    (a, b) => (b.place ?? b.placeMin ?? 0) - (a.place ?? a.placeMin ?? 0),
-  );
-  const recordedKills = game.placements.filter((placement) => placement.killedBy).length;
-  const hasUncertainRecordedKills = game.placements.some(
-    (placement) => placement.killedBy && (placement.uncertain ?? []).includes('killedBy'),
-  );
-  const rankedPlacements = game.placements.filter(
-    (placement) => placement.place !== undefined || placement.placeMin !== undefined,
-  ).length;
-  const unrankedPlacements = game.placements.length - rankedPlacements;
-  const uncertaintyNote = uncertaintySummary([
-    ...(game.uncertain ?? []).map((field) => `game.${field}`),
-    ...game.tributes.flatMap((tribute) =>
-      (tribute.uncertain ?? []).map((field) => `${tribute.id}.${field}`),
-    ),
-    ...game.placements.flatMap((placement) =>
-      (placement.uncertain ?? []).map((field) => `${placement.tributeId}.${field}`),
-    ),
-  ]);
-  const victorRecords = game.victorIds
-    .map((id) => people.find((person) => person.id === id))
-    .filter((person): person is Person => Boolean(person));
-  const victorLinks = victorRecords.map((victor) => ({
-    selection: { type: 'person' as const, id: victor.id },
-    label: victor.name,
-    meta: 'Victor',
-  }));
-  const killerAppearances = game.placements.flatMap((placement) => {
-    if (!placement.killedBy) return [];
-    const killer = tributeById(game, placement.killedBy);
-    return killer ? [{ killer, selection: selectionForTribute(killer) }] : [];
-  });
-  const victorIdSet = new Set(game.victorIds);
-  const orderedKillerAppearances = [
-    ...killerAppearances.filter(
-      ({ selection }) => !(selection.type === 'person' && victorIdSet.has(selection.id)),
-    ),
-    ...killerAppearances.filter(
-      ({ selection }) => selection.type === 'person' && victorIdSet.has(selection.id),
-    ),
-  ];
-  const killerLinks = orderedKillerAppearances.map(({ killer, selection }) => ({
-    selection,
-    label: killer.name,
-    meta: 'Killer',
-  }));
-  const preferredDistrictIds = [
-    ...victorRecords.map((victor) => victor.districtId),
-    ...orderedKillerAppearances.map(({ killer }) => killer.districtId),
-    ...groups.map(([districtId]) => districtId),
-  ];
-  const districtLinks = [...new Set(preferredDistrictIds)].map((districtId) => ({
-    selection: { type: 'district' as const, id: districtId },
-    label: districtById.get(districtId)?.name ?? `District ${districtId}`,
-    meta: 'District',
-  }));
-  const relatedLinks = uniqueRecordLinks(
-    interleaveRecordLinks([victorLinks, killerLinks, districtLinks]),
-  );
-
-  return (
-    <aside className="panel record-panel" id="archive-panel" tabIndex={-1} aria-labelledby="panel-heading">
-      <button className="panel-close" onClick={onClose} aria-label={`Close ${game.name} panel`}>
-        ✕
-      </button>
-      <CopyLinkButton selection={{ type: 'game', id: game.id }} />
-      <Breadcrumbs items={[{ label: 'Panem', href: '/', onClick: onClose }, { label: 'Games' }, { label: game.name }]} />
-      <div className="record-kicker">Game archive</div>
-      <h2 id="panel-heading" tabIndex={-1}>{game.name}</h2>
-      <div className="industry">
-        <Badge source={game.source} />
-        {game.era}
-        {game.arena && (
-          <>
-            {' · '}
-            {game.arena}
-            {gameUncertain.has('arena') && <Uncertain />}
-          </>
-        )}
-      </div>
-      {uncertaintyNote && <p className="uncertainty-summary">{uncertaintyNote}</p>}
-
-      <div className="outcome-box">
-        <span className="outcome-label">Outcome</span>
-        <strong>{victors.length > 0 ? victors.join(' and ') : 'No victor recorded'}</strong>
-      </div>
-
-      <div className="record-stats">
-        <span>{game.tributes.length} tribute records</span>
-        <span>
-          {recordedKills} recorded kills
-          {hasUncertainRecordedKills && <Uncertain />}
-        </span>
-        <span>{rankedPlacements} ranked placements</span>
-        {unrankedPlacements > 0 && <span>{unrankedPlacements} unplaced</span>}
-      </div>
-
-      <div className="section-title">Tributes</div>
-      <div className="tribute-groups">
-        {groups.map(([districtId, tributes]) => (
-          <section className="tribute-group" key={districtId}>
-            <button
-              type="button"
-              className="group-heading"
-              onClick={() => onOpen({ type: 'district', id: districtId })}
-            >
-              {districtById.get(districtId)?.name ?? `District ${districtId}`}
-            </button>
-            {tributes.map((tribute) => {
-              const placement = placementFor(game, tribute.id);
-              const killPlacements = killsForTribute(game, tribute.id);
-              const kills = killPlacements.length;
-              const hasUncertainKills = killPlacements.some((kill) =>
-                (kill.uncertain ?? []).includes('killedBy'),
-              );
-              const tributeUncertain = new Set(tribute.uncertain ?? []);
-              const victor = tribute.personId ? game.victorIds.includes(tribute.personId) : false;
-              return (
-                <button
-                  type="button"
-                  className={`tribute-card${victor ? ' victor' : ''}`}
-                  key={tribute.id}
-                  onClick={() => onOpen(selectionForTribute(tribute))}
-                >
-                  <span className="tribute-name">
-                    <Badge source={tribute.source} />
-                    {tribute.name}
-                    {tributeUncertain.has('name') && <Uncertain />}
-                  </span>
-                  <span className="tribute-meta">
-                    {placementLabel(placement)}
-                    {(placement?.uncertain ?? []).some((field) =>
-                      ['place', 'placeMin', 'placeMax'].includes(field),
-                    ) && <Uncertain />}
-                    {kills > 0 ? ` · ${kills} ${kills === 1 ? 'kill' : 'kills'}` : ''}
-                    {kills > 0 && hasUncertainKills && <Uncertain />}
-                    {victor ? ' · victor' : ''}
-                  </span>
-                </button>
-              );
-            })}
-          </section>
-        ))}
-      </div>
-
-      <div className="section-title">Elimination order</div>
-      <div className="elimination-list">
-        {eliminationOrder.map((placement) => {
-          const tribute = tributeById(game, placement.tributeId);
-          const killer = placement.killedBy ? tributeById(game, placement.killedBy) : undefined;
-          const placementUncertain = new Set(placement.uncertain ?? []);
-          const victor = tribute?.personId ? game.victorIds.includes(tribute.personId) : false;
-          const fate = placement.causeOfDeath ?? (victor ? 'Survived and won.' : 'Fate not recorded.');
-          if (!tribute) return null;
-          return (
-            <article className="elimination-row" key={placement.tributeId}>
-              <div className="elimination-place">
-                {placementLabel(placement)}
-                {['place', 'placeMin', 'placeMax'].some((field) => placementUncertain.has(field)) && <Uncertain />}
-              </div>
-              <div className="elimination-copy">
-                <button
-                  type="button"
-                  className="link-button"
-                  onClick={() => onOpen(selectionForTribute(tribute))}
-                >
-                  {tribute.name}
-                </button>
-                <span className="elimination-district">
-                  {districtById.get(tribute.districtId)?.name ?? `District ${tribute.districtId}`}
-                </span>
-                <p>
-                  {fate}
-                  {placementUncertain.has('causeOfDeath') && <Uncertain />}
-                </p>
-                {placement.killedBy && (
-                  <div className="killer-line">
-                    Killed by{' '}
-                    <button
-                      type="button"
-                      className="link-button"
-                      onClick={() => onOpen(selectionForTributeId(game, placement.killedBy!))}
-                    >
-                      {killer?.name ?? tributeName(game, placement.killedBy)}
-                    </button>
-                    {placementUncertain.has('killedBy') && <Uncertain />}
-                  </div>
-                )}
-              </div>
-            </article>
-          );
-        })}
-      </div>
-
-      {relatedLinks.length > 0 && (
-        <>
-          <div className="section-title">Continue exploring</div>
-          <div>
-            {relatedLinks.map((link) => (
-              <button
-                type="button"
-                className="continue-row"
-                key={selectionKey(link.selection)}
-                onClick={() => onOpen(link.selection)}
-              >
-                <span className="continue-label">{link.label}</span>
-                {link.meta && <span className="continue-meta">{link.meta}</span>}
-              </button>
-            ))}
-          </div>
-        </>
-      )}
-    </aside>
-  );
+  const districtName = (id: string) => districts.find(d => d.id === id)?.name ?? `District ${id}`;
+  const groups = new Map<string, Tribute[]>();
+  for (const t of game.tributes) groups.set(t.districtId, [...(groups.get(t.districtId) ?? []), t]);
+  const victors = game.victorIds.map(id => people.find(p => p.id === id)).filter((p): p is Person => !!p);
+  const provisional = game.source === 'canon' && victors.some(p => !confirmedVictor(game, p));
+  const placements = [...game.placements].sort((a, b) => (a.place ?? a.placeMin ?? Infinity) - (b.place ?? b.placeMin ?? Infinity));
+  const sections = [
+    ['reaping', 'The reaping', game.reaping],
+    ['arenaAccount', 'Inside the arena', game.arenaAccount],
+    ['outcome', 'How it ended', game.outcome],
+    ['notes', 'File notes', game.notes],
+  ] as const;
+  return <aside key={game.id} className="panel record-panel game-dossier" id="archive-panel" tabIndex={-1} aria-labelledby="panel-heading">
+    <FileHeading year={game.id} name={game.name} onClose={onClose} stamp={`${game.source === 'canon' ? 'Book record · ' : ''}${game.era}${game.uncertain?.includes('era') ? ' (unconfirmed)' : ''}`} />
+    {game.source !== 'canon' && <p className="file-note">{game.source === 'fanon' ? 'The Hunger Games Wiki reconstructed this record from clues in the books and adaptations.' : game.source === 'adaptation' ? 'Adaptation record. This file draws on the films or promotional material.' : 'Theory. This account is an interpretation of the available evidence.'}</p>}
+    <dl className="file-facts">
+      <dt>{victors.length > 1 ? 'Victors' : 'Victor'}</dt><dd>
+        {victors.length ? victors.map((p, i) => <Fragment key={p.id}>{i > 0 && ' and '}<RecordLink selection={{ type: 'person', id: p.id }} onOpen={onOpen}>{p.name}</RecordLink></Fragment>) : game.id === 75 ? 'None. The arena was destroyed.' : 'Not identified in this file.'}
+        {provisional && <small className="file-attribution">The books do not confirm this attribution.</small>}
+      </dd>
+      {game.arena && <><dt>Arena</dt><dd>{game.arena} {game.uncertain?.includes('arena') && mark}</dd></>}
+    </dl>
+    {sections.map(([field, label, copy]) => copy && <section className="file-section" key={field}><h3>{label}</h3><p>{copy} {game.uncertain?.includes(field) && mark}</p></section>)}
+    {game.theory && <section className="file-section file-theory"><h3>Theory</h3><p>{game.theory}</p></section>}
+    {game.tributes.length > 0 && <Register label="Tributes by district" count={game.tributes.length}>
+      {[...groups].sort(([a], [b]) => Number(a) - Number(b)).map(([id, tributes]) => <section key={id} className="file-district">
+        <h4><RecordLink selection={{ type: 'district', id }} onOpen={onOpen}>{districtName(id)}</RecordLink></h4>
+        {tributes.map(t => {
+          const place = placementFor(game, t.id);
+          return <RecordLink key={t.id} className="file-tribute" selection={selectionForTribute(t)} onOpen={onOpen}>
+          <span>{t.name} {t.uncertain?.includes('name') && mark}</span><small>{placementLabel(place)}{place?.uncertain?.some(f => ['place', 'placeMin', 'placeMax'].includes(f)) && ' (unconfirmed)'}</small>
+        </RecordLink>; })}
+      </section>)}
+    </Register>}
+    {!!game.mentors?.length && <Register label="Mentors" count={game.mentors.length}>
+      <ul className="file-list">{game.mentors.map((m, i) => <li key={`${m.districtId}-${i}`}>
+        <div>{m.personId ? <RecordLink selection={{ type: 'person', id: m.personId }} onOpen={onOpen}>{m.name}</RecordLink> : m.name} {m.uncertain && mark}</div>
+        <small>Mentored <RecordLink selection={{ type: 'district', id: m.districtId }} onOpen={onOpen}>{districtName(m.districtId)}</RecordLink></small>
+      </li>)}</ul>
+    </Register>}
+    {placements.length > 0 && <Register label="Placements and fates" count={placements.length}>
+      <ol className="file-list">{placements.map(p => {
+        const t = tributeById(game, p.tributeId); if (!t) return null;
+        const killer = p.killedBy ? tributeById(game, p.killedBy) : undefined;
+        return <li key={p.tributeId}><div><strong>{placementLabel(p)}</strong> <RecordLink selection={selectionForTribute(t)} onOpen={onOpen}>{t.name}</RecordLink></div>
+          {p.causeOfDeath && <p>{p.causeOfDeath}</p>}
+          {killer && <small>Killed by <RecordLink selection={selectionForTribute(killer)} onOpen={onOpen}>{killer.name}</RecordLink></small>}
+          {!!p.uncertain?.length && mark}
+        </li>;
+      })}</ol>
+    </Register>}
+    {groups.size === 0 && <p className="file-note">No individual tribute records are on file for these Games.</p>}
+    <RecordSources sources={game.sources ?? []} />
+    <FanChroniclePanel year={game.id} />
+    <PageTurns year={game.id} onOpen={onOpen} />
+  </aside>;
 }

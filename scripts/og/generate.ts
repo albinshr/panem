@@ -1,80 +1,115 @@
-// Renders 1200x630 share cards into public/og/ for every district, Games and person.
-// Data comes from src/data/api.ts, loaded through Vite so import.meta.glob works.
-import { mkdirSync, readFileSync, statSync, writeFileSync, readdirSync } from 'node:fs';
+// Renders share images for the static archive. Vite resolves the data layer's glob imports.
+import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
+import satori from 'satori';
 import { createServer } from 'vite';
 // @ts-expect-error wawoff2 ships no types
 import wawoff2 from 'wawoff2';
+import { gameLabel, ordinal } from '../../src/features/archive/format.ts';
+import type { District, GameFile, Person } from '../../src/types/schema.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const outDir = join(root, 'public/og');
-const fontPath = join(root, 'src/assets/fonts/science-gothic-latin.woff2');
-const C = { bg: '#0b0b0f', panel: '#14141c', gold: '#c9a227', goldDim: '#8a6f1c', red: '#a63a2b', text: '#e8e4da', muted: '#b5aea0', line: '#2a2a38' };
+const displayFont = join(root, 'src/assets/fonts/science-gothic-latin.woff2');
+const bodyFont = join(root, 'scripts/og/assets/source-sans-3-latin.woff2');
+const seal = join(root, 'public/atlas-seal.svg');
+const ink = '#18201d', brass = '#d6b777', paper = '#efe5ce', rule = '#647064';
+type Card = { file: string; collection: string; kicker: string; title: string; field: string; value: string };
 
-type Card = { file: string; kicker: string; title: string; subtitle: string; src: string[] };
-
-function newestMtime(paths: string[]): number {
-  return Math.max(...paths.map((p) => statSync(p).mtimeMs));
+function cardsFor(districts: District[], games: GameFile[], people: Person[]): Card[] {
+  const districtName = (id: string) => districts.find((d) => d.id === id)?.name ?? id;
+  const personById = new Map(people.map((p) => [p.id, p]));
+  return [
+    { file: 'default.png', collection: 'Atlas', kicker: 'The Hunger Games', title: 'Panem Archives', field: 'Fan archive', value: 'A map of the districts and a record of the Games.' },
+    { file: 'gaps.png', collection: 'Games', kicker: 'Hunger Games', title: 'Missing record', field: 'Coverage', value: `The archive has records for ${games.filter((g) => g.id <= 75).length} of the first 75 Games.` },
+    ...districts.map((d) => ({ file: `district/${d.id}.png`, collection: 'Districts', kicker: d.region !== 'Unknown' && !d.uncertain?.includes('region') ? d.region : 'Map of Panem', title: d.name, field: d.id === 'capitol' ? 'Role' : 'Industry', value: d.industry })),
+    ...games.map((g) => {
+      const winners = g.victorIds.map((id) => personById.get(id));
+      const inferred = winners.some((p) => p?.uncertain?.includes('gamesWon'));
+      const names = winners.map((p, i) => p?.name ?? g.victorIds[i]).join(' and ');
+      const quell = ['First Quarter Quell', 'Second Quarter Quell', 'Third Quarter Quell'][g.id / 25 - 1];
+      const outcome = g.id === 75 ? 'The Games ended without a victor.' : 'No victor listed in this record.';
+      return {
+        file: `games/${g.id}.png`, collection: 'Games', title: gameLabel(g.id),
+        kicker: quell ?? (g.source === 'adaptation' ? 'Adaptation account' : g.source === 'fanon' ? 'Fan account' : 'Games record'),
+        field: winners.length === 0 ? 'Outcome' : winners.length === 1 ? 'Victor' : 'Victors',
+        value: names ? `${names}${inferred ? ' (Games number inferred)' : ''}` : outcome,
+      };
+    }),
+    ...people.map((p) => {
+      const inferred = p.uncertain?.includes('gamesWon');
+      const win = p.gamesWon.length ? `${p.gamesWon.map(ordinal).join(' and ')} Hunger Games${inferred ? ' (Games number inferred)' : ''}` : undefined;
+      return { file: `person/${p.id}.png`, collection: 'People', kicker: districtName(p.districtId), title: p.name, field: win || inferred ? 'Victor' : 'Home', value: win ?? (inferred ? 'Games number unknown' : districtName(p.districtId)) };
+    }),
+    // Tributes linked to a person share that person's page and image.
+    ...games.flatMap((g) => g.tributes.filter((t) => !t.personId).map((t) => ({ file: `tribute/${t.id}.png`, collection: 'Tributes', kicker: districtName(t.districtId), title: t.name, field: 'Tribute', value: gameLabel(g.id) }))),
+  ];
 }
 
-function h(type: string, style: Record<string, unknown>, children?: unknown) {
-  return { type, props: { style, children } };
+function h(style: Record<string, unknown>, children?: unknown) {
+  return { type: 'div', props: { style: { display: 'flex', boxSizing: 'border-box', ...style }, children } };
 }
 
-function cardTree({ kicker, title, subtitle }: Card) {
-  const size = title.length > 22 ? 56 : title.length > 12 ? 68 : 92;
-  return h('div', { boxSizing: 'border-box', width: 1200, height: 630, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '56px 80px', color: C.text, backgroundColor: C.bg, backgroundImage: `radial-gradient(circle at 85% 20%, ${C.red}55 0%, ${C.bg} 55%)`, border: `2px solid ${C.line}` }, [
-    h('div', { display: 'flex', fontFamily: 'Science Gothic', fontSize: 28, letterSpacing: '0.12em', color: C.gold, textTransform: 'uppercase' }, 'Panem Archives'),
-    h('div', { display: 'flex', flexDirection: 'column' }, [
-      h('div', { display: 'flex', fontSize: 26, letterSpacing: '0.2em', color: C.goldDim, textTransform: 'uppercase', marginBottom: 16 }, kicker),
-      h('div', { display: 'flex', fontFamily: 'Science Gothic', fontWeight: 500, fontSize: size, lineHeight: 1.05, letterSpacing: '0.12em', textTransform: 'uppercase' }, title),
-      h('div', { display: 'flex', width: 160, height: 4, backgroundColor: C.gold, margin: '24px 0' }),
-      h('div', { display: 'flex', fontSize: 30, color: C.muted, lineHeight: 1.35 }, subtitle),
+function cardTree(card: Card, sealUrl: string) {
+  const label = { fontSize: 27, letterSpacing: 3, textTransform: 'uppercase', color: brass };
+  const titleSize = card.title.length > 19 ? 64 : card.title.length > 11 ? 74 : 84;
+  return h({ width: 1200, height: 630, flexDirection: 'column', backgroundColor: ink, color: paper, fontFamily: 'Source Sans 3', padding: '38px 52px 42px' }, [
+    h({ justifyContent: 'space-between', alignItems: 'center', borderBottom: `1px solid ${rule}`, paddingBottom: 20 }, [
+      h({ ...label, fontFamily: 'Science Gothic', fontWeight: 500, fontSize: 24, color: paper }, 'Panem Archives'),
+      h(label, card.collection),
+    ]),
+    h({ flexGrow: 1, alignItems: 'center', justifyContent: 'space-between' }, [
+      h({ width: 765, flexDirection: 'column' }, [
+        h({ ...label, marginBottom: 16 }, card.kicker),
+        h({ fontFamily: 'Science Gothic', fontWeight: 500, textTransform: 'uppercase', fontSize: titleSize, letterSpacing: '0.08em', lineHeight: 1.06 }, card.title),
+      ]),
+      { type: 'img', props: { src: sealUrl, width: 282, height: 282 } },
+    ]),
+    h({ padding: '24px 30px', alignItems: 'center', backgroundColor: paper, color: ink, minHeight: 100 }, [
+      h({ ...label, color: '#455044', fontSize: 23, paddingRight: 28, borderRight: '1px solid #a89f8b', flexShrink: 0 }, card.field),
+      h({ fontSize: 35, lineHeight: 1.14, marginLeft: 28, flexShrink: 1 }, card.value),
     ]),
   ]);
 }
 
 async function main() {
-  const t0 = performance.now();
+  const start = performance.now();
   const vite = await createServer({ root, logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
-  const api = await vite.ssrLoadModule('/src/data/api.ts');
-  const [districts, games, people] = await Promise.all([api.listDistricts(), api.listGames(), api.listPeople()]);
-  await vite.close();
-
-  const dataDir = join(root, 'src/data');
-  const scriptMtime = newestMtime([fileURLToPath(import.meta.url), fontPath]);
-  const districtName = (id: string) => districts.find((d: { id: string }) => d.id === id)?.name ?? id;
-  const personName = (id: string) => people.find((p: { id: string }) => p.id === id)?.name ?? id;
-  const ordinal = (n: number) => `${n}${['th', 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10 < 4 ? n % 10 : 0]}`;
-
-  const cards: Card[] = [
-    { file: 'default.png', kicker: 'A fan archive', title: 'Panem Archives', subtitle: 'Districts, Hunger Games and victors of Panem', src: [] },
-    ...districts.map((d: any) => ({ file: `district/${d.id}.png`, kicker: d.region, title: d.name, subtitle: `Industry: ${d.industry}`, src: [join(dataDir, 'districts', `${d.id}.json`)] })),
-    ...games.map((g: any) => ({ file: `games/${g.id}.png`, kicker: `Year ${g.year} · ${g.era}`, title: g.name, subtitle: g.victorIds.length ? `Victor: ${g.victorIds.map(personName).join(' & ')}` : 'Victor unknown', src: [join(dataDir, 'games', `${g.id}.json`)] })),
-    ...people.map((p: any) => ({ file: `person/${p.id}.png`, kicker: districtName(p.districtId), title: p.name, subtitle: p.gamesWon.length ? `Victor of the ${p.gamesWon.map(ordinal).join(' & ')} Hunger Games` : 'Citizen of Panem', src: [join(dataDir, 'people', `${p.id}.json`)] })),
-  ];
-  // Cards that mention other records (names) depend on those files too; be conservative.
-  const allData = ['districts', 'games', 'people'].flatMap((d) => readdirSync(join(dataDir, d)).map((f) => join(dataDir, d, f)));
-  const dataMtime = Math.max(scriptMtime, newestMtime(allData));
-
-  const stale = cards.filter((c) => {
-    try { return statSync(join(outDir, c.file)).mtimeMs < dataMtime; } catch { return true; }
+  let cards: Card[];
+  try {
+    const api = await vite.ssrLoadModule('/src/data/api.ts');
+    const { districts, games, people } = api.getArchiveSnapshot();
+    cards = cardsFor(districts, games, people);
+  } finally {
+    await vite.close();
+  }
+  const data = ['districts', 'games', 'people'].flatMap((dir) => {
+    const path = join(root, 'src/data', dir);
+    return readdirSync(path).filter((file) => file.endsWith('.json')).map((file) => join(path, file));
+  });
+  const inputs = [fileURLToPath(import.meta.url), displayFont, bodyFont, seal, join(root, 'src/features/archive/format.ts'), ...data];
+  const modified = Math.max(...inputs.map((file) => statSync(file).mtimeMs));
+  const stale = cards.filter(({ file }) => {
+    try { return statSync(join(outDir, file)).mtimeMs < modified; } catch { return true; }
   });
   if (stale.length) {
-    const font = Buffer.from(await wawoff2.decompress(readFileSync(fontPath)));
-    const fonts = [{ name: 'Science Gothic', data: font, weight: 500 as const, style: 'normal' as const }];
-    for (const c of stale) {
-      const svg = await satori(cardTree(c) as any, { width: 1200, height: 630, fonts });
-      const png = new Resvg(svg, { font: { loadSystemFonts: true, defaultFontFamily: 'Helvetica' } }).render().asPng();
-      const out = join(outDir, c.file);
+    const decode = async (path: string) => Buffer.from(await wawoff2.decompress(readFileSync(path)));
+    const fonts = [
+      { name: 'Science Gothic', data: await decode(displayFont), weight: 500 as const, style: 'normal' as const },
+      { name: 'Source Sans 3', data: await decode(bodyFont), weight: 400 as const, style: 'normal' as const },
+    ];
+    const sealUrl = `data:image/svg+xml;base64,${readFileSync(seal).toString('base64')}`;
+    for (const card of stale) {
+      const svg = await satori(cardTree(card, sealUrl) as Parameters<typeof satori>[0], { width: 1200, height: 630, fonts });
+      const png = new Resvg(svg, { font: { loadSystemFonts: false } }).render().asPng();
+      const out = join(outDir, card.file);
       mkdirSync(dirname(out), { recursive: true });
       writeFileSync(out, png);
     }
   }
-  console.log(`og: ${stale.length} rendered, ${cards.length - stale.length} up to date (${Math.round(performance.now() - t0)} ms)`);
+  console.log(`og: ${stale.length} rendered, ${cards.length - stale.length} up to date (${Math.round(performance.now() - start)} ms)`);
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+main().catch((error) => { console.error(error); process.exit(1); });

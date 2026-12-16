@@ -6,12 +6,7 @@ import type { DailyQuestion } from '../engagement/daily';
 import { dateKey } from '../engagement/date';
 import type { DailyState } from '../engagement/usePassport';
 import MapInsights from '../map/MapInsights';
-
-const STARTING_POINTS: Array<{ label: string; selection: ArchiveSelection }> = [
-  { label: '74th Hunger Games', selection: { type: 'game', id: 74 } },
-  { label: 'District 12', selection: { type: 'district', id: '12' } },
-  { label: 'Katniss Everdeen', selection: { type: 'person', id: 'katniss-everdeen' } },
-];
+import DistrictFeature from './DistrictFeature';
 
 interface Props {
   games: GameFile[];
@@ -22,6 +17,7 @@ interface Props {
   visited: string[];
   onAnswerDaily: (correct: boolean, answer: string) => void;
   onOpen: (selection: ArchiveSelection) => void;
+  onClose?: () => void;
 }
 
 export default function HomePanel({
@@ -33,6 +29,7 @@ export default function HomePanel({
   visited,
   onAnswerDaily,
   onOpen,
+  onClose,
 }: Props) {
   const [copied, setCopied] = useState(false);
   const copyTimeoutRef = useRef<number | null>(null);
@@ -102,17 +99,16 @@ export default function HomePanel({
 
   return (
     <aside className="panel home-panel" id="archive-panel" tabIndex={-1} aria-labelledby="panel-heading">
-      <div className="record-kicker">Archive index</div>
-      <h2 id="panel-heading" tabIndex={-1}>Start with one record.</h2>
-      <p className="home-intro">
-        Open linked records for districts, Games, tributes, and victors. Your archive progress
-        stays in this browser.
-      </p>
+      <div className="reading-room-mast">
+        <h2 id="panel-heading" tabIndex={-1}>Reading room</h2>
+        {onClose && <button type="button" className="panel-close" aria-label="Close reading room" onClick={onClose}>✕</button>}
+      </div>
+      <DistrictFeature onOpen={onOpen} />
       {question && (
         <section className="daily-card" aria-labelledby="daily-heading">
           <div className="daily-topline">
             <span>Daily reaping</span>
-            <span>{daily.streak > 0 ? `${daily.streak}-day streak` : 'No streak yet'}</span>
+            <span>{daily.streak > 0 ? `${daily.streak}-day streak` : question.kind}</span>
           </div>
           <h3 id="daily-heading">{question.prompt}</h3>
           <div className="answer-grid">
@@ -134,7 +130,7 @@ export default function HomePanel({
                   disabled={answeredToday}
                   onClick={() => answerQuestion(option)}
                 >
-                  {option}
+                  {option}{answeredToday && isAnswer && <span className="answer-mark" aria-label="Correct answer"> ✓</span>}{answeredToday && isPicked && !isAnswer && <span className="answer-mark" aria-label="Your answer, incorrect"> ×</span>}
                 </button>
               );
             })}
@@ -146,7 +142,7 @@ export default function HomePanel({
                 <button type="button" className="small-action" onClick={() => onOpen(question.selection)}>
                   Open the record
                 </button>
-                {'clipboard' in navigator && (
+                {typeof navigator !== 'undefined' && 'clipboard' in navigator && (
                   <button type="button" className="small-action secondary" onClick={copyResult}>
                     {copied ? 'Copied' : 'Copy result'}
                   </button>
@@ -154,42 +150,17 @@ export default function HomePanel({
               </div>
             </div>
           )}
-          {!answeredToday && <p className="daily-note">One question today. A new one arrives tomorrow.</p>}
+          {!answeredToday && <p className="daily-note">A new question each day.</p>}
         </section>
       )}
-
-      <div className="section-title">Start here</div>
-      <div className="anchor-chip-list">
-        {STARTING_POINTS.map((point) => (
-          <button
-            type="button"
-            className="anchor-chip"
-            key={selectionKey(point.selection)}
-            onClick={() => onOpen(point.selection)}
-          >
-            {point.label}
-          </button>
-        ))}
-      </div>
 
       <section className="passport-card" aria-labelledby="passport-heading">
         <div className="passport-heading-row">
           <h3 id="passport-heading">Archive passport</h3>
           <span>{percent}%</span>
         </div>
-        <div
-          className="progress-track"
-          role="progressbar"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={percent}
-          aria-label="Archive records opened"
-        >
-          <span style={{ width: `${percent}%` }} />
-        </div>
-        <p>
-          {visitedCount} of {selections.length} records opened. Start with any thread below.
-        </p>
+        <progress className="passport-progress" max={100} value={percent} aria-label="Archive records opened" />
+        <p>{visitedCount} of {selections.length} records opened on this device.</p>
         <div className="next-thread-list">
           {nextSelections.slice(0, 3).map((selection) => (
             <button

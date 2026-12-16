@@ -1,0 +1,18 @@
+.about-trigger { min-height:36px; padding:6px 13px; border:1px solid var(--line); border-radius:2px; color:var(--gold); background:transparent; font-size:.8rem; cursor:pointer; }
+.about-trigger:hover { border-color:var(--gold-dim); }
+.archive-guide {
+  margin: auto; width: min(34rem, calc(100vw - 2rem)); max-height: min(85dvh, 47rem); overflow: auto; padding: clamp(1.3rem, 4vw, 2.3rem); color: var(--text); background: #1a211d; border: 1px solid #8b7855; box-shadow: 0 1.5rem 7rem #0009;
+  &::backdrop { background: #090d0bcb; }
+  &[open] { animation: guide-in .18s ease-out; }
+  .guide-mast { display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #605845; padding-bottom: .8rem; margin-bottom:1.4rem; color:#d1b87e; font: 600 .68rem system-ui; text-transform:uppercase; letter-spacing:.16em; }
+  button { background: none; border: 1px solid #72694f; padding:.45rem .65rem; color:inherit; cursor:pointer; }
+  h2 { font:500 clamp(1.45rem,4vw,2rem) 'Science Gothic',system-ui; color:#e8daba; text-transform:uppercase; letter-spacing:.065em; }
+  h3 { margin-top:1.4rem; font-size:1rem; color:#dfc991; }
+  p { margin-top:.55rem; color:#d2d2c4; line-height:1.65; font-size:.94rem; }
+  a { color:#ead197; text-underline-offset:3px; }
+}
+@keyframes guide-in { from {opacity:0; transform:translateY(6px)} to {opacity:1; transform:none} }
+@media(prefers-reduced-motion:reduce){.archive-guide[open]{animation:none}}
+.share-fallback label { display:grid; gap:.6rem; color:var(--gold); }
+.share-fallback input { width:100%; padding:.8rem; color:var(--text); background:var(--bg); border:1px solid var(--line); }
+.share-fallback button { margin-top:1rem; }

@@ -1,0 +1,1 @@
+Share cards use Adobe’s Source Sans 3 for labels and captions. The [Latin regular subset](https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.3.2/files/source-sans-3-latin-400-normal.woff2) comes from Fontsource 5.3.2. See [the SIL Open Font License](source-sans-3-OFL.txt).

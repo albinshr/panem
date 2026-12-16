@@ -1,7 +1,10 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useSyncExternalStore, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import PanemMap from './features/map/PanemMap';
 import DistrictPanel from './features/district/DistrictPanel';
-import GamePanel from './features/game/GamePanel';
+import { useRecordEntry } from './components/ArchiveMotion';
+import ExploreMenu from './components/ExploreMenu';
+import { plainClick } from './components/RecordLink';
+import GamePanel, { MissingGamePanel } from './features/game/GamePanel';
 import PersonPanel from './features/person/PersonPanel';
 import HomePanel from './features/home/HomePanel';
 import { track } from './lib/metrics';
@@ -9,6 +12,7 @@ import SearchBar from './features/search/SearchBar';
 import Timeline from './features/timeline/Timeline';
 import { getArchiveSnapshot } from './data/api';
 import { findTributeAppearance, selectionForTribute, selectionLabel } from './features/archive/derive';
+import FieldNotes from './features/field-notes/FieldNotes';
 import IndexPage from './features/index-pages/IndexPage';
 import {
   indexFromPath,
@@ -34,7 +38,7 @@ function selectionExists(selection: ArchiveSelection, data: ArchiveData): boolea
     return data.districts.some((district) => district.id === selection.id);
   }
   if (selection.type === 'game') {
-    return data.games.some((game) => game.id === selection.id);
+    return selection.id >= 1 && selection.id <= 75;
   }
   if (selection.type === 'person') {
     return data.people.some((person) => person.id === selection.id);
@@ -86,53 +90,65 @@ function selectionFromLocation(): ArchiveSelection | null {
   return selectionFromHash(window.location.hash) ?? selectionFromPath(window.location.pathname);
 }
 
+// Match sequential keyboard navigation to the reading order of the stacked layout.
+const compactQuery = '(max-width: 800px)';
+const compactSnapshot = () => window.matchMedia(compactQuery).matches;
+function onLayoutChange(notify: () => void) {
+  const media = window.matchMedia(compactQuery);
+  media.addEventListener('change', notify);
+  return () => media.removeEventListener('change', notify);
+}
+const serverLayout = () => false;
+
 export default function App({ initialPath }: { initialPath?: string }) {
   const [data] = useState<ArchiveData | null>(getArchiveSnapshot);
   const [selection, setSelection] = useState<ArchiveSelection | null>(() =>
-    initialPath !== undefined ? selectionFromPath(initialPath) : selectionFromLocation(),
+    selectionFromPath(initialPath ?? window.location.pathname),
   );
   const [indexPage, setIndexPage] = useState<IndexPath | null>(() =>
     indexFromPath(initialPath ?? window.location.pathname),
   );
+  const compact = useSyncExternalStore(onLayoutChange, compactSnapshot, serverLayout);
   const { passport, markVisited, answerDaily } = usePassport();
 
   useEffect(() => {
     const syncFromLocation = () => {
+      userNavigated.current = true;
       setSelection(selectionFromLocation());
       setIndexPage(indexFromPath(window.location.pathname));
     };
+    if (window.location.pathname.replace(/\/$/, '') === '/search') document.querySelector<HTMLInputElement>('.archive-search input')?.focus();
+    const legacy = selectionFromHash(window.location.hash);
+    if (legacy) {
+      window.history.replaceState(null, '', selectionToPath(legacy));
+      syncFromLocation();
+    }
     window.addEventListener('popstate', syncFromLocation);
     return () => window.removeEventListener('popstate', syncFromLocation);
   }, []);
 
-  useEffect(() => {
-    const path = !selection && indexPage ? `/${indexPage}` : selectionToPath(selection);
-    if (window.location.hash) {
-      window.history.replaceState(null, '', path);
-      return;
-    }
-    const current = window.location.pathname;
-    // /timeline and /search are landing aliases for the home view.
-    if (current === path || (!selection && !indexPage && !selectionFromPath(current) && !indexFromPath(current))) return;
-    window.history.pushState(null, '', path);
-  }, [selection, indexPage]);
-
   // Set when the user opens or closes a record, so focus moves only then.
   const userNavigated = useRef(false);
-  const returnFocus = useRef<HTMLElement | null>(null);
+  const returnFocus = useRef<HTMLElement | SVGElement | null>(null);
 
   const openSelection = useCallback((next: ArchiveSelection | null) => {
     userNavigated.current = true;
-    if (next && document.activeElement instanceof HTMLElement) {
-      returnFocus.current = document.activeElement;
+    const origin = document.activeElement;
+    if (next && (origin instanceof HTMLElement || origin instanceof SVGElement) && !origin.closest('#archive-panel')) {
+      returnFocus.current = origin;
     }
+    const path = selectionToPath(next);
+    if (window.location.pathname !== path) window.history.pushState(null, '', path);
     setSelection((current) => (sameSelection(current, next) ? current : next));
     setIndexPage(null);
   }, []);
 
   const openIndex = useCallback((next: IndexPath) => {
     userNavigated.current = true;
+    if (document.activeElement instanceof HTMLElement) returnFocus.current = document.activeElement;
     setSelection(null);
+    const path = `/${next}/`;
+    if (window.location.pathname !== path) window.history.pushState(null, '', path);
     setIndexPage(next);
   }, []);
 
@@ -141,8 +157,11 @@ export default function App({ initialPath }: { initialPath?: string }) {
     return selection;
   }, [data, selection]);
 
+  useRecordEntry(validSelection ? selectionToPath(validSelection) : indexPage ?? '/');
+
   useEffect(() => {
     if (!data || !validSelection) return;
+    if (validSelection.type === 'game' && !data.games.some(g => g.id === validSelection.id)) return;
     if (validSelection.type === 'tribute') {
       const appearance = findTributeAppearance(data.games, validSelection.id);
       if (appearance) {
@@ -156,8 +175,20 @@ export default function App({ initialPath }: { initialPath?: string }) {
   // Date-dependent: compute after mount so prerendered HTML hydrates cleanly.
   const [dailyQuestion, setDailyQuestion] = useState<ReturnType<typeof getDailyQuestion>>(null);
   useEffect(() => {
-    setDailyQuestion(data ? getDailyQuestion(data.games, data.districts) : null);
-  }, [data]);
+    if (!data || indexPage !== 'reading-room') return;
+    let timer: number;
+    const refresh = () => {
+      window.clearTimeout(timer);
+      const now = new Date();
+      setDailyQuestion(getDailyQuestion(data.games, data.districts, now, data.people));
+      const midnight = new Date(now);
+      midnight.setHours(24, 0, 0, 0);
+      timer = window.setTimeout(refresh, midnight.getTime() - now.getTime() + 50);
+    };
+    refresh();
+    document.addEventListener('visibilitychange', refresh);
+    return () => { window.clearTimeout(timer); document.removeEventListener('visibilitychange', refresh); };
+  }, [data, indexPage]);
 
   useEffect(() => {
     track('pageview', { path: !selection && indexPage ? `/${indexPage}` : selectionToPath(selection) });
@@ -166,7 +197,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
   useEffect(() => {
     if (!data || !validSelection) {
       document.title = indexPage
-        ? `${indexPage[0].toUpperCase()}${indexPage.slice(1)} — Panem Archives`
+        ? `${indexPage === 'field-notes' ? 'Fan archive' : indexPage === 'reading-room' ? 'Reading room' : indexPage[0].toUpperCase() + indexPage.slice(1)} — Panem Archives`
         : 'Panem Archives';
       return;
     }
@@ -177,7 +208,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
   const announcement =
     data && validSelection
       ? selectionLabel(validSelection, data.games, data.districts, data.people)
-      : '';
+      : indexPage ? `${indexPage} index` : 'Atlas home';
 
   useEffect(() => {
     if (!userNavigated.current) return;
@@ -232,7 +263,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
       : undefined;
   const selectedSvgId = selectedDistrict?.svgPathId ?? null;
 
-  let panel = (
+  let panel = indexPage === 'reading-room' ? (
     <HomePanel
       games={data.games}
       districts={data.districts}
@@ -240,12 +271,15 @@ export default function App({ initialPath }: { initialPath?: string }) {
       question={dailyQuestion}
       daily={passport.daily}
       visited={passport.visited}
+      onClose={() => openSelection(null)}
       onAnswerDaily={answerDaily}
       onOpen={openSelection}
     />
-  );
+  ) : null;
 
-  if (!validSelection && indexPage) {
+  if (!validSelection && indexPage === 'field-notes') {
+    panel = <FieldNotes onOpen={openSelection} onClose={() => openSelection(null)} />;
+  } else if (!validSelection && indexPage && indexPage !== 'field-notes' && indexPage !== 'reading-room') {
     panel = (
       <IndexPage
         key={indexPage}
@@ -269,7 +303,9 @@ export default function App({ initialPath }: { initialPath?: string }) {
     );
   } else if (validSelection?.type === 'game') {
     const game = data.games.find((candidate) => candidate.id === validSelection.id);
-    if (game) {
+    if (!game) {
+      panel = <MissingGamePanel year={validSelection.id} people={data.people} onOpen={openSelection} onClose={() => openSelection(null)} />;
+    } else {
       panel = (
         <GamePanel
           game={game}
@@ -293,46 +329,38 @@ export default function App({ initialPath }: { initialPath?: string }) {
     );
   }
 
+  const map = <PanemMap key="atlas" selectedId={selectedSvgId} highlightedIds={highlightedIds} onSelect={onMapSelect} />;
+  const file = <Fragment key="file">{panel}</Fragment>;
   return (
-    <div className="shell">
-      <a className="skip-link" href="#archive-panel">Skip to archive panel</a>
+    <div className="shell" data-view={validSelection?.type ?? indexPage ?? 'home'}>
+      <a className="skip-link" href={panel ? '#archive-panel' : '#atlas-main'}>{panel ? 'Skip to archive panel' : 'Skip to map'}</a>
       <div className="sr-only" aria-live="polite" aria-atomic="true">{announcement}</div>
       <header>
-        <h1 className="brand">PANEM ARCHIVES</h1>
+        <h1 className="brand"><a className="brand-link" href="/" onClick={event => {
+          if (!plainClick(event)) return;
+          event.preventDefault(); openSelection(null);
+        }}><img className="brand-seal" src="/atlas-seal.svg" alt="" width="36" height="36" /><span>Panem Archives</span></a></h1>
         <SearchBar
           games={data.games}
           districts={data.districts}
           people={data.people}
           onOpen={openSelection}
+          onOpenFan={year => {
+            openSelection({ type: 'game', id: year });
+            window.history.replaceState(null, '', `${selectionToPath({ type: 'game', id: year })}#fan-chronicle`);
+            window.dispatchEvent(new HashChangeEvent('hashchange'));
+          }}
         />
-        <nav className="header-nav" aria-label="Browse">
-          {(['districts', 'games', 'people'] as const).map((kind) => (
-            <a
-              key={kind}
-              href={`/${kind}`}
-              aria-current={!validSelection && indexPage === kind ? 'page' : undefined}
-              onClick={(event) => {
-                if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
-                event.preventDefault();
-                openIndex(kind);
-              }}
-            >
-              {kind[0].toUpperCase() + kind.slice(1)}
-            </a>
-          ))}
-        </nav>
-        <div className="header-meta">{data.games.length} of 75 games archived</div>
+        <ExploreMenu current={validSelection ? null : indexPage} onOpen={openIndex} />
       </header>
-      <main>
-        <PanemMap selectedId={selectedSvgId} highlightedIds={highlightedIds} onSelect={onMapSelect} />
-        {panel}
+      <main id="atlas-main" tabIndex={-1}>
+        {compact && (validSelection || indexPage) ? [file, map] : [map, file]}
       </main>
       <Timeline
         games={data.games}
         people={data.people}
         selectedGameId={validSelection?.type === 'game' ? validSelection.id : null}
         onSelect={(gameId) => openSelection({ type: 'game', id: gameId })}
-        onSelectPerson={(personId) => openSelection({ type: 'person', id: personId })}
       />
     </div>
   );

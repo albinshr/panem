@@ -6,25 +6,27 @@ import { victorByUnarchivedGameYear } from '../archive/record-utils';
 import { selectionToPath, type ArchiveSelection } from '../archive/selection';
 import { track } from '../../lib/metrics';
 
-interface SearchItem {
+type SearchItem = {
   key: string;
   label: string;
   detail: string;
-  source: Source;
-  selection: ArchiveSelection;
-}
+} & (
+  | { selection: ArchiveSelection; source?: Source }
+  | { fanYear: number }
+);
 
 function normalize(value: string): string {
   return value
     .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, '')
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[^\p{L}\p{N}\s]/gu, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
 
-function scoreText(text: string, query: string): number {
+function scoreText(text: string, normalizedQuery: string, fuzzy = true): number {
   const normalizedText = normalize(text);
-  const normalizedQuery = normalize(query);
   if (!normalizedQuery) return -1;
   if (normalizedText === normalizedQuery) return 100;
   if (normalizedText.startsWith(normalizedQuery)) return 80 - normalizedText.length / 100;
@@ -32,6 +34,7 @@ function scoreText(text: string, query: string): number {
     return 60 - normalizedText.indexOf(normalizedQuery) / 10;
   }
 
+  if (!fuzzy) return -1;
   let queryIndex = 0;
   for (const character of normalizedText) {
     if (character === normalizedQuery[queryIndex]) queryIndex += 1;
@@ -39,10 +42,6 @@ function scoreText(text: string, query: string): number {
   }
   if (queryIndex !== normalizedQuery.length) return -1;
   return 20 - (normalizedText.length - normalizedQuery.length) / 100;
-}
-
-function countLabel(count: number, singular: string, plural: string): string {
-  return `${count} ${count === 1 ? singular : plural}`;
 }
 
 function buildItems(games: GameFile[], districts: District[], people: Person[]): SearchItem[] {
@@ -65,7 +64,7 @@ function buildItems(games: GameFile[], districts: District[], people: Person[]):
     ...people.map((person) => ({
       key: `person:${person.id}`,
       label: person.name,
-      detail: `${districtById.get(person.districtId)?.name ?? `District ${person.districtId}`} · victor archive`,
+      detail: `${districtById.get(person.districtId)?.name ?? `District ${person.districtId}`} · ${person.gamesWon.length || person.uncertain?.includes('gamesWon') ? 'victor' : 'person'}`,
       source: person.source,
       selection: { type: 'person' as const, id: person.id },
     })),
@@ -83,6 +82,11 @@ function buildItems(games: GameFile[], districts: District[], people: Person[]):
       source: person.source,
       selection: { type: 'person', id: person.id },
     });
+  }
+
+  for (let year = 1; year <= 75; year++) {
+    if (games.some(g => g.id === year) || partialVictorByYear.has(year)) continue;
+    items.push({ key: `year:${year}`, label: gameLabel(year), detail: 'No Games file', selection: { type: 'game', id: year } });
   }
 
   for (const game of games) {
@@ -105,53 +109,48 @@ interface Props {
   districts: District[];
   people: Person[];
   onOpen: (selection: ArchiveSelection) => void;
+  onOpenFan?: (year: number) => void;
 }
 
-export default function SearchBar({ games, districts, people, onOpen }: Props) {
+export default function SearchBar({ games, districts, people, onOpen, onOpenFan }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeKey, setActiveKey] = useState<string>();
+  const [fanItems, setFanItems] = useState<SearchItem[] | null>(null);
+  const [fanError, setFanError] = useState(false);
+  const showResults = open && Boolean(query.trim());
+  useEffect(() => {
+    if (!showResults || fanItems) return;
+    let current = true;
+    setFanError(false);
+    import('virtual:fan-search-index').then(({ default: rows }) => {
+      if (!current) return;
+      setFanItems(rows.map(([name, year, district, victor], i) => ({
+        key: `fan:${i}`, label: name, fanYear: year,
+        detail: [gameLabel(year), district && `District ${district}`, victor ? 'victor' : 'tribute'].filter(Boolean).join(' · '),
+      })));
+    }).catch(() => { if (current) setFanError(true); });
+    return () => { current = false; };
+  }, [showResults, fanItems]);
   const items = useMemo(() => buildItems(games, districts, people), [games, districts, people]);
-  const coverageText = useMemo(() => {
-    const tributeRecordCount = items.filter((item) => item.selection.type === 'tribute').length;
-    const partialGameYearCount = items.filter((item) => item.key.startsWith('partial-game:')).length;
-    const districtCount = districts.filter((district) => district.id !== 'capitol').length;
-    const hasCapitol = districts.some((district) => district.id === 'capitol');
-    const mapCoverage = hasCapitol
-      ? `${countLabel(districtCount, 'district', 'districts')} plus the Capitol`
-      : countLabel(districtCount, 'district', 'districts');
-    const coverageParts = [
-      mapCoverage,
-      countLabel(games.length, 'archived game file', 'archived game files'),
-      countLabel(people.length, 'victor record', 'victor records'),
-      countLabel(tributeRecordCount, 'tribute record', 'tribute records'),
-      countLabel(
-        partialGameYearCount,
-        'game year known only from a victor record',
-        'game years known only from victor records',
-      ),
-    ];
-    return `${coverageParts.slice(0, -1).join(', ')}, and ${coverageParts[coverageParts.length - 1]}`;
-  }, [districts, games.length, items, people.length]);
-
   const results = useMemo(() => {
-    if (!normalize(query)) return [];
-    return items
+    const term = normalize(query);
+    if (!term) return [];
+    return [...items, ...(fanItems ?? [])]
       .map((item) => {
-        const labelScore = scoreText(item.label, query);
-        const detailScore = scoreText(item.detail, query) - 20;
+        // Name matches only; district and year queries should still lead to archive records.
+        if ('fanYear' in item) return { item, score: scoreText(item.label, term, false) };
+        const labelScore = scoreText(item.label, term);
+        const detailScore = scoreText(item.detail, term) - 20;
         return { item, score: Math.max(labelScore, detailScore) };
       })
       .filter((result) => result.score >= 0)
       .sort((a, b) => b.score - a.score || a.item.label.localeCompare(b.item.label))
       .slice(0, 8)
       .map((result) => result.item);
-  }, [items, query]);
-
-  useEffect(() => {
-    setActiveIndex(0);
-  }, [query]);
+  }, [items, fanItems, query]);
+  const activeIndex = Math.max(0, results.findIndex(item => item.key === activeKey));
 
   useEffect(() => {
     const active = results[activeIndex];
@@ -169,10 +168,19 @@ export default function SearchBar({ games, districts, people, onOpen }: Props) {
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, []);
 
+  const closeOnBlur = (e: React.FocusEvent<HTMLDivElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+  };
+
   const choose = (item: SearchItem) => {
-    onOpen(item.selection);
+    // Fan entries never resolve to official people, even when a name matches exactly.
+    const path = 'fanYear' in item ? `/games/${item.fanYear}/#fan-chronicle` : selectionToPath(item.selection);
     // Record the chosen result's path, never the raw query text.
-    track('search', { path: `/search${selectionToPath(item.selection)}`.slice(0, 64) });
+    track('search', { path: `/search${path}`.slice(0, 64) });
+    if ('fanYear' in item) {
+      if (onOpenFan) onOpenFan(item.fanYear);
+      else window.location.assign(path);
+    } else onOpen(item.selection);
     setQuery('');
     setOpen(false);
   };
@@ -181,11 +189,11 @@ export default function SearchBar({ games, districts, people, onOpen }: Props) {
     if (event.key === 'ArrowDown' && results.length > 0) {
       event.preventDefault();
       setOpen(true);
-      setActiveIndex((index) => (index + 1) % results.length);
+      setActiveKey(results[(activeIndex + 1) % results.length].key);
     } else if (event.key === 'ArrowUp' && results.length > 0) {
       event.preventDefault();
       setOpen(true);
-      setActiveIndex((index) => (index - 1 + results.length) % results.length);
+      setActiveKey(results[(activeIndex - 1 + results.length) % results.length].key);
     } else if (event.key === 'Enter' && results.length > 0) {
       event.preventDefault();
       choose(results[activeIndex] ?? results[0]);
@@ -195,37 +203,36 @@ export default function SearchBar({ games, districts, people, onOpen }: Props) {
     }
   };
 
-  const showResults = open && Boolean(normalize(query));
+  const showOptions = showResults && results.length > 0;
 
   return (
-    <div className="archive-search" ref={rootRef}>
+    <div className="archive-search" ref={rootRef} onBlur={closeOnBlur}>
       <input
         type="search"
         role="combobox"
         aria-autocomplete="list"
-        aria-expanded={showResults}
-        aria-controls={showResults ? 'archive-search-results' : undefined}
+        aria-expanded={showOptions}
+        aria-controls={showOptions ? 'archive-search-results' : undefined}
         aria-activedescendant={
           showResults && results[activeIndex] ? `search-result-${results[activeIndex].key}` : undefined
         }
         aria-label="Search the archives"
-        placeholder="Search games, victors, tributes, districts"
+        placeholder="Search the archive…"
         value={query}
         onChange={(event) => {
           setQuery(event.target.value);
+          setActiveKey(undefined);
           setOpen(true);
         }}
         onFocus={() => setOpen(true)}
         onKeyDown={onKeyDown}
       />
-      {showResults && (
-        <div className="search-results" id="archive-search-results" role="listbox">
-          {results.length === 0 && (
-            <div className="search-empty">
-              No records match. The index covers {coverageText}. Try another spelling, a district number,
-              or a game year.
-            </div>
-          )}
+      {showResults && <div className="search-results">
+        {(!fanItems || !showOptions) && <div className="search-empty" role="status">{
+          fanError ? (showOptions ? 'Fan chronicle search is unavailable.' : 'No matching archive records. Fan chronicle search is unavailable.')
+          : !fanItems ? 'Searching fan chronicles…' : 'No matching records. Try a name, district number, or Games year.'
+        }</div>}
+        {showOptions && <div id="archive-search-results" role="listbox" aria-label="Matching archive records">
           {results.map((item, index) => (
             <button
               type="button"
@@ -237,17 +244,17 @@ export default function SearchBar({ games, districts, people, onOpen }: Props) {
               tabIndex={-1}
               onClick={() => choose(item)}
               onMouseDown={(event) => event.preventDefault()}
-              onMouseEnter={() => setActiveIndex(index)}
+              onMouseEnter={() => setActiveKey(item.key)}
             >
               <span className="result-label">
-                <Badge source={item.source} />
+                {'source' in item && item.source && <Badge source={item.source} />}
                 {item.label}
               </span>
-              <span className="result-detail">{item.detail}</span>
+              <span className="result-detail">{'fanYear' in item && <strong>Fan chronicle (non-canon) · </strong>}{item.detail}</span>
             </button>
           ))}
-        </div>
-      )}
+        </div>}
+      </div>}
     </div>
   );
 }

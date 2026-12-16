@@ -1,0 +1,31 @@
+.fan-directory {
+  color: var(--text);
+  font-size: .9375rem;
+  line-height: 1.6;
+  a { color: var(--gold); text-underline-offset: .2em; }
+  a:hover { color: var(--text); }
+  .fan-directory-intro { margin: 1rem 0 1.4rem; max-width: 58ch; }
+  .fan-directory-first {
+    max-width: 60ch; border-inline-start: 2px solid var(--gold-dim); padding-inline-start: 1rem;
+    h3 { font: 500 .875rem/1.5 var(--font-display); text-transform: uppercase; letter-spacing: .12em; }
+    p { margin: .35rem 0; }
+  }
+  .fan-directory-count { color: var(--muted-strong); font-size: .8125rem; }
+  .fan-directory-years {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(2.65rem, 1fr));
+    gap: 3px; padding: 0; margin: .75rem 0; list-style: none;
+    a {
+      display: grid; place-items: center; min-height: 2.75rem; border: 1px solid var(--line);
+      font-variant-numeric: tabular-nums; text-decoration: none;
+      &:hover { background: var(--panel-2); border-color: var(--gold-dim); }
+    }
+  }
+  .fan-directory-key {
+    margin: 1.5rem 0 .5rem; border-top: 1px solid var(--line); font-size: .8125rem;
+    summary { cursor: pointer; padding: .75rem 0; color: var(--muted-strong); }
+    summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .55rem .85rem; max-width: 60ch; }
+    dt { color: var(--gold); }
+    dd { margin: 0; }
+  }
+}

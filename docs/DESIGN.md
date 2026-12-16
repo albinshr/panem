@@ -1,7 +1,16 @@
 # Panem Archives — Design Doc
 
-Interactive map of Panem. Browse districts, games 1–75, tributes, victors, timeline.
-Canon + fanon data, small badge distinguishing them.
+## Current edition
+
+Home shows search, the atlas and a Games timeline along the bottom. Explore opens the indexes, the fan archive, and the reading room; the District 12 feature and quiz live there. The district map preserves the original shared borders. The North America edition uses a different projection and shows settlements, production zones and rail corridors; the two drawings cannot be overlaid. On a phone, the atlas comes first on the home page and the selected file comes first on a record link.
+
+Science Gothic headings and brass rules carry through from map labels to record pages. The map uses numbered regions, and source labels are written out where the distinction matters. Each identity plate has an engraving of its district’s industry. It does not depict a character’s physical appearance.
+
+Game files separate the reaping, arena events and outcome when sources describe them. A year with no file still has a URL and stays on the timeline. Fan-written Games from The Hunger Games Archives Wiki have their own disclosure and source revision. `/field-notes/` lists those accounts without adding them to the book rosters.
+
+## Original design brief
+
+The sections below describe the project’s initial plan, retained for context. For current commands, routes and deployment instructions, see [the README](../README.md).
 
 ## Stack
 

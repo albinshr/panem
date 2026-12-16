@@ -10,7 +10,7 @@
 ## Repository layout
 
 - The root holds only `README.md`, `AGENTS.md`, `LICENSE` and the Vite/TypeScript config files. Design docs, mocks and reference images live in `docs/`.
-- `src/types/schema.ts` defines the data contract (zod). `src/data/api.ts` is the only file that reads the JSON in `src/data/{districts,games,people}/`. Components must never import JSON directly.
+- `src/types/schema.ts` defines the data contract (zod). `src/data/api.ts` is the only application module that reads the JSON in `src/data/{districts,games,people}/`. Components must never import JSON directly. The build plugin `scripts/vite-archive-data.mjs` reads the same three directories to emit the client’s hashed JSON asset. Keep its data layout in sync with the SSR imports in `src/data/api.ts`. Fan-written Games live in `src/data/fan-chronicle/` in a separate namespace; `scripts/vite-fan-index.mjs` projects their names into a lazy search index. Never merge these rosters with the book and adaptation files.
 - `src/features/map/inhabited-geography.ts` is generated map geometry. Do not edit it by hand. Edit `scripts/generate-inhabited-geography.ts` and run `npm run generate:inhabited-geography` instead.
 - `src/features/map/panem-map.svg` is the legacy contiguous district map. Keep it unchanged for reference and validation; do not edit, redraw or simplify its paths, because neighbouring districts share border vertices.
 - `uncertain: string[]` on a record lists fields whose values come from fandom-wiki inference rather than the books.

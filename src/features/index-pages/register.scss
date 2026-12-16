@@ -1,0 +1,14 @@
+.register-index {
+  .register-intro { font-size: 14px; color: var(--muted-strong); line-height: 1.55; margin: 6px 0 15px; }
+  .index-controls { display: flex; gap: 6px; margin-bottom: 9px; }
+  .index-controls :is(input, select) { min-width: 0; border: 1px solid var(--line); border-radius: 2px; color: var(--text); background: var(--surface-inset); font-size: 13px; }
+  .index-controls select { padding-inline: 5px; }
+  .index-count { padding: 5px 0 8px; margin: 0; border-bottom: 1px solid var(--gold-dim); color: var(--muted-strong); font-size: 12px; }
+  .index-list a { display: flex; flex-direction: row; align-items: center; gap: 13px; padding: 11px 2px; }
+  .register-entry { display: grid; gap: 2px; flex: 1; }
+  .register-no { color: var(--gold); font: 500 14px/1 'Science Gothic',system-ui,sans-serif; font-variant-numeric: tabular-nums; min-width: 32px; }
+  .register-caret { color: var(--muted); font-size: 20px; }
+  .register-empty { padding: 15px 0; font-size: 14px; }
+  .register-empty button { cursor: pointer; background: none; color: var(--gold); border: 0; text-decoration: underline; }
+}
+.register-index .index-list a::after { content: none; }

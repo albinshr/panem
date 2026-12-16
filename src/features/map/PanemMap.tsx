@@ -11,9 +11,13 @@ import {
   routeFeatures,
   wildernessPois,
 } from './inhabited-geography';
+import { usePlateEntry } from '../../components/ArchiveMotion';
 import MapControls from './MapControls';
 import type { MapLayerKey, MapLayerState } from './MapControls';
-import './map.css';
+import type { AtlasMode } from './MapControls';
+import { districtNames, districtPaths } from './mapData';
+import { Compass, EngravingDefs, Relief } from './AtlasEngraving';
+import './map.scss';
 
 interface Props {
   selectedId: string | null;
@@ -73,6 +77,60 @@ function clampAxis(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
 }
 
+type LabelAnchor = { element: SVGGElement; x: number; y: number };
+type Point = { x: number; y: number };
+
+// Work in CSS pixels: a 22px badge stays 22px even when its whole continent
+// fits into a phone's short edge. Only displace labels that collide.
+function placeDistrictLabels(labels: ReadonlyMap<string, LabelAnchor>, leaders: ReadonlyMap<string, SVGPathElement>, view: ViewState, unitsPerPixel: number, boost: number, width: number, height: number) {
+  const pixel = boost / unitsPerPixel;
+  const halfW = 15 * pixel, halfH = 12 * pixel;
+  const gapX = halfW * 2 + 2, gapY = halfH * 2 + 2;
+  const ox = (width - VIEW_WIDTH / unitsPerPixel) / 2;
+  const oy = (height - VIEW_HEIGHT / unitsPerPixel) / 2;
+  if (!labels.size) return;
+  const anchors = Array.from(labels, ([id, label]) => ({ ...label, id,
+    ax: ox + (label.x * view.scale + view.tx) / unitsPerPixel,
+    ay: oy + (label.y * view.scale + view.ty) / unitsPerPixel,
+  })).sort((a, b) => a.ax - b.ax);
+  const west = anchors[0].ax, east = anchors[anchors.length - 1].ax;
+  // At postcard scale the labels would blanket all the settlements. Use the
+  // water on either side for callouts, if the viewport has room for both.
+  const banks = east - west < 5 * gapX && west > 2.5 * gapX && east < width - 2.5 * gapX;
+  const placed: Point[] = [];
+  for (const [i, {element, id, x, y, ax, ay}] of anchors.entries()) {
+    const visible = ax >= 0 && ax <= width && ay >= 0 && ay <= height;
+    const xs = (v: number) => visible ? clampAxis(v, halfW + 3, width - halfW - 3) : v;
+    const ys = (v: number) => visible ? clampAxis(v, halfH + 3, height - halfH - 3) : v;
+    const left = i < anchors.length / 2;
+    const natural = banks
+      ? { x: xs(left ? west - gapX : east + gapX), y: ys(ay) }
+      : { x: xs(ax), y: ys(ay - 21 * pixel) };
+    const fits = (px: number, py: number) => placed.every(p => Math.abs(p.x - px) >= gapX - .01 || Math.abs(p.y - py) >= gapY - .01);
+    let best = natural;
+    if (!fits(best.x, best.y)) {
+      // Any nearest free rectangle touches an occupied rectangle on an x or
+      // y edge, or keeps its preferred coordinate on that axis.
+      const xx = [natural.x, ...placed.flatMap(p => [xs(p.x - gapX), xs(p.x + gapX)])];
+      const yy = [natural.y, ...placed.flatMap(p => [ys(p.y - gapY), ys(p.y + gapY)])];
+      let cost = Infinity;
+      for (const px of xx) for (const py of yy) {
+        const distance = (natural.x - px) ** 2 + (natural.y - py) ** 2;
+        if (distance >= cost || !fits(px, py) || (banks && (left ? px > natural.x : px < natural.x))) continue;
+        const coversMarker = anchors.some(a => Math.abs(a.ax - px) < halfW + 1 && Math.abs(a.ay - py) < halfH + 1);
+        const score = distance + (coversMarker ? gapX * gapY : 0);
+        if (score < cost) { best = { x: px, y: py }; cost = score; }
+      }
+    }
+    placed.push(best);
+    const dx = (best.x - ax) / pixel, dy = (best.y - ay) / pixel;
+    element.setAttribute('transform', `translate(${x} ${y}) scale(${boost / view.scale})`);
+    element.firstElementChild?.setAttribute('transform', `translate(${dx} ${dy})`);
+    const k = boost / view.scale;
+    leaders.get(id)?.setAttribute('d', `M${x} ${y}l${(dx - clampAxis(dx, -15, 15)) * k} ${(dy - clampAxis(dy, -12, 12)) * k}`);
+  }
+}
+
 function clampView(view: ViewState): ViewState {
   const scale = clampScale(view.scale);
   return {
@@ -118,34 +176,29 @@ function districtShortLabel(id: string) {
   return id === 'capitol' ? 'C' : id;
 }
 
-function districtCoreLabel(id: string) {
-  return id === 'capitol' ? 'Select the Capitol core' : `Select District ${id} settled core`;
-}
-
-function districtHinterlandLabel(id: string) {
-  return id === 'capitol'
-    ? 'Select the Capitol production hinterland'
-    : `Select District ${id} production hinterland`;
-}
-
 const initialZoomTier = tierForScale(1);
 
 export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const titleId = `${uid}-panem-map-title`;
   const descId = `${uid}-panem-map-desc`;
-  const hatchId = `${uid}-wilderness-hatch`;
+  const [mode, setMode] = useState<AtlasMode>('districts');
+  const [activeId, setActiveId] = useState(selectedId ?? '1');
+  const legacy = mode === 'districts';
+  const home = useMemo(() => legacy ? { scale: .93, tx: 40, ty: 32 } : { scale: 1.42, tx: -88, ty: -80 }, [legacy]);
   const landClipId = `${uid}-land-clip`;
 
   const stageRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  usePlateEntry(mode, svgRef);
   const contentRef = useRef<SVGGElement>(null);
   const coreRefs = useRef(new Map<string, SVGPathElement>());
-  const labelRefs = useRef(new Map<string, { element: SVGGElement; x: number; y: number }>());
+  const labelRefs = useRef(new Map<string, LabelAnchor>());
+  const leaderRefs = useRef(new Map<string, SVGPathElement>());
   const poiTextRefs = useRef(new Map<string, SVGGElement>());
   const scaleBarRef = useRef<HTMLSpanElement>(null);
   const scaleTextRef = useRef<HTMLSpanElement>(null);
-  const labelLayoutRef = useRef({ scale: 0, unitsPerPixel: 0 });
+  const labelLayoutRef = useRef('');
   const viewRef = useRef<ViewState>({ scale: 1, tx: 0, ty: 0 });
   const zoomTierRef = useRef<ZoomTier>(initialZoomTier);
   const dragRef = useRef<DragState | null>(null);
@@ -154,6 +207,8 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
   const suppressClickRef = useRef(false);
   const suppressTimerRef = useRef<number | null>(null);
   const selectedIdRef = useRef(selectedId);
+  const requestedFlight = useRef<string | null>(null);
+  const flightFrame = useRef<number | null>(null);
 
   const [zoomTier, setZoomTier] = useState<ZoomTier>(initialZoomTier);
   const [zoomAbility, setZoomAbility] = useState({ in: true, out: true });
@@ -174,19 +229,14 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
 
     const svg = svgRef.current;
     const unitsPerPixel = svg ? getSvgUnitsPerPixel(svg) : 1;
-    const lastLayout = labelLayoutRef.current;
-    const layoutChanged =
-      lastLayout.scale !== next.scale || Math.abs(lastLayout.unitsPerPixel - unitsPerPixel) > 0.0001;
-    if (!layoutChanged) return;
-
-    labelLayoutRef.current = { scale: next.scale, unitsPerPixel };
+    const width = svg?.clientWidth ?? 0, height = svg?.clientHeight ?? 0;
+    const layoutKey = `${next.scale}/${unitsPerPixel}/${width}/${height}/${next.tx}/${next.ty}`;
+    if (labelLayoutRef.current === layoutKey) return;
+    labelLayoutRef.current = layoutKey;
     const unscaledLabelWidth = LABEL_WIDTH_UNITS / unitsPerPixel;
     const legibilityBoost = Math.max(1, MIN_LABEL_SCREEN_WIDTH / unscaledLabelWidth);
-    const inverseScale = legibilityBoost / next.scale;
     const poiInverseScale = legibilityBoost / Math.pow(next.scale, 0.75);
-    labelRefs.current.forEach(({ element, x, y }) => {
-      element.setAttribute('transform', `translate(${x} ${y}) scale(${inverseScale})`);
-    });
+    placeDistrictLabels(labelRefs.current, leaderRefs.current, next, unitsPerPixel, legibilityBoost, width, height);
     poiTextRefs.current.forEach((element) => {
       element.setAttribute('transform', `scale(${poiInverseScale})`);
     });
@@ -214,6 +264,8 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
 
   const applyView = useCallback(
     (next: ViewState) => {
+      if (flightFrame.current !== null) cancelAnimationFrame(flightFrame.current);
+      flightFrame.current = null;
       const clamped = clampView(next);
       viewRef.current = clamped;
       writeView(clamped);
@@ -238,8 +290,8 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
   );
 
   const resetView = useCallback(() => {
-    applyView({ scale: 1, tx: 0, ty: 0 });
-  }, [applyView]);
+    applyView(home);
+  }, [applyView, home]);
 
   const zoomAtPoint = useCallback(
     (point: { x: number; y: number }, factor: number) => {
@@ -265,7 +317,7 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
   }, [zoomAtPoint]);
 
   const centerOnDistrict = useCallback(
-    (id: string, targetScale?: number) => {
+    (id: string, targetScale?: number, fly = false) => {
       const element = coreRefs.current.get(id);
       if (!element) return;
 
@@ -277,17 +329,44 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
       }
 
       const largestSide = Math.max(bounds.width, bounds.height, 1);
-      const scale = targetScale ?? Math.min(2.8, Math.max(2.1, 220 / largestSide));
+      const scale = targetScale ?? Math.min(2.65, Math.max(1.5, 500 / largestSide));
       const centerX = bounds.x + bounds.width / 2;
       const centerY = bounds.y + bounds.height / 2;
-      applyView({
-        scale,
-        tx: MAP_CENTER.x - centerX * scale,
-        ty: MAP_CENTER.y - centerY * scale,
-      });
+      const end = clampView({ scale, tx: MAP_CENTER.x - centerX * scale, ty: MAP_CENTER.y - centerY * scale });
+      if (!fly) return applyView(end);
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (motion.matches) return applyView(end);
+      const start = viewRef.current;
+      if (flightFrame.current !== null) cancelAnimationFrame(flightFrame.current);
+      const started = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, Math.max(0, (now - started) / 260));
+        if (t === 1 || motion.matches) return applyView(end);
+        const ease = 1 - (1 - t) ** 3;
+        const mix = (a: number, b: number) => a + (b - a) * ease;
+        // Update the real SVG transform and gesture origin together. React only
+        // needs the final zoom tier, not the intermediate animation frames.
+        viewRef.current = { scale: mix(start.scale, end.scale), tx: mix(start.tx, end.tx), ty: mix(start.ty, end.ty) };
+        writeView(viewRef.current);
+        flightFrame.current = requestAnimationFrame(step);
+      };
+      flightFrame.current = requestAnimationFrame(step);
     },
-    [applyView],
+    [applyView, writeView],
   );
+
+  useEffect(() => {
+    const interrupt = () => {
+      if (flightFrame.current !== null) applyView(viewRef.current);
+    };
+    const inputs = ['pointerdown', 'keydown', 'wheel'] as const;
+    inputs.forEach(type => window.addEventListener(type, interrupt, { capture: true, passive: true }));
+    return () => {
+      inputs.forEach(type => window.removeEventListener(type, interrupt, true));
+      if (flightFrame.current !== null) cancelAnimationFrame(flightFrame.current);
+      flightFrame.current = null;
+    };
+  }, [applyView]);
 
   const suppressNextClick = useCallback(() => {
     suppressClickRef.current = true;
@@ -354,16 +433,19 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
   }, [selectedId]);
 
   useEffect(() => {
-    labelLayoutRef.current = { scale: 0, unitsPerPixel: 0 };
+    labelLayoutRef.current = '';
     writeView(viewRef.current);
-  }, [layers, writeView]);
+  }, [layers, mode, writeView]);
 
   useEffect(() => {
+    const fly = requestedFlight.current === selectedId;
+    requestedFlight.current = null;
     if (selectedId === null) {
       resetView();
       return;
     }
-    centerOnDistrict(selectedId);
+    setActiveId(selectedId);
+    centerOnDistrict(selectedId, undefined, fly);
   }, [centerOnDistrict, resetView, selectedId]);
 
   useEffect(() => {
@@ -372,7 +454,9 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
 
     const handleResize = () => {
       const id = selectedIdRef.current;
-      if (id) {
+      // Opening a record can narrow the viewport mid-flight. Its SVG viewBox
+      // is unchanged, so keep the destination and refresh screen-sized labels.
+      if (id && flightFrame.current === null) {
         centerOnDistrict(id, viewRef.current.scale);
       } else {
         writeView(viewRef.current);
@@ -399,7 +483,7 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
       ) {
         return;
       }
-      if (event.key === 'Escape') onSelect(null);
+      if (event.key === 'Escape' && !event.defaultPrevented && !document.querySelector('dialog[open], [aria-modal="true"]')) onSelect(null);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -410,7 +494,7 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
     if (!stage) return;
 
     const onWheel = (event: WheelEvent) => {
-      if (isWithinMapUi(event.target)) return;
+      if (isWithinMapUi(event.target) || !(event.ctrlKey || event.metaKey || stage.contains(document.activeElement))) return;
       if (event.deltaY === 0) {
         if (event.deltaX !== 0) event.preventDefault();
         return;
@@ -569,21 +653,15 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
   const onMapKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
 
-    const panStep = 70 * (svgRef.current ? getSvgUnitsPerPixel(svgRef.current) : 1);
-    const current = viewRef.current;
-
-    if (event.key === 'ArrowLeft') {
+    if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
       event.preventDefault();
-      applyView({ ...current, tx: current.tx + panStep });
-    } else if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      applyView({ ...current, tx: current.tx - panStep });
-    } else if (event.key === 'ArrowUp') {
-      event.preventDefault();
-      applyView({ ...current, ty: current.ty + panStep });
-    } else if (event.key === 'ArrowDown') {
-      event.preventDefault();
-      applyView({ ...current, ty: current.ty - panStep });
+      const ids = districtPaths.map(d => d.id);
+      const direction = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : -1;
+      const index = event.key === 'Home' ? 0 : event.key === 'End' ? ids.length - 1 : (ids.indexOf(activeId) + direction + ids.length) % ids.length;
+      const id = ids[index];
+      setActiveId(id);
+      coreRefs.current.get(id)?.focus({ preventScroll: true });
+      if (viewRef.current.scale !== home.scale || viewRef.current.tx !== home.tx || viewRef.current.ty !== home.ty) centerOnDistrict(id, viewRef.current.scale);
     } else if (event.key === '+' || event.key === '=') {
       event.preventDefault();
       zoomIn();
@@ -602,9 +680,11 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
         suppressClickRef.current = false;
         return;
       }
+      setActiveId(id);
       coreRefs.current.get(id)?.focus({ preventScroll: true });
+      if (selectedIdRef.current === id) centerOnDistrict(id, undefined, true);
+      else requestedFlight.current = id;
       onSelect(id);
-      centerOnDistrict(id);
     },
     [centerOnDistrict, onSelect],
   );
@@ -619,18 +699,31 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
     setLayers((current) => ({ ...current, [layer]: !current[layer] }));
   }, []);
 
-  const hinterlandsInteractive = zoomTier !== 'low';
+  const bindDistrict = (id: string) => ({
+    ref: (element: SVGPathElement | null) => { if (element) coreRefs.current.set(id, element); else coreRefs.current.delete(id); },
+    role: 'button', tabIndex: activeId === id ? 0 : -1,
+    'aria-label': `${id === 'capitol' ? 'The Capitol' : `District ${id}, ${districtNames[id]}`}. Open district record`,
+    'aria-pressed': selectedId === id,
+    onFocus: () => setActiveId(id),
+    onClick: () => activateDistrict(id),
+    onKeyDown: (event: ReactKeyboardEvent<SVGPathElement>) => onDistrictKeyDown(event, id),
+  });
+  const markState = (id: string) => `${selectedId === id ? ' selected' : ''}${highlightedSet.has(id) ? ' highlighted' : ''}`;
 
   return (
-    <div
-      ref={stageRef}
-      className={`map-stage zoom-${zoomTier}${selectedId ? ' has-selection' : ''}`}
-      role="group"
-      aria-label="Panem map viewport. Use arrow keys to pan, plus and minus to zoom, and zero to reset."
-      tabIndex={0}
-      onPointerDown={onPointerDown}
-      onKeyDown={onMapKeyDown}
-    >
+    <section className="atlas" aria-label="Interactive atlas of Panem">
+      <div className="atlas-heading">
+        <div><span className="atlas-kicker">Cartographic collection</span><h2>Atlas of Panem</h2></div>
+        <div className="atlas-modes" role="group" aria-label="Map view">
+          <button type="button" aria-pressed={legacy} onClick={() => setMode('districts')}>District map</button>
+          <button type="button" aria-pressed={!legacy} onClick={() => setMode('geography')}>North America</button>
+        </div>
+      </div>
+      <div className={`map-stage zoom-${zoomTier}${selectedId ? ' has-selection' : ''} ${mode}`} ref={stageRef}
+        role="group" aria-label="Map. Arrow keys move between districts. Enter opens a record. Plus and minus zoom; zero resets."
+        tabIndex={-1} onPointerDown={onPointerDown} onKeyDown={onMapKeyDown}>
+        <div className="atlas-frame" aria-hidden="true"/><Compass/>
+        <div className="atlas-plate" aria-hidden="true">PLATE {legacy ? 'I' : 'II'}</div>
       <svg
         ref={svgRef}
         className="panem-svg"
@@ -639,32 +732,30 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
         role="group"
         aria-labelledby={`${titleId} ${descId}`}
       >
-        <title id={titleId}>Inhabited Panem map</title>
-        <desc id={descId}>
-          An approximate map of Panem showing an altered coastline, floodwater, compact district
-          cores, production hinterlands, rail corridors, wilderness ruins, and travel routes. Exact
-          borders and geography remain uncertain.
-        </desc>
+        <title id={titleId}>{legacy ? 'District map of Panem' : 'Inhabited North America'}</title>
+        <desc id={descId}>{legacy ? 'Thirteen districts and the Capitol in the original fan map.' : 'Settlements, production zones and rail corridors on a North American coastline.'} Placements are approximate.</desc>
         <defs>
-          <pattern
-            id={hatchId}
-            width="26"
-            height="26"
-            patternUnits="userSpaceOnUse"
-            patternTransform="rotate(-18)"
-          >
-            <path className="wilderness-hatch-line" d="M0 26 L26 0" />
-          </pattern>
-          <clipPath id={landClipId}>
-            <path d={landmassPath} />
-          </clipPath>
+          <EngravingDefs id={uid}/>
+          <clipPath id={landClipId}>{legacy ? districtPaths.map(p => <path key={p.id} d={p.d}/>) : <path d={landmassPath}/>}</clipPath>
         </defs>
-
-        <g ref={contentRef} className="map-content" transform="translate(0 0) scale(1)">
-          <rect className="ocean-base" x="-1200" y="-1200" width="3400" height="3200" />
-          <path className="landmass" d={landmassPath} />
-          <path className="landmass-texture" d={landmassPath} fill={`url(#${hatchId})`} />
-
+        <g ref={contentRef} className="map-content" transform={`translate(${home.tx} ${home.ty}) scale(${home.scale})`}>
+          {legacy ? <>
+            <g className="atlas-shore" aria-hidden="true">{districtPaths.map(p => <path key={p.id} d={p.d}/>)}</g>
+            {districtPaths.map(p => <path key={p.id} className={`legacy-region district-${p.id}${markState(p.id)}`} d={p.d} {...bindDistrict(p.id)}/>)}
+            <g clipPath={`url(#${landClipId})`} className="engraving-overlay" aria-hidden="true">
+              <rect width="1000" height="744" fill={`url(#${uid}-contours)`}/><rect width="1000" height="744" fill={`url(#${uid}-grain)`}/><Relief id={uid} mode={mode}/>
+            </g>
+            <g className="legacy-labels" aria-hidden="true">{districtPaths.map(p => <g key={p.id} className={p.id === 'capitol' ? 'capitol-label' : undefined} transform={`translate(${p.labelX} ${p.labelY})`}>
+              <text className="legacy-number" y={p.id === 'capitol' ? -2 : 0}>{p.id === 'capitol' ? '✦' : p.id}</text>
+              <text className="legacy-industry" y="19">{districtNames[p.id]}</text>
+            </g>)}</g>
+            <g className="atlas-sea-names" aria-hidden="true"><text x="74" y="542" transform="rotate(-15 74 542)">Pacific Ocean</text><text x="799" y="496" transform="rotate(-15 799 496)">Atlantic Ocean</text></g>
+          </> : <>
+          <path className="atlas-shore" d={landmassPath}/>
+          <path className="landmass" d={landmassPath}/>
+          <g clipPath={`url(#${landClipId})`} className="engraving-overlay" aria-hidden="true">
+            <rect width="1000" height="744" fill={`url(#${uid}-contours)`}/><rect width="1000" height="744" fill={`url(#${uid}-grain)`}/><Relief id={uid} mode={mode}/>
+          </g>
           <g className="floodwater-layer" aria-hidden="true">
             {floodwaterPaths.map((d, index) => (
               <path key={`floodwater-${index}`} className="floodwater" d={d} />
@@ -681,12 +772,8 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
                       highlightedSet.has(geo.districtId) ? ' highlighted' : ''
                     }`}
                     d={geo.hinterland}
-                    role="button"
-                    tabIndex={hinterlandsInteractive ? 0 : -1}
-                    aria-label={districtHinterlandLabel(geo.districtId)}
-                    aria-pressed={geo.districtId === selectedId}
+                    aria-hidden="true"
                     onClick={() => activateDistrict(geo.districtId)}
-                    onKeyDown={(event) => onDistrictKeyDown(event, geo.districtId)}
                   >
                     <title>{geo.hinterlandNote ?? geo.placementNote}</title>
                   </path>
@@ -768,27 +855,16 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
             </g>
           )}
 
+          <g aria-hidden="true" className="label-leaders">
+            {districtGeographies.map(g => <path key={g.districtId} className="label-leader" d={`M${g.labelX} ${g.labelY}v-9`}
+              ref={el => { if (el) leaderRefs.current.set(g.districtId, el); else leaderRefs.current.delete(g.districtId); }}/>) }
+          </g>
           <g className="core-layer">
             {districtGeographies.map((geo) => (
               <path
                 key={`core-${geo.districtId}`}
-                ref={(element) => {
-                  if (element) {
-                    coreRefs.current.set(geo.districtId, element);
-                  } else {
-                    coreRefs.current.delete(geo.districtId);
-                  }
-                }}
-                className={`district-core${geo.districtId === selectedId ? ' selected' : ''}${
-                  highlightedSet.has(geo.districtId) ? ' highlighted' : ''
-                }`}
-                d={geo.core}
-                role="button"
-                tabIndex={0}
-                aria-label={districtCoreLabel(geo.districtId)}
-                aria-pressed={geo.districtId === selectedId}
-                onClick={() => activateDistrict(geo.districtId)}
-                onKeyDown={(event) => onDistrictKeyDown(event, geo.districtId)}
+                className={`district-core${markState(geo.districtId)}`}
+                d={geo.core} {...bindDistrict(geo.districtId)}
               >
                 <title>{geo.placementNote}</title>
               </path>
@@ -810,68 +886,25 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
                     labelRefs.current.delete(geo.districtId);
                   }
                 }}
-                className={`district-label${geo.districtId === selectedId ? ' selected' : ''}${
+                className={`district-label${activeId === geo.districtId ? ' kbd-current' : ''}${geo.districtId === selectedId ? ' selected' : ''}${
                   highlightedSet.has(geo.districtId) ? ' highlighted' : ''
                 }`}
                 transform={`translate(${geo.labelX} ${geo.labelY})`}
+                onClick={() => activateDistrict(geo.districtId)}
               >
-                <path className="label-leader" d="M0 -8 L0 -1" />
-                <rect x="-15" y="-33" width="30" height="24" rx="2" />
-                <text x="0" y="-20">
-                  {districtShortLabel(geo.districtId)}
-                </text>
+                <g transform="translate(0 -21)">
+                  <rect x="-15" y="-12" width="30" height="24" rx="2" />
+                  <text x="0" y="1">{districtShortLabel(geo.districtId)}</text>
+                </g>
               </g>
             ))}
           </g>
+          </>}
         </g>
       </svg>
-
-      <MapControls
-        layers={layers}
-        onToggleLayer={toggleLayer}
-        onZoomIn={zoomIn}
-        onZoomOut={zoomOut}
-        onReset={resetView}
-        canZoomIn={zoomAbility.in}
-        canZoomOut={zoomAbility.out}
-      />
-
-      <div className="map-legend" data-map-ui role="group" aria-label="Map legend">
-        <div className="legend-title">Legend</div>
-        <div className="legend-row">
-          <span className="legend-swatch legend-core" aria-hidden="true" />
-          <span>Settled core</span>
-        </div>
-        <div className="legend-row">
-          <span className="legend-swatch legend-hinterland" aria-hidden="true" />
-          <span>Production zone</span>
-        </div>
-        <div className="legend-row">
-          <span className="legend-swatch legend-rail" aria-hidden="true" />
-          <span>Rail corridor</span>
-        </div>
-        <div className="legend-row">
-          <span className="legend-swatch legend-wilderness" aria-hidden="true" />
-          <span>Ruin or route</span>
-        </div>
-        {layers.admin && (
-          <div className="legend-row">
-            <span className="legend-swatch legend-admin" aria-hidden="true" />
-            <span>Capitol administrative overlay</span>
-          </div>
-        )}
-        <div className="legend-scale" title="Approximate scale; Panem has no exact canon geography">
-          <span ref={scaleBarRef} className="scale-bar" aria-hidden="true" />
-          <span ref={scaleTextRef}>≈500 km</span>
-          <span className="scale-note">approx.</span>
-        </div>
       </div>
-
-      <div className="map-hint" data-map-ui>
-        <strong>Approximate geography.</strong> Coastlines, settlements, corridors, and ruins are
-        interpretive, not exact canon borders. Drag, scroll, pinch, or use arrow keys. Enter selects
-        a focused district; Escape clears it.
-      </div>
-    </div>
+      <MapControls mode={mode} layers={layers} onToggleLayer={toggleLayer} onZoomIn={zoomIn} onZoomOut={zoomOut} onReset={resetView} canZoomIn={zoomAbility.in} canZoomOut={zoomAbility.out} scaleBarRef={scaleBarRef} scaleTextRef={scaleTextRef}/>
+      <p className="atlas-caption">{legacy ? 'Select a district to open its record. Borders follow the original fan map.' : 'The books leave most settlements unplaced. This map sketches their possible locations.'}</p>
+    </section>
   );
 }

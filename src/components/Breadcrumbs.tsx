@@ -1,8 +1,9 @@
+import { plainClick } from './RecordLink';
 import { navigateTo } from '../features/archive/selection';
 
 type Crumb = { label: string; href?: string; onClick?: () => void };
 
-const indexHrefs: Record<string, string> = { Districts: '/districts', Games: '/games', People: '/people' };
+const indexHrefs: Record<string, string> = { Districts: '/districts/', Games: '/games/', People: '/people/' };
 
 // Crumbs are real links (crawlable, open-in-new-tab); plain clicks go through the in-app router.
 export default function Breadcrumbs({ items }: { items: Crumb[] }) {
@@ -19,7 +20,7 @@ export default function Breadcrumbs({ items }: { items: Crumb[] }) {
                 <a
                   href={item.href}
                   onClick={(event) => {
-                    if (!item.onClick || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+                    if (!item.onClick || !plainClick(event)) return;
                     event.preventDefault();
                     item.onClick();
                   }}

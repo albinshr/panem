@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 235" role="img" aria-labelledby="title desc">
+  <title id="title">District 12, coal country</title><desc id="desc">An engraved landscape of a mine headframe and rail wagons among the Appalachian hills.</desc>
+  <defs>
+    <pattern id="ruled" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 2h7" stroke="#5b604e" stroke-width=".8" opacity=".4"/></pattern>
+    <pattern id="cut" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0v5" stroke="#f1dfaa" stroke-width="1.8"/></pattern>
+    <pattern id="grass" width="15" height="6" patternUnits="userSpaceOnUse"><path d="m0 5 8-2m3-1 4-1" stroke="#dac693" opacity=".65"/></pattern>
+    <pattern id="grain" width="31" height="21" patternUnits="userSpaceOnUse"><path d="m2 3 2-.5m13 13 3-1m9-5 1-1m-21 8h1" stroke="#3e4536" stroke-width=".7" opacity=".35"/></pattern>
+    <g id="pine" fill="currentColor"><path d="m0 0-4 10 2-.6-5 9 3.8-1-6.3 9 8-2.6L-2 32h3l-.2-8 8.6 2.2-6.4-9.4 3.6 1-5-8 2 .5Z"/></g>
+    <g id="car" fill="#293027"><path d="M1 1h35l-3 11H5ZM0 13h37v2H0Z"/><circle cx="8" cy="16" r="3"/><circle cx="29" cy="16" r="3"/><path d="m4 0 5-4 5 1 4-4 7 1 3 3 5 1v2Z"/><path d="M6 3h25m-20 2 1 5m15-5-1 5" stroke="#c5b78c" fill="none"/></g>
+    <g id="hills"><path d="M0 108Q25 115 50 100l31-16 22 5 35-25 19 3 24-12 30 15 12-1 17 8 42-22 10 1 33-14 25 4 36-21 26 7 21-13 46 18 23-6 46 20 17-7 35 5v155H0Z"/></g>
+    <g id="ridge"><path d="m0 134 21-4 24-15 17 5 21-5 17-12 20-3 32-14 17 3 30 18 21 4 26 14 19-7 20-1 35-15 17-3 13-9 14-1 29-20 14 1 27 14 19-4 15 4 17-8 20 7 26-12 23-1 16-10 21-5 26 9v140H0Z"/></g>
+  </defs>
+  <path fill="#dacb9f" d="M0 0h600v235H0z"/><path fill="url(#ruled)" d="M0 0h600v235H0z"/>
+  <circle cx="124" cy="63" r="38" fill="#d1a263"/><circle cx="124" cy="63" r="41" fill="none" stroke="#986f46" stroke-width=".9"/>
+  <use href="#hills" fill="#959c80"/><use href="#hills" fill="url(#cut)"/>
+  <use href="#ridge" fill="#727b65"/><use href="#ridge" fill="url(#ruled)"/>
+  <path d="M0 138q34-14 66-8t79 10q28 7 84-3t98 7l65 29 70-10 138-34v106H0Z" fill="#b5b18c"/>
+  <g color="#5d6957"><use href="#pine" transform="translate(82 111) scale(.75)"/><use href="#pine" transform="translate(99 117) scale(.6)"/><use href="#pine" transform="translate(127 121) scale(.5)"/><use href="#pine" transform="translate(40 110) scale(.85)"/><use href="#pine" transform="translate(54 111) scale(.85)"/><use href="#pine" transform="translate(66 119) scale(.6)"/></g>
+  <path d="M0 124q56 11 85 29t87 27q92 18 164-3t164-31l100-24v113H0Z" fill="#79806a"/>
+  <g fill="none" stroke="#d7c9a1" stroke-width="1.25"><path d="M0 133q43 7 91 33t94 23m-174-47q45 8 74 25m22 9 41 13m-79-33 26 10m116 23q39 3 73-3m209-36 46-11m-33 15 48-12"/></g>
+  <g stroke="#323b30" fill="none"><path d="M0 67q118 60 255 77M0 72q125 60 255 76" stroke-width="1.2"/><path d="m89 101-1 52m-9-52 20 6m27 7-1 43m-8-44 16 5m56 12-1 34m-6-35 13 4" stroke-width="2.7"/></g>
+  <g fill="#374033"><path d="m203 152 16-11 26 8v16h-42zm30 2 16-11 26 8v15h-42z"/><path d="m287 157 33-21 39 15v29h-72zm44-3 25-15 41 15v26h-66z"/>
+    <path d="M337 137v-28h8v31Z"/><path d="M339 106q-15-5-21-2-14 3-23-2 8 2 19-2 18-6 25 6Z" opacity=".7"/>
+    <g stroke="#dbcda6" stroke-width="2"><path d="M209 156h4m6 1h4m20-1h5m5 1h4m35 5h6m5 1h6m30-2h5m5 0h5m5-1h5"/></g></g>
+  <path d="M0 176q45 11 89 22t92 18q51 7 128-9l153-36 138-24v88H0Z" fill="#374336"/><path d="M0 176q45 11 89 22t92 18q51 7 128-9l153-36 138-24v88H0Z" fill="url(#grass)"/>
+  <g transform="translate(242 181) rotate(-5)"><use href="#car"/><use href="#car" x="43"/><use href="#car" x="86"/><path d="M-28 20h168" fill="none" stroke="#242e26" stroke-width="3"/></g>
+  <g stroke="#29332b" fill="none" stroke-linejoin="miter"><path d="m362 179 62-127h17l26 105m-72 15 44-117m-21 112 5-112m-64 114 67-114" stroke-width="5"/><path d="m409 81 38 8-45 9 50 13-57 12 65 16-74 13 78 5m-41-87 21 10m-20 5 24 13-25 14 31 14-32 15 37 15" stroke-width="2.4"/><path d="M401 69h53V46h-44z" fill="#3c4436" stroke-width="2"/><path d="m398 46 20-9h29l11 10z" fill="#29332b"/><path d="m453 49 138 107m-142-98 134 102" stroke-width="1.6"/><path d="M400 70h58m-59-4h59" stroke-width="3"/><path d="m402 65 1-10m8 10V53m9 12V53m9 12V53m9 12V53m9 12V53" stroke="#cabd91" stroke-width="1.5"/>
+    <circle cx="432" cy="36" r="14" stroke-width="3"/><circle cx="432" cy="36" r="10.5" stroke-width="1"/><path d="M432 23v26m-13-13h26m-22-9 18 18m0-18-18 18" stroke-width="1.6"/></g>
+  <g color="#29342b"><use href="#pine" transform="translate(563 102) scale(1.5)"/><use href="#pine" transform="translate(578 84) scale(2)"/><use href="#pine" transform="translate(596 63) scale(2.6)"/></g>
+  <path fill="url(#grain)" d="M0 0h600v235H0z"/>
+</svg>

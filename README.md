@@ -1,11 +1,13 @@
-# panem
+# Panem Archives
 
-A fan-made map of Panem for Hunger Games fans. Every view has its own path URL, and the build prerenders each one to static HTML with an Open Graph share image.
+An illustrated fan atlas and reading guide to the Hunger Games. Switch between the original district map and an interpretation of inhabited North America. Browse all 75 Games years, follow a tribute from the reaping to their arena record, or open the Fan archive under Explore. A year without a sourced book or adaptation file stays marked as a gap, even when the fan wiki tells a full story.
+
+The About guide explains the archive’s use of AI. The character plates are original district engravings, not portraits or film stills. Record links open directly and have share images.
 
 ## Development
 
 ```sh
-npm install
+npm ci
 npm run dev        # http://localhost:5173
 npm run build      # validate data, generate OG images, build and prerender into dist/
 npm run preview    # serve dist/ locally
@@ -17,12 +19,18 @@ Other commands:
 - `npm run generate:og`: regenerate share images (`scripts/og/`).
 - `npm run typecheck:functions`: type-check the Pages Functions in `functions/`.
 - `npm run scrape`: import victors from the Hunger Games Fandom wiki. Flags go after `--`: `--update` reports differences without writing data, `--dry-run` writes no data, `--refresh` skips the cache. Each run writes `scripts/scrape/report.json`.
-- `npm run test:scrape`: run the scraper parser tests.
+- `npm run test:scrape` and `npm run test:unit`: run parser and archive logic tests.
+- `npm run check:pages`: verify links and share images in the built site.
+- `npx playwright install chromium` and `npm run test:browser`: test the production build on desktop and at phone width. Run `npm run build` first.
 
 ## Deployment
 
-The site runs on Cloudflare Pages. One Pages Function, `functions/api/event.ts`, records anonymous usage events in Workers Analytics Engine. Setup steps are in [docs/DEPLOY.md](docs/DEPLOY.md), and `wrangler.jsonc` holds the project config.
+The deployment target is Cloudflare Pages. Set `VITE_SITE_URL` to your public origin before building for release. One Pages Function, `functions/api/event.ts`, records anonymous usage events in Workers Analytics Engine. Setup steps are in [docs/DEPLOY.md](docs/DEPLOY.md), and `wrangler.jsonc` holds the project config.
 
 ## Data and attribution
 
 Data lives in `src/data/` as JSON and is checked against `src/types/schema.ts`. Some records come from the [Hunger Games Fandom wiki](https://thehungergames.fandom.com/), whose text is licensed under CC BY-SA. Those records list their source pages in a `sources` field.
+
+The [Hunger Games Archives Wiki](https://the-hunger-games-archives.fandom.com/wiki/1st_Hunger_Games) is a different wiki with its own fan-written continuity. Its year files live in `src/data/fan-chronicle/`. Each carries its own source revision, roster IDs and coverage (`edition` or `victor-index`). Opening a fan account loads that year only. The fan data does not feed the book timeline’s victory statistics or the Daily Reaping.
+
+To refresh the fan chronology, run `python3 scripts/fan-chronicle/import_chronicle.py --refresh`, then `npm run validate`. The importer uses a local response cache. Original summaries are pinned to reviewed revision IDs in `scripts/fan-chronicle/notes/`; review them before accepting a new revision. `python3 -m unittest discover -s scripts/fan-chronicle -p 'test_*.py'` checks the parser without contacting the wiki.

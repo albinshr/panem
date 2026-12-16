@@ -1,0 +1,27 @@
+.game-dossier .fan-chronicle {
+  margin: 22px 0;
+  padding: 12px 0 0 14px;
+  border-top: 1px solid var(--line);
+  border-inline-start: 2px solid var(--red);
+  overflow-wrap: anywhere;
+
+  h3 { margin: 0 0 5px; color: var(--red-text); font: 500 13px/1.5 var(--font-display); letter-spacing: .12em; text-transform: uppercase; }
+  .fan-byline, .fan-credit, .fan-missing, .fan-load { color: var(--muted-strong); font-size: 13px; line-height: 1.55; }
+  .fan-missing, .fan-credit { margin-top: 10px; }
+  .fan-load button { border: none; background: none; color: var(--gold); text-decoration: underline; cursor: pointer; }
+  summary { cursor: pointer; padding: 11px 2px; font-size: 14px; font-weight: 600; }
+  summary::marker { color: var(--red-text); }
+  summary small { color: var(--muted-strong); font-size: 12px; font-weight: normal; }
+  .fan-facts { display: grid; grid-template-columns: max-content 1fr; gap: 5px 12px; margin: 0 0 10px; }
+  .fan-story { margin: 0 0 10px; font-size: 14px; line-height: 1.6; }
+  .fan-register { border-top: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 6px 3px; text-align: end; border-bottom: 1px solid var(--line); }
+  th:first-child { text-align: start; }
+  tbody th { font-weight: 500; }
+  thead { color: var(--muted-strong); }
+  ul { margin: 0 0 8px; padding-left: 1rem; font-size: 13px; line-height: 1.7; }
+}
+
+.fan-entry .fan-share { display: inline-block; margin-top: 9px; padding: 6px 9px; border: 1px solid var(--line); background: transparent; color: var(--gold); font-size: 12px; cursor: pointer; }
+.fan-entry .fan-share:hover { border-color: var(--gold-dim); }

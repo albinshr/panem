@@ -12,7 +12,7 @@ type Selection =
 
 const dist = resolve('dist');
 const ssrDir = resolve('dist-ssr');
-const site = (process.env.VITE_SITE_URL ?? 'https://panem.pages.dev').replace(/\/$/, '');
+const site = (process.env.VITE_SITE_URL || process.env.CF_PAGES_URL || 'https://panem-archives.pages.dev').replace(/\/$/, '');
 
 const server = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
 const { districts, games, people } = server.getArchiveSnapshot();
@@ -48,20 +48,22 @@ const districtName = (id: string) => districts.find((d: { id: string }) => d.id 
 const pages: Page[] = [
   { path: '/', title: 'Panem Archives', description: defaultDescription, image: '/og/default.png' },
   {
-    path: '/timeline',
+    path: '/timeline/',
     title: 'Timeline of the Hunger Games — Panem Archives',
-    description: 'Every Hunger Games from the 1st to the 75th, with victors and arenas.',
+    description: 'Browse 75 years of the Hunger Games. See which years have surviving records.',
     image: '/og/default.png',
   },
   {
-    path: '/search',
+    path: '/search/',
     title: 'Search the archive — Panem Archives',
     description: 'Search districts, Games, victors and tributes of Panem.',
     image: '/og/default.png',
   },
-  { path: '/districts', title: 'Districts — Panem Archives', description: 'Every district of Panem, with its industry.', image: '/og/default.png' },
-  { path: '/games', title: 'Hunger Games — Panem Archives', description: 'Every Hunger Games in the archive, by number and year.', image: '/og/default.png' },
-  { path: '/people', title: 'People — Panem Archives', description: 'Victors and other people of Panem, by district and Games won.', image: '/og/default.png' },
+  { path: '/reading-room/', title: 'Reading room — Panem Archives', description: 'Start with District 12, answer the Daily Reaping, or open an unexplored record.', image: '/og/default.png' },
+  { path: '/field-notes/', title: 'Fan archive — Panem Archives', description: 'Browse The Hunger Games Archives Wiki’s fan-written history, kept separate from the novels and films.', image: '/og/default.png' },
+  { path: '/districts/', title: 'Districts — Panem Archives', description: 'Every district of Panem, with its industry.', image: '/og/default.png' },
+  { path: '/games/', title: 'Hunger Games — Panem Archives', description: 'Browse all 75 Hunger Games years, with sourced accounts and gaps marked.', image: '/og/default.png' },
+  { path: '/people/', title: 'People — Panem Archives', description: 'Find tributes, victors, and other people of Panem by name or district.', image: '/og/default.png' },
   ...districts.map((d: { id: string; name: string; industry: string; region: string }) =>
     selectionPage(
       { type: 'district', id: d.id },
@@ -69,13 +71,16 @@ const pages: Page[] = [
       `/og/district/${d.id}.png`,
     ),
   ),
-  ...games.map((g: { id: number; name: string; year: number; arena?: string }) =>
+  ...games.map((g: { id: number; name: string; reaping?: string; outcome?: string; arenaAccount?: string; source: string }) =>
     selectionPage(
       { type: 'game', id: g.id },
-      `${g.name}, held in year ${g.year}${g.arena ? `. Arena: ${g.arena}` : ''}. Tributes, placements and victors.`,
+      `${g.source === 'adaptation' ? 'Adaptation account: ' : g.source === 'fanon' ? 'Fan account: ' : ''}${g.reaping ?? g.outcome ?? g.arenaAccount ?? g.name}`,
       `/og/games/${g.id}.png`,
     ),
   ),
+  ...Array.from({ length: 75 }, (_, i) => i + 1)
+    .filter(id => !games.some((g: { id: number }) => g.id === id))
+    .map(id => selectionPage({ type: 'game', id }, 'This year has no full Games file in the archive.', '/og/gaps.png')),
   ...people.map((p: { id: string; name: string; districtId: string; bio?: string }) =>
     selectionPage(
       { type: 'person', id: p.id },
@@ -90,7 +95,7 @@ const pages: Page[] = [
         selectionPage(
           { type: 'tribute', id: t.id },
           t.bio ?? `${t.name}, tribute from ${districtName(t.districtId)} in the ${g.name}.`,
-          `/og/default.png`,
+          `/og/tribute/${t.id}.png`,
         ),
       ),
   ),
@@ -128,7 +133,7 @@ const baseTemplate = template
 function renderPage(page: Page, renderPath: string, canonical = true): string {
   return baseTemplate
     .replace('</head>', `${headFor(page, canonical)}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root">${server.render(renderPath)}</div>`);
+    .replace('<div id="root"></div>', `<div id="root" data-page="${esc(renderPath)}">${server.render(renderPath)}</div>`);
 }
 
 for (const page of pages) {
@@ -137,15 +142,8 @@ for (const page of pages) {
   writeFileSync(file, renderPage(page, page.path));
 }
 
-// 404 renders the home view client-side; App falls back to home for unknown paths.
-writeFileSync(
-  join(dist, '404.html'),
-  renderPage(
-    { path: '/404', title: 'Page not found — Panem Archives', description: defaultDescription, image: '/og/default.png' },
-    '/',
-    false,
-  ),
-);
+// A missing URL should never look like a valid archive record or load the atlas.
+writeFileSync(join(dist, '404.html'), `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="/not-found.css"><title>Page not found — Panem Archives</title></head><body><main><img src="/atlas-seal.svg" width="48" height="48" alt=""><p>Panem Archives · 404</p><h1>Page not found</h1><p>There’s no archive record at this address.</p><nav><a href="/">Map</a><a href="/districts/">Districts</a><a href="/games/">Games</a><a href="/people/">People</a></nav></main></body></html>`);
 
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(

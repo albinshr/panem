@@ -1,101 +1,48 @@
+import { useEffect, useRef, useState } from 'react';
 import type { GameFile, Person } from '../../types/schema';
 import { gameLabel, ordinal } from '../archive/format';
-import { victorByUnarchivedGameYear } from '../archive/record-utils';
+import { gameYears } from '../game/game-register';
+import RecordLink from '../../components/RecordLink';
 
 interface Props {
   games: GameFile[];
   people: Person[];
   selectedGameId: number | null;
   onSelect: (gameId: number) => void;
-  onSelectPerson: (personId: string) => void;
 }
 
-const YEARS = Array.from({ length: 75 }, (_, index) => index + 1);
+const rangeOf = (year: number) => Math.floor((year - 1) / 25);
 
-function quellNumber(year: number): number | null {
-  return year % 25 === 0 ? year / 25 : null;
-}
-
-function eventLabel(year: number): string {
-  const quell = quellNumber(year);
-  const label = gameLabel(year);
-  return quell ? `${label}, ${ordinal(quell)} Quarter Quell` : label;
-}
-
-function tickLabel(year: number, hasRecord: boolean): string {
-  const quell = quellNumber(year);
-  if (quell) return `Q${quell}`;
-  if (hasRecord || year === 1 || year === 74) return String(year);
-  return '';
-}
-
-export default function Timeline({ games, people, selectedGameId, onSelect, onSelectPerson }: Props) {
-  const gameById = new Map(games.map((game) => [game.id, game]));
-  const partialVictorByYear = victorByUnarchivedGameYear(
-    people,
-    new Set(games.map((game) => game.id)),
-  );
-
-  return (
-    <footer className="timeline">
-      <div className="timeline-heading">
-        <span className="timeline-title">Games timeline</span>
-        <span className="timeline-count">
-          {games.length}/75 archived · {partialVictorByYear.size} partial records
-        </span>
-      </div>
-      <div className="timeline-track" role="group" aria-label="Hunger Games timeline">
-        {YEARS.map((year) => {
-          const game = gameById.get(year);
-          const partialVictor = partialVictorByYear.get(year);
-          const label = eventLabel(year);
-          const tick = tickLabel(year, Boolean(game || partialVictor));
-          const quellClass = quellNumber(year) ? ' quarter-quell' : '';
-
-          if (!game && partialVictor) {
-            return (
-              <button
-                type="button"
-                className={`timeline-game timeline-partial${quellClass}`}
-                key={year}
-                title={`${label} — partial record: ${partialVictor.name} is listed as victor; game file not archived`}
-                aria-label={`Open ${partialVictor.name}. Partial record for ${label}; game file not archived.`}
-                onClick={() => onSelectPerson(partialVictor.id)}
-              >
-                {tick}
-              </button>
-            );
-          }
-
-          if (!game) {
-            return (
-              <span
-                className={`timeline-gap${quellClass}`}
-                key={year}
-                title={`${label} — not archived yet`}
-                role="img"
-                aria-label={`${label}, not archived yet`}
-              >
-                {tick}
-              </span>
-            );
-          }
-
-          return (
-            <button
-              type="button"
-              className={`timeline-game${year === selectedGameId ? ' selected' : ''}${quellClass}`}
-              key={year}
-              title={label}
-              aria-label={`Open ${label}`}
-              aria-pressed={year === selectedGameId}
-              onClick={() => onSelect(year)}
-            >
-              {tick}
-            </button>
-          );
-        })}
-      </div>
-    </footer>
-  );
+export default function Timeline({ games, people, selectedGameId, onSelect }: Props) {
+  const [range, setRange] = useState(rangeOf(selectedGameId ?? 1));
+  const track = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (selectedGameId) setRange(rangeOf(selectedGameId)); }, [selectedGameId]);
+  useEffect(() => {
+    const strip = track.current;
+    if (!strip) return;
+    const current = strip.querySelector<HTMLElement>('[aria-current="page"]');
+    strip.scrollLeft = current ? current.offsetLeft - strip.clientWidth / 2 + current.offsetWidth / 2 : 0;
+  }, [range, selectedGameId]);
+  const yearsOnFile = new Set(games.map(g => g.id));
+  const yearsWithVictor = new Set(people.flatMap(p => p.gamesWon));
+  return <footer className="timeline year-ruler">
+    <div className="ruler-heading"><label htmlFor="ruler-range">Games timeline</label>
+      <select id="ruler-range" value={range} onChange={e => setRange(Number(e.target.value))} aria-label="Games timeline year range">
+        {[0, 1, 2].map(r => <option key={r} value={r}>Years {r * 25 + 1}–{(r + 1) * 25}</option>)}
+      </select>
+    </div>
+    <div className="ruler-track" ref={track} role="group" aria-label="Hunger Games timeline">
+      {gameYears.slice(range * 25, range * 25 + 25).map(year => {
+        const hasFile = yearsOnFile.has(year);
+        const quell = year % 25 === 0;
+        const status = hasFile ? 'Game file' : yearsWithVictor.has(year) ? 'Victor record only' : 'No game file';
+        const label = `${gameLabel(year)}${quell ? `, ${ordinal(year / 25)} Quarter Quell` : ''}. ${status}.`;
+        return <RecordLink key={year} selection={{ type: 'game', id: year }} onOpen={() => onSelect(year)}
+          className={`ruler-year${hasFile ? ' on-file' : ''}${quell ? ' is-quell' : ''}`}
+          aria-label={`${year}: ${label}`} title={label} aria-current={selectedGameId === year ? 'page' : undefined}>
+          {year}
+        </RecordLink>;
+      })}
+    </div>
+  </footer>;
 }

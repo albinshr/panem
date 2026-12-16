@@ -4,3 +4,6 @@ dist
 scripts/scrape/cache
 public/og/
 dist-ssr
+test-results/
+playwright-report/
+__pycache__/

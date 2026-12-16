@@ -1,10 +1,4 @@
 export default function Uncertain() {
-  return (
-    <span className="uncertain-mark" title="Not directly confirmed in the books"
-      role="img"
-      aria-label="Not directly confirmed in the books"
-      tabIndex={0}>
-      ?
-    </span>
-  );
+  const label = 'Not directly confirmed in the books';
+  return <span className="uncertain-mark" title={label} role="img" aria-label={label}>?</span>;
 }

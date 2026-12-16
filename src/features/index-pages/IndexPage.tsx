@@ -1,103 +1,71 @@
 import { useMemo, useState } from 'react';
+import RecordLink from '../../components/RecordLink';
+import Breadcrumbs from '../../components/Breadcrumbs';
 import type { ArchiveSelection } from '../archive/selection';
-import { selectionToPath } from '../archive/selection';
+import { unlinkedTributes } from '../archive/derive';
+import { gameLabel } from '../archive/format';
+import { gameYears } from '../game/game-register';
 import type { District, GameFile, Person } from '../../types/schema';
+import './register.scss';
 
 export type IndexKind = 'districts' | 'games' | 'people';
+interface Row { label: string; meta: string; order: number; number?: string; selection: ArchiveSelection }
+const headings = { districts: 'Districts', games: 'Games', people: 'People' };
 
-interface Row {
-  key: string;
-  label: string;
-  meta: string;
-  order: number;
-  selection: ArchiveSelection;
-}
-
-const headings: Record<IndexKind, string> = { districts: 'Districts', games: 'Games', people: 'People' };
-
-export default function IndexPage({
-  kind,
-  districts,
-  games,
-  people,
-  onOpen,
-  onClose,
-}: {
-  kind: IndexKind;
-  districts: District[];
-  games: GameFile[];
-  people: Person[];
-  onOpen: (selection: ArchiveSelection) => void;
-  onClose: () => void;
+export default function IndexPage({ kind, districts, games, people, onOpen, onClose }: {
+  kind: IndexKind; districts: District[]; games: GameFile[]; people: Person[];
+  onOpen: (selection: ArchiveSelection) => void; onClose: () => void;
 }) {
   const [filter, setFilter] = useState('');
-  const [sort, setSort] = useState<'order' | 'name'>('order');
-
-  const rows = useMemo<Row[]>(() => {
-    const districtName = new Map(districts.map((d) => [d.id, d.name]));
-    if (kind === 'districts') {
-      return districts.map((d, i) => ({
-        key: d.id, label: d.name, meta: d.industry, order: Number(d.id) || i,
-        selection: { type: 'district', id: d.id },
-      }));
-    }
-    if (kind === 'games') {
-      return games.map((g) => ({
-        key: String(g.id), label: g.name, meta: `Year ${g.year}`, order: g.id,
-        selection: { type: 'game', id: g.id },
-      }));
-    }
-    return people.map((p) => ({
-      key: p.id, label: p.name,
-      meta: [districtName.get(p.districtId) ?? `District ${p.districtId}`, p.gamesWon.length ? `won Games ${p.gamesWon.join(', ')}` : '']
-        .filter(Boolean).join(' · '),
-      order: p.gamesWon[0] ?? Number.MAX_SAFE_INTEGER,
-      selection: { type: 'person', id: p.id },
-    }));
-  }, [kind, districts, games, people]);
-
-  const visible = useMemo(() => {
-    const q = filter.trim().toLowerCase();
-    const list = q ? rows.filter((r) => `${r.label} ${r.meta}`.toLowerCase().includes(q)) : rows.slice();
-    return list.sort((a, b) => (sort === 'name' ? 0 : a.order - b.order) || a.label.localeCompare(b.label));
-  }, [rows, filter, sort]);
-
+  const [sort, setSort] = useState<'order' | 'name'>(kind === 'people' ? 'name' : 'order');
   const heading = headings[kind];
-  return (
-    <aside className="panel index-panel" id="archive-panel" tabIndex={-1} aria-labelledby="panel-heading">
-      <button className="panel-close" onClick={onClose} aria-label={`Close ${heading} list`}>✕</button>
-      <h2 id="panel-heading" tabIndex={-1}>{heading}</h2>
-      <div className="index-controls">
-        <input
-          type="search"
-          value={filter}
-          onChange={(e) => setFilter(e.target.value)}
-          placeholder={`Filter ${heading.toLowerCase()}`}
-          aria-label={`Filter ${heading.toLowerCase()}`}
-        />
-        <select value={sort} onChange={(e) => setSort(e.target.value as 'order' | 'name')} aria-label="Sort by">
-          <option value="order">{kind === 'people' ? 'By Games won' : 'By number'}</option>
-          <option value="name">By name</option>
-        </select>
-      </div>
-      <p className="index-count">{visible.length} of {rows.length}</p>
-      <ul className="index-list">
-        {visible.map((r) => (
-          <li key={r.key}>
-            <a
-              href={selectionToPath(r.selection)}
-              onClick={(e) => {
-                if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-                e.preventDefault();
-                onOpen(r.selection);
-              }}
-            >
-              <span className="index-label">{r.label}</span>
-              {r.meta && <span className="index-meta">{r.meta}</span>}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </aside>
-  );
+  const rows = useMemo<Row[]>(() => {
+    const districtName = new Map(districts.map(d => [d.id, d.name]));
+    if (kind === 'districts') return districts.map(d => ({
+      label: d.name, meta: d.industry, order: Number(d.id) || 99, number: d.id === 'capitol' ? 'C' : d.id.padStart(2, '0'),
+      selection: { type: 'district', id: d.id },
+    }));
+    if (kind === 'games') return gameYears.map(year => {
+      const g = games.find(g => g.id === year);
+      const status = !g ? 'No game file' : g.source === 'adaptation' ? 'Adaptation file' : g.source === 'fanon' ? 'Fan account' : 'Game file';
+      const relevant = g?.era.includes('Quell') ? g.era : g?.arena;
+      return { label: g?.name ?? gameLabel(year), meta: relevant ? `${status} · ${relevant}` : status, order: year,
+        number: String(year).padStart(3, '0'), selection: { type: 'game', id: year } };
+    });
+    const profiles: Row[] = people.map(p => {
+      const appearances = games.filter(g => g.tributes.some(t => t.personId === p.id)).map(g => g.id);
+      let meta = districtName.get(p.districtId) ?? `District ${p.districtId}`;
+      if (p.gamesWon.length) {
+        const source = p.source === 'adaptation' ? ' (adaptation)' : p.source === 'fanon' ? ' (fan account)' : p.uncertain?.includes('gamesWon') ? ' (year unconfirmed)' : '';
+        meta += ` · Victor, Games ${p.gamesWon.join(', ')}${source}`;
+      } else if (p.uncertain?.includes('gamesWon')) meta += ' · Victor, year unknown';
+      else if (appearances.length) meta += ` · Tribute, Games ${appearances.join(', ')}`;
+      return { label: p.name, meta, order: Math.min(...p.gamesWon, ...appearances), selection: { type: 'person', id: p.id } };
+    });
+    return [...profiles, ...unlinkedTributes(games).map(({ game, tribute }): Row => ({
+      label: tribute.name, meta: `${districtName.get(tribute.districtId) ?? `District ${tribute.districtId}`} · Tribute, Games ${game.id}`,
+      order: game.id, selection: { type: 'tribute', id: tribute.id },
+    }))];
+  }, [kind, districts, games, people]);
+  const q = filter.trim().toLowerCase();
+  const visible = rows.filter(r => `${r.label} ${r.meta} ${r.number ?? ''}`.toLowerCase().includes(q))
+    .sort((a, b) => (sort === 'name' ? 0 : a.order - b.order) || a.label.localeCompare(b.label));
+  const intro = kind === 'games' ? `All 75 years, including the gaps. ${games.length} have a game file.` : kind === 'people' ? 'Look up a tribute or victor by name, district or Games.' : 'Browse the Capitol and the thirteen districts of Panem.';
+  return <aside className="panel index-panel register-index" id="archive-panel" tabIndex={-1} aria-labelledby="panel-heading">
+    <button className="panel-close" onClick={onClose} aria-label={`Close ${heading} list`}>✕</button>
+    <Breadcrumbs items={[{ label: 'Panem', href: '/', onClick: onClose }, { label: heading }]} />
+    <h2 id="panel-heading" tabIndex={-1}>{heading}</h2><p className="register-intro">{intro}</p>
+    <div className="index-controls"><input type="search" value={filter} onChange={e => setFilter(e.target.value)} placeholder={`Filter ${heading.toLowerCase()}`} aria-label={`Filter ${heading.toLowerCase()}`} />
+      <select value={sort} onChange={e => setSort(e.target.value as 'order' | 'name')} aria-label="Sort by">
+        <option value="order">{kind === 'people' ? 'By Games year' : 'By number'}</option><option value="name">By name</option>
+      </select>
+    </div>
+    <p className="index-count" role="status">{visible.length} of {rows.length} {kind === 'games' ? 'years' : 'entries'}</p>
+    {visible.length === 0 && <p className="register-empty">No matches. <button type="button" onClick={() => setFilter('')}>Clear filter</button></p>}
+    <ul className="index-list">{visible.map(r => <li key={`${r.selection.type}-${r.selection.id}`}><RecordLink selection={r.selection} onOpen={onOpen}>
+      {r.number && <span aria-hidden="true" className="register-no">{r.number}</span>}
+      <span className="register-entry"><span className="index-label">{r.label}</span><span className="index-meta">{r.meta}</span></span>
+      <span className="register-caret" aria-hidden="true">›</span>
+    </RecordLink></li>)}</ul>
+  </aside>;
 }

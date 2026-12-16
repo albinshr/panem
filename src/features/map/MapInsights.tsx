@@ -1,46 +1,34 @@
+import { plainClick } from '../../components/RecordLink';
 import Badge from '../../components/Badge';
+import { navigateTo } from '../archive/selection';
 import { mapInsights } from './map-insights';
+
+const sources = [
+  ['canon', 'Stated in the books'],
+  ['adaptation', 'From a screen adaptation'],
+  ['fanon', 'A common fan interpretation'],
+  ['theory', 'A disputed reading'],
+] as const;
 
 export default function MapInsights() {
   return (
-    <>
-      <h2>Read the map</h2>
-      <p className="guide-copy">
-        Select a district to open its archive record. The default view shows inhabited
-        Panem rather than a filled landmass: compact settlements, production hinterlands,
-        rail corridors, wilderness, and ruins. Continuous borders belong to a Capitol
-        administrative overlay. Exact district placement remains uncertain, and routes are approximate.
-      </p>
-
-      <div className="section-title">What the default shows</div>
-      <div className="insight-list">
-        {mapInsights.map((insight) => (
-          <article className="insight" key={insight.id}>
-            <div className={`insight-status ${insight.status.replace(/\s/g, '-')}`}>
-              {insight.status}
-            </div>
-            <h3>{insight.title}</h3>
-            <p>{insight.body}</p>
-          </article>
-        ))}
-      </div>
-
-      <div className="section-title">Source legend</div>
-      <div className="source-legend" aria-label="Source legend">
-        <span>
-          <Badge source="canon" /> canon
-        </span>
-        <span>
-          <Badge source="fanon" /> fanon
-        </span>
-        <span>
-          <Badge source="theory" /> theory
-        </span>
-      </div>
-      <p className="guide-source">
-        Canon is stated in the books. Fanon is community inference. Theory is disputed
-        guesswork. Community reading from r/Hungergames informs the placements and routes.
-      </p>
-    </>
+    <section aria-labelledby="map-guide-heading">
+      <h3 className="section-title" id="map-guide-heading">Reading the map</h3>
+      {mapInsights.map((insight) => (
+        <details className="map-explainer" key={insight.title}>
+          <summary>{insight.title}</summary>
+          <p>{insight.body}</p>
+        </details>
+      ))}
+      <h3 className="section-title">Source key</h3>
+      <dl className="source-key">{sources.map(([source, label]) => (
+        <div key={source}><dt><Badge source={source} />{source}</dt><dd>{label}</dd></div>
+      ))}</dl>
+      <a className="field-notes-link" href="/field-notes/" onClick={(event) => {
+        if (!plainClick(event)) return;
+        event.preventDefault();
+        navigateTo('/field-notes/');
+      }}>Browse the fan archive <span aria-hidden="true">↗</span></a>
+    </section>
   );
 }
