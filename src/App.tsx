@@ -9,12 +9,15 @@ import SearchBar from './features/search/SearchBar';
 import Timeline from './features/timeline/Timeline';
 import { getArchiveSnapshot } from './data/api';
 import { findTributeAppearance, selectionForTribute, selectionLabel } from './features/archive/derive';
+import IndexPage from './features/index-pages/IndexPage';
 import {
+  indexFromPath,
   sameSelection,
   selectionFromHash,
   selectionFromPath,
   selectionToPath,
   type ArchiveSelection,
+  type IndexPath,
 } from './features/archive/selection';
 import { getDailyQuestion } from './features/engagement/daily';
 import { usePassport } from './features/engagement/usePassport';
@@ -88,25 +91,31 @@ export default function App({ initialPath }: { initialPath?: string }) {
   const [selection, setSelection] = useState<ArchiveSelection | null>(() =>
     initialPath !== undefined ? selectionFromPath(initialPath) : selectionFromLocation(),
   );
+  const [indexPage, setIndexPage] = useState<IndexPath | null>(() =>
+    indexFromPath(initialPath ?? window.location.pathname),
+  );
   const { passport, markVisited, answerDaily } = usePassport();
 
   useEffect(() => {
-    const syncFromLocation = () => setSelection(selectionFromLocation());
+    const syncFromLocation = () => {
+      setSelection(selectionFromLocation());
+      setIndexPage(indexFromPath(window.location.pathname));
+    };
     window.addEventListener('popstate', syncFromLocation);
     return () => window.removeEventListener('popstate', syncFromLocation);
   }, []);
 
   useEffect(() => {
-    const path = selectionToPath(selection);
+    const path = !selection && indexPage ? `/${indexPage}` : selectionToPath(selection);
     if (window.location.hash) {
       window.history.replaceState(null, '', path);
       return;
     }
     const current = window.location.pathname;
     // /timeline and /search are landing aliases for the home view.
-    if (current === path || (!selection && !selectionFromPath(current))) return;
+    if (current === path || (!selection && !indexPage && !selectionFromPath(current) && !indexFromPath(current))) return;
     window.history.pushState(null, '', path);
-  }, [selection]);
+  }, [selection, indexPage]);
 
   // Set when the user opens or closes a record, so focus moves only then.
   const userNavigated = useRef(false);
@@ -118,6 +127,13 @@ export default function App({ initialPath }: { initialPath?: string }) {
       returnFocus.current = document.activeElement;
     }
     setSelection((current) => (sameSelection(current, next) ? current : next));
+    setIndexPage(null);
+  }, []);
+
+  const openIndex = useCallback((next: IndexPath) => {
+    userNavigated.current = true;
+    setSelection(null);
+    setIndexPage(next);
   }, []);
 
   const validSelection = useMemo(() => {
@@ -144,17 +160,19 @@ export default function App({ initialPath }: { initialPath?: string }) {
   }, [data]);
 
   useEffect(() => {
-    track('pageview', { path: selectionToPath(selection) });
-  }, [selection]);
+    track('pageview', { path: !selection && indexPage ? `/${indexPage}` : selectionToPath(selection) });
+  }, [selection, indexPage]);
 
   useEffect(() => {
     if (!data || !validSelection) {
-      document.title = 'Panem Archives';
+      document.title = indexPage
+        ? `${indexPage[0].toUpperCase()}${indexPage.slice(1)} — Panem Archives`
+        : 'Panem Archives';
       return;
     }
     const label = selectionLabel(validSelection, data.games, data.districts, data.people);
     document.title = `${label} — Panem Archives`;
-  }, [data, validSelection]);
+  }, [data, validSelection, indexPage]);
 
   const announcement =
     data && validSelection
@@ -164,7 +182,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
   useEffect(() => {
     if (!userNavigated.current) return;
     userNavigated.current = false;
-    if (validSelection) {
+    if (validSelection || indexPage) {
       document.querySelector<HTMLElement>('#panel-heading')?.focus();
       return;
     }
@@ -174,7 +192,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
         : document.querySelector<HTMLElement>('.map-stage');
     returnFocus.current = null;
     target?.focus();
-  }, [validSelection]);
+  }, [validSelection, indexPage]);
 
   const highlightedIds = useMemo(() => {
     if (!data || !validSelection) return [];
@@ -227,7 +245,19 @@ export default function App({ initialPath }: { initialPath?: string }) {
     />
   );
 
-  if (validSelection?.type === 'district' && selectedDistrict) {
+  if (!validSelection && indexPage) {
+    panel = (
+      <IndexPage
+        key={indexPage}
+        kind={indexPage}
+        districts={data.districts}
+        games={data.games}
+        people={data.people}
+        onOpen={openSelection}
+        onClose={() => openSelection(null)}
+      />
+    );
+  } else if (validSelection?.type === 'district' && selectedDistrict) {
     panel = (
       <DistrictPanel
         district={selectedDistrict}
@@ -275,6 +305,22 @@ export default function App({ initialPath }: { initialPath?: string }) {
           people={data.people}
           onOpen={openSelection}
         />
+        <nav className="header-nav" aria-label="Browse">
+          {(['districts', 'games', 'people'] as const).map((kind) => (
+            <a
+              key={kind}
+              href={`/${kind}`}
+              aria-current={!validSelection && indexPage === kind ? 'page' : undefined}
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+                event.preventDefault();
+                openIndex(kind);
+              }}
+            >
+              {kind[0].toUpperCase() + kind.slice(1)}
+            </a>
+          ))}
+        </nav>
         <div className="header-meta">{data.games.length} of 75 games archived</div>
       </header>
       <main>

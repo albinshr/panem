@@ -52,3 +52,16 @@ export function selectionFromPath(pathname: string): ArchiveSelection | null {
   );
   return type && rawId ? selectionFromHash(`#/${type}/${rawId}`) : null;
 }
+
+export type IndexPath = 'districts' | 'games' | 'people';
+
+export function indexFromPath(pathname: string): IndexPath | null {
+  const path = pathname.replace(/^\/+|\/+$/g, '');
+  return path === 'districts' || path === 'games' || path === 'people' ? path : null;
+}
+
+// Lets components outside App's tree (e.g. breadcrumbs) navigate in-app.
+export function navigateTo(path: string): void {
+  window.history.pushState(null, '', path);
+  window.dispatchEvent(new PopStateEvent('popstate'));
+}

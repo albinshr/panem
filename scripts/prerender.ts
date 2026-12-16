@@ -59,6 +59,9 @@ const pages: Page[] = [
     description: 'Search districts, Games, victors and tributes of Panem.',
     image: '/og/default.png',
   },
+  { path: '/districts', title: 'Districts — Panem Archives', description: 'Every district of Panem, with its industry.', image: '/og/default.png' },
+  { path: '/games', title: 'Hunger Games — Panem Archives', description: 'Every Hunger Games in the archive, by number and year.', image: '/og/default.png' },
+  { path: '/people', title: 'People — Panem Archives', description: 'Victors and other people of Panem, by district and Games won.', image: '/og/default.png' },
   ...districts.map((d: { id: string; name: string; industry: string; region: string }) =>
     selectionPage(
       { type: 'district', id: d.id },
