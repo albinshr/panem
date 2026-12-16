@@ -12,6 +12,13 @@ interface Props {
 }
 
 // Only move the horizontal strip. scrollIntoView would also move the reader's document.
+function smooth(): ScrollBehavior {
+  return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+}
+// Centre a year in the strip without moving the document.
+function centre(track: HTMLElement, link: HTMLElement, behavior: ScrollBehavior) {
+  track.scrollTo({ left: link.offsetLeft - (track.clientWidth - link.offsetWidth) / 2, behavior });
+}
 function reveal(track: HTMLElement, link: HTMLElement) {
   if (link.offsetLeft < track.scrollLeft) track.scrollLeft = link.offsetLeft;
   else if (link.offsetLeft + link.offsetWidth > track.scrollLeft + track.clientWidth) {
@@ -48,11 +55,16 @@ export default function Timeline({ games, people, selectedGameId, onSelect }: Pr
     measure();
     return () => { resize.disconnect(); strip.removeEventListener('scroll', measure); };
   }, []);
+  const firstCentre = useRef(true);
   useEffect(() => {
     const strip = track.current;
     if (!strip || !selectedGameId) return;
     const link = strip.children[selectedGameId - 1] as HTMLElement | undefined;
-    if (link) { reveal(strip, link); setTabYear(selectedGameId); }
+    if (link) {
+      centre(strip, link, firstCentre.current ? 'instant' : smooth());
+      setTabYear(selectedGameId);
+    }
+    firstCentre.current = false;
   }, [selectedGameId]);
 
   function movePage(direction: number) {
@@ -60,7 +72,7 @@ export default function Timeline({ games, people, selectedGameId, onSelect }: Pr
     if (!strip || (direction < 0 ? edges.first : edges.last)) return;
     const width = (strip.children[0] as HTMLElement).offsetWidth;
     const count = Math.max(1, Math.floor(strip.clientWidth / width) - 1);
-    strip.scrollBy({ left: direction * count * width, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    strip.scrollBy({ left: direction * count * width, behavior: smooth() });
   }
   function moveFocus(event: KeyboardEvent<HTMLAnchorElement>, year: number) {
     const strip = track.current;
@@ -75,18 +87,26 @@ export default function Timeline({ games, people, selectedGameId, onSelect }: Pr
   const yearsOnFile = new Set(games.map(g => g.id));
   const yearsWithVictor = new Set(people.flatMap(p => p.gamesWon));
   return <footer className="timeline year-ruler">
-    <div className="ruler-heading"><span>Games timeline</span></div>
-    <div className="ruler-window">
+    <div className="ruler-heading"><span>Games timeline</span>
+      <ul className="ruler-legend" aria-label="Legend">
+        <li><i className="key-selected" aria-hidden="true" />Selected</li>
+        <li><i className="key-file" aria-hidden="true" />Game file</li>
+        <li><i className="key-gap" aria-hidden="true" />No record</li>
+      </ul>
+    </div>
+    <div className={`ruler-window${edges.first ? ' at-start' : ''}${edges.last ? ' at-end' : ''}`}>
       <button type="button" aria-label="Scroll to earlier Games" title="Scroll to earlier Games" aria-controls="games-year-track" aria-disabled={edges.first} onClick={() => movePage(-1)}><span aria-hidden="true">‹</span></button>
       <div id="games-year-track" className="ruler-track" ref={track} role="group" aria-label="Hunger Games timeline" aria-describedby="ruler-instructions">
         {gameYears.map(year => {
           const hasFile = yearsOnFile.has(year);
           const quell = year % 25 === 0;
+          const gap = !hasFile && !yearsWithVictor.has(year);
+          const tick = year % 10 === 0 ? ' tick-10' : year % 5 === 0 ? ' tick-5' : '';
           const status = hasFile ? 'Game file' : yearsWithVictor.has(year) ? 'Victor record only' : 'No game file';
           const label = `${gameLabel(year)}${quell ? `, ${ordinal(year / 25)} Quarter Quell` : ''}. ${status}.`;
           return <RecordLink key={year} selection={{ type: 'game', id: year }} onOpen={() => onSelect(year)}
             tabIndex={tabYear === year ? 0 : -1} onFocus={() => setTabYear(year)} onKeyDown={event => moveFocus(event, year)}
-            className={`ruler-year${hasFile ? ' on-file' : ''}${quell ? ' is-quell' : ''}`}
+            className={`ruler-year${hasFile ? ' on-file' : ''}${gap ? ' is-gap' : ''}${quell ? ' is-quell' : ''}${tick}`}
             aria-label={`${year}: ${label}`} title={label} aria-current={selectedGameId === year ? 'page' : undefined}>
             {year}
           </RecordLink>;
@@ -94,6 +114,6 @@ export default function Timeline({ games, people, selectedGameId, onSelect }: Pr
       </div>
       <button type="button" aria-label="Scroll to later Games" title="Scroll to later Games" aria-controls="games-year-track" aria-disabled={edges.last} onClick={() => movePage(1)}><span aria-hidden="true">›</span></button>
     </div>
-    <span className="sr-only" id="ruler-instructions">Use the left and right arrow keys to move between years, or Home and End to reach either end.</span>
+    <span className="sr-only" id="ruler-instructions">Use the left and right arrow keys to move between years, Home and End to reach either end, and Enter to open a year.</span>
   </footer>;
 }
