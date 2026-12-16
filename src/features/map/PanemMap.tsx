@@ -65,6 +65,12 @@ const SCALE_TARGET_PIXELS = 120;
 const SCALE_DISTANCES_KM = [100, 200, 500, 1000];
 const MIN_LABEL_SCREEN_WIDTH = 22;
 const LABEL_WIDTH_UNITS = 30;
+// These horizontal strips lie seaward of the original district polygons.
+// Keeping type and land in one coordinate system preserves that clearance when panning.
+const seas = [
+  { name: 'Pacific Ocean', x: 99, y: 584, width: 154 },
+  { name: 'Atlantic Ocean', x: 780, y: 544, width: 164 },
+] as const;
 const PAN_MARGIN = 180;
 const LAND_BOUNDS = landmassBounds;
 
@@ -192,6 +198,7 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
   const svgRef = useRef<SVGSVGElement>(null);
   usePlateEntry(mode, svgRef);
   const contentRef = useRef<SVGGElement>(null);
+  const oceanRefs = useRef(new Map<string, SVGTextElement>());
   const coreRefs = useRef(new Map<string, SVGPathElement>());
   const labelRefs = useRef(new Map<string, LabelAnchor>());
   const leaderRefs = useRef(new Map<string, SVGPathElement>());
@@ -233,6 +240,19 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
     const layoutKey = `${next.scale}/${unitsPerPixel}/${width}/${height}/${next.tx}/${next.ty}`;
     if (labelLayoutRef.current === layoutKey) return;
     labelLayoutRef.current = layoutKey;
+    // Omit a caption if the lettering would be tiny, clipped, or under the
+    // compass, plate number or switch. Never move it inland to make it fit.
+    if (oceanRefs.current.size) {
+      const scale = next.scale / unitsPerPixel;
+      for (const sea of seas) {
+        const cx = (width - VIEW_WIDTH / unitsPerPixel) / 2 + next.tx / unitsPerPixel + sea.x * scale;
+        const cy = (height - VIEW_HEIGHT / unitsPerPixel) / 2 + next.ty / unitsPerPixel + sea.y * scale;
+        const margin = sea.width * scale / 2 + 4;
+        const fits = width >= 640 && height >= 330 && scale >= .63 && scale <= 1.8 &&
+          cx - margin >= 20 && cx + margin <= width - 20 && cy - 20 * scale > 106 && cy + 8 * scale < height - 72;
+        oceanRefs.current.get(sea.name)?.setAttribute('visibility', fits ? 'visible' : 'hidden');
+      }
+    }
     const unscaledLabelWidth = LABEL_WIDTH_UNITS / unitsPerPixel;
     const legibilityBoost = Math.max(1, MIN_LABEL_SCREEN_WIDTH / unscaledLabelWidth);
     const poiInverseScale = legibilityBoost / Math.pow(next.scale, 0.75);
@@ -563,6 +583,8 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (isWithinMapUi(event.target)) return;
     if (event.pointerType === 'mouse' && event.button !== 0) return;
+    // Suppress the click emitted by the drag itself, never the next deliberate tap.
+    if (activePointersRef.current.size === 0) suppressClickRef.current = false;
 
     const stage = stageRef.current;
     if (!stage) return;
@@ -702,7 +724,7 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
   const bindDistrict = (id: string) => ({
     ref: (element: SVGPathElement | null) => { if (element) coreRefs.current.set(id, element); else coreRefs.current.delete(id); },
     role: 'button', tabIndex: activeId === id ? 0 : -1,
-    'aria-label': `${id === 'capitol' ? 'The Capitol' : `District ${id}, ${districtNames[id]}`}. Open district record`,
+    'aria-label': `${id === 'capitol' ? 'The Capitol, seat of government' : `District ${id}, ${districtNames[id]}`}. Open district record`,
     'aria-pressed': selectedId === id,
     onFocus: () => setActiveId(id),
     onClick: () => activateDistrict(id),
@@ -742,11 +764,17 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
             <g clipPath={`url(#${landClipId})`} className="engraving-overlay" aria-hidden="true">
               <rect width="1000" height="744" fill={`url(#${uid}-contours)`}/><rect width="1000" height="744" fill={`url(#${uid}-grain)`}/><Relief id={uid} mode={mode}/>
             </g>
-            <g className="legacy-labels" aria-hidden="true">{districtPaths.map(p => <g key={p.id} className={p.id === 'capitol' ? 'capitol-label' : undefined} transform={`translate(${p.labelX} ${p.labelY})`}>
-              <text className="legacy-number" y={p.id === 'capitol' ? -2 : 0}>{p.id === 'capitol' ? '✦' : p.id}</text>
-              <text className="legacy-industry" y="19">{districtNames[p.id]}</text>
-            </g>)}</g>
-            <g className="atlas-sea-names" aria-hidden="true"><text x="74" y="542" transform="rotate(-15 74 542)">Pacific Ocean</text><text x="799" y="496" transform="rotate(-15 799 496)">Atlantic Ocean</text></g>
+            <g className="legacy-labels" aria-hidden="true">{districtPaths.map(p => (
+              <text key={p.id} className="legacy-number" x={p.labelX} y={p.labelY}>
+                {districtShortLabel(p.id)}
+              </text>
+            ))}</g>
+            <g className="atlas-sea-names" aria-hidden="true">{seas.map(sea => (
+              <text key={sea.name} x={sea.x} y={sea.y} textLength={sea.width} lengthAdjust="spacingAndGlyphs"
+                ref={el => { if (el) oceanRefs.current.set(sea.name, el); else oceanRefs.current.delete(sea.name); }}>
+                {sea.name}
+              </text>
+            ))}</g>
           </> : <>
           <path className="atlas-shore" d={landmassPath}/>
           <path className="landmass" d={landmassPath}/>
@@ -901,7 +929,6 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
       </svg>
       </div>
       <MapControls mode={mode} layers={layers} onToggleLayer={toggleLayer} onZoomIn={zoomIn} onZoomOut={zoomOut} onReset={resetView} canZoomIn={zoomAbility.in} canZoomOut={zoomAbility.out} scaleBarRef={scaleBarRef} scaleTextRef={scaleTextRef}/>
-      <p className="atlas-caption">{legacy ? 'Select a district to open its record. Borders follow the original fan map.' : 'The books leave most settlements unplaced. This map sketches their possible locations.'}</p>
     </section>
   );
 }
