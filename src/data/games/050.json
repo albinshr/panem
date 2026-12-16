@@ -1,0 +1,766 @@
+{
+  "id": 50,
+  "name": "50th Hunger Games",
+  "era": "Second Quarter Quell",
+  "year": 50,
+  "arena": "Poison paradise",
+  "victorIds": [
+    "haymitch-abernathy"
+  ],
+  "placements": [
+    {
+      "tributeId": "050-haymitch-abernathy",
+      "place": 1,
+      "causeOfDeath": "Survived and won."
+    },
+    {
+      "tributeId": "050-silka-sharp",
+      "place": 2,
+      "causeOfDeath": "Killed when her axe rebounded from the force field."
+    },
+    {
+      "tributeId": "050-wellie",
+      "place": 3,
+      "killedBy": "050-silka-sharp",
+      "causeOfDeath": "Decapitated by Silka."
+    },
+    {
+      "tributeId": "050-maysilee-donner",
+      "place": 4,
+      "causeOfDeath": "Bird mutts pierced her throat."
+    },
+    {
+      "tributeId": "050-maritte",
+      "place": 5,
+      "causeOfDeath": "Killed by squirrel mutts after attacking the Gamemakers."
+    },
+    {
+      "tributeId": "050-hull",
+      "place": 6,
+      "causeOfDeath": "Poisoned and quilled by a porcupine mutt."
+    },
+    {
+      "tributeId": "050-buck",
+      "placeMin": 7,
+      "placeMax": 8,
+      "causeOfDeath": "Poisoned and quilled by a porcupine mutt."
+    },
+    {
+      "tributeId": "050-chicory",
+      "placeMin": 7,
+      "placeMax": 8,
+      "causeOfDeath": "Poisoned and quilled by a porcupine mutt."
+    },
+    {
+      "tributeId": "050-autumn",
+      "placeMin": 9,
+      "placeMax": 10,
+      "causeOfDeath": "Killed by Silka or Maritte.",
+      "uncertain": [
+        "placeMin",
+        "placeMax",
+        "causeOfDeath"
+      ]
+    },
+    {
+      "tributeId": "050-ringina",
+      "placeMin": 9,
+      "placeMax": 10,
+      "causeOfDeath": "Killed by Silka or Maritte.",
+      "uncertain": [
+        "placeMin",
+        "placeMax",
+        "causeOfDeath"
+      ]
+    },
+    {
+      "tributeId": "050-panache-barker",
+      "place": 11,
+      "killedBy": "050-maysilee-donner",
+      "causeOfDeath": "Poisoned by Maysilee's dart."
+    },
+    {
+      "tributeId": "050-barba",
+      "place": 12,
+      "killedBy": "050-haymitch-abernathy",
+      "causeOfDeath": "Stabbed by Haymitch."
+    },
+    {
+      "tributeId": "050-angler",
+      "place": 13,
+      "killedBy": "050-haymitch-abernathy",
+      "causeOfDeath": "Died from Haymitch's axe wound."
+    },
+    {
+      "tributeId": "050-alpheus",
+      "placeMin": 14,
+      "placeMax": 25,
+      "causeOfDeath": "Killed by the volcanic eruption.",
+      "uncertain": [
+        "placeMin",
+        "placeMax",
+        "causeOfDeath"
+      ]
+    },
+    {
+      "tributeId": "050-camilla",
+      "placeMin": 14,
+      "placeMax": 25,
+      "causeOfDeath": "Killed by the volcanic eruption.",
+      "uncertain": [
+        "placeMin",
+        "placeMax",
+        "causeOfDeath"
+      ]
+    },
+    {
+      "tributeId": "050-janus",
+      "placeMin": 14,
+      "placeMax": 25,
+      "causeOfDeath": "Killed by the volcanic eruption.",
+      "uncertain": [
+        "placeMin",
+        "placeMax",
+        "causeOfDeath"
+      ]
+    },
+    {
+      "tributeId": "050-nona",
+      "placeMin": 14,
+      "placeMax": 25,
+      "causeOfDeath": "Killed by the volcanic eruption.",
+      "uncertain": [
+        "placeMin",
+        "placeMax",
+        "causeOfDeath"
+      ]
+    },
+    {
+      "tributeId": "050-dio",
+      "placeMin": 14,
+      "placeMax": 25,
+      "causeOfDeath": "Killed by the volcanic eruption.",
+      "uncertain": [
+        "placeMin",
+        "placeMax",
+        "causeOfDeath"
+      ]
+    },
+    {
+      "tributeId": "050-lect",
+      "placeMin": 14,
+      "placeMax": 25,
+      "causeOfDeath": "Killed by the volcanic eruption.",
+      "uncertain": [
+        "placeMin",
+        "placeMax",
+        "causeOfDeath"
+      ]
+    },
+    {
+      "tributeId": "050-coil",
+      "placeMin": 14,
+      "placeMax": 25,
+      "causeOfDeath": "Killed by the volcanic eruption.",
+      "uncertain": [
+        "placeMin",
+        "placeMax",
+        "causeOfDeath"
+      ]
+    },
+    {
+      "tributeId": "050-fisser",
+      "placeMin": 14,
+      "placeMax": 25,
+      "causeOfDeath": "Killed by the volcanic eruption.",
+      "uncertain": [
+        "placeMin",
+        "placeMax",
+        "causeOfDeath"
+      ]
+    },
+    {
+      "tributeId": "050-anion",
+      "placeMin": 14,
+      "placeMax": 25,
+      "causeOfDeath": "Killed by the volcanic eruption.",
+      "uncertain": [
+        "placeMin",
+        "placeMax",
+        "causeOfDeath"
+      ]
+    },
+    {
+      "tributeId": "050-atread",
+      "placeMin": 14,
+      "placeMax": 25,
+      "causeOfDeath": "Killed by the volcanic eruption.",
+      "uncertain": [
+        "placeMin",
+        "placeMax",
+        "causeOfDeath"
+      ]
+    },
+    {
+      "tributeId": "050-stamp",
+      "placeMin": 14,
+      "placeMax": 25,
+      "causeOfDeath": "Killed by the volcanic eruption.",
+      "uncertain": [
+        "placeMin",
+        "placeMax",
+        "causeOfDeath"
+      ]
+    },
+    {
+      "tributeId": "050-blossom",
+      "placeMin": 14,
+      "placeMax": 25,
+      "causeOfDeath": "Killed by the volcanic eruption.",
+      "uncertain": [
+        "placeMin",
+        "placeMax",
+        "causeOfDeath"
+      ]
+    },
+    {
+      "tributeId": "050-ampert-latier",
+      "place": 26,
+      "causeOfDeath": "Mauled by squirrel mutts.",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "050-lou-lou",
+      "place": 27,
+      "killedBy": "050-haymitch-abernathy",
+      "causeOfDeath": "Fatally poisoned by bee balm; Haymitch removed her pump to end her suffering.",
+      "uncertain": [
+        "killedBy",
+        "place"
+      ]
+    },
+    {
+      "tributeId": "050-loupe",
+      "place": 28,
+      "killedBy": "050-maysilee-donner",
+      "causeOfDeath": "Poisoned by Maysilee's dart.",
+      "uncertain": [
+        "place"
+      ]
+    },
+    {
+      "tributeId": "050-carat",
+      "placeMin": 29,
+      "placeMax": 30,
+      "causeOfDeath": "Poisoned by the arena."
+    },
+    {
+      "tributeId": "050-urchin",
+      "placeMin": 29,
+      "placeMax": 30,
+      "causeOfDeath": "Poisoned by the arena."
+    },
+    {
+      "tributeId": "050-hychel",
+      "placeMin": 31,
+      "placeMax": 48,
+      "causeOfDeath": "Died during the Cornucopia bloodbath.",
+      "uncertain": [
+        "placeMin",
+        "placeMax",
+        "causeOfDeath"
+      ]
+    },
+    {
+      "tributeId": "050-potena",
+      "placeMin": 31,
+      "placeMax": 48,
+      "causeOfDeath": "Died during the Cornucopia bloodbath.",
+      "uncertain": [
+        "placeMin",
+        "placeMax",
+        "causeOfDeath"
+      ]
+    },
+    {
+      "tributeId": "050-miles",
+      "placeMin": 31,
+      "placeMax": 48,
+      "causeOfDeath": "Died during the Cornucopia bloodbath."
+    },
+    {
+      "tributeId": "050-velo",
+      "placeMin": 31,
+      "placeMax": 48,
+      "causeOfDeath": "Died during the Cornucopia bloodbath."
+    },
+    {
+      "tributeId": "050-bircher",
+      "placeMin": 31,
+      "placeMax": 48,
+      "causeOfDeath": "Died during the Cornucopia bloodbath."
+    },
+    {
+      "tributeId": "050-heartwood",
+      "placeMin": 31,
+      "placeMax": 48,
+      "causeOfDeath": "Died during the Cornucopia bloodbath."
+    },
+    {
+      "tributeId": "050-wefton",
+      "placeMin": 31,
+      "placeMax": 48,
+      "causeOfDeath": "Died during the Cornucopia bloodbath."
+    },
+    {
+      "tributeId": "050-notion",
+      "placeMin": 31,
+      "placeMax": 48,
+      "causeOfDeath": "Died during the Cornucopia bloodbath."
+    },
+    {
+      "tributeId": "050-ripman",
+      "placeMin": 31,
+      "placeMax": 48,
+      "causeOfDeath": "Died during the Cornucopia bloodbath."
+    },
+    {
+      "tributeId": "050-alawna",
+      "placeMin": 31,
+      "placeMax": 48,
+      "causeOfDeath": "Died during the Cornucopia bloodbath."
+    },
+    {
+      "tributeId": "050-ryan",
+      "placeMin": 31,
+      "placeMax": 48,
+      "causeOfDeath": "Died during the Cornucopia bloodbath."
+    },
+    {
+      "tributeId": "050-kerna",
+      "placeMin": 31,
+      "placeMax": 48,
+      "causeOfDeath": "Died during the Cornucopia bloodbath."
+    },
+    {
+      "tributeId": "050-clayton",
+      "placeMin": 31,
+      "placeMax": 48,
+      "causeOfDeath": "Died during the Cornucopia bloodbath."
+    },
+    {
+      "tributeId": "050-midge",
+      "placeMin": 31,
+      "placeMax": 48,
+      "causeOfDeath": "Died during the Cornucopia bloodbath."
+    },
+    {
+      "tributeId": "050-lannie",
+      "placeMin": 31,
+      "placeMax": 48,
+      "causeOfDeath": "Died during the Cornucopia bloodbath."
+    },
+    {
+      "tributeId": "050-peeler",
+      "placeMin": 31,
+      "placeMax": 48,
+      "causeOfDeath": "Died during the Cornucopia bloodbath."
+    },
+    {
+      "tributeId": "050-tile",
+      "placeMin": 31,
+      "placeMax": 48,
+      "causeOfDeath": "Died during the Cornucopia bloodbath."
+    },
+    {
+      "tributeId": "050-wyatt-callow",
+      "placeMin": 31,
+      "placeMax": 48,
+      "killedBy": "050-panache-barker",
+      "causeOfDeath": "Killed by Panache during the Cornucopia bloodbath."
+    },
+    {
+      "tributeId": "050-louella-mccoy",
+      "causeOfDeath": "Died from blunt-force injuries in the chariot crash before entering the arena."
+    },
+    {
+      "tributeId": "050-woodbine-chance",
+      "causeOfDeath": "Shot by a Peacekeeper after running at the reaping."
+    }
+  ],
+  "tributes": [
+    {
+      "id": "050-panache-barker",
+      "name": "Panache Barker",
+      "districtId": "1",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-silka-sharp",
+      "name": "Silka Sharp",
+      "districtId": "1",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-loupe",
+      "name": "Loupe",
+      "districtId": "1",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-carat",
+      "name": "Carat",
+      "districtId": "1",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-alpheus",
+      "name": "Alpheus",
+      "districtId": "2",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-camilla",
+      "name": "Camilla",
+      "districtId": "2",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-janus",
+      "name": "Janus",
+      "districtId": "2",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-nona",
+      "name": "Nona",
+      "districtId": "2",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-ampert-latier",
+      "name": "Ampert Latier",
+      "districtId": "3",
+      "gameId": 50,
+      "source": "canon",
+      "age": 12,
+      "bio": "Twelve-year-old son of victor Beetee Latier. He was reaped as punishment for his father's rebel activity and organized the Newcomers alliance."
+    },
+    {
+      "id": "050-dio",
+      "name": "Dio",
+      "districtId": "3",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-lect",
+      "name": "Lect",
+      "districtId": "3",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-coil",
+      "name": "Coil",
+      "districtId": "3",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-urchin",
+      "name": "Urchin",
+      "districtId": "4",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-barba",
+      "name": "Barba",
+      "districtId": "4",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-angler",
+      "name": "Angler",
+      "districtId": "4",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-maritte",
+      "name": "Maritte",
+      "districtId": "4",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-hychel",
+      "name": "Hychel",
+      "districtId": "5",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-anion",
+      "name": "Anion",
+      "districtId": "5",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-fisser",
+      "name": "Fisser",
+      "districtId": "5",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-potena",
+      "name": "Potena",
+      "districtId": "5",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-miles",
+      "name": "Miles",
+      "districtId": "6",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-wellie",
+      "name": "Wellie",
+      "districtId": "6",
+      "gameId": 50,
+      "source": "canon",
+      "age": 12
+    },
+    {
+      "id": "050-atread",
+      "name": "Atread",
+      "districtId": "6",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-velo",
+      "name": "Velo",
+      "districtId": "6",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-bircher",
+      "name": "Bircher",
+      "districtId": "7",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-autumn",
+      "name": "Autumn",
+      "districtId": "7",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-heartwood",
+      "name": "Heartwood",
+      "districtId": "7",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-ringina",
+      "name": "Ringina",
+      "districtId": "7",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-wefton",
+      "name": "Wefton",
+      "districtId": "8",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-notion",
+      "name": "Notion",
+      "districtId": "8",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-ripman",
+      "name": "Ripman",
+      "districtId": "8",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-alawna",
+      "name": "Alawna",
+      "districtId": "8",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-ryan",
+      "name": "Ryan",
+      "districtId": "9",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-kerna",
+      "name": "Kerna",
+      "districtId": "9",
+      "gameId": 50,
+      "source": "canon",
+      "age": 12
+    },
+    {
+      "id": "050-clayton",
+      "name": "Clayton",
+      "districtId": "9",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-midge",
+      "name": "Midge",
+      "districtId": "9",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-buck",
+      "name": "Buck",
+      "districtId": "10",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-lannie",
+      "name": "Lannie",
+      "districtId": "10",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-stamp",
+      "name": "Stamp",
+      "districtId": "10",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-peeler",
+      "name": "Peeler",
+      "districtId": "10",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-hull",
+      "name": "Hull",
+      "districtId": "11",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-chicory",
+      "name": "Chicory",
+      "districtId": "11",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-tile",
+      "name": "Tile",
+      "districtId": "11",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-blossom",
+      "name": "Blossom",
+      "districtId": "11",
+      "gameId": 50,
+      "source": "canon"
+    },
+    {
+      "id": "050-wyatt-callow",
+      "name": "Wyatt Callow",
+      "districtId": "12",
+      "gameId": 50,
+      "source": "canon",
+      "age": 18,
+      "bio": "District 12 oddsmaker from a family of Booker Boys. He formed a protective bond with Lou Lou before dying in the bloodbath."
+    },
+    {
+      "id": "050-maysilee-donner",
+      "name": "Maysilee Donner",
+      "districtId": "12",
+      "gameId": 50,
+      "source": "canon",
+      "age": 16,
+      "bio": "District 12 merchant's daughter and Haymitch Abernathy's ally. She was the original owner of the mockingjay pin later given to Katniss Everdeen."
+    },
+    {
+      "id": "050-haymitch-abernathy",
+      "name": "Haymitch Abernathy",
+      "districtId": "12",
+      "gameId": 50,
+      "source": "canon",
+      "age": 16,
+      "personId": "haymitch-abernathy"
+    },
+    {
+      "id": "050-lou-lou",
+      "name": "Lou Lou",
+      "districtId": "12",
+      "gameId": 50,
+      "bio": "A body double forced to impersonate Louella McCoy after Louella's death. Her real identity remains unknown.",
+      "source": "canon",
+      "uncertain": [
+        "districtId"
+      ]
+    },
+    {
+      "id": "050-louella-mccoy",
+      "name": "Louella McCoy",
+      "districtId": "12",
+      "gameId": 50,
+      "source": "canon",
+      "age": 13,
+      "bio": "Thirteen-year-old District 12 tribute reaped for the second Quarter Quell. She died in the tribute-parade chariot crash before the arena."
+    },
+    {
+      "id": "050-woodbine-chance",
+      "name": "Woodbine Chance",
+      "districtId": "12",
+      "gameId": 50,
+      "bio": "District 12 boy originally reaped for the second Quarter Quell. A Peacekeeper shot him when he tried to run, and Haymitch Abernathy was selected as his replacement.",
+      "source": "canon"
+    }
+  ],
+  "source": "canon",
+  "uncertain": [
+    "arena"
+  ]
+}

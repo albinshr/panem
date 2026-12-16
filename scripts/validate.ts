@@ -160,10 +160,64 @@ function checkGame(file: string, game: GameFile) {
     if (!tributeIds.has(tid)) errors.push(`${file}: placement for unknown tribute "${tid}"`);
   }
 
-  // placements sorted ascending by place
-  const places = game.placements.map((p) => p.place);
-  for (let i = 1; i < places.length; i++) {
-    if (places[i] < places[i - 1]) errors.push(`${file}: placements not sorted ascending by place (index ${i})`);
+  // numeric placements sorted ascending; unplaced records come last
+  let previousPlace = 0;
+  let sawUnplaced = false;
+  game.placements.forEach((placement, index) => {
+    if (placement.place !== undefined && (placement.placeMin !== undefined || placement.placeMax !== undefined)) {
+      errors.push(`${file}: placement of "${placement.tributeId}" has both place and place range`);
+    }
+    if ((placement.placeMin === undefined) !== (placement.placeMax === undefined)) {
+      errors.push(`${file}: placement of "${placement.tributeId}" has an incomplete place range`);
+    }
+    if (
+      placement.placeMin !== undefined &&
+      placement.placeMax !== undefined &&
+      placement.placeMin > placement.placeMax
+    ) {
+      errors.push(`${file}: placement of "${placement.tributeId}" has placeMin after placeMax`);
+    }
+
+    const sortPlace = placement.place ?? placement.placeMin;
+    if (sortPlace === undefined) {
+      sawUnplaced = true;
+      return;
+    }
+    if (sawUnplaced) errors.push(`${file}: numeric placement after unplaced record (index ${index})`);
+    if (sortPlace < previousPlace) errors.push(`${file}: placements not sorted ascending by place (index ${index})`);
+    previousPlace = sortPlace;
+  });
+
+  // exact placements are unique, except for a canon multi-victor first place
+  const exactPlacements = new Map<number, string[]>();
+  for (const placement of game.placements) {
+    if (placement.place === undefined) continue;
+    const tributeIdsAtPlace = exactPlacements.get(placement.place) ?? [];
+    tributeIdsAtPlace.push(placement.tributeId);
+    exactPlacements.set(placement.place, tributeIdsAtPlace);
+  }
+  for (const [place, tributeIdsAtPlace] of exactPlacements) {
+    const allowsTie = place === 1 && game.victorIds.length > 1;
+    if (tributeIdsAtPlace.length > 1 && !allowsTie) {
+      errors.push(`${file}: place ${place} is assigned to multiple tributes: ${tributeIdsAtPlace.join(', ')}`);
+    }
+  }
+
+  for (const exact of game.placements) {
+    if (exact.place === undefined) continue;
+    for (const ranged of game.placements) {
+      if (
+        ranged.tributeId !== exact.tributeId &&
+        ranged.placeMin !== undefined &&
+        ranged.placeMax !== undefined &&
+        exact.place >= ranged.placeMin &&
+        exact.place <= ranged.placeMax
+      ) {
+        errors.push(
+          `${file}: exact place ${exact.place} for "${exact.tributeId}" overlaps range ${ranged.placeMin}-${ranged.placeMax} for "${ranged.tributeId}"`,
+        );
+      }
+    }
   }
 
   // killedBy refers to a tribute in the same game, not itself
@@ -174,14 +228,49 @@ function checkGame(file: string, game: GameFile) {
     }
   }
 
-  // victorIds exist in people
+  // victorIds exist in people and their linked tributes placed first
   for (const vid of game.victorIds) {
     if (!personIdSet.has(vid)) errors.push(`${file}: victorId "${vid}" does not exist in people`);
+    const victorTributeIds = new Set(
+      game.tributes.filter((tribute) => tribute.personId === vid).map((tribute) => tribute.id),
+    );
+    const winningPlacement = game.placements.find(
+      (placement) => victorTributeIds.has(placement.tributeId) && placement.place === 1,
+    );
+    if (victorTributeIds.size > 0 && !winningPlacement) {
+      errors.push(`${file}: victorId "${vid}" has no linked tribute with place 1`);
+    }
   }
 }
 
 for (const { file, parsed } of games) {
   if (parsed) checkGame(file, parsed);
+}
+
+// archived victories agree in both directions: person.gamesWon, game.victorIds, and tribute.personId
+const validPeople = people.filter((entry) => entry.parsed).map((entry) => entry.parsed!);
+const validGames = games.filter((entry) => entry.parsed).map((entry) => entry.parsed!);
+for (const { file, parsed } of people) {
+  if (!parsed) continue;
+  for (const gameId of parsed.gamesWon) {
+    const game = validGames.find((candidate) => candidate.id === gameId);
+    if (!game) continue;
+    if (!game.victorIds.includes(parsed.id)) {
+      errors.push(`${file}: gamesWon includes game ${gameId}, but that game does not list "${parsed.id}" in victorIds`);
+    }
+    if (!game.tributes.some((tribute) => tribute.personId === parsed.id)) {
+      errors.push(`${file}: gamesWon includes game ${gameId}, but no tribute in that game links back to "${parsed.id}"`);
+    }
+  }
+}
+for (const { file, parsed } of games) {
+  if (!parsed) continue;
+  for (const victorId of parsed.victorIds) {
+    const victor = validPeople.find((person) => person.id === victorId);
+    if (victor && !victor.gamesWon.includes(parsed.id)) {
+      errors.push(`${file}: victorId "${victorId}" is missing game ${parsed.id} in that person's gamesWon`);
+    }
+  }
 }
 
 if (errors.length > 0) {

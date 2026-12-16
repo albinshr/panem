@@ -24,7 +24,9 @@ function strictWithUncertain<T extends Shape>(shape: T) {
 
 const placementShape = {
   tributeId: idString,
-  place: z.number().int().min(1).max(48),
+  place: z.number().int().min(1).max(48).optional(),
+  placeMin: z.number().int().min(1).max(48).optional(),
+  placeMax: z.number().int().min(1).max(48).optional(),
   killedBy: idString.optional(),
   causeOfDeath: z.string().optional(),
   timeOfDeath: z.number().optional(),
@@ -39,6 +41,7 @@ const tributeShape = {
   districtId: idString,
   gameId: z.number().int().positive(),
   age: z.number().int().positive().optional(),
+  bio: z.string().optional(),
   personId: idString.optional(),
   source: SourceSchema,
   uncertain: uncertainField,
@@ -84,6 +87,7 @@ const personShape = {
   name: z.string().min(1),
   districtId: idString,
   gamesWon: z.array(z.number().int().positive()),
+  bio: z.string().optional(),
   source: SourceSchema,
   uncertain: uncertainField,
 };

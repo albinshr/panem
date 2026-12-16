@@ -7,54 +7,6 @@
   "victorIds": [],
   "placements": [
     {
-      "tributeId": "075-katniss-everdeen",
-      "place": 1,
-      "causeOfDeath": "Survived; the Games ended with no victor",
-      "uncertain": [
-        "place"
-      ]
-    },
-    {
-      "tributeId": "075-peeta-mellark",
-      "place": 1,
-      "causeOfDeath": "Survived; the Games ended with no victor",
-      "uncertain": [
-        "place"
-      ]
-    },
-    {
-      "tributeId": "075-finnick-odair",
-      "place": 1,
-      "causeOfDeath": "Survived; the Games ended with no victor",
-      "uncertain": [
-        "place"
-      ]
-    },
-    {
-      "tributeId": "075-johanna-mason",
-      "place": 1,
-      "causeOfDeath": "Survived; the Games ended with no victor",
-      "uncertain": [
-        "place"
-      ]
-    },
-    {
-      "tributeId": "075-beetee-latier",
-      "place": 1,
-      "causeOfDeath": "Survived; the Games ended with no victor",
-      "uncertain": [
-        "place"
-      ]
-    },
-    {
-      "tributeId": "075-enobaria",
-      "place": 1,
-      "causeOfDeath": "Survived; the Games ended with no victor",
-      "uncertain": [
-        "place"
-      ]
-    },
-    {
       "tributeId": "075-brutus",
       "place": 7,
       "killedBy": "075-peeta-mellark",
@@ -114,71 +66,103 @@
     },
     {
       "tributeId": "075-male-morphling",
-      "place": 17,
       "causeOfDeath": "Killed in the Cornucopia bloodbath",
       "uncertain": [
         "place"
-      ]
+      ],
+      "placeMin": 17,
+      "placeMax": 24
     },
     {
       "tributeId": "075-woof",
-      "place": 17,
       "causeOfDeath": "Killed in the Cornucopia bloodbath",
       "uncertain": [
         "place"
-      ]
+      ],
+      "placeMin": 17,
+      "placeMax": 24
     },
     {
       "tributeId": "075-cecelia",
-      "place": 17,
       "causeOfDeath": "Killed in the Cornucopia bloodbath",
       "uncertain": [
         "place"
-      ]
+      ],
+      "placeMin": 17,
+      "placeMax": 24
     },
     {
       "tributeId": "075-d9-female",
-      "place": 17,
       "causeOfDeath": "Killed in the Cornucopia bloodbath",
       "uncertain": [
         "place"
-      ]
+      ],
+      "placeMin": 17,
+      "placeMax": 24
     },
     {
       "tributeId": "075-d10-female",
-      "place": 17,
       "causeOfDeath": "Killed in the Cornucopia bloodbath",
       "uncertain": [
         "place"
-      ]
+      ],
+      "placeMin": 17,
+      "placeMax": 24
     },
     {
       "tributeId": "075-seeder",
-      "place": 17,
       "causeOfDeath": "Killed in the Cornucopia bloodbath",
       "uncertain": [
         "place"
-      ]
+      ],
+      "placeMin": 17,
+      "placeMax": 24
     },
     {
       "tributeId": "075-d9-male",
-      "place": 17,
       "killedBy": "075-finnick-odair",
       "causeOfDeath": "Killed in the Cornucopia bloodbath",
       "uncertain": [
         "place",
         "killedBy"
-      ]
+      ],
+      "placeMin": 17,
+      "placeMax": 24
     },
     {
       "tributeId": "075-d5-male",
-      "place": 17,
       "killedBy": "075-finnick-odair",
       "causeOfDeath": "Killed in the Cornucopia bloodbath",
       "uncertain": [
         "place",
         "killedBy"
-      ]
+      ],
+      "placeMin": 17,
+      "placeMax": 24
+    },
+    {
+      "tributeId": "075-katniss-everdeen",
+      "causeOfDeath": "Survived; the Games ended with no victor"
+    },
+    {
+      "tributeId": "075-peeta-mellark",
+      "causeOfDeath": "Survived; the Games ended with no victor"
+    },
+    {
+      "tributeId": "075-finnick-odair",
+      "causeOfDeath": "Survived; the Games ended with no victor"
+    },
+    {
+      "tributeId": "075-johanna-mason",
+      "causeOfDeath": "Survived; the Games ended with no victor"
+    },
+    {
+      "tributeId": "075-beetee-latier",
+      "causeOfDeath": "Survived; the Games ended with no victor"
+    },
+    {
+      "tributeId": "075-enobaria",
+      "causeOfDeath": "Survived; the Games ended with no victor"
     }
   ],
   "tributes": [

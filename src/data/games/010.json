@@ -103,19 +103,21 @@
     },
     {
       "tributeId": "010-panlo",
-      "place": 17,
       "causeOfDeath": "Died from injuries caused by the Capitol Arena bombing.",
       "uncertain": [
         "place"
-      ]
+      ],
+      "placeMin": 17,
+      "placeMax": 18
     },
     {
       "tributeId": "010-sheaf",
-      "place": 17,
       "causeOfDeath": "Died from injuries caused by the Capitol Arena bombing.",
       "uncertain": [
         "place"
-      ]
+      ],
+      "placeMin": 17,
+      "placeMax": 18
     },
     {
       "tributeId": "010-sabyn",
@@ -124,35 +126,39 @@
     },
     {
       "tributeId": "010-facet",
-      "place": 20,
       "causeOfDeath": "Shot by Peacekeepers during an escape attempt.",
       "uncertain": [
         "place"
-      ]
+      ],
+      "placeMin": 20,
+      "placeMax": 21
     },
     {
       "tributeId": "010-velvereen",
-      "place": 20,
       "causeOfDeath": "Shot by Peacekeepers during an escape attempt.",
       "uncertain": [
         "place"
-      ]
+      ],
+      "placeMin": 20,
+      "placeMax": 21
     },
     {
       "tributeId": "010-otto",
-      "place": 22,
       "causeOfDeath": "Killed by shrapnel in the Capitol Arena bombing.",
       "uncertain": [
         "place"
-      ]
+      ],
+      "placeMin": 22,
+      "placeMax": 23
     },
     {
       "tributeId": "010-ginnee",
-      "place": 22,
       "causeOfDeath": "Killed by shrapnel in the Capitol Arena bombing.",
       "uncertain": [
         "place"
-      ]
+      ],
+      "placeMin": 22,
+      "placeMax": 23
     },
     {
       "tributeId": "010-brandy",

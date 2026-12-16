@@ -84,83 +84,93 @@
     },
     {
       "tributeId": "074-d3-female",
-      "place": 14,
       "causeOfDeath": "Killed in the Cornucopia bloodbath",
       "uncertain": [
         "place"
-      ]
+      ],
+      "placeMin": 14,
+      "placeMax": 23
     },
     {
       "tributeId": "074-bravura",
-      "place": 14,
       "causeOfDeath": "Killed in the Cornucopia bloodbath",
       "uncertain": [
         "place"
-      ]
+      ],
+      "placeMin": 14,
+      "placeMax": 23
     },
     {
       "tributeId": "074-d5-male",
-      "place": 14,
       "causeOfDeath": "Killed in the Cornucopia bloodbath",
       "uncertain": [
         "place"
-      ]
+      ],
+      "placeMin": 14,
+      "placeMax": 23
     },
     {
       "tributeId": "074-jason",
-      "place": 14,
       "causeOfDeath": "Killed in the Cornucopia bloodbath",
       "uncertain": [
         "place"
-      ]
+      ],
+      "placeMin": 14,
+      "placeMax": 23
     },
     {
       "tributeId": "074-d6-female",
-      "place": 14,
       "causeOfDeath": "Killed in the Cornucopia bloodbath",
       "uncertain": [
         "place"
-      ]
+      ],
+      "placeMin": 14,
+      "placeMax": 23
     },
     {
       "tributeId": "074-stele",
-      "place": 14,
       "causeOfDeath": "Killed in the Cornucopia bloodbath",
       "uncertain": [
         "place"
-      ]
+      ],
+      "placeMin": 14,
+      "placeMax": 23
     },
     {
       "tributeId": "074-d7-female",
-      "place": 14,
       "causeOfDeath": "Killed in the Cornucopia bloodbath",
       "uncertain": [
         "place"
-      ]
+      ],
+      "placeMin": 14,
+      "placeMax": 23
     },
     {
       "tributeId": "074-d8-male",
-      "place": 14,
       "causeOfDeath": "Killed in the Cornucopia bloodbath",
       "uncertain": [
         "place"
-      ]
+      ],
+      "placeMin": 14,
+      "placeMax": 23
     },
     {
       "tributeId": "074-d9-female",
-      "place": 14,
       "causeOfDeath": "Killed in the Cornucopia bloodbath",
       "uncertain": [
         "place"
-      ]
+      ],
+      "placeMin": 14,
+      "placeMax": 23
     },
     {
       "tributeId": "074-d10-female",
-      "place": 14,
       "causeOfDeath": "Killed in the Cornucopia bloodbath",
       "uncertain": [
         "place"
-      ]
+      ],
+      "placeMin": 14,
+      "placeMax": 23
     },
     {
       "tributeId": "074-d9-male",
@@ -176,6 +186,7 @@
       "districtId": "1",
       "gameId": 74,
       "age": 17,
+      "bio": "District 1 Career who speared Rue. Katniss shot him moments later.",
       "source": "canon",
       "uncertain": [
         "age"
@@ -198,6 +209,7 @@
       "districtId": "2",
       "gameId": 74,
       "age": 18,
+      "bio": "District 2 Career and final opponent in the 74th Games. Katniss ended his suffering after wolf mutts mauled him.",
       "source": "canon",
       "uncertain": [
         "age"
@@ -209,6 +221,7 @@
       "districtId": "2",
       "gameId": 74,
       "age": 15,
+      "bio": "District 2 Career who nearly killed Katniss at the feast. Thresh killed her after overhearing her taunt Katniss about Rue.",
       "source": "canon",
       "uncertain": [
         "age"
@@ -278,9 +291,9 @@
       "districtId": "5",
       "gameId": 74,
       "age": 14,
+      "bio": "District 5 tribute who survived by staying cautious and stealing supplies. She died after eating nightlock berries Peeta had gathered.",
       "source": "canon",
       "uncertain": [
-        "name",
         "age"
       ]
     },
@@ -410,6 +423,7 @@
       "districtId": "11",
       "gameId": 74,
       "age": 18,
+      "bio": "District 11 tribute who survived alone for much of the 74th Games. He spared Katniss at the feast because of her alliance with Rue.",
       "source": "canon",
       "uncertain": [
         "age"
@@ -421,6 +435,7 @@
       "districtId": "11",
       "gameId": 74,
       "age": 12,
+      "bio": "Twelve-year-old District 11 tribute who allied with Katniss Everdeen. After Marvel speared her, Katniss sang to her and covered her body with flowers.",
       "source": "canon"
     },
     {
