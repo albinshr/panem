@@ -1,0 +1,33 @@
+{
+  "id": 46,
+  "name": "46th Hunger Games",
+  "era": "Second Quarter",
+  "year": 46,
+  "victorIds": [
+    "palladium-barker"
+  ],
+  "placements": [
+    {
+      "tributeId": "046-palladium-barker",
+      "place": 1
+    }
+  ],
+  "source": "canon",
+  "sources": [
+    {
+      "title": "46th Hunger Games",
+      "url": "https://thehungergames.fandom.com/wiki/46th_Hunger_Games",
+      "revisionId": 972732
+    }
+  ],
+  "tributes": [
+    {
+      "id": "046-palladium-barker",
+      "name": "Palladium Barker",
+      "districtId": "1",
+      "gameId": 46,
+      "personId": "palladium-barker",
+      "source": "canon"
+    }
+  ]
+}

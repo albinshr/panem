@@ -1,0 +1,34 @@
+{
+  "id": 65,
+  "name": "65th Hunger Games",
+  "era": "Third Quarter",
+  "year": 65,
+  "victorIds": [
+    "finnick-odair"
+  ],
+  "placements": [
+    {
+      "tributeId": "065-finnick-odair",
+      "place": 1
+    }
+  ],
+  "notes": "Duration: About 10-12 days.",
+  "source": "canon",
+  "sources": [
+    {
+      "title": "65th Hunger Games",
+      "url": "https://thehungergames.fandom.com/wiki/65th_Hunger_Games",
+      "revisionId": 971613
+    }
+  ],
+  "tributes": [
+    {
+      "id": "065-finnick-odair",
+      "name": "Finnick Odair",
+      "districtId": "4",
+      "gameId": 65,
+      "personId": "finnick-odair",
+      "source": "canon"
+    }
+  ]
+}

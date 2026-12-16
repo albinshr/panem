@@ -5,5 +5,12 @@
   "gamesWon": [
     67
   ],
-  "source": "fanon"
+  "source": "fanon",
+  "sources": [
+    {
+      "title": "Augustus Braun",
+      "url": "https://thehungergames.fandom.com/wiki/Augustus_Braun",
+      "revisionId": 965937
+    }
+  ]
 }

@@ -1,0 +1,33 @@
+{
+  "id": 38,
+  "name": "38th Hunger Games",
+  "era": "Second Quarter",
+  "year": 38,
+  "victorIds": [
+    "porter-millicent-tripp"
+  ],
+  "placements": [
+    {
+      "tributeId": "038-porter-millicent-tripp",
+      "place": 1
+    }
+  ],
+  "source": "fanon",
+  "sources": [
+    {
+      "title": "38th Hunger Games",
+      "url": "https://thehungergames.fandom.com/wiki/38th_Hunger_Games",
+      "revisionId": 968783
+    }
+  ],
+  "tributes": [
+    {
+      "id": "038-porter-millicent-tripp",
+      "name": "Porter Millicent Tripp",
+      "districtId": "5",
+      "gameId": 38,
+      "personId": "porter-millicent-tripp",
+      "source": "fanon"
+    }
+  ]
+}

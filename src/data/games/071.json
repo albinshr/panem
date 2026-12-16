@@ -1,0 +1,33 @@
+{
+  "id": 71,
+  "name": "71st Hunger Games",
+  "era": "Third Quarter",
+  "year": 71,
+  "victorIds": [
+    "johanna-mason"
+  ],
+  "placements": [
+    {
+      "tributeId": "071-johanna-mason",
+      "place": 1
+    }
+  ],
+  "source": "canon",
+  "sources": [
+    {
+      "title": "71st Hunger Games",
+      "url": "https://thehungergames.fandom.com/wiki/71st_Hunger_Games",
+      "revisionId": 971634
+    }
+  ],
+  "tributes": [
+    {
+      "id": "071-johanna-mason",
+      "name": "Johanna Mason",
+      "districtId": "7",
+      "gameId": 71,
+      "personId": "johanna-mason",
+      "source": "canon"
+    }
+  ]
+}

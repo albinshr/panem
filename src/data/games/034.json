@@ -1,0 +1,33 @@
+{
+  "id": 34,
+  "name": "34th Hunger Games",
+  "era": "Second Quarter",
+  "year": 34,
+  "victorIds": [
+    "beetee-latier"
+  ],
+  "placements": [
+    {
+      "tributeId": "034-beetee-latier",
+      "place": 1
+    }
+  ],
+  "source": "canon",
+  "sources": [
+    {
+      "title": "34th Hunger Games",
+      "url": "https://thehungergames.fandom.com/wiki/34th_Hunger_Games",
+      "revisionId": 971688
+    }
+  ],
+  "tributes": [
+    {
+      "id": "034-beetee-latier",
+      "name": "Beetee Latier",
+      "districtId": "3",
+      "gameId": 34,
+      "personId": "beetee-latier",
+      "source": "canon"
+    }
+  ]
+}

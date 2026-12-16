@@ -8,5 +8,12 @@
   "source": "canon",
   "uncertain": [
     "name"
+  ],
+  "sources": [
+    {
+      "title": "District 2 male (73rd HG)",
+      "url": "https://thehungergames.fandom.com/wiki/District_2_male_(73rd_HG)",
+      "revisionId": 964061
+    }
   ]
 }

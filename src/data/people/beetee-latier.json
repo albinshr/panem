@@ -9,5 +9,12 @@
   "source": "canon",
   "uncertain": [
     "gamesWon"
+  ],
+  "sources": [
+    {
+      "title": "Beetee Latier",
+      "url": "https://thehungergames.fandom.com/wiki/Beetee_Latier",
+      "revisionId": 975800
+    }
   ]
 }

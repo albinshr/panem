@@ -1,0 +1,35 @@
+{
+  "id": 73,
+  "name": "73rd Hunger Games",
+  "era": "Third Quarter",
+  "year": 73,
+  "arena": "Ruined city",
+  "victorIds": [
+    "district-2-male-73rd-hg"
+  ],
+  "placements": [
+    {
+      "tributeId": "073-district-2-male-73rd-hg",
+      "place": 1
+    }
+  ],
+  "notes": "Head Gamemaker: Seneca Crane (film).",
+  "source": "canon",
+  "sources": [
+    {
+      "title": "73rd Hunger Games",
+      "url": "https://thehungergames.fandom.com/wiki/73rd_Hunger_Games",
+      "revisionId": 970691
+    }
+  ],
+  "tributes": [
+    {
+      "id": "073-district-2-male-73rd-hg",
+      "name": "District 2 male victor",
+      "districtId": "2",
+      "gameId": 73,
+      "personId": "district-2-male-73rd-hg",
+      "source": "canon"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": 62,
+  "name": "62nd Hunger Games",
+  "era": "Third Quarter",
+  "year": 62,
+  "victorIds": [
+    "enobaria"
+  ],
+  "placements": [
+    {
+      "tributeId": "062-enobaria",
+      "place": 1
+    }
+  ],
+  "source": "canon",
+  "sources": [
+    {
+      "title": "62nd Hunger Games",
+      "url": "https://thehungergames.fandom.com/wiki/62nd_Hunger_Games",
+      "revisionId": 968781
+    }
+  ],
+  "tributes": [
+    {
+      "id": "062-enobaria",
+      "name": "Enobaria",
+      "districtId": "2",
+      "gameId": 62,
+      "personId": "enobaria",
+      "source": "canon"
+    }
+  ]
+}

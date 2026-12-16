@@ -1,0 +1,34 @@
+{
+  "id": 49,
+  "name": "49th Hunger Games",
+  "era": "Second Quarter",
+  "year": 49,
+  "arena": "Nest of Mirrors",
+  "victorIds": [
+    "wiress"
+  ],
+  "placements": [
+    {
+      "tributeId": "049-wiress",
+      "place": 1
+    }
+  ],
+  "source": "canon",
+  "sources": [
+    {
+      "title": "49th Hunger Games",
+      "url": "https://thehungergames.fandom.com/wiki/49th_Hunger_Games",
+      "revisionId": 968779
+    }
+  ],
+  "tributes": [
+    {
+      "id": "049-wiress",
+      "name": "Wiress",
+      "districtId": "3",
+      "gameId": 49,
+      "personId": "wiress",
+      "source": "canon"
+    }
+  ]
+}

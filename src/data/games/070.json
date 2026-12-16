@@ -1,0 +1,34 @@
+{
+  "id": 70,
+  "name": "70th Hunger Games",
+  "era": "Third Quarter",
+  "year": 70,
+  "arena": "Dam",
+  "victorIds": [
+    "annie-cresta"
+  ],
+  "placements": [
+    {
+      "tributeId": "070-annie-cresta",
+      "place": 1
+    }
+  ],
+  "source": "canon",
+  "sources": [
+    {
+      "title": "70th Hunger Games",
+      "url": "https://thehungergames.fandom.com/wiki/70th_Hunger_Games",
+      "revisionId": 975077
+    }
+  ],
+  "tributes": [
+    {
+      "id": "070-annie-cresta",
+      "name": "Annie Cresta",
+      "districtId": "4",
+      "gameId": 70,
+      "personId": "annie-cresta",
+      "source": "canon"
+    }
+  ]
+}

@@ -345,5 +345,110 @@
   "source": "canon",
   "uncertain": [
     "era"
+  ],
+  "mentors": [
+    {
+      "name": "Livia Cardew",
+      "districtId": "1"
+    },
+    {
+      "name": "Palmyra Monty",
+      "districtId": "1"
+    },
+    {
+      "name": "Sejanus Plinth",
+      "districtId": "2"
+    },
+    {
+      "name": "Florus Friend",
+      "districtId": "2"
+    },
+    {
+      "name": "Io Jasper",
+      "districtId": "3"
+    },
+    {
+      "name": "Urban Canville",
+      "districtId": "3"
+    },
+    {
+      "name": "Persephone Price",
+      "districtId": "4"
+    },
+    {
+      "name": "Festus Creed",
+      "districtId": "4"
+    },
+    {
+      "name": "Dennis Fling",
+      "districtId": "5"
+    },
+    {
+      "name": "Iphigenia Moss",
+      "districtId": "5"
+    },
+    {
+      "name": "Apollo Ring",
+      "districtId": "6"
+    },
+    {
+      "name": "Diana Ring",
+      "districtId": "6"
+    },
+    {
+      "name": "Vipsania Sickle",
+      "districtId": "7"
+    },
+    {
+      "name": "Pliny Harrington",
+      "districtId": "7"
+    },
+    {
+      "name": "Juno Phipps",
+      "districtId": "8"
+    },
+    {
+      "name": "Hilarius Heavensbee",
+      "districtId": "8"
+    },
+    {
+      "name": "Gaius Breen",
+      "districtId": "9"
+    },
+    {
+      "name": "Androcles Anderson",
+      "districtId": "9"
+    },
+    {
+      "name": "Domitia Whimsiwick",
+      "districtId": "10"
+    },
+    {
+      "name": "Arachne Crane",
+      "districtId": "10"
+    },
+    {
+      "name": "Clemensia Dovecote",
+      "districtId": "11"
+    },
+    {
+      "name": "Felix Ravinstill",
+      "districtId": "11"
+    },
+    {
+      "name": "Lysistrata Vickers",
+      "districtId": "12"
+    },
+    {
+      "name": "Coriolanus Snow",
+      "districtId": "12"
+    }
+  ],
+  "sources": [
+    {
+      "title": "10th Hunger Games",
+      "url": "https://thehungergames.fandom.com/wiki/10th_Hunger_Games",
+      "revisionId": 976231
+    }
   ]
 }

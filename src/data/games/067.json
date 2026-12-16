@@ -1,0 +1,33 @@
+{
+  "id": 67,
+  "name": "67th Hunger Games",
+  "era": "Third Quarter",
+  "year": 67,
+  "victorIds": [
+    "augustus-braun"
+  ],
+  "placements": [
+    {
+      "tributeId": "067-augustus-braun",
+      "place": 1
+    }
+  ],
+  "source": "fanon",
+  "sources": [
+    {
+      "title": "67th Hunger Games",
+      "url": "https://thehungergames.fandom.com/wiki/67th_Hunger_Games",
+      "revisionId": 971635
+    }
+  ],
+  "tributes": [
+    {
+      "id": "067-augustus-braun",
+      "name": "Augustus Braun",
+      "districtId": "1",
+      "gameId": 67,
+      "personId": "augustus-braun",
+      "source": "fanon"
+    }
+  ]
+}

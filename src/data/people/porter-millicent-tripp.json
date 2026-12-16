@@ -5,5 +5,12 @@
   "gamesWon": [
     38
   ],
-  "source": "fanon"
+  "source": "fanon",
+  "sources": [
+    {
+      "title": "Porter Millicent Tripp",
+      "url": "https://thehungergames.fandom.com/wiki/Porter_Millicent_Tripp",
+      "revisionId": 972731
+    }
+  ]
 }

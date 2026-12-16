@@ -6,5 +6,12 @@
     50
   ],
   "bio": "District 12 victor of the second Quarter Quell. He later became the mentor for Katniss Everdeen and Peeta Mellark.",
-  "source": "canon"
+  "source": "canon",
+  "sources": [
+    {
+      "title": "Haymitch Abernathy",
+      "url": "https://thehungergames.fandom.com/wiki/Haymitch_Abernathy",
+      "revisionId": 975799
+    }
+  ]
 }

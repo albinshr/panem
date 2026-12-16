@@ -9,5 +9,12 @@
   "source": "canon",
   "uncertain": [
     "gamesWon"
+  ],
+  "sources": [
+    {
+      "title": "Wiress",
+      "url": "https://thehungergames.fandom.com/wiki/Wiress",
+      "revisionId": 975557
+    }
   ]
 }

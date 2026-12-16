@@ -1,0 +1,33 @@
+{
+  "id": 63,
+  "name": "63rd Hunger Games",
+  "era": "Third Quarter",
+  "year": 63,
+  "victorIds": [
+    "gloss"
+  ],
+  "placements": [
+    {
+      "tributeId": "063-gloss",
+      "place": 1
+    }
+  ],
+  "source": "fanon",
+  "sources": [
+    {
+      "title": "63rd Hunger Games",
+      "url": "https://thehungergames.fandom.com/wiki/63rd_Hunger_Games",
+      "revisionId": 960291
+    }
+  ],
+  "tributes": [
+    {
+      "id": "063-gloss",
+      "name": "Gloss",
+      "districtId": "1",
+      "gameId": 63,
+      "personId": "gloss",
+      "source": "fanon"
+    }
+  ]
+}

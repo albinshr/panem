@@ -405,5 +405,19 @@
   "source": "canon",
   "uncertain": [
     "year"
+  ],
+  "mentors": [
+    {
+      "name": "Haymitch Abernathy",
+      "districtId": "12",
+      "personId": "haymitch-abernathy"
+    }
+  ],
+  "sources": [
+    {
+      "title": "75th Hunger Games",
+      "url": "https://thehungergames.fandom.com/wiki/75th_Hunger_Games",
+      "revisionId": 975971
+    }
   ]
 }

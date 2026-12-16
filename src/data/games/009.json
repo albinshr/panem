@@ -1,0 +1,19 @@
+{
+  "id": 9,
+  "name": "9th Hunger Games",
+  "era": "Early Games",
+  "year": 9,
+  "arena": "Capitol Arena",
+  "victorIds": [],
+  "placements": [],
+  "notes": "Head Gamemaker: Dr. Volumnia Gaul.",
+  "source": "fanon",
+  "sources": [
+    {
+      "title": "9th Hunger Games",
+      "url": "https://thehungergames.fandom.com/wiki/9th_Hunger_Games",
+      "revisionId": 975628
+    }
+  ],
+  "tributes": []
+}

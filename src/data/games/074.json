@@ -460,5 +460,83 @@
   "source": "canon",
   "uncertain": [
     "year"
+  ],
+  "mentors": [
+    {
+      "name": "Cashmere",
+      "districtId": "1",
+      "personId": "cashmere"
+    },
+    {
+      "name": "Gloss",
+      "districtId": "1",
+      "personId": "gloss"
+    },
+    {
+      "name": "Brutus",
+      "districtId": "2",
+      "personId": "brutus",
+      "uncertain": true
+    },
+    {
+      "name": "Enobaria",
+      "districtId": "2",
+      "personId": "enobaria",
+      "uncertain": true
+    },
+    {
+      "name": "Beetee Latier",
+      "districtId": "3",
+      "personId": "beetee-latier",
+      "uncertain": true
+    },
+    {
+      "name": "Wiress",
+      "districtId": "3",
+      "personId": "wiress",
+      "uncertain": true
+    },
+    {
+      "name": "Finnick Odair",
+      "districtId": "4",
+      "personId": "finnick-odair",
+      "uncertain": true
+    },
+    {
+      "name": "Johanna Mason",
+      "districtId": "7",
+      "personId": "johanna-mason",
+      "uncertain": true
+    },
+    {
+      "name": "Blight",
+      "districtId": "7",
+      "personId": "blight",
+      "uncertain": true
+    },
+    {
+      "name": "Chaff",
+      "districtId": "11",
+      "personId": "chaff",
+      "uncertain": true
+    },
+    {
+      "name": "Seeder",
+      "districtId": "11",
+      "personId": "seeder",
+      "uncertain": true
+    },
+    {
+      "name": "Haymitch Abernathy",
+      "districtId": "12",
+      "personId": "haymitch-abernathy"
+    }
+  ],
+  "sources": [
+    {
+      "title": "74th Hunger Games",
+      "url": "https://thehungergames.fandom.com/wiki/74th_Hunger_Games",
+      "revisionId": 975989
+    }
   ]
 }

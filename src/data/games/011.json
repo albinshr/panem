@@ -1,0 +1,33 @@
+{
+  "id": 11,
+  "name": "11th Hunger Games",
+  "era": "Early Games",
+  "year": 11,
+  "victorIds": [
+    "mags-flanagan"
+  ],
+  "placements": [
+    {
+      "tributeId": "011-mags-flanagan",
+      "place": 1
+    }
+  ],
+  "source": "canon",
+  "sources": [
+    {
+      "title": "11th Hunger Games",
+      "url": "https://thehungergames.fandom.com/wiki/11th_Hunger_Games",
+      "revisionId": 962202
+    }
+  ],
+  "tributes": [
+    {
+      "id": "011-mags-flanagan",
+      "name": "Mags Flanagan",
+      "districtId": "4",
+      "gameId": 11,
+      "personId": "mags-flanagan",
+      "source": "canon"
+    }
+  ]
+}

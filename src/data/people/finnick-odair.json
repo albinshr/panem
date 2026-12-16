@@ -6,5 +6,12 @@
     65
   ],
   "bio": "District 4 victor who won the 65th Hunger Games at fourteen. Known for his trident and public charm, he returned to the arena for the third Quarter Quell.",
-  "source": "canon"
+  "source": "canon",
+  "sources": [
+    {
+      "title": "Finnick Odair",
+      "url": "https://thehungergames.fandom.com/wiki/Finnick_Odair",
+      "revisionId": 976281
+    }
+  ]
 }

@@ -5,5 +5,12 @@
   "gamesWon": [
     46
   ],
-  "source": "canon"
+  "source": "canon",
+  "sources": [
+    {
+      "title": "Palladium Barker",
+      "url": "https://thehungergames.fandom.com/wiki/Palladium_Barker",
+      "revisionId": 976054
+    }
+  ]
 }

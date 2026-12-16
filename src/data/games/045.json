@@ -1,0 +1,33 @@
+{
+  "id": 45,
+  "name": "45th Hunger Games",
+  "era": "Second Quarter",
+  "year": 45,
+  "victorIds": [
+    "chaff"
+  ],
+  "placements": [
+    {
+      "tributeId": "045-chaff",
+      "place": 1
+    }
+  ],
+  "source": "canon",
+  "sources": [
+    {
+      "title": "45th Hunger Games",
+      "url": "https://thehungergames.fandom.com/wiki/45th_Hunger_Games",
+      "revisionId": 968782
+    }
+  ],
+  "tributes": [
+    {
+      "id": "045-chaff",
+      "name": "Chaff",
+      "districtId": "11",
+      "gameId": 45,
+      "personId": "chaff",
+      "source": "canon"
+    }
+  ]
+}

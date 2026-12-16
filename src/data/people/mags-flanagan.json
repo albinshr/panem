@@ -9,5 +9,12 @@
   "source": "canon",
   "uncertain": [
     "gamesWon"
+  ],
+  "sources": [
+    {
+      "title": "Mags Flanagan",
+      "url": "https://thehungergames.fandom.com/wiki/Mags_Flanagan",
+      "revisionId": 976336
+    }
   ]
 }

@@ -10,6 +10,23 @@ const idString = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'id must be kebab-
 
 const uncertainField = z.array(z.string()).optional();
 
+// Wiki page a record was imported from, kept for CC BY-SA attribution.
+export const RecordSourceSchema = z.strictObject({
+  title: z.string().min(1),
+  url: z.string().url(),
+  revisionId: z.number().int().positive(),
+});
+export type RecordSource = z.infer<typeof RecordSourceSchema>;
+const sourcesField = z.array(RecordSourceSchema).optional();
+
+export const MentorSchema = z.strictObject({
+  name: z.string().min(1),
+  districtId: idString,
+  personId: idString.optional(),
+  uncertain: z.boolean().optional(),
+});
+export type Mentor = z.infer<typeof MentorSchema>;
+
 type Shape = z.ZodRawShape;
 
 function strictWithUncertain<T extends Shape>(shape: T) {
@@ -57,7 +74,10 @@ const gameShape = {
   arena: z.string().optional(),
   victorIds: z.array(idString),
   placements: z.array(PlacementSchema),
+  notes: z.string().optional(),
+  mentors: z.array(MentorSchema).optional(),
   source: SourceSchema,
+  sources: sourcesField,
   uncertain: uncertainField,
 };
 export const GameSchema = strictWithUncertain(gameShape);
@@ -89,6 +109,7 @@ const personShape = {
   gamesWon: z.array(z.number().int().positive()),
   bio: z.string().optional(),
   source: SourceSchema,
+  sources: sourcesField,
   uncertain: uncertainField,
 };
 export const PersonSchema = strictWithUncertain(personShape);

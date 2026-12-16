@@ -1,0 +1,33 @@
+{
+  "id": 64,
+  "name": "64th Hunger Games",
+  "era": "Third Quarter",
+  "year": 64,
+  "victorIds": [
+    "cashmere"
+  ],
+  "placements": [
+    {
+      "tributeId": "064-cashmere",
+      "place": 1
+    }
+  ],
+  "source": "fanon",
+  "sources": [
+    {
+      "title": "64th Hunger Games",
+      "url": "https://thehungergames.fandom.com/wiki/64th_Hunger_Games",
+      "revisionId": 960292
+    }
+  ],
+  "tributes": [
+    {
+      "id": "064-cashmere",
+      "name": "Cashmere",
+      "districtId": "1",
+      "gameId": 64,
+      "personId": "cashmere",
+      "source": "fanon"
+    }
+  ]
+}

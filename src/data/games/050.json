@@ -762,5 +762,73 @@
   "source": "canon",
   "uncertain": [
     "arena"
+  ],
+  "mentors": [
+    {
+      "name": "Palladium Barker",
+      "districtId": "1",
+      "personId": "palladium-barker",
+      "uncertain": true
+    },
+    {
+      "name": "Brutus",
+      "districtId": "2",
+      "personId": "brutus",
+      "uncertain": true
+    },
+    {
+      "name": "Lyme",
+      "districtId": "2",
+      "uncertain": true
+    },
+    {
+      "name": "Beetee Latier",
+      "districtId": "3",
+      "personId": "beetee-latier",
+      "uncertain": true
+    },
+    {
+      "name": "Porter Millicent Tripp",
+      "districtId": "5",
+      "personId": "porter-millicent-tripp",
+      "uncertain": true
+    },
+    {
+      "name": "Woof",
+      "districtId": "8",
+      "personId": "woof",
+      "uncertain": true
+    },
+    {
+      "name": "Chaff",
+      "districtId": "11",
+      "personId": "chaff",
+      "uncertain": true
+    },
+    {
+      "name": "Seeder",
+      "districtId": "11",
+      "personId": "seeder",
+      "uncertain": true
+    },
+    {
+      "name": "Mags Flanagan",
+      "districtId": "4",
+      "personId": "mags-flanagan",
+      "uncertain": true
+    },
+    {
+      "name": "Wiress",
+      "districtId": "3",
+      "personId": "wiress",
+      "uncertain": true
+    }
+  ],
+  "sources": [
+    {
+      "title": "50th Hunger Games",
+      "url": "https://thehungergames.fandom.com/wiki/50th_Hunger_Games",
+      "revisionId": 976251
+    }
   ]
 }
