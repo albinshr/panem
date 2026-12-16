@@ -15,6 +15,14 @@
       "title": "Johanna Mason",
       "url": "https://thehungergames.fandom.com/wiki/Johanna_Mason",
       "revisionId": 975303
+    },
+    {
+      "title": "Capitol Couture",
+      "url": "https://thehungergames.fandom.com/wiki/Capitol_Couture",
+      "revisionId": 953366
     }
-  ]
+  ],
+  "fieldBasis": {
+    "gamesWon": "companion"
+  }
 }

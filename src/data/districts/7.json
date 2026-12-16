@@ -8,5 +8,16 @@
   "source": "canon",
   "uncertain": [
     "placementNote"
-  ]
+  ],
+  "sources": [
+    {
+      "title": "District 7",
+      "url": "https://thehungergames.fandom.com/wiki/District_7",
+      "revisionId": 975761
+    }
+  ],
+  "fieldBasis": {
+    "industry": "book",
+    "placementNote": "theory"
+  }
 }

@@ -9,7 +9,8 @@
   "placements": [
     {
       "tributeId": "011-mags-flanagan",
-      "place": 1
+      "place": 1,
+      "basis": "companion"
     },
     {
       "tributeId": "011-d4-male"
@@ -21,6 +22,11 @@
       "title": "11th Hunger Games",
       "url": "https://thehungergames.fandom.com/wiki/11th_Hunger_Games",
       "revisionId": 962202
+    },
+    {
+      "title": "Capitol Couture",
+      "url": "https://thehungergames.fandom.com/wiki/Capitol_Couture",
+      "revisionId": 953366
     }
   ],
   "tributes": [
@@ -30,7 +36,11 @@
       "districtId": "4",
       "gameId": 11,
       "personId": "mags-flanagan",
-      "source": "canon"
+      "source": "canon",
+      "fieldBasis": {
+        "gameId": "companion",
+        "name": "companion"
+      }
     },
     {
       "id": "011-d4-male",
@@ -41,10 +51,17 @@
       "uncertain": [
         "name"
       ],
-      "bio": "When Mags told Haymitch about her first Games, the person she remembered wanting to protect was the boy who went with her."
+      "bio": "When Mags told Haymitch about her first Games, the person she remembered wanting to protect was the boy who went with her.",
+      "fieldBasis": {
+        "gameId": "companion"
+      }
     }
   ],
   "arena": "Wilderness",
   "arenaAccount": "For the first time, the Capitol sent the tributes out into the wild. Mags remembered taking turns on watch so her allies could sleep. She wanted to keep the boy from District 4 alive.",
-  "outcome": "Mags came home to District 4. Capitol Couture identifies her as the first victor sent around Panem on a Victory Tour; it does not say what happened in the final contest."
+  "outcome": "Mags came home to District 4. Capitol Couture identifies her as the first victor sent around Panem on a Victory Tour; it does not say what happened in the final contest.",
+  "fieldBasis": {
+    "victorIds": "companion",
+    "outcome": "companion"
+  }
 }

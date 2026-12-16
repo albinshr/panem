@@ -1,0 +1,41 @@
+// Printed marginal labels. Text carries their meaning, including in forced-colors mode.
+.evidence-tag {
+  --tag-ink: #ddd1ae;
+  --tag-rule: #81765b;
+  display: inline-block;
+  max-inline-size: 100%;
+  margin-inline: .3em;
+  padding: .08em .4em;
+  border: 1px solid var(--tag-rule);
+  border-inline-start-width: 2px;
+  border-radius: 2px;
+  background: #202820;
+  color: var(--tag-ink);
+  font: 550 .68rem/1.45 system-ui, sans-serif;
+  letter-spacing: .015em;
+  text-transform: none;
+  text-align: start;
+  vertical-align: .06em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+
+  &--film, &--companion, &--draft, &--stage, &--adaptation {
+    --tag-ink: #c1dce3;
+    --tag-rule: #71878d;
+  }
+  &--inference, &--theory, &--fan-story {
+    --tag-ink: #e6caba;
+    --tag-rule: #987a68;
+  }
+  &--fan-story { border-style: dashed; }
+}
+
+.dossier .evidence-field {
+  margin-top: .3rem;
+  color: var(--muted-strong);
+  font: .77rem/1.5 system-ui, sans-serif;
+}
+
+@media (forced-colors: active) {
+  .evidence-tag { border-color: CanvasText; }
+}

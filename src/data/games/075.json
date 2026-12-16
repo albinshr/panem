@@ -68,7 +68,11 @@
         "place"
       ],
       "placeMin": 17,
-      "placeMax": 24
+      "placeMax": 24,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference"
+      }
     },
     {
       "tributeId": "075-woof",
@@ -77,7 +81,11 @@
         "place"
       ],
       "placeMin": 17,
-      "placeMax": 24
+      "placeMax": 24,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference"
+      }
     },
     {
       "tributeId": "075-cecelia",
@@ -86,7 +94,11 @@
         "place"
       ],
       "placeMin": 17,
-      "placeMax": 24
+      "placeMax": 24,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference"
+      }
     },
     {
       "tributeId": "075-d9-female",
@@ -95,7 +107,11 @@
         "place"
       ],
       "placeMin": 17,
-      "placeMax": 24
+      "placeMax": 24,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference"
+      }
     },
     {
       "tributeId": "075-d10-female",
@@ -104,7 +120,11 @@
         "place"
       ],
       "placeMin": 17,
-      "placeMax": 24
+      "placeMax": 24,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference"
+      }
     },
     {
       "tributeId": "075-seeder",
@@ -113,7 +133,11 @@
         "place"
       ],
       "placeMin": 17,
-      "placeMax": 24
+      "placeMax": 24,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference"
+      }
     },
     {
       "tributeId": "075-d9-male",
@@ -124,7 +148,12 @@
         "killedBy"
       ],
       "placeMin": 17,
-      "placeMax": 24
+      "placeMax": 24,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference",
+        "killedBy": "inference"
+      }
     },
     {
       "tributeId": "075-d5-male",
@@ -135,7 +164,12 @@
         "killedBy"
       ],
       "placeMin": 17,
-      "placeMax": 24
+      "placeMax": 24,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference",
+        "killedBy": "inference"
+      }
     },
     {
       "tributeId": "075-katniss-everdeen",
@@ -173,7 +207,10 @@
       "source": "canon",
       "uncertain": [
         "age"
-      ]
+      ],
+      "fieldBasis": {
+        "age": "inference"
+      }
     },
     {
       "id": "075-cashmere",
@@ -185,7 +222,10 @@
       "source": "canon",
       "uncertain": [
         "age"
-      ]
+      ],
+      "fieldBasis": {
+        "age": "inference"
+      }
     },
     {
       "id": "075-brutus",
@@ -209,7 +249,10 @@
       "districtId": "3",
       "gameId": 75,
       "personId": "beetee-latier",
-      "source": "canon"
+      "source": "canon",
+      "fieldBasis": {
+        "name": "film"
+      }
     },
     {
       "id": "075-wiress",
@@ -238,7 +281,11 @@
       "source": "canon",
       "uncertain": [
         "age"
-      ]
+      ],
+      "fieldBasis": {
+        "name": "companion",
+        "age": "book"
+      }
     },
     {
       "id": "075-d5-male",
@@ -302,7 +349,10 @@
       "source": "canon",
       "uncertain": [
         "age"
-      ]
+      ],
+      "fieldBasis": {
+        "age": "inference"
+      }
     },
     {
       "id": "075-woof",

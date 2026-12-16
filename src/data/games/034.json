@@ -27,9 +27,16 @@
       "districtId": "3",
       "gameId": 34,
       "personId": "beetee-latier",
-      "source": "canon"
+      "source": "canon",
+      "fieldBasis": {
+        "name": "film"
+      }
     }
   ],
   "reaping": "On the day District 3 drew Beetee Latier’s name, Haymitch Abernathy was born in District 12. Beetee told him so sixteen years later, when his own son was about to enter the arena.",
-  "outcome": "Beetee salvaged electrical parts in the arena. When a group of tributes hunted him down, he electrocuted his pursuers and won. In the film Catching Fire, Haymitch puts their number at six."
+  "outcome": "Beetee salvaged electrical parts in the arena. When a group of tributes hunted him down, he electrocuted his pursuers and won.",
+  "notes": "In the film Catching Fire, Haymitch puts the number of tributes in that group at six.",
+  "fieldBasis": {
+    "notes": "film"
+  }
 }

@@ -6,7 +6,7 @@ test('fan outcome and roster stay apart from the book record', async ({ page }) 
   await page.goto('/games/1/');
   const panel = page.locator('#archive-panel');
   const fan = panel.getByRole('region', { name: 'Fan account' });
-  await expect(panel.locator('.file-stamp')).toContainText('Book record');
+  await expect(panel.locator('.file-stamp')).toContainText('Book canon');
   await expect(panel.locator('.file-facts')).toContainText('Not identified');
   await expect(fan.getByText(/separate from the books and films/)).toBeVisible();
   await expect(page.getByText('Semel Hunt', { exact: true })).toHaveCount(0);

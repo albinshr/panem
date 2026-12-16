@@ -1,0 +1,8 @@
+.evidence-key {
+  margin: .9rem 0; border-block: 1px solid var(--line); font-size: .82rem; color: var(--muted-strong);
+  summary { cursor: pointer; padding: .65rem 0; color: var(--gold); }
+  summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  p { margin: .45rem 0 .8rem; line-height: 1.55; }
+  dl > div { display: grid; grid-template-columns: 8rem minmax(0,1fr); align-items: baseline; gap: .6rem; margin-block: .6rem; }
+  dd { margin: 0; }
+}

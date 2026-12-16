@@ -1,9 +1,10 @@
-import type { District, GameFile, Person, Tribute } from '../../types/schema';
+import type { District, GameFile, Person, Placement, Tribute } from '../../types/schema';
 import { ordinal, gameLabel } from '../archive/format';
 import { selectionForTribute, tributeById } from '../archive/derive';
 import type { ArchiveSelection } from '../archive/selection';
 import { dateKey } from './date';
 import { confirmedVictor } from '../game/game-register';
+import { evidenceFor } from '../../components/evidence';
 
 export interface DailyQuestion {
   id: string;
@@ -48,23 +49,33 @@ function isDistinctTributeName(name: string): boolean {
   return !/^district\s+\d+/i.test(name) && !/^(female|male) morphling/i.test(name);
 }
 
-function hasReliableTributeName(tribute: Tribute): boolean {
-  return tribute.source === 'canon' && isDistinctTributeName(tribute.name) &&
-    !tribute.uncertain?.some(f => ['name', 'gameId', 'personId'].includes(f));
+type QuizRecord = District | GameFile | Person | Tribute | Placement;
+function bookFact(record: QuizRecord | undefined, ...fields: string[]) {
+  return !!record && fields.every(field => !record.uncertain?.includes(field) && evidenceFor(record, field) === 'book');
 }
 
 export function buildDailyQuestions(files: GameFile[], districts: District[], people: Person[] = []): DailyQuestion[] {
   const peopleById = new Map(people.map(p => [p.id, p]));
-  // Do not turn a secondary account or an inferred year into an unqualified quiz answer.
-  const games = files.filter(g => g.source === 'canon' && !g.uncertain?.includes('year'));
+  const games = files.filter(g => bookFact(g, 'year', 'id'));
+  function bookVictor(game: GameFile, id: string) {
+    const person = peopleById.get(id);
+    return confirmedVictor(game, person) && bookFact(game, 'victorIds') && bookFact(person, 'gamesWon', 'name');
+  }
   function reliableAppearance(game: GameFile, t: Tribute): boolean {
-    return !game.uncertain?.includes('tributes') && hasReliableTributeName(t) &&
-      (!t.personId || !game.victorIds.includes(t.personId) || confirmedVictor(game, peopleById.get(t.personId)));
+    const person = t.personId ? peopleById.get(t.personId) : undefined;
+    return bookFact(game, 'tributes') && isDistinctTributeName(t.name) && bookFact(t, 'name', 'gameId') &&
+      (!person || person.name !== t.name || bookFact(person, 'name')) &&
+      (!t.personId || (bookFact(t, 'personId') && (!game.victorIds.includes(t.personId) || bookVictor(game, t.personId))));
+  }
+  function bookPlacement(game: GameFile, placement: Placement, field: string) {
+    const inherited = evidenceFor(game, 'placements');
+    return inherited === 'book' && !game.uncertain?.includes('placements') && ['tributeId', field].every(key =>
+      !placement.uncertain?.includes(key) && evidenceFor(placement, key, inherited) === 'book');
   }
   const questions: DailyQuestion[] = [];
   const districtById = new Map(districts.map((district) => [district.id, district]));
   const districtNames = districts
-    .filter((district) => district.id !== 'capitol')
+    .filter((district) => district.id !== 'capitol' && bookFact(district, 'name'))
     .map((district) => district.name);
   const gameNames = games.map((game) => gameLabel(game.id));
   const victorNames = unique(
@@ -78,7 +89,7 @@ export function buildDailyQuestions(files: GameFile[], districts: District[], pe
   const knownAges = unique(
     games.flatMap((game) =>
       game.tributes.flatMap((tribute) =>
-        tribute.age !== undefined && !(tribute.uncertain ?? []).includes('age')
+        tribute.age !== undefined && bookFact(tribute, 'age')
           ? [String(tribute.age)]
           : [],
       ),
@@ -99,7 +110,7 @@ export function buildDailyQuestions(files: GameFile[], districts: District[], pe
   };
 
   for (const game of games) {
-    if (!game.uncertain?.includes('era') && game.era.includes('Second Quarter Quell')) {
+    if (bookFact(game, 'era') && (!game.reaping || bookFact(game, 'reaping')) && game.era.includes('Second Quarter Quell')) {
       addGameHistoryQuestion(
         `second-quell-${game.id}`,
         'Which Hunger Games doubled the usual number of reaped tributes for the Second Quarter Quell?',
@@ -107,7 +118,7 @@ export function buildDailyQuestions(files: GameFile[], districts: District[], pe
         `The ${gameLabel(game.id)} doubled the usual number of reaped tributes.`,
       );
     }
-    if (!game.uncertain?.includes('era') && game.era.includes('Third Quarter Quell')) {
+    if (bookFact(game, 'era') && game.era.includes('Third Quarter Quell')) {
       addGameHistoryQuestion(
         `third-quell-${game.id}`,
         'Which Hunger Games were the Third Quarter Quell?',
@@ -115,7 +126,7 @@ export function buildDailyQuestions(files: GameFile[], districts: District[], pe
         `The ${gameLabel(game.id)} were the Third Quarter Quell.`,
       );
     }
-    if (game.id === 75 && game.victorIds.length === 0) {
+    if (game.id === 75 && game.victorIds.length === 0 && !game.uncertain?.includes('victorIds') && (!game.fieldBasis?.victorIds || game.fieldBasis.victorIds === 'book') && (!game.outcome || bookFact(game, 'outcome'))) {
       addGameHistoryQuestion(
         `no-victor-${game.id}`,
         'Which Hunger Games ended without a victor?',
@@ -123,7 +134,7 @@ export function buildDailyQuestions(files: GameFile[], districts: District[], pe
         `The ${gameLabel(game.id)} ended without a victor.`,
       );
     }
-    if (game.victorIds.length === 2 && game.victorIds.every(id => confirmedVictor(game, peopleById.get(id)))) {
+    if (game.victorIds.length === 2 && game.victorIds.every(id => bookVictor(game, id))) {
       addGameHistoryQuestion(
         `two-victors-${game.id}`,
         'Which Hunger Games produced two victors?',
@@ -147,7 +158,7 @@ export function buildDailyQuestions(files: GameFile[], districts: District[], pe
       selection: selectionForTribute(victorTribute),
       fact: `${victorTribute.name} won the ${gameLabel(game.id)}.`,
     });
-    if (district && !victorTribute.uncertain?.includes('districtId') && !peopleById.get(victorTribute.personId!)?.uncertain?.includes('districtId')) {
+    if (district && bookFact(district, 'name') && bookFact(victorTribute, 'districtId') && bookFact(peopleById.get(victorTribute.personId!), 'districtId')) {
       questions.push({
         id: `victor-district-${game.id}`,
         kind: 'Victor record',
@@ -161,7 +172,7 @@ export function buildDailyQuestions(files: GameFile[], districts: District[], pe
   }
 
   for (const district of districts) {
-    if (district.id === 'capitol' || district.source !== 'canon' || district.uncertain?.includes('industry')) continue;
+    if (district.id === 'capitol' || !bookFact(district, 'name', 'industry')) continue;
     const seed = hashString(`district-${district.id}`);
     questions.push({
       id: `district-industry-${district.id}`,
@@ -178,7 +189,9 @@ export function buildDailyQuestions(files: GameFile[], districts: District[], pe
     for (const tribute of game.tributes) {
       if (!reliableAppearance(game, tribute)) continue;
       const district = districtById.get(tribute.districtId);
-      if (district && !(tribute.uncertain ?? []).includes('districtId')) {
+      const person = tribute.personId ? peopleById.get(tribute.personId) : undefined;
+      if (district && bookFact(district, 'name') && bookFact(tribute, 'districtId') &&
+        (!person || person.districtId !== tribute.districtId || bookFact(person, 'districtId'))) {
         const seed = hashString(`tribute-district-${tribute.id}`);
         questions.push({
           id: `tribute-district-${tribute.id}`,
@@ -191,7 +204,7 @@ export function buildDailyQuestions(files: GameFile[], districts: District[], pe
         });
       }
 
-      if (tribute.age !== undefined && !(tribute.uncertain ?? []).includes('age')) {
+      if (tribute.age !== undefined && bookFact(tribute, 'age')) {
         const answer = String(tribute.age);
         questions.push({
           id: `tribute-age-${tribute.id}`,
@@ -205,9 +218,9 @@ export function buildDailyQuestions(files: GameFile[], districts: District[], pe
       }
 
       const placement = game.placements.find((candidate) => candidate.tributeId === tribute.id);
-      if (!game.uncertain?.includes('placements') && placement?.place !== undefined && !(placement.uncertain ?? []).includes('place')) {
+      if (placement?.place !== undefined && bookPlacement(game, placement, 'place')) {
         const places = unique(game.placements.flatMap((candidate) =>
-          candidate.place === undefined ? [] : [ordinal(candidate.place)],
+          candidate.place === undefined || !bookPlacement(game, candidate, 'place') ? [] : [ordinal(candidate.place)],
         ));
         const answer = ordinal(placement.place);
         questions.push({
@@ -222,10 +235,10 @@ export function buildDailyQuestions(files: GameFile[], districts: District[], pe
       }
     }
 
-    if (game.uncertain?.includes('placements')) continue;
+    if (!bookFact(game, 'placements')) continue;
     const killerNames = unique(
       game.placements
-        .filter((placement) => placement.killedBy && !(placement.uncertain ?? []).includes('killedBy'))
+        .filter((placement) => placement.killedBy && bookPlacement(game, placement, 'killedBy'))
         .map((placement) => {
           const killer = tributeById(game, placement.killedBy!);
           return killer && reliableAppearance(game, killer) ? killer.name : '';
@@ -237,7 +250,7 @@ export function buildDailyQuestions(files: GameFile[], districts: District[], pe
       .map((tribute) => tribute.name);
 
     for (const placement of game.placements) {
-      if (!placement.killedBy || (placement.uncertain ?? []).includes('killedBy')) continue;
+      if (!placement.killedBy || !bookPlacement(game, placement, 'killedBy')) continue;
       const victim = tributeById(game, placement.tributeId);
       const killer = tributeById(game, placement.killedBy);
       if (!victim || !killer) continue;

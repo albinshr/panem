@@ -59,7 +59,12 @@
         "placeMin",
         "placeMax",
         "causeOfDeath"
-      ]
+      ],
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference",
+        "causeOfDeath": "inference"
+      }
     },
     {
       "tributeId": "050-ringina",
@@ -70,7 +75,12 @@
         "placeMin",
         "placeMax",
         "causeOfDeath"
-      ]
+      ],
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference",
+        "causeOfDeath": "inference"
+      }
     },
     {
       "tributeId": "050-panache-barker",
@@ -99,7 +109,12 @@
         "placeMin",
         "placeMax",
         "causeOfDeath"
-      ]
+      ],
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference",
+        "causeOfDeath": "inference"
+      }
     },
     {
       "tributeId": "050-camilla",
@@ -110,7 +125,12 @@
         "placeMin",
         "placeMax",
         "causeOfDeath"
-      ]
+      ],
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference",
+        "causeOfDeath": "inference"
+      }
     },
     {
       "tributeId": "050-janus",
@@ -121,7 +141,12 @@
         "placeMin",
         "placeMax",
         "causeOfDeath"
-      ]
+      ],
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference",
+        "causeOfDeath": "inference"
+      }
     },
     {
       "tributeId": "050-nona",
@@ -132,7 +157,12 @@
         "placeMin",
         "placeMax",
         "causeOfDeath"
-      ]
+      ],
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference",
+        "causeOfDeath": "inference"
+      }
     },
     {
       "tributeId": "050-dio",
@@ -143,7 +173,12 @@
         "placeMin",
         "placeMax",
         "causeOfDeath"
-      ]
+      ],
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference",
+        "causeOfDeath": "inference"
+      }
     },
     {
       "tributeId": "050-lect",
@@ -154,7 +189,12 @@
         "placeMin",
         "placeMax",
         "causeOfDeath"
-      ]
+      ],
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference",
+        "causeOfDeath": "inference"
+      }
     },
     {
       "tributeId": "050-coil",
@@ -165,7 +205,12 @@
         "placeMin",
         "placeMax",
         "causeOfDeath"
-      ]
+      ],
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference",
+        "causeOfDeath": "inference"
+      }
     },
     {
       "tributeId": "050-fisser",
@@ -176,7 +221,12 @@
         "placeMin",
         "placeMax",
         "causeOfDeath"
-      ]
+      ],
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference",
+        "causeOfDeath": "inference"
+      }
     },
     {
       "tributeId": "050-anion",
@@ -187,7 +237,12 @@
         "placeMin",
         "placeMax",
         "causeOfDeath"
-      ]
+      ],
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference",
+        "causeOfDeath": "inference"
+      }
     },
     {
       "tributeId": "050-atread",
@@ -198,7 +253,12 @@
         "placeMin",
         "placeMax",
         "causeOfDeath"
-      ]
+      ],
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference",
+        "causeOfDeath": "inference"
+      }
     },
     {
       "tributeId": "050-stamp",
@@ -209,7 +269,12 @@
         "placeMin",
         "placeMax",
         "causeOfDeath"
-      ]
+      ],
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference",
+        "causeOfDeath": "inference"
+      }
     },
     {
       "tributeId": "050-blossom",
@@ -220,7 +285,12 @@
         "placeMin",
         "placeMax",
         "causeOfDeath"
-      ]
+      ],
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference",
+        "causeOfDeath": "inference"
+      }
     },
     {
       "tributeId": "050-ampert-latier",
@@ -228,7 +298,10 @@
       "causeOfDeath": "Mauled by squirrel mutts.",
       "uncertain": [
         "place"
-      ]
+      ],
+      "fieldBasis": {
+        "place": "inference"
+      }
     },
     {
       "tributeId": "050-lou-lou",
@@ -238,7 +311,11 @@
       "uncertain": [
         "killedBy",
         "place"
-      ]
+      ],
+      "fieldBasis": {
+        "killedBy": "inference",
+        "place": "inference"
+      }
     },
     {
       "tributeId": "050-loupe",
@@ -247,7 +324,10 @@
       "causeOfDeath": "Poisoned by Maysilee's dart.",
       "uncertain": [
         "place"
-      ]
+      ],
+      "fieldBasis": {
+        "place": "inference"
+      }
     },
     {
       "tributeId": "050-carat",
@@ -270,7 +350,12 @@
         "placeMin",
         "placeMax",
         "causeOfDeath"
-      ]
+      ],
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference",
+        "causeOfDeath": "inference"
+      }
     },
     {
       "tributeId": "050-potena",
@@ -281,7 +366,12 @@
         "placeMin",
         "placeMax",
         "causeOfDeath"
-      ]
+      ],
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference",
+        "causeOfDeath": "inference"
+      }
     },
     {
       "tributeId": "050-miles",
@@ -698,7 +788,10 @@
       ],
       "uncertain": [
         "age"
-      ]
+      ],
+      "fieldBasis": {
+        "age": "film"
+      }
     },
     {
       "id": "050-atread",
@@ -874,7 +967,10 @@
       ],
       "uncertain": [
         "age"
-      ]
+      ],
+      "fieldBasis": {
+        "age": "adaptation"
+      }
     },
     {
       "id": "050-clayton",
@@ -1059,11 +1155,8 @@
       "name": "Lou Lou",
       "districtId": "12",
       "gameId": 50,
-      "bio": "A body double forced to impersonate Louella McCoy after Louella's death. Her real identity remains unknown.",
-      "source": "canon",
-      "uncertain": [
-        "districtId"
-      ]
+      "bio": "The Capitol sent her into the arena under Louella McCoy’s name after Louella died. District 12 was the district she represented, not her home. The book never gives her own name.",
+      "source": "canon"
     },
     {
       "id": "050-louella-mccoy",
@@ -1089,60 +1182,68 @@
       "name": "Palladium Barker",
       "districtId": "1",
       "personId": "palladium-barker",
-      "uncertain": true
+      "uncertain": true,
+      "basis": "inference"
     },
     {
       "name": "Brutus",
       "districtId": "2",
       "personId": "brutus",
-      "uncertain": true
+      "uncertain": true,
+      "basis": "inference"
     },
     {
       "name": "Lyme",
       "districtId": "2",
-      "uncertain": true
+      "uncertain": true,
+      "basis": "inference",
+      "personId": "lyme"
     },
     {
       "name": "Beetee Latier",
       "districtId": "3",
       "personId": "beetee-latier",
-      "uncertain": true
+      "basis": "book"
     },
     {
       "name": "Porter Millicent Tripp",
       "districtId": "5",
       "personId": "porter-millicent-tripp",
-      "uncertain": true
+      "uncertain": true,
+      "basis": "inference"
     },
     {
       "name": "Woof",
       "districtId": "8",
       "personId": "woof",
-      "uncertain": true
+      "uncertain": true,
+      "basis": "inference"
     },
     {
       "name": "Chaff",
       "districtId": "11",
       "personId": "chaff",
-      "uncertain": true
+      "uncertain": true,
+      "basis": "inference"
     },
     {
       "name": "Seeder",
       "districtId": "11",
       "personId": "seeder",
-      "uncertain": true
+      "uncertain": true,
+      "basis": "inference"
     },
     {
       "name": "Mags Flanagan",
-      "districtId": "4",
+      "districtId": "12",
       "personId": "mags-flanagan",
-      "uncertain": true
+      "basis": "book"
     },
     {
       "name": "Wiress",
-      "districtId": "3",
+      "districtId": "12",
       "personId": "wiress",
-      "uncertain": true
+      "basis": "book"
     }
   ],
   "sources": [

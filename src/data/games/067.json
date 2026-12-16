@@ -18,6 +18,11 @@
       "title": "67th Hunger Games",
       "url": "https://thehungergames.fandom.com/wiki/67th_Hunger_Games",
       "revisionId": 971635
+    },
+    {
+      "title": "Capitol Couture",
+      "url": "https://thehungergames.fandom.com/wiki/Capitol_Couture",
+      "revisionId": 953366
     }
   ],
   "tributes": [
@@ -27,8 +32,10 @@
       "districtId": "1",
       "gameId": 67,
       "personId": "augustus-braun",
-      "source": "adaptation"
+      "source": "adaptation",
+      "basis": "companion"
     }
   ],
-  "outcome": "Capitol Couture names Augustus Braun of District 1. Its Victory Tour publicity dwells on his polished clothes and his popularity back home. It says little about how he won."
+  "outcome": "Capitol Couture names Augustus Braun of District 1. Its Victory Tour publicity dwells on his polished clothes and his popularity back home. It says little about how he won.",
+  "basis": "companion"
 }

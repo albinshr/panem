@@ -1,14 +1,7 @@
 import { plainClick } from '../../components/RecordLink';
-import Badge from '../../components/Badge';
+import SourceKey from '../../components/SourceKey';
 import { navigateTo } from '../archive/selection';
 import { mapInsights } from './map-insights';
-
-const sources = [
-  ['canon', 'Stated in the books'],
-  ['adaptation', 'From a screen adaptation'],
-  ['fanon', 'A common fan interpretation'],
-  ['theory', 'A disputed reading'],
-] as const;
 
 export default function MapInsights() {
   return (
@@ -20,10 +13,7 @@ export default function MapInsights() {
           <p>{insight.body}</p>
         </details>
       ))}
-      <h3 className="section-title">Source key</h3>
-      <dl className="source-key">{sources.map(([source, label]) => (
-        <div key={source}><dt><Badge source={source} />{source}</dt><dd>{label}</dd></div>
-      ))}</dl>
+      <SourceKey />
       <a className="field-notes-link" href="/field-notes/" onClick={(event) => {
         if (!plainClick(event)) return;
         event.preventDefault();

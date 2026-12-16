@@ -35,7 +35,11 @@
       "causeOfDeath": "Killed in a fight, presumed to be with Cato",
       "uncertain": [
         "killedBy"
-      ]
+      ],
+      "fieldBasis": {
+        "killedBy": "inference",
+        "causeOfDeath": "inference"
+      }
     },
     {
       "tributeId": "074-clove",
@@ -88,7 +92,11 @@
         "place"
       ],
       "placeMin": 14,
-      "placeMax": 23
+      "placeMax": 23,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference"
+      }
     },
     {
       "tributeId": "074-bravura",
@@ -97,7 +105,11 @@
         "place"
       ],
       "placeMin": 14,
-      "placeMax": 23
+      "placeMax": 23,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference"
+      }
     },
     {
       "tributeId": "074-d5-male",
@@ -106,7 +118,11 @@
         "place"
       ],
       "placeMin": 14,
-      "placeMax": 23
+      "placeMax": 23,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference"
+      }
     },
     {
       "tributeId": "074-jason",
@@ -115,7 +131,11 @@
         "place"
       ],
       "placeMin": 14,
-      "placeMax": 23
+      "placeMax": 23,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference"
+      }
     },
     {
       "tributeId": "074-d6-female",
@@ -124,7 +144,11 @@
         "place"
       ],
       "placeMin": 14,
-      "placeMax": 23
+      "placeMax": 23,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference"
+      }
     },
     {
       "tributeId": "074-stele",
@@ -133,7 +157,11 @@
         "place"
       ],
       "placeMin": 14,
-      "placeMax": 23
+      "placeMax": 23,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference"
+      }
     },
     {
       "tributeId": "074-d7-female",
@@ -142,7 +170,11 @@
         "place"
       ],
       "placeMin": 14,
-      "placeMax": 23
+      "placeMax": 23,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference"
+      }
     },
     {
       "tributeId": "074-d8-male",
@@ -151,7 +183,11 @@
         "place"
       ],
       "placeMin": 14,
-      "placeMax": 23
+      "placeMax": 23,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference"
+      }
     },
     {
       "tributeId": "074-d9-female",
@@ -160,7 +196,11 @@
         "place"
       ],
       "placeMin": 14,
-      "placeMax": 23
+      "placeMax": 23,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference"
+      }
     },
     {
       "tributeId": "074-d10-female",
@@ -169,7 +209,11 @@
         "place"
       ],
       "placeMin": 14,
-      "placeMax": 23
+      "placeMax": 23,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference"
+      }
     },
     {
       "tributeId": "074-d9-male",
@@ -187,9 +231,9 @@
       "age": 17,
       "bio": "District 1 Career who speared Rue. Katniss shot him moments later.",
       "source": "canon",
-      "uncertain": [
-        "age"
-      ]
+      "fieldBasis": {
+        "age": "film"
+      }
     },
     {
       "id": "074-glimmer",
@@ -198,9 +242,6 @@
       "gameId": 74,
       "age": 17,
       "source": "canon",
-      "uncertain": [
-        "age"
-      ],
       "bio": "Glimmer carried the bow Katniss wanted. After the tracker jackers drove the Careers from their campsite, Katniss came back for it.",
       "sources": [
         {
@@ -208,7 +249,10 @@
           "url": "https://thehungergames.fandom.com/wiki/Glimmer",
           "revisionId": 975912
         }
-      ]
+      ],
+      "fieldBasis": {
+        "age": "film"
+      }
     },
     {
       "id": "074-cato",
@@ -218,9 +262,9 @@
       "age": 18,
       "bio": "District 2 Career and final opponent in the 74th Games. Katniss ended his suffering after wolf mutts mauled him.",
       "source": "canon",
-      "uncertain": [
-        "age"
-      ]
+      "fieldBasis": {
+        "age": "film"
+      }
     },
     {
       "id": "074-clove",
@@ -230,9 +274,9 @@
       "age": 15,
       "bio": "District 2 Career who nearly killed Katniss at the feast. Thresh killed her after overhearing her taunt Katniss about Rue.",
       "source": "canon",
-      "uncertain": [
-        "age"
-      ]
+      "fieldBasis": {
+        "age": "film"
+      }
     },
     {
       "id": "074-fila",
@@ -241,10 +285,6 @@
       "gameId": 74,
       "age": 14,
       "source": "adaptation",
-      "uncertain": [
-        "name",
-        "age"
-      ],
       "bio": "The stage adaptation names the boy from District 3 Fila. In the novel, his skill with electronics earns him a place with the Careers.",
       "sources": [
         {
@@ -252,7 +292,14 @@
           "url": "https://thehungergames.fandom.com/wiki/Fila",
           "revisionId": 975923
         }
-      ]
+      ],
+      "fieldBasis": {
+        "age": "film",
+        "name": "stage",
+        "districtId": "book",
+        "gameId": "book"
+      },
+      "basis": "stage"
     },
     {
       "id": "074-d3-female",
@@ -262,9 +309,11 @@
       "age": 13,
       "source": "canon",
       "uncertain": [
-        "name",
-        "age"
-      ]
+        "name"
+      ],
+      "fieldBasis": {
+        "age": "film"
+      }
     },
     {
       "id": "074-bravura",
@@ -272,9 +321,6 @@
       "districtId": "4",
       "gameId": 74,
       "source": "adaptation",
-      "uncertain": [
-        "name"
-      ],
       "bio": "An early screenplay calls the District 4 boy Bravura. Neither the novel nor the released film uses that name.",
       "sources": [
         {
@@ -282,7 +328,13 @@
           "url": "https://thehungergames.fandom.com/wiki/Bravura",
           "revisionId": 976030
         }
-      ]
+      ],
+      "basis": "draft",
+      "fieldBasis": {
+        "name": "draft",
+        "districtId": "book",
+        "gameId": "book"
+      }
     },
     {
       "id": "074-tippet",
@@ -291,10 +343,6 @@
       "gameId": 74,
       "age": 16,
       "source": "adaptation",
-      "uncertain": [
-        "name",
-        "age"
-      ],
       "bio": "Tippet is the stage name for District 4’s girl. In the book she runs with the Careers and dies alongside Glimmer after the tracker jacker attack.",
       "sources": [
         {
@@ -302,7 +350,14 @@
           "url": "https://thehungergames.fandom.com/wiki/Tippet",
           "revisionId": 975920
         }
-      ]
+      ],
+      "fieldBasis": {
+        "age": "film",
+        "name": "stage",
+        "districtId": "book",
+        "gameId": "book"
+      },
+      "basis": "stage"
     },
     {
       "id": "074-d5-male",
@@ -312,9 +367,11 @@
       "age": 15,
       "source": "canon",
       "uncertain": [
-        "name",
-        "age"
-      ]
+        "name"
+      ],
+      "fieldBasis": {
+        "age": "film"
+      }
     },
     {
       "id": "074-foxface",
@@ -324,9 +381,9 @@
       "age": 14,
       "bio": "District 5 tribute who survived by staying cautious and stealing supplies. She died after eating nightlock berries Peeta had gathered.",
       "source": "canon",
-      "uncertain": [
-        "age"
-      ]
+      "fieldBasis": {
+        "age": "film"
+      }
     },
     {
       "id": "074-jason",
@@ -335,10 +392,6 @@
       "gameId": 74,
       "age": 16,
       "source": "adaptation",
-      "uncertain": [
-        "name",
-        "age"
-      ],
       "bio": "The film gives the District 6 boy a name during training. The book does not name him.",
       "sources": [
         {
@@ -346,7 +399,14 @@
           "url": "https://thehungergames.fandom.com/wiki/Jason",
           "revisionId": 976118
         }
-      ]
+      ],
+      "fieldBasis": {
+        "age": "film",
+        "name": "film",
+        "districtId": "book",
+        "gameId": "book"
+      },
+      "basis": "film"
     },
     {
       "id": "074-d6-female",
@@ -356,9 +416,11 @@
       "age": 15,
       "source": "canon",
       "uncertain": [
-        "name",
-        "age"
-      ]
+        "name"
+      ],
+      "fieldBasis": {
+        "age": "film"
+      }
     },
     {
       "id": "074-stele",
@@ -367,10 +429,6 @@
       "gameId": 74,
       "age": 17,
       "source": "adaptation",
-      "uncertain": [
-        "name",
-        "age"
-      ],
       "bio": "Stele is the name used on stage for District 7’s boy. The novel never gives him a name.",
       "sources": [
         {
@@ -378,7 +436,14 @@
           "url": "https://thehungergames.fandom.com/wiki/Stele",
           "revisionId": 976119
         }
-      ]
+      ],
+      "fieldBasis": {
+        "age": "film",
+        "name": "stage",
+        "districtId": "book",
+        "gameId": "book"
+      },
+      "basis": "stage"
     },
     {
       "id": "074-d7-female",
@@ -388,9 +453,11 @@
       "age": 16,
       "source": "canon",
       "uncertain": [
-        "name",
-        "age"
-      ]
+        "name"
+      ],
+      "fieldBasis": {
+        "age": "film"
+      }
     },
     {
       "id": "074-d8-male",
@@ -400,9 +467,11 @@
       "age": 14,
       "source": "canon",
       "uncertain": [
-        "name",
-        "age"
-      ]
+        "name"
+      ],
+      "fieldBasis": {
+        "age": "film"
+      }
     },
     {
       "id": "074-heddle",
@@ -411,10 +480,6 @@
       "gameId": 74,
       "age": 13,
       "source": "adaptation",
-      "uncertain": [
-        "name",
-        "age"
-      ],
       "bio": "The stage adaptation calls District 8’s girl Heddle. In the book the Careers find her after she lights a fire to keep warm.",
       "sources": [
         {
@@ -422,7 +487,14 @@
           "url": "https://thehungergames.fandom.com/wiki/Heddle",
           "revisionId": 973878
         }
-      ]
+      ],
+      "fieldBasis": {
+        "age": "film",
+        "name": "stage",
+        "districtId": "book",
+        "gameId": "book"
+      },
+      "basis": "stage"
     },
     {
       "id": "074-d9-male",
@@ -432,9 +504,11 @@
       "age": 14,
       "source": "canon",
       "uncertain": [
-        "name",
-        "age"
-      ]
+        "name"
+      ],
+      "fieldBasis": {
+        "age": "film"
+      }
     },
     {
       "id": "074-d9-female",
@@ -444,9 +518,11 @@
       "age": 14,
       "source": "canon",
       "uncertain": [
-        "name",
-        "age"
-      ]
+        "name"
+      ],
+      "fieldBasis": {
+        "age": "film"
+      }
     },
     {
       "id": "074-drove",
@@ -455,10 +531,6 @@
       "gameId": 74,
       "age": 18,
       "source": "adaptation",
-      "uncertain": [
-        "name",
-        "age"
-      ],
       "bio": "Drove is the stage name for the District 10 boy. Katniss notices him in training because he walks with a limp.",
       "sources": [
         {
@@ -466,7 +538,14 @@
           "url": "https://thehungergames.fandom.com/wiki/Drove",
           "revisionId": 976063
         }
-      ]
+      ],
+      "fieldBasis": {
+        "age": "film",
+        "name": "stage",
+        "districtId": "book",
+        "gameId": "book"
+      },
+      "basis": "stage"
     },
     {
       "id": "074-d10-female",
@@ -476,9 +555,11 @@
       "age": 16,
       "source": "canon",
       "uncertain": [
-        "name",
-        "age"
-      ]
+        "name"
+      ],
+      "fieldBasis": {
+        "age": "film"
+      }
     },
     {
       "id": "074-thresh",
@@ -488,9 +569,9 @@
       "age": 18,
       "bio": "District 11 tribute who survived alone for much of the 74th Games. He spared Katniss at the feast because of her alliance with Rue.",
       "source": "canon",
-      "uncertain": [
-        "age"
-      ]
+      "fieldBasis": {
+        "age": "film"
+      }
     },
     {
       "id": "074-rue",
@@ -525,66 +606,76 @@
     {
       "name": "Cashmere",
       "districtId": "1",
-      "personId": "cashmere"
+      "personId": "cashmere",
+      "basis": "companion"
     },
     {
       "name": "Gloss",
       "districtId": "1",
-      "personId": "gloss"
+      "personId": "gloss",
+      "basis": "companion"
     },
     {
       "name": "Brutus",
       "districtId": "2",
       "personId": "brutus",
-      "uncertain": true
+      "uncertain": true,
+      "basis": "inference"
     },
     {
       "name": "Enobaria",
       "districtId": "2",
       "personId": "enobaria",
-      "uncertain": true
+      "uncertain": true,
+      "basis": "inference"
     },
     {
       "name": "Beetee Latier",
       "districtId": "3",
       "personId": "beetee-latier",
-      "uncertain": true
+      "uncertain": true,
+      "basis": "inference"
     },
     {
       "name": "Wiress",
       "districtId": "3",
       "personId": "wiress",
-      "uncertain": true
+      "uncertain": true,
+      "basis": "inference"
     },
     {
       "name": "Finnick Odair",
       "districtId": "4",
       "personId": "finnick-odair",
-      "uncertain": true
+      "basis": "book"
     },
     {
       "name": "Johanna Mason",
       "districtId": "7",
       "personId": "johanna-mason",
-      "uncertain": true
+      "uncertain": true,
+      "basis": "inference"
     },
     {
       "name": "Blight",
       "districtId": "7",
       "personId": "blight",
-      "uncertain": true
+      "uncertain": true,
+      "basis": "inference"
     },
     {
       "name": "Chaff",
       "districtId": "11",
       "personId": "chaff",
-      "uncertain": true
+      "uncertain": true,
+      "basis": "inference"
     },
     {
       "name": "Seeder",
       "districtId": "11",
       "personId": "seeder",
-      "uncertain": true
+      "uncertain": true,
+      "basis": "inference"
     },
     {
       "name": "Haymitch Abernathy",
@@ -601,5 +692,19 @@
   ],
   "reaping": "Twelve-year-old Primrose Everdeen had just one slip in the bowl. When Effie read it, her older sister Katniss volunteered. The boys’ draw was Peeta Mellark, the baker’s son who had once given a starving Katniss bread.",
   "arenaAccount": "Katniss hunted in the woods and slept in trees. Rue helped her turn the Career tributes’ attention away from their supplies. After Rue died, Katniss covered her in flowers before the hovercraft arrived. An announcement that two tributes from the same district could win sent Katniss looking for Peeta.",
-  "outcome": "Once Cato was dead, the Gamemakers withdrew the promise of two victors. Katniss held out nightlock berries to Peeta. Faced with the prospect of no one left to crown, the announcer stopped them and declared both tributes from District 12 the winners."
+  "outcome": "Once Cato was dead, the Gamemakers withdrew the promise of two victors. Katniss held out nightlock berries to Peeta. Faced with the prospect of no one left to crown, the announcer stopped them and declared both tributes from District 12 the winners.",
+  "versionNotes": [
+    {
+      "topic": "Who gave Katniss the mockingjay pin?",
+      "book": "Madge Undersee visits Katniss after the reaping. She gives Katniss her gold pin and asks her to wear it in the arena.",
+      "film": "Katniss finds the pin at the Hob and gives it to Prim for luck. After Katniss volunteers, Prim gives it back to her.",
+      "sources": [
+        {
+          "title": "Mockingjay pin",
+          "url": "https://thehungergames.fandom.com/wiki/Mockingjay_pin",
+          "revisionId": 968092
+        }
+      ]
+    }
+  ]
 }

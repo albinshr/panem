@@ -8,5 +8,17 @@
   "source": "canon",
   "uncertain": [
     "placementNote"
-  ]
+  ],
+  "sources": [
+    {
+      "title": "District 12",
+      "url": "https://thehungergames.fandom.com/wiki/District_12",
+      "revisionId": 975988
+    }
+  ],
+  "fieldBasis": {
+    "industry": "book",
+    "placementNote": "theory",
+    "region": "book"
+  }
 }

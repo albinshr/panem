@@ -3,6 +3,10 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { DEFAULT_SITE_ORIGIN, SITE_NAME, SITE_DESCRIPTION, pageTitle } from '../src/config/site.ts';
+import { gameYears } from '../src/features/game/game-register.ts';
+import { EVIDENCE_LABELS, evidenceFor, type EvidenceRecord } from '../src/components/evidence.ts';
+import type { District, GameFile, Person } from '../src/types/schema.ts';
 
 type Selection =
   | { type: 'district'; id: string }
@@ -12,17 +16,15 @@ type Selection =
 
 const dist = resolve('dist');
 const ssrDir = resolve('dist-ssr');
-const site = (process.env.VITE_SITE_URL || process.env.CF_PAGES_URL || 'https://panem-archives.pages.dev').replace(/\/$/, '');
+const site = (process.env.VITE_SITE_URL || process.env.CF_PAGES_URL || DEFAULT_SITE_ORIGIN).replace(/\/$/, '');
 
 const server = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
-const { districts, games, people } = server.getArchiveSnapshot();
+const { districts, games, people }: { districts: District[]; games: GameFile[]; people: Person[] } = server.getArchiveSnapshot();
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const clip = (s: string, n = 160) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
-const defaultDescription =
-  'Explore the districts, Hunger Games, victors, and tributes of Panem in an interactive archive.';
 
 interface Page {
   path: string;
@@ -36,65 +38,74 @@ function selectionPage(selection: Selection, description: string, image: string)
   const label = server.selectionLabel(selection, games, districts, people);
   return {
     path: server.selectionToPath(selection),
-    title: `${label} — Panem Archives`,
+    title: pageTitle(label),
     description: clip(description),
     image,
     type: 'article',
   };
 }
 
-const districtName = (id: string) => districts.find((d: { id: string }) => d.id === id)?.name ?? id;
+function describe(record: EvidenceRecord, field: string, text: string) {
+  const basis = evidenceFor(record, field);
+  const uncertain = Array.isArray(record.uncertain) && record.uncertain.includes(field);
+  const label = basis ? EVIDENCE_LABELS[basis] : '';
+  const source = [label, uncertain && basis !== 'inference' ? 'uncertain' : ''].filter(Boolean).join(', ');
+  const name = record.fieldBasis?.name && evidenceFor(record, 'name');
+  const nameNote = name && name !== basis ? `Name: ${EVIDENCE_LABELS[name]}. ` : '';
+  return nameNote + (source ? `${source}: ` : '') + text;
+}
+
+const districtName = (id: string) => districts.find((d) => d.id === id)?.name ?? id;
 
 const pages: Page[] = [
-  { path: '/', title: 'Panem Archives', description: defaultDescription, image: '/og/default.png' },
+  { path: '/', title: pageTitle(), description: SITE_DESCRIPTION, image: '/og/default.png' },
   {
     path: '/timeline/',
-    title: 'Timeline of the Hunger Games — Panem Archives',
-    description: 'Browse 75 years of the Hunger Games. See which years have surviving records.',
+    title: pageTitle('Timeline of the Hunger Games'),
+    description: `Browse ${gameYears.length} years of the Hunger Games. See which years have surviving records.`,
     image: '/og/default.png',
   },
   {
     path: '/search/',
-    title: 'Search the archive — Panem Archives',
+    title: pageTitle('Search the archive'),
     description: 'Search districts, Games, victors and tributes of Panem.',
     image: '/og/default.png',
   },
-  { path: '/reading-room/', title: 'Reading room — Panem Archives', description: 'Start with District 12, answer the Daily Reaping, or open an unexplored record.', image: '/og/default.png' },
-  { path: '/field-notes/', title: 'Fan archive — Panem Archives', description: 'Browse The Hunger Games Archives Wiki’s fan-written history, kept separate from the novels and films.', image: '/og/default.png' },
-  { path: '/districts/', title: 'Districts — Panem Archives', description: 'Every district of Panem, with its industry.', image: '/og/default.png' },
-  { path: '/games/', title: 'Hunger Games — Panem Archives', description: 'Browse all 75 Hunger Games years, with sourced accounts and gaps marked.', image: '/og/default.png' },
-  { path: '/people/', title: 'People — Panem Archives', description: 'Find tributes, victors, and other people of Panem by name or district.', image: '/og/default.png' },
-  ...districts.map((d: { id: string; name: string; industry: string; region: string }) =>
+  { path: '/reading-room/', title: pageTitle('Reading room'), description: 'Start with District 12, answer the Daily Reaping, or open an unexplored record.', image: '/og/default.png' },
+  { path: '/field-notes/', title: pageTitle('Fan archive'), description: 'Browse The Hunger Games Archives Wiki’s fan-written history, kept separate from the novels and films.', image: '/og/default.png' },
+  { path: '/districts/', title: pageTitle('Districts'), description: 'Every district of Panem, with its industry.', image: '/og/default.png' },
+  { path: '/games/', title: pageTitle('Hunger Games'), description: `Browse all ${gameYears.length} Hunger Games years, with sourced accounts and gaps marked.`, image: '/og/default.png' },
+  { path: '/people/', title: pageTitle('People'), description: 'Find tributes, victors, and other people of Panem by name or district.', image: '/og/default.png' },
+  ...districts.map((d) =>
     selectionPage(
       { type: 'district', id: d.id },
-      `${d.name} of Panem: ${d.industry}. Region: ${d.region}.`,
+      describe(d, 'industry', `${d.name} of Panem: ${d.industry}.`),
       `/og/district/${d.id}.png`,
     ),
   ),
-  ...games.map((g: { id: number; name: string; reaping?: string; outcome?: string; arenaAccount?: string; source: string }) =>
-    selectionPage(
-      { type: 'game', id: g.id },
-      `${g.source === 'adaptation' ? 'Adaptation account: ' : g.source === 'fanon' ? 'Fan account: ' : ''}${g.reaping ?? g.outcome ?? g.arenaAccount ?? g.name}`,
-      `/og/games/${g.id}.png`,
-    ),
-  ),
-  ...Array.from({ length: 75 }, (_, i) => i + 1)
+  ...games.map((g) => {
+    const field = g.reaping ? 'reaping' : g.outcome ? 'outcome' : g.arenaAccount ? 'arenaAccount' : 'name';
+    const primary = evidenceFor(g), detail = evidenceFor(g, field);
+    const record = primary && primary !== detail ? `Games record: ${EVIDENCE_LABELS[primary]}. ` : '';
+    return selectionPage({ type: 'game', id: g.id }, record + describe(g, field, g[field]!), `/og/games/${g.id}.png`);
+  }),
+  ...gameYears
     .filter(id => !games.some((g: { id: number }) => g.id === id))
     .map(id => selectionPage({ type: 'game', id }, 'This year has no full Games file in the archive.', '/og/gaps.png')),
-  ...people.map((p: { id: string; name: string; districtId: string; bio?: string }) =>
+  ...people.map((p) =>
     selectionPage(
       { type: 'person', id: p.id },
-      p.bio ?? `${p.name} of ${districtName(p.districtId)}.`,
+      describe(p, p.bio ? 'bio' : 'districtId', p.bio ?? `${p.name} of ${districtName(p.districtId)}.`),
       `/og/person/${p.id}.png`,
     ),
   ),
-  ...games.flatMap((g: { tributes: { id: string; name: string; districtId: string; personId?: string; bio?: string }[]; name: string }) =>
+  ...games.flatMap((g) =>
     g.tributes
       .filter((t) => !t.personId)
       .map((t) =>
         selectionPage(
           { type: 'tribute', id: t.id },
-          t.bio ?? `${t.name}, tribute from ${districtName(t.districtId)} in the ${g.name}.`,
+          describe(t, t.bio ? 'bio' : 'gameId', t.bio ?? `${t.name}, tribute from ${districtName(t.districtId)} in the ${g.name}.`),
           `/og/tribute/${t.id}.png`,
         ),
       ),
@@ -109,7 +120,7 @@ function headFor(page: Page, canonical: boolean): string {
     `<title>${esc(page.title)}</title>`,
     `<meta name="description" content="${esc(page.description)}" />`,
     canonical ? `<link rel="canonical" href="${esc(url)}" />` : '<meta name="robots" content="noindex" />',
-    `<meta property="og:site_name" content="Panem Archives" />`,
+    `<meta property="og:site_name" content="${esc(SITE_NAME)}" />`,
     `<meta property="og:title" content="${esc(page.title)}" />`,
     `<meta property="og:description" content="${esc(page.description)}" />`,
     `<meta property="og:type" content="${page.type ?? 'website'}" />`,
@@ -143,7 +154,7 @@ for (const page of pages) {
 }
 
 // A missing URL should never look like a valid archive record or load the atlas.
-writeFileSync(join(dist, '404.html'), `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="/not-found.css"><title>Page not found — Panem Archives</title></head><body><main><img src="/atlas-seal.svg" width="48" height="48" alt=""><p>Panem Archives · 404</p><h1>Page not found</h1><p>There’s no archive record at this address.</p><nav><a href="/">Map</a><a href="/districts/">Districts</a><a href="/games/">Games</a><a href="/people/">People</a></nav></main></body></html>`);
+writeFileSync(join(dist, '404.html'), `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="/not-found.css"><title>${esc(pageTitle('Page not found'))}</title></head><body><main><img src="/atlas-seal.svg" width="48" height="48" alt=""><p>${esc(SITE_NAME)} · 404</p><h1>Page not found</h1><p>There’s no archive record at this address.</p><nav><a href="/">Map</a><a href="/districts/">Districts</a><a href="/games/">Games</a><a href="/people/">People</a></nav></main></body></html>`);
 
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(

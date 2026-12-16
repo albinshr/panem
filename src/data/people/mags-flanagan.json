@@ -15,6 +15,15 @@
       "title": "Mags Flanagan",
       "url": "https://thehungergames.fandom.com/wiki/Mags_Flanagan",
       "revisionId": 976336
+    },
+    {
+      "title": "Capitol Couture",
+      "url": "https://thehungergames.fandom.com/wiki/Capitol_Couture",
+      "revisionId": 953366
     }
-  ]
+  ],
+  "fieldBasis": {
+    "gamesWon": "companion",
+    "name": "companion"
+  }
 }

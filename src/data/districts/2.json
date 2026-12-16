@@ -9,5 +9,17 @@
   "uncertain": [
     "region",
     "placementNote"
-  ]
+  ],
+  "sources": [
+    {
+      "title": "District 2",
+      "url": "https://thehungergames.fandom.com/wiki/District_2",
+      "revisionId": 976322
+    }
+  ],
+  "fieldBasis": {
+    "industry": "book",
+    "placementNote": "theory",
+    "region": "inference"
+  }
 }

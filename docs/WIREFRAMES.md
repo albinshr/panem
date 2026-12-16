@@ -12,7 +12,7 @@ Map is the hero. Everything else orbits it.
 
 ```
 +------------------------------------------------------+
-| ⌂ PANEM ARCHIVES          [🔍 Search tributes...]    |
+| ⌂ PANEM.IO          [🔍 Search tributes...]    |
 +------------------------------------------------+-----+
 |                                                |     |
 |                   PANEM MAP                    | D-12|
@@ -74,7 +74,7 @@ Classic site: map is one page among several. Simpler, less "wow".
 
 ```
 +------------------------------------------------------+
-| PANEM ARCHIVES   Map | Games | Districts | Search    |
+| PANEM.IO   Map | Games | Districts | Search    |
 +------------------------------------------------------+
 |                                                      |
 |                 [page content]                       |

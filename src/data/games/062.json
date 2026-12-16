@@ -18,6 +18,11 @@
       "title": "62nd Hunger Games",
       "url": "https://thehungergames.fandom.com/wiki/62nd_Hunger_Games",
       "revisionId": 968781
+    },
+    {
+      "title": "Capitol Couture",
+      "url": "https://thehungergames.fandom.com/wiki/Capitol_Couture",
+      "revisionId": 953366
     }
   ],
   "tributes": [
@@ -27,9 +32,19 @@
       "districtId": "2",
       "gameId": 62,
       "personId": "enobaria",
-      "source": "adaptation"
+      "source": "adaptation",
+      "basis": "companion",
+      "fieldBasis": {
+        "name": "book",
+        "districtId": "book",
+        "gameId": "companion"
+      }
     }
   ],
   "reaping": "Capitol Couture identifies Enobaria as a volunteer from District 2 and dates her victory to the 62nd Games.",
-  "outcome": "Katniss remembered one fight in particular: Enobaria killed a boy with her teeth. After winning she had her teeth filed into points and inlaid with gold. The novel never says that boy was her final opponent."
+  "outcome": "Katniss remembered one fight in particular: Enobaria killed a boy with her teeth. After winning she had her teeth filed into points and inlaid with gold. The novel never says that boy was her final opponent.",
+  "basis": "companion",
+  "fieldBasis": {
+    "outcome": "book"
+  }
 }

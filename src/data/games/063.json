@@ -18,6 +18,11 @@
       "title": "63rd Hunger Games",
       "url": "https://thehungergames.fandom.com/wiki/63rd_Hunger_Games",
       "revisionId": 960291
+    },
+    {
+      "title": "Capitol Couture",
+      "url": "https://thehungergames.fandom.com/wiki/Capitol_Couture",
+      "revisionId": 953366
     }
   ],
   "tributes": [
@@ -27,11 +32,20 @@
       "districtId": "1",
       "gameId": 63,
       "personId": "gloss",
-      "source": "fanon"
+      "source": "fanon",
+      "basis": "inference",
+      "fieldBasis": {
+        "name": "book",
+        "districtId": "book",
+        "gameId": "inference"
+      }
     }
   ],
   "outcome": "Gloss and his sister Cashmere won in consecutive years. The wiki puts Gloss here by working back from Finnick’s 65th Games and the date Capitol Couture gives for Cashmere. His own final fight is not described.",
   "uncertain": [
     "victorIds"
-  ]
+  ],
+  "fieldBasis": {
+    "victorIds": "inference"
+  }
 }

@@ -8,5 +8,16 @@
   "source": "canon",
   "uncertain": [
     "placementNote"
-  ]
+  ],
+  "sources": [
+    {
+      "title": "District 3",
+      "url": "https://thehungergames.fandom.com/wiki/District_3",
+      "revisionId": 975760
+    }
+  ],
+  "fieldBasis": {
+    "industry": "book",
+    "placementNote": "inference"
+  }
 }

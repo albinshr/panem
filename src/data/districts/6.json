@@ -8,5 +8,16 @@
   "source": "canon",
   "uncertain": [
     "placementNote"
-  ]
+  ],
+  "sources": [
+    {
+      "title": "District 6",
+      "url": "https://thehungergames.fandom.com/wiki/District_6",
+      "revisionId": 975863
+    }
+  ],
+  "fieldBasis": {
+    "industry": "companion",
+    "placementNote": "inference"
+  }
 }

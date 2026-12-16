@@ -13,7 +13,7 @@
   padding-inline: var(--gutter); border-top: 2px solid var(--gold-dim); border-bottom: 1px solid var(--line); background: var(--panel);
   grid-template-columns: minmax(max-content,1fr) minmax(160px,560px) minmax(max-content,1fr);
   gap: clamp(12px,2vw,30px); min-height: 57px; padding-block: 6px;
-  .brand { grid-area: 1 / 1; font: 500 clamp(16px,1.5vw,21px)/1.1 var(--font-display); letter-spacing: .065em; color: var(--text); text-transform: uppercase; white-space: nowrap; }
+  .brand { grid-area: 1 / 1; font: 500 clamp(16px,1.5vw,21px)/1.1 var(--font-display); letter-spacing: .065em; color: var(--text); text-transform: none; white-space: nowrap; }
   .brand-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
   .brand-seal { display: block; width: 33px; height: 33px; }
   .archive-search { grid-area: 1 / 2; max-width: none; margin: 0; }
@@ -21,13 +21,13 @@
 }
 .explore-menu {
   position: relative;
-  summary {
+  > summary {
     display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 3px 4px 10px;
     color: var(--gold); list-style: none; font-size: 13px; cursor: pointer;
     &::-webkit-details-marker { display: none; }
     &::after { content: ''; width: 7px; height: 7px; border-right: 1px solid; border-bottom: 1px solid; transform: translateY(-2px) rotate(45deg); }
   }
-  &[open] summary::after { transform: translateY(2px) rotate(225deg); }
+  &[open] > summary::after { transform: translateY(2px) rotate(225deg); }
   .explore-sheet {
     position: absolute; z-index: 10; inset: calc(100% + 5px) 0 auto auto; display: grid; align-items: stretch; gap: 0;
     width: min(230px,calc(100vw - 24px)); max-height: calc(100dvh - 80px); overflow: auto;
@@ -47,13 +47,13 @@
   .shell > header {
     gap: 10px; padding: 5px 12px; min-height: 54px;
     .brand-link { display: grid; place-items: center; min-width: 35px; min-height: 40px; }
-    .brand-seal { width: 32px; height: 32px; }
-    .brand-link > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .brand-seal { display: none; }
+    .brand-link > span { font-size: .91rem; letter-spacing: .01em; }
     .archive-search { position: static; }
     .archive-search::before, .archive-search::after { display: none; }
     .archive-search input { font-size: 16px; padding-inline: 10px; }
     .search-results { left: 12px; right: 12px; }
-    summary { min-height: 42px; padding-inline: 1px 3px; }
+    .explore-menu > summary { min-height: 42px; padding-inline: 1px 3px; }
   }
   .shell[data-view='home'] > .year-ruler { min-height: 62px; }
 }
@@ -63,7 +63,7 @@
   .shell[data-view='home'] {
     > header { min-height: 43px; padding-block: 2px; }
     > header .brand-seal { width: 28px; height: 28px; }
-    > header summary, > header .brand-link { min-height: 34px; }
+    > header .explore-menu > summary, > header .brand-link { min-height: 34px; }
     > .year-ruler { min-height: 41px; padding-block: 1px max(2px,env(safe-area-inset-bottom)); grid-template-columns: max-content minmax(0,1fr); gap: 14px; }
     .ruler-track { padding-block: 2px; }
     .ruler-year { min-height: 29px; }

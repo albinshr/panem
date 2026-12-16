@@ -15,6 +15,14 @@
       "title": "Enobaria",
       "url": "https://thehungergames.fandom.com/wiki/Enobaria",
       "revisionId": 975875
+    },
+    {
+      "title": "Capitol Couture",
+      "url": "https://thehungergames.fandom.com/wiki/Capitol_Couture",
+      "revisionId": 953366
     }
-  ]
+  ],
+  "fieldBasis": {
+    "gamesWon": "companion"
+  }
 }

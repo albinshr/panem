@@ -1,3 +1,5 @@
+import { SITE_NAME, pageTitle } from './config/site';
+import { FIRST_GAME, LAST_GAME } from './features/game/game-register';
 import { Fragment, useSyncExternalStore, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import PanemMap from './features/map/PanemMap';
 import DistrictPanel from './features/district/DistrictPanel';
@@ -38,7 +40,7 @@ function selectionExists(selection: ArchiveSelection, data: ArchiveData): boolea
     return data.districts.some((district) => district.id === selection.id);
   }
   if (selection.type === 'game') {
-    return selection.id >= 1 && selection.id <= 75;
+    return selection.id >= FIRST_GAME && selection.id <= LAST_GAME;
   }
   if (selection.type === 'person') {
     return data.people.some((person) => person.id === selection.id);
@@ -197,12 +199,12 @@ export default function App({ initialPath }: { initialPath?: string }) {
   useEffect(() => {
     if (!data || !validSelection) {
       document.title = indexPage
-        ? `${indexPage === 'field-notes' ? 'Fan archive' : indexPage === 'reading-room' ? 'Reading room' : indexPage[0].toUpperCase() + indexPage.slice(1)} — Panem Archives`
-        : 'Panem Archives';
+        ? pageTitle(indexPage === 'field-notes' ? 'Fan archive' : indexPage === 'reading-room' ? 'Reading room' : indexPage[0].toUpperCase() + indexPage.slice(1))
+        : SITE_NAME;
       return;
     }
     const label = selectionLabel(validSelection, data.games, data.districts, data.people);
-    document.title = `${label} — Panem Archives`;
+    document.title = pageTitle(label);
   }, [data, validSelection, indexPage]);
 
   const announcement =
@@ -248,7 +250,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
     return (
       <div className="shell">
         <header>
-          <h1 className="brand">PANEM ARCHIVES</h1>
+          <h1 className="brand">{SITE_NAME}</h1>
         </header>
         <main className="loading-main">
           <div className="loading-note">Opening the archive…</div>
@@ -339,7 +341,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
         <h1 className="brand"><a className="brand-link" href="/" onClick={event => {
           if (!plainClick(event)) return;
           event.preventDefault(); openSelection(null);
-        }}><img className="brand-seal" src="/atlas-seal.svg" alt="" width="36" height="36" /><span>Panem Archives</span></a></h1>
+        }}><img className="brand-seal" src="/atlas-seal.svg" alt="" width="36" height="36" /><span>{SITE_NAME}</span></a></h1>
         <SearchBar
           games={data.games}
           districts={data.districts}

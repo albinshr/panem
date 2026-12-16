@@ -7,8 +7,11 @@ import satori from 'satori';
 import { createServer } from 'vite';
 // @ts-expect-error wawoff2 ships no types
 import wawoff2 from 'wawoff2';
+import { SITE_NAME, SITE_DESCRIPTION } from '../../src/config/site.ts';
+import { gameYears } from '../../src/features/game/game-register.ts';
 import { gameLabel, ordinal } from '../../src/features/archive/format.ts';
-import type { District, GameFile, Person } from '../../src/types/schema.ts';
+import { evidenceFor, EVIDENCE_LABELS, type EvidenceRecord } from '../../src/components/evidence.ts';
+import type { District, EvidenceBasis, GameFile, Person } from '../../src/types/schema.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const outDir = join(root, 'public/og');
@@ -18,33 +21,59 @@ const seal = join(root, 'public/atlas-seal.svg');
 const ink = '#18201d', brass = '#d6b777', paper = '#efe5ce', rule = '#647064';
 type Card = { file: string; collection: string; kicker: string; title: string; field: string; value: string };
 
+// Put a field-specific source beside the fact rather than applying it to the whole card.
+function qualified(text: string, basis: EvidenceBasis | undefined, primary: EvidenceBasis | undefined) {
+  return basis && basis !== primary ? `${text} · ${EVIDENCE_LABELS[basis]}` : text;
+}
+
+function nameKicker(record: EvidenceRecord, home: string) {
+  const name = evidenceFor(record, 'name');
+  return name && name !== evidenceFor(record) ? `Name: ${EVIDENCE_LABELS[name]}` : home;
+}
+
 function cardsFor(districts: District[], games: GameFile[], people: Person[]): Card[] {
   const districtName = (id: string) => districts.find((d) => d.id === id)?.name ?? id;
   const personById = new Map(people.map((p) => [p.id, p]));
   return [
-    { file: 'default.png', collection: 'Atlas', kicker: 'The Hunger Games', title: 'Panem Archives', field: 'Fan archive', value: 'A map of the districts and a record of the Games.' },
-    { file: 'gaps.png', collection: 'Games', kicker: 'Hunger Games', title: 'Missing record', field: 'Coverage', value: `The archive has records for ${games.filter((g) => g.id <= 75).length} of the first 75 Games.` },
-    ...districts.map((d) => ({ file: `district/${d.id}.png`, collection: 'Districts', kicker: d.region !== 'Unknown' && !d.uncertain?.includes('region') ? d.region : 'Map of Panem', title: d.name, field: d.id === 'capitol' ? 'Role' : 'Industry', value: d.industry })),
+    { file: 'default.png', collection: 'Atlas', kicker: 'The Hunger Games', title: SITE_NAME, field: 'Fan archive', value: SITE_DESCRIPTION },
+    { file: 'gaps.png', collection: 'Games', kicker: 'Hunger Games', title: 'Missing record', field: 'Coverage', value: `The archive has records for ${games.filter((g) => gameYears.includes(g.id)).length} of the first ${gameYears.length} Games.` },
+    ...districts.map((d) => ({
+      file: `district/${d.id}.png`, collection: qualified('Districts', evidenceFor(d), undefined),
+      kicker: d.region !== 'Unknown' && !d.uncertain?.includes('region') ? d.region : 'Map of Panem',
+      title: d.name, field: d.id === 'capitol' ? 'Role' : 'Industry',
+      value: qualified(d.industry, evidenceFor(d, 'industry'), evidenceFor(d)),
+    })),
     ...games.map((g) => {
-      const winners = g.victorIds.map((id) => personById.get(id));
-      const inferred = winners.some((p) => p?.uncertain?.includes('gamesWon'));
-      const names = winners.map((p, i) => p?.name ?? g.victorIds[i]).join(' and ');
+      const primary = evidenceFor(g);
+      const names = g.victorIds.map((id) => {
+        const p = personById.get(id);
+        const basis = g.fieldBasis?.victorIds ?? p?.fieldBasis?.gamesWon ?? evidenceFor(g, 'victorIds');
+        const yearUncertain = g.uncertain?.includes('victorIds') || p?.uncertain?.includes('gamesWon');
+        const nameBasis = p?.fieldBasis?.name && evidenceFor(p, 'name');
+        const name = (p?.name ?? id) + (nameBasis && nameBasis !== primary && nameBasis !== basis ? ` (name: ${EVIDENCE_LABELS[nameBasis]})` : '');
+        return basis === 'inference' ? `${name} (year inferred)` : qualified(name, basis, primary) + (yearUncertain ? ' (year uncertain)' : '');
+      }).join(' and ');
       const quell = ['First Quarter Quell', 'Second Quarter Quell', 'Third Quarter Quell'][g.id / 25 - 1];
       const outcome = g.id === 75 ? 'The Games ended without a victor.' : 'No victor listed in this record.';
       return {
-        file: `games/${g.id}.png`, collection: 'Games', title: gameLabel(g.id),
-        kicker: quell ?? (g.source === 'adaptation' ? 'Adaptation account' : g.source === 'fanon' ? 'Fan account' : 'Games record'),
-        field: winners.length === 0 ? 'Outcome' : winners.length === 1 ? 'Victor' : 'Victors',
-        value: names ? `${names}${inferred ? ' (Games number inferred)' : ''}` : outcome,
+        file: `games/${g.id}.png`, collection: qualified('Games', primary, undefined), title: gameLabel(g.id),
+        kicker: quell ?? 'Games record', field: !names ? 'Outcome' : g.victorIds.length === 1 ? 'Victor' : 'Victors',
+        value: names || outcome,
       };
     }),
     ...people.map((p) => {
-      const inferred = p.uncertain?.includes('gamesWon');
-      const win = p.gamesWon.length ? `${p.gamesWon.map(ordinal).join(' and ')} Hunger Games${inferred ? ' (Games number inferred)' : ''}` : undefined;
-      return { file: `person/${p.id}.png`, collection: 'People', kicker: districtName(p.districtId), title: p.name, field: win || inferred ? 'Victor' : 'Home', value: win ?? (inferred ? 'Games number unknown' : districtName(p.districtId)) };
+      const primary = evidenceFor(p), basis = evidenceFor(p, 'gamesWon');
+      const yearUncertain = p.uncertain?.includes('gamesWon');
+      const win = p.gamesWon.length ? qualified(`${p.gamesWon.map(ordinal).join(' and ')} Hunger Games`, basis, primary)
+        + (yearUncertain && basis !== 'inference' ? ' (year uncertain)' : '') : undefined;
+      return { file: `person/${p.id}.png`, collection: qualified('People', primary, undefined), kicker: nameKicker(p, districtName(p.districtId)), title: p.name, field: win || yearUncertain ? 'Victor' : 'Home', value: win ?? (yearUncertain ? 'Games number unknown' : districtName(p.districtId)) };
     }),
     // Tributes linked to a person share that person's page and image.
-    ...games.flatMap((g) => g.tributes.filter((t) => !t.personId).map((t) => ({ file: `tribute/${t.id}.png`, collection: 'Tributes', kicker: districtName(t.districtId), title: t.name, field: 'Tribute', value: gameLabel(g.id) }))),
+    ...games.flatMap((g) => g.tributes.filter((t) => !t.personId).map((t) => ({
+      file: `tribute/${t.id}.png`, collection: qualified('Tributes', evidenceFor(t), undefined),
+      kicker: nameKicker(t, districtName(t.districtId)), title: t.name, field: 'Tribute',
+      value: qualified(gameLabel(g.id), evidenceFor(t, 'gameId'), evidenceFor(t)),
+    }))),
   ];
 }
 
@@ -57,7 +86,7 @@ function cardTree(card: Card, sealUrl: string) {
   const titleSize = card.title.length > 19 ? 64 : card.title.length > 11 ? 74 : 84;
   return h({ width: 1200, height: 630, flexDirection: 'column', backgroundColor: ink, color: paper, fontFamily: 'Source Sans 3', padding: '38px 52px 42px' }, [
     h({ justifyContent: 'space-between', alignItems: 'center', borderBottom: `1px solid ${rule}`, paddingBottom: 20 }, [
-      h({ ...label, fontFamily: 'Science Gothic', fontWeight: 500, fontSize: 24, color: paper }, 'Panem Archives'),
+      h({ ...label, fontFamily: 'Science Gothic', fontWeight: 500, fontSize: 24, color: paper, textTransform: 'none' }, SITE_NAME),
       h(label, card.collection),
     ]),
     h({ flexGrow: 1, alignItems: 'center', justifyContent: 'space-between' }, [
@@ -89,7 +118,7 @@ async function main() {
     const path = join(root, 'src/data', dir);
     return readdirSync(path).filter((file) => file.endsWith('.json')).map((file) => join(path, file));
   });
-  const inputs = [fileURLToPath(import.meta.url), displayFont, bodyFont, seal, join(root, 'src/features/archive/format.ts'), ...data];
+  const inputs = [fileURLToPath(import.meta.url), displayFont, bodyFont, seal, join(root, 'src/features/archive/format.ts'), join(root, 'src/config/site.ts'), join(root, 'src/features/game/game-register.ts'), join(root, 'src/components/evidence.ts'), join(root, 'src/types/source-basis.ts'), ...data];
   const modified = Math.max(...inputs.map((file) => statSync(file).mtimeMs));
   const stale = cards.filter(({ file }) => {
     try { return statSync(join(outDir, file)).mtimeMs < modified; } catch { return true; }

@@ -17,5 +17,8 @@
   ],
   "tributes": [],
   "arenaAccount": "The old Capitol sports arena had doors the Peacekeepers could lock. A tribute who had spent the night in their stables went onto the field with no mentor and no sponsor to send food.",
-  "theory": "Gaul compared the first evening’s death toll the following year with the ninth. The wiki uses that remark to estimate about ten deaths on the first day; Gaul never gave a count."
+  "theory": "Gaul compared the first evening’s death toll the following year with the ninth. The wiki uses that remark to estimate about ten deaths on the first day; Gaul never gave a count.",
+  "fieldBasis": {
+    "theory": "inference"
+  }
 }

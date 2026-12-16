@@ -8,5 +8,16 @@
   "source": "canon",
   "uncertain": [
     "placementNote"
-  ]
+  ],
+  "sources": [
+    {
+      "title": "District 1",
+      "url": "https://thehungergames.fandom.com/wiki/District_1",
+      "revisionId": 976321
+    }
+  ],
+  "fieldBasis": {
+    "industry": "book",
+    "placementNote": "theory"
+  }
 }

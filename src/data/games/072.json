@@ -24,5 +24,10 @@
       "url": "https://thehungergames.fandom.com/wiki/List_of_victors",
       "revisionId": 976308
     }
-  ]
+  ],
+  "basis": "draft",
+  "fieldBasis": {
+    "notes": "inference",
+    "outcome": "draft"
+  }
 }

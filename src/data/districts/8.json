@@ -8,5 +8,16 @@
   "source": "canon",
   "uncertain": [
     "placementNote"
-  ]
+  ],
+  "sources": [
+    {
+      "title": "District 8",
+      "url": "https://thehungergames.fandom.com/wiki/District_8",
+      "revisionId": 975809
+    }
+  ],
+  "fieldBasis": {
+    "industry": "book",
+    "placementNote": "inference"
+  }
 }

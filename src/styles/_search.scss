@@ -52,12 +52,17 @@
 
 .result-label, .result-detail {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
 }
 
-.result-label { font-size: 14px; }
+.result-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  font-size: 14px;
+}
 
 .result-detail { color: var(--muted); font-size: 12px; }
 

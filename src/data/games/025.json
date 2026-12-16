@@ -16,5 +16,8 @@
   "tributes": [],
   "reaping": "For the first Quarter Quell, the Capitol ordered the districts to hold elections. Each child sent to the arena knew the people at home had voted to send them.",
   "arenaAccount": "This was the first arena built for a single Games. It also introduced the Cornucopia, the stockpile that would draw tributes together at the start for decades afterward.",
-  "theory": "Peeta wondered whether the victor had already died by the third Quell: the tapes Effie sent him covered living victors, and the first Quell was missing. No one names the winner."
+  "theory": "Peeta wondered whether the victor had already died by the third Quell: the tapes Effie sent him covered living victors, and the first Quell was missing. No one names the winner.",
+  "fieldBasis": {
+    "theory": "inference"
+  }
 }

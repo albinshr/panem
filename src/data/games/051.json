@@ -34,7 +34,11 @@
       "source": "adaptation",
       "uncertain": [
         "name"
-      ]
+      ],
+      "basis": "film",
+      "fieldBasis": {
+        "gameId": "inference"
+      }
     },
     {
       "id": "051-d12-female",
@@ -44,14 +48,17 @@
       "source": "adaptation",
       "uncertain": [
         "name"
-      ]
+      ],
+      "basis": "film",
+      "fieldBasis": {
+        "gameId": "inference"
+      }
     }
   ],
   "reaping": "The wiki identifies a pair of unnamed children from District 12 in a film montage as Haymitch’s first tributes after his victory. It does not give either child a name.",
-  "outcome": "Haymitch brings his first two tributes home in coffins. The film follows him back to District 12 rather than showing the child who won.",
+  "outcome": "Haymitch accompanies coffins back to District 12. The film follows him home, not the victor.",
   "uncertain": [
     "reaping",
-    "outcome",
     "tributes"
   ],
   "mentors": [
@@ -60,5 +67,11 @@
       "districtId": "12",
       "personId": "haymitch-abernathy"
     }
-  ]
+  ],
+  "basis": "film",
+  "fieldBasis": {
+    "reaping": "inference",
+    "tributes": "inference",
+    "outcome": "film"
+  }
 }

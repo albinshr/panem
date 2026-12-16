@@ -1,8 +1,8 @@
-# Panem Archives
+# Panem.io
 
 An illustrated fan atlas and reading guide to the Hunger Games. Switch between the original district map and an interpretation of inhabited North America. Browse all 75 Games years, follow a tribute from the reaping to their arena record, or open the Fan archive under Explore. A year without a sourced book or adaptation file stays marked as a gap, even when the fan wiki tells a full story.
 
-The About guide explains the archive’s use of AI. The character plates are original district engravings, not portraits or film stills. Record links open directly and have share images.
+Small labels identify the source of a record or a particular detail: a released film, for example, is distinct from a screenplay draft or a reader’s inference. Explore → About explains the labels and the archive’s use of AI. The character plates are original district engravings, not portraits or film stills. Record links open directly and have share images.
 
 ## Development
 

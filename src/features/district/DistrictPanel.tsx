@@ -1,7 +1,9 @@
-import type { District, GameFile, Person } from '../../types/schema';
+import type { District, EvidenceBasis, GameFile, Person, Tribute } from '../../types/schema';
 import Breadcrumbs from '../../components/Breadcrumbs';
-import Badge from '../../components/Badge';
+import { EvidenceBadge } from '../../components/Badge';
+import { evidenceFor } from '../../components/evidence';
 import IdentityPlate from '../../components/IdentityPlate';
+import RecordSources from '../../components/RecordSources';
 import RecordLink from '../../components/RecordLink';
 import CopyLinkButton from '../../components/CopyLinkButton';
 import Uncertain from '../../components/Uncertain';
@@ -21,7 +23,18 @@ interface Props {
   onClose: () => void;
 }
 
+function RosterName({ record, districtBasis }: { record: Person | Tribute; districtBasis?: EvidenceBasis }) {
+  const basis = evidenceFor(record);
+  const nameBasis = evidenceFor(record, 'name');
+  return <span>{record.name}{record.uncertain?.includes('name') && <Uncertain />}
+    {nameBasis && (nameBasis !== basis || (record.fieldBasis?.name && nameBasis !== 'book'))
+      ? <small className="evidence-field"> Name: <EvidenceBadge basis={nameBasis} /></small>
+      : <EvidenceBadge basis={basis} unless={districtBasis} />}
+  </span>;
+}
+
 export default function DistrictPanel({ district, games, people, onOpen, onClose }: Props) {
+  const basis = evidenceFor(district);
   const uncertain = new Set(district.uncertain ?? []);
   const victors = people
     .filter(
@@ -69,30 +82,31 @@ export default function DistrictPanel({ district, games, people, onOpen, onClose
       <button className="panel-close" onClick={onClose} aria-label={`Close ${district.name} panel`}>✕</button>
       <CopyLinkButton selection={{ type: 'district', id: district.id }} />
       <Breadcrumbs items={[{ label: 'Panem', href: '/', onClick: onClose }, { label: 'Districts' }, { label: district.name }]} />
-      <div className="record-kicker">District archive <span> / </span> <i aria-hidden="true" className={`badge ${district.source}`} /> {district.source}</div>
+      <div className="record-kicker">District archive <span> / </span> <EvidenceBadge basis={basis} /></div>
       <h2 id="panel-heading" tabIndex={-1}>{district.name}</h2>
-      <IdentityPlate districtId={district.id} industry={district.industry} industryUncertain={uncertain.has('industry')} recordKey={`district-${district.id}`} />
+      <IdentityPlate districtId={district.id} industry={district.industry} industryEvidence={<EvidenceBadge basis={evidenceFor(district, 'industry')} unless={basis} />} industryUncertain={uncertain.has('industry')} recordKey={`district-${district.id}`} />
       <section className="dossier-mapnote"><h3>Placement on the map</h3>
-        <p><strong>Region:</strong> {district.region}{uncertain.has('region') && <Uncertain />}</p>
-        <p>{district.placementNote ?? 'The books do not give an exact location.'}{uncertain.has('placementNote') && <Uncertain />}</p>
+        <p><strong>Region:</strong> {district.region}{uncertain.has('region') && <Uncertain />}<EvidenceBadge basis={evidenceFor(district, 'region')} unless={basis} /></p>
+        <p>{district.placementNote ?? 'The books do not give an exact location.'}{uncertain.has('placementNote') && <Uncertain />}<EvidenceBadge basis={evidenceFor(district, 'placementNote')} unless={basis} /></p>
         <a href="https://www.reddit.com/r/Hungergames/comments/1yiq01d/map_i_made_of_panem/">Fan cartography discussion</a>
       </section>
       <h3 className="section-title">Victors on file <span>{victors.length}</span></h3>
       {!victors.length && <p className="panel-muted">No victor from {district.name} appears in the archive.</p>}
       {victors.map(victor => <RecordLink className="victor-row" key={victor.id} selection={{ type: 'person', id: victor.id }} onOpen={onOpen}>
-        <span><Badge source={victor.source} />{victor.name}{victor.uncertain?.includes('name') && <Uncertain />}</span>
-        <span className="games">{victor.gamesWon.length ? victor.gamesWon.map(ordinal).join(', ') : 'Year unknown'}{victor.gamesWon.length > 0 && victor.uncertain?.includes('gamesWon') && <Uncertain />}</span>
+        <RosterName record={victor} districtBasis={basis} />
+        <span className="games">{victor.gamesWon.length ? victor.gamesWon.map(ordinal).join(', ') : 'Year unknown'}{victor.gamesWon.length > 0 && victor.uncertain?.includes('gamesWon') && <Uncertain />}<EvidenceBadge basis={evidenceFor(victor, 'gamesWon')} unless={evidenceFor(victor)} /></span>
       </RecordLink>)}
       <h3 className="section-title">Tribute appearances <span>{tributeAppearances.length}</span></h3>
       {!tributeAppearances.length && <p className="panel-muted">No game file lists a tribute from {district.name}.</p>}
       {tributeAppearances.map(({ game, tribute, placement }) => <RecordLink className="victor-row" key={tribute.id} selection={selectionForTribute(tribute)} onOpen={onOpen}>
-        <span><Badge source={tribute.source} />{tribute.name}{tribute.uncertain?.includes('name') && <Uncertain />}</span>
-        <span className="games">Games {game.id}{placement && placementLabel(placement) !== 'unplaced' ? ` · ${placementLabel(placement)}` : ''}{placement?.uncertain?.some(f => ['place', 'placeMin', 'placeMax'].includes(f)) && <Uncertain />}</span>
+        <RosterName record={tribute} districtBasis={basis} />
+        <span className="games">Games {game.id}{placement && placementLabel(placement) !== 'unplaced' ? ` · ${placementLabel(placement)}` : ''}{placement?.uncertain?.some(f => ['place', 'placeMin', 'placeMax'].includes(f)) && <Uncertain />}<EvidenceBadge basis={evidenceFor(placement, placement?.place != null ? 'place' : 'placeMin', evidenceFor(game))} unless={evidenceFor(tribute)} /></span>
       </RecordLink>)}
       {otherPeople.length > 0 && <section><h3 className="section-title">Other people on file <span>{otherPeople.length}</span></h3>
-        {otherPeople.map(person => <RecordLink className="victor-row" key={person.id} selection={{ type: 'person', id: person.id }} onOpen={onOpen}><span><Badge source={person.source} />{person.name}</span></RecordLink>)}
+        {otherPeople.map(person => <RecordLink className="victor-row" key={person.id} selection={{ type: 'person', id: person.id }} onOpen={onOpen}><RosterName record={person} districtBasis={basis} /></RecordLink>)}
       </section>}
-      <p className="dossier-note">A question mark means the books don’t confirm that detail.</p>
+      <p className="dossier-note">Source tags identify the account used here. A question mark marks a detail the books don’t confirm.</p>
+      <RecordSources sources={district.sources ?? []} />
       {relatedLinks.length > 0 && <section><h3 className="section-title">Continue exploring</h3>{relatedLinks.map(link => <RecordLink className="continue-row" key={selectionKey(link.selection)} selection={link.selection} onOpen={onOpen}><span className="continue-label">{link.label}</span><span className="continue-meta">{link.meta}</span></RecordLink>)}</section>}
     </aside>
   );

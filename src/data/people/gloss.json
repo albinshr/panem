@@ -15,6 +15,14 @@
       "title": "Gloss",
       "url": "https://thehungergames.fandom.com/wiki/Gloss",
       "revisionId": 976096
+    },
+    {
+      "title": "Capitol Couture",
+      "url": "https://thehungergames.fandom.com/wiki/Capitol_Couture",
+      "revisionId": 953366
     }
-  ]
+  ],
+  "fieldBasis": {
+    "gamesWon": "inference"
+  }
 }

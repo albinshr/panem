@@ -8,5 +8,16 @@
   "source": "canon",
   "uncertain": [
     "placementNote"
-  ]
+  ],
+  "sources": [
+    {
+      "title": "District 5",
+      "url": "https://thehungergames.fandom.com/wiki/District_5",
+      "revisionId": 976279
+    }
+  ],
+  "fieldBasis": {
+    "industry": "film",
+    "placementNote": "inference"
+  }
 }

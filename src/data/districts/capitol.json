@@ -8,5 +8,17 @@
   "source": "canon",
   "uncertain": [
     "placementNote"
-  ]
+  ],
+  "sources": [
+    {
+      "title": "The Capitol",
+      "url": "https://thehungergames.fandom.com/wiki/The_Capitol",
+      "revisionId": 974997
+    }
+  ],
+  "fieldBasis": {
+    "industry": "book",
+    "placementNote": "theory",
+    "region": "book"
+  }
 }

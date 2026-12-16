@@ -33,7 +33,7 @@ $rule: #585d4b;
     span, small { display: block; @include folio-label; font-size: .59rem; }
     small { font-family: ui-monospace, monospace; font-weight: 500; letter-spacing: .065em; }
   }
-  figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem .6rem; border-top: 1px solid #868466; padding: .28rem .65rem; font: 600 .73rem/1.5 system-ui, sans-serif; span { @include folio-label; font-size:.55rem; } }
+  figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem .6rem; border-top: 1px solid #868466; padding: .28rem .65rem; font: 600 .73rem/1.5 system-ui, sans-serif; > span:first-child { @include folio-label; font-size:.55rem; } }
 }
 
 .panel.dossier {

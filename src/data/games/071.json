@@ -18,6 +18,11 @@
       "title": "71st Hunger Games",
       "url": "https://thehungergames.fandom.com/wiki/71st_Hunger_Games",
       "revisionId": 971634
+    },
+    {
+      "title": "Capitol Couture",
+      "url": "https://thehungergames.fandom.com/wiki/Capitol_Couture",
+      "revisionId": 953366
     }
   ],
   "tributes": [
@@ -27,8 +32,20 @@
       "districtId": "7",
       "gameId": 71,
       "personId": "johanna-mason",
-      "source": "adaptation"
+      "source": "adaptation",
+      "basis": "companion",
+      "fieldBasis": {
+        "name": "book",
+        "districtId": "book",
+        "gameId": "companion"
+      }
     }
   ],
-  "outcome": "Johanna Mason acted frightened and helpless. The stronger tributes ignored her until there were only a few of them left; by then she could fight them on her own terms. Capitol Couture supplies the year of her victory."
+  "outcome": "Johanna Mason acted frightened and helpless. The stronger tributes ignored her until there were only a few of them left; by then she could fight them on her own terms.",
+  "basis": "companion",
+  "fieldBasis": {
+    "outcome": "book",
+    "notes": "companion"
+  },
+  "notes": "Capitol Couture dates Johanna’s victory to the 71st Games."
 }

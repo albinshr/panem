@@ -37,7 +37,10 @@
       "killedBy": "010-teslee",
       "uncertain": [
         "killedBy"
-      ]
+      ],
+      "fieldBasis": {
+        "killedBy": "inference"
+      }
     },
     {
       "tributeId": "010-coral",
@@ -104,7 +107,11 @@
         "place"
       ],
       "placeMin": 17,
-      "placeMax": 18
+      "placeMax": 18,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference"
+      }
     },
     {
       "tributeId": "010-sheaf",
@@ -113,7 +120,11 @@
         "place"
       ],
       "placeMin": 17,
-      "placeMax": 18
+      "placeMax": 18,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference"
+      }
     },
     {
       "tributeId": "010-sabyn",
@@ -127,7 +138,11 @@
         "place"
       ],
       "placeMin": 20,
-      "placeMax": 21
+      "placeMax": 21,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference"
+      }
     },
     {
       "tributeId": "010-velvereen",
@@ -136,7 +151,11 @@
         "place"
       ],
       "placeMin": 20,
-      "placeMax": 21
+      "placeMax": 21,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference"
+      }
     },
     {
       "tributeId": "010-otto",
@@ -145,7 +164,11 @@
         "place"
       ],
       "placeMin": 22,
-      "placeMax": 23
+      "placeMax": 23,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference"
+      }
     },
     {
       "tributeId": "010-ginnee",
@@ -154,7 +177,11 @@
         "place"
       ],
       "placeMin": 22,
-      "placeMax": 23
+      "placeMax": 23,
+      "fieldBasis": {
+        "placeMin": "inference",
+        "placeMax": "inference"
+      }
     },
     {
       "tributeId": "010-brandy",
@@ -513,7 +540,10 @@
       ],
       "uncertain": [
         "age"
-      ]
+      ],
+      "fieldBasis": {
+        "age": "inference"
+      }
     },
     {
       "id": "010-lucy-gray-baird",
@@ -641,5 +671,24 @@
   ],
   "reaping": "When District 12 called Lucy Gray Baird, she slipped a snake down Mayfair Lipp’s dress. The mayor struck her. Her family, the Covey, started singing, and Lucy Gray sang back from the stage. Jessup Diggs was the other name drawn.",
   "arenaAccount": "The Capitol Zoo held the tributes while Academy students learned to mentor them. A bombing tore open the sports arena before the Games began. The rubble and tunnels gave the survivors cover, and sponsor drones could reach them with food and water.",
-  "outcome": "Lucy Gray’s singing won her sponsors. Her mentor, Coriolanus Snow, secretly made sure Gaul’s snakes knew her scent. In the novel, the last tribute she faced was Reaper Ash. He drank from a puddle she had poisoned. Gaul later destroyed all but one recording of the Games."
+  "outcome": "Lucy Gray’s singing won her sponsors. Her mentor, Coriolanus Snow, secretly made sure Gaul’s snakes knew her scent. In the novel, the last tribute she faced was Reaper Ash. He drank from a puddle she had poisoned. Gaul later destroyed all but one recording of the Games.",
+  "versionNotes": [
+    {
+      "topic": "The last tribute in Lucy Gray’s way",
+      "book": "Reaper survives the snakes. He is the last tribute left with Lucy Gray, and he dies after drinking from a puddle she has poisoned.",
+      "film": "The snakes kill the other tributes. They gather around Lucy Gray without biting her as she sings. Students watching at the Academy call for her release.",
+      "sources": [
+        {
+          "title": "Lucy Gray Baird",
+          "url": "https://thehungergames.fandom.com/wiki/Lucy_Gray_Baird",
+          "revisionId": 976264
+        },
+        {
+          "title": "The Hunger Games: The Ballad of Songbirds & Snakes",
+          "url": "https://thehungergames.fandom.com/wiki/The_Hunger_Games%3A_The_Ballad_of_Songbirds_%26_Snakes",
+          "revisionId": 974215
+        }
+      ]
+    }
+  ]
 }

@@ -8,5 +8,16 @@
   "source": "canon",
   "uncertain": [
     "placementNote"
-  ]
+  ],
+  "sources": [
+    {
+      "title": "District 11",
+      "url": "https://thehungergames.fandom.com/wiki/District_11",
+      "revisionId": 975772
+    }
+  ],
+  "fieldBasis": {
+    "industry": "book",
+    "placementNote": "inference"
+  }
 }

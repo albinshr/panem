@@ -19,16 +19,18 @@
       "causeOfDeath": "Killed in the ruined city in the film replay."
     },
     {
-      "tributeId": "073-prospero"
+      "tributeId": "073-prospero",
+      "basis": "draft"
     },
     {
-      "tributeId": "073-sage-blanken"
+      "tributeId": "073-sage-blanken",
+      "basis": "draft"
     },
     {
       "tributeId": "073-d12-female"
     }
   ],
-  "notes": "Head Gamemaker: Seneca Crane (film).",
+  "notes": "An early screenplay names two other tributes, Prospero and Sage Blanken. Those names did not make the finished film.",
   "source": "adaptation",
   "sources": [
     {
@@ -44,7 +46,8 @@
       "districtId": "2",
       "gameId": 73,
       "personId": "district-2-male-73rd-hg",
-      "source": "adaptation"
+      "source": "adaptation",
+      "basis": "film"
     },
     {
       "id": "073-d10-male",
@@ -54,7 +57,8 @@
       "source": "adaptation",
       "uncertain": [
         "name"
-      ]
+      ],
+      "basis": "film"
     },
     {
       "id": "073-prospero",
@@ -62,7 +66,11 @@
       "districtId": "3",
       "gameId": 73,
       "source": "adaptation",
-      "bio": "The early film screenplay names this District 3 tribute. He does not appear by name in the finished film."
+      "bio": "The early film screenplay names this District 3 tribute. He does not appear by name in the finished film.",
+      "basis": "draft",
+      "fieldBasis": {
+        "name": "draft"
+      }
     },
     {
       "id": "073-sage-blanken",
@@ -70,7 +78,12 @@
       "districtId": "12",
       "gameId": 73,
       "source": "adaptation",
-      "bio": "The books mention a boy from the Seam at the previous reaping. An early film script names him Sage Blanken; the released film does not."
+      "bio": "The books mention a boy from the Seam at the previous reaping. An early film script names him Sage Blanken; the released film does not.",
+      "basis": "draft",
+      "fieldBasis": {
+        "name": "draft",
+        "districtId": "book"
+      }
     },
     {
       "id": "073-d12-female",
@@ -85,5 +98,9 @@
     }
   ],
   "arenaAccount": "On the train to the Capitol in the first film, Katniss sees a replay from a city in ruins. Caesar Flickerman remembers how much he liked the rubble.",
-  "outcome": "The film shows the District 2 boy defeating the boy from District 10 with a brick. Neither boy is named. An early screenplay names two other tributes, Prospero and Sage Blanken; those names did not make the finished film."
+  "outcome": "The film shows the District 2 boy defeating the boy from District 10 with a brick. Neither boy is named.",
+  "basis": "film",
+  "fieldBasis": {
+    "notes": "draft"
+  }
 }

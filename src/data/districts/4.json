@@ -9,5 +9,17 @@
   "uncertain": [
     "region",
     "placementNote"
-  ]
+  ],
+  "sources": [
+    {
+      "title": "District 4",
+      "url": "https://thehungergames.fandom.com/wiki/District_4",
+      "revisionId": 976323
+    }
+  ],
+  "fieldBasis": {
+    "industry": "book",
+    "placementNote": "theory",
+    "region": "inference"
+  }
 }

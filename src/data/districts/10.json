@@ -8,5 +8,16 @@
   "source": "canon",
   "uncertain": [
     "placementNote"
-  ]
+  ],
+  "sources": [
+    {
+      "title": "District 10",
+      "url": "https://thehungergames.fandom.com/wiki/District_10",
+      "revisionId": 975741
+    }
+  ],
+  "fieldBasis": {
+    "industry": "book",
+    "placementNote": "inference"
+  }
 }

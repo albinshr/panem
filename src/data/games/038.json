@@ -18,6 +18,11 @@
       "title": "38th Hunger Games",
       "url": "https://thehungergames.fandom.com/wiki/38th_Hunger_Games",
       "revisionId": 968783
+    },
+    {
+      "title": "Capitol Couture",
+      "url": "https://thehungergames.fandom.com/wiki/Capitol_Couture",
+      "revisionId": 953366
     }
   ],
   "tributes": [
@@ -27,8 +32,10 @@
       "districtId": "5",
       "gameId": 38,
       "personId": "porter-millicent-tripp",
-      "source": "adaptation"
+      "source": "adaptation",
+      "basis": "companion"
     }
   ],
-  "outcome": "A Capitol Couture Victory Tour poster names Porter Millicent Tripp of District 5. She injured her spine in the last fight and wore a halo brace on tour. Her opponent is not named."
+  "outcome": "A Capitol Couture Victory Tour poster names Porter Millicent Tripp of District 5. She injured her spine in the last fight and wore a halo brace on tour. Her opponent is not named.",
+  "basis": "companion"
 }

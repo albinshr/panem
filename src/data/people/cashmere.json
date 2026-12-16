@@ -15,6 +15,14 @@
       "title": "Cashmere",
       "url": "https://thehungergames.fandom.com/wiki/Cashmere",
       "revisionId": 974380
+    },
+    {
+      "title": "Capitol Couture",
+      "url": "https://thehungergames.fandom.com/wiki/Capitol_Couture",
+      "revisionId": 953366
     }
-  ]
+  ],
+  "fieldBasis": {
+    "gamesWon": "companion"
+  }
 }

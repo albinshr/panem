@@ -26,7 +26,7 @@ import {
 // Every run writes scripts/scrape/report.json.
 
 const API = 'https://thehungergames.fandom.com/api.php';
-const UA = 'panem-archives-scraper/1.0 (https://github.com/albinshr/panem; manual runs only)';
+const UA = 'panem-io-scraper/1.0 (https://github.com/albinshr/panem; manual runs only)';
 const THROTTLE_MS = 1100;
 const cacheDir = join(import.meta.dirname, 'cache');
 const reportFile = join(import.meta.dirname, 'report.json');

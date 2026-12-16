@@ -8,5 +8,16 @@
   "source": "canon",
   "uncertain": [
     "placementNote"
-  ]
+  ],
+  "sources": [
+    {
+      "title": "District 13",
+      "url": "https://thehungergames.fandom.com/wiki/District_13",
+      "revisionId": 975697
+    }
+  ],
+  "fieldBasis": {
+    "industry": "book",
+    "placementNote": "theory"
+  }
 }

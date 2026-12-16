@@ -20,12 +20,4 @@
       &:hover { background: var(--panel-2); border-color: var(--gold-dim); }
     }
   }
-  .fan-directory-key {
-    margin: 1.5rem 0 .5rem; border-top: 1px solid var(--line); font-size: .8125rem;
-    summary { cursor: pointer; padding: .75rem 0; color: var(--muted-strong); }
-    summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-    dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .55rem .85rem; max-width: 60ch; }
-    dt { color: var(--gold); }
-    dd { margin: 0; }
-  }
 }

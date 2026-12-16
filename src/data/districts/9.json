@@ -8,5 +8,16 @@
   "source": "canon",
   "uncertain": [
     "placementNote"
-  ]
+  ],
+  "sources": [
+    {
+      "title": "District 9",
+      "url": "https://thehungergames.fandom.com/wiki/District_9",
+      "revisionId": 975984
+    }
+  ],
+  "fieldBasis": {
+    "industry": "book",
+    "placementNote": "inference"
+  }
 }

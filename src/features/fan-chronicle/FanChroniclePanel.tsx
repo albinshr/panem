@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { getFanChronicle, hasFanChronicle } from '../../data/api';
 import type { FanChronicle } from '../../data/fan-chronicle/schema';
+import { EvidenceBadge } from '../../components/Badge';
 import CopyLinkButton from '../../components/CopyLinkButton';
 import { ordinal } from '../archive/format';
 import './fan-chronicle.scss';
@@ -89,7 +90,7 @@ export default function FanChroniclePanel({ year }: { year: number }) {
   const available = hasFanChronicle(year);
   return <section id="fan-chronicle" className="fan-chronicle" aria-labelledby="fan-chronicle-title">
     <h3 id="fan-chronicle-title">Fan account</h3>
-    <p className="fan-byline"><a href="https://the-hunger-games-archives.fandom.com/">{wiki}</a> tells its own version of Panem’s history, separate from the books and films.</p>
+    <p className="fan-byline"><EvidenceBadge basis="fan-story" /> <a href="https://the-hunger-games-archives.fandom.com/">{wiki}</a> tells its own version of Panem’s history, separate from the books and films.</p>
     {available ? <FanDisclosure key={year} year={year} /> : <p className="fan-missing">No entry from this wiki is on file for these Games.</p>}
   </section>;
 }

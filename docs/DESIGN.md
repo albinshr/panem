@@ -1,4 +1,4 @@
-# Panem Archives — Design Doc
+# Panem.io — Design Doc
 
 ## Current edition
 

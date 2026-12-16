@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { District, GameFile, Person, Source } from '../../types/schema';
-import Badge from '../../components/Badge';
+import type { District, GameFile, Person } from '../../types/schema';
+import { EvidenceBadge } from '../../components/Badge';
+import { EVIDENCE_LABELS, evidenceFor, type EvidenceKind } from '../../components/evidence';
 import { gameLabel } from '../archive/format';
 import { victorByUnarchivedGameYear } from '../archive/record-utils';
 import { selectionToPath, type ArchiveSelection } from '../archive/selection';
@@ -10,8 +11,9 @@ type SearchItem = {
   key: string;
   label: string;
   detail: string;
+  basis?: EvidenceKind;
 } & (
-  | { selection: ArchiveSelection; source?: Source }
+  | { selection: ArchiveSelection }
   | { fanYear: number }
 );
 
@@ -44,28 +46,39 @@ function scoreText(text: string, normalizedQuery: string, fuzzy = true): number 
   return 20 - (normalizedText.length - normalizedQuery.length) / 100;
 }
 
+// A district can be named in the books while its industry comes from a film.
+// Qualify only details whose source differs from the badge beside the result name.
+function previewField<T extends District | GameFile>(record: T, field: keyof T & string, headline?: EvidenceKind): string {
+  const value = record[field];
+  if (typeof value !== 'string' || value === 'Unknown') return '';
+  const basis = evidenceFor(record, field);
+  return basis && basis !== headline ? `${value} (${EVIDENCE_LABELS[basis]})` : value;
+}
+
 function buildItems(games: GameFile[], districts: District[], people: Person[]): SearchItem[] {
   const districtById = new Map(districts.map((district) => [district.id, district]));
   const items: SearchItem[] = [
-    ...districts.map((district) => ({
-      key: `district:${district.id}`,
-      label: district.name,
-      detail: `${district.industry} · ${district.region}`,
-      source: district.source,
-      selection: { type: 'district' as const, id: district.id },
-    })),
-    ...games.map((game) => ({
-      key: `game:${game.id}`,
-      label: game.name,
-      detail: [game.era, game.arena].filter(Boolean).join(' · '),
-      source: game.source,
-      selection: { type: 'game' as const, id: game.id },
-    })),
+    ...districts.map((district) => {
+      const basis = evidenceFor(district, 'name');
+      return {
+        key: `district:${district.id}`, label: district.name, basis,
+        detail: [previewField(district, 'industry', basis), previewField(district, 'region', basis)].filter(Boolean).join(' · '),
+        selection: { type: 'district' as const, id: district.id },
+      };
+    }),
+    ...games.map((game) => {
+      const basis = evidenceFor(game);
+      return {
+        key: `game:${game.id}`, label: game.name, basis,
+        detail: [previewField(game, 'era', basis), previewField(game, 'arena', basis)].filter(Boolean).join(' · '),
+        selection: { type: 'game' as const, id: game.id },
+      };
+    }),
     ...people.map((person) => ({
       key: `person:${person.id}`,
       label: person.name,
       detail: `${districtById.get(person.districtId)?.name ?? `District ${person.districtId}`} · ${person.gamesWon.length || person.uncertain?.includes('gamesWon') ? 'victor' : 'person'}`,
-      source: person.source,
+      basis: evidenceFor(person, 'name'),
       selection: { type: 'person' as const, id: person.id },
     })),
   ];
@@ -79,7 +92,7 @@ function buildItems(games: GameFile[], districts: District[], people: Person[]):
       key: `partial-game:${gameYear}`,
       label: gameLabel(gameYear),
       detail: `Game file is not archived · opens the victor record for ${person.name}`,
-      source: person.source,
+      basis: evidenceFor(person, 'gamesWon'),
       selection: { type: 'person', id: person.id },
     });
   }
@@ -96,7 +109,7 @@ function buildItems(games: GameFile[], districts: District[], people: Person[]):
         key: `tribute:${tribute.id}`,
         label: tribute.name,
         detail: `${districtById.get(tribute.districtId)?.name ?? `District ${tribute.districtId}`} · ${gameLabel(game.id)}`,
-        source: tribute.source,
+        basis: evidenceFor(tribute, 'name'),
         selection: { type: 'tribute', id: tribute.id },
       });
     }
@@ -127,8 +140,8 @@ export default function SearchBar({ games, districts, people, onOpen, onOpenFan 
     import('virtual:fan-search-index').then(({ default: rows }) => {
       if (!current) return;
       setFanItems(rows.map(([name, year, district, victor], i) => ({
-        key: `fan:${i}`, label: name, fanYear: year,
-        detail: [gameLabel(year), district && `District ${district}`, victor ? 'victor' : 'tribute'].filter(Boolean).join(' · '),
+        key: `fan:${i}`, label: name, fanYear: year, basis: 'fan-story' as const,
+        detail: ['Non-canon', gameLabel(year), district && `District ${district}`, victor ? 'victor' : 'tribute'].filter(Boolean).join(' · '),
       })));
     }).catch(() => { if (current) setFanError(true); });
     return () => { current = false; };
@@ -247,10 +260,10 @@ export default function SearchBar({ games, districts, people, onOpen, onOpenFan 
               onMouseEnter={() => setActiveKey(item.key)}
             >
               <span className="result-label">
-                {'source' in item && item.source && <Badge source={item.source} />}
-                {item.label}
+                <span>{item.label}</span>
+                {item.basis && <EvidenceBadge basis={item.basis} />}
               </span>
-              <span className="result-detail">{'fanYear' in item && <strong>Fan chronicle (non-canon) · </strong>}{item.detail}</span>
+              <span className="result-detail">{item.detail}</span>
             </button>
           ))}
         </div>}

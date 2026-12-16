@@ -18,6 +18,11 @@
       "title": "64th Hunger Games",
       "url": "https://thehungergames.fandom.com/wiki/64th_Hunger_Games",
       "revisionId": 960292
+    },
+    {
+      "title": "Capitol Couture",
+      "url": "https://thehungergames.fandom.com/wiki/Capitol_Couture",
+      "revisionId": 953366
     }
   ],
   "tributes": [
@@ -27,8 +32,15 @@
       "districtId": "1",
       "gameId": 64,
       "personId": "cashmere",
-      "source": "adaptation"
+      "source": "adaptation",
+      "basis": "companion",
+      "fieldBasis": {
+        "name": "book",
+        "districtId": "book",
+        "gameId": "companion"
+      }
     }
   ],
-  "outcome": "Capitol Couture dates Cashmere’s victory for District 1 to the 64th Games. The books tell us she and her brother Gloss won a year apart, but say little about what she did in her first arena."
+  "outcome": "Capitol Couture dates Cashmere’s victory for District 1 to the 64th Games. The books tell us she and her brother Gloss won a year apart, but say little about what she did in her first arena.",
+  "basis": "companion"
 }

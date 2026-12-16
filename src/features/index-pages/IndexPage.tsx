@@ -1,15 +1,17 @@
 import { useMemo, useState } from 'react';
+import { EvidenceBadge } from '../../components/Badge';
+import { EVIDENCE_LABELS, evidenceFor } from '../../components/evidence';
 import RecordLink from '../../components/RecordLink';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import type { ArchiveSelection } from '../archive/selection';
 import { unlinkedTributes } from '../archive/derive';
 import { gameLabel } from '../archive/format';
 import { gameYears } from '../game/game-register';
-import type { District, GameFile, Person } from '../../types/schema';
+import type { District, EvidenceBasis, GameFile, Person } from '../../types/schema';
 import './register.scss';
 
 export type IndexKind = 'districts' | 'games' | 'people';
-interface Row { label: string; meta: string; order: number; number?: string; selection: ArchiveSelection }
+interface Row { basis?: EvidenceBasis; detailBasis?: EvidenceBasis; label: string; meta: string; order: number; number?: string; selection: ArchiveSelection }
 const headings = { districts: 'Districts', games: 'Games', people: 'People' };
 
 export default function IndexPage({ kind, districts, games, people, onOpen, onClose }: {
@@ -22,33 +24,32 @@ export default function IndexPage({ kind, districts, games, people, onOpen, onCl
   const rows = useMemo<Row[]>(() => {
     const districtName = new Map(districts.map(d => [d.id, d.name]));
     if (kind === 'districts') return districts.map(d => ({
-      label: d.name, meta: d.industry, order: Number(d.id) || 99, number: d.id === 'capitol' ? 'C' : d.id.padStart(2, '0'),
+      label: d.name, basis: evidenceFor(d), meta: d.industry, detailBasis: evidenceFor(d, 'industry'), order: Number(d.id) || 99, number: d.id === 'capitol' ? 'C' : d.id.padStart(2, '0'),
       selection: { type: 'district', id: d.id },
     }));
     if (kind === 'games') return gameYears.map(year => {
       const g = games.find(g => g.id === year);
-      const status = !g ? 'No game file' : g.source === 'adaptation' ? 'Adaptation file' : g.source === 'fanon' ? 'Fan account' : 'Game file';
-      const relevant = g?.era.includes('Quell') ? g.era : g?.arena;
-      return { label: g?.name ?? gameLabel(year), meta: relevant ? `${status} · ${relevant}` : status, order: year,
+      const detail = g?.era.includes('Quell') ? 'era' : 'arena';
+      return { label: g?.name ?? gameLabel(year), basis: evidenceFor(g), meta: g ? (g[detail] ?? 'Game file') : 'No game file', detailBasis: evidenceFor(g, detail), order: year,
         number: String(year).padStart(3, '0'), selection: { type: 'game', id: year } };
     });
     const profiles: Row[] = people.map(p => {
       const appearances = games.filter(g => g.tributes.some(t => t.personId === p.id)).map(g => g.id);
       let meta = districtName.get(p.districtId) ?? `District ${p.districtId}`;
       if (p.gamesWon.length) {
-        const source = p.source === 'adaptation' ? ' (adaptation)' : p.source === 'fanon' ? ' (fan account)' : p.uncertain?.includes('gamesWon') ? ' (year unconfirmed)' : '';
+        const source = p.uncertain?.includes('gamesWon') ? ' (year unconfirmed)' : '';
         meta += ` · Victor, Games ${p.gamesWon.join(', ')}${source}`;
       } else if (p.uncertain?.includes('gamesWon')) meta += ' · Victor, year unknown';
       else if (appearances.length) meta += ` · Tribute, Games ${appearances.join(', ')}`;
-      return { label: p.name, meta, order: Math.min(...p.gamesWon, ...appearances), selection: { type: 'person', id: p.id } };
+      return { label: p.name, basis: evidenceFor(p, 'name') ?? evidenceFor(p), detailBasis: evidenceFor(p, p.gamesWon.length ? 'gamesWon' : 'districtId'), meta, order: Math.min(...p.gamesWon, ...appearances), selection: { type: 'person', id: p.id } };
     });
     return [...profiles, ...unlinkedTributes(games).map(({ game, tribute }): Row => ({
-      label: tribute.name, meta: `${districtName.get(tribute.districtId) ?? `District ${tribute.districtId}`} · Tribute, Games ${game.id}`,
+      label: tribute.name, basis: evidenceFor(tribute, 'name') ?? evidenceFor(tribute), detailBasis: evidenceFor(tribute, 'gameId'), meta: `${districtName.get(tribute.districtId) ?? `District ${tribute.districtId}`} · Tribute, Games ${game.id}`,
       order: game.id, selection: { type: 'tribute', id: tribute.id },
     }))];
   }, [kind, districts, games, people]);
   const q = filter.trim().toLowerCase();
-  const visible = rows.filter(r => `${r.label} ${r.meta} ${r.number ?? ''}`.toLowerCase().includes(q))
+  const visible = rows.filter(r => `${r.label} ${r.meta} ${r.number ?? ''} ${r.basis ? EVIDENCE_LABELS[r.basis] : ''} ${r.detailBasis ? EVIDENCE_LABELS[r.detailBasis] : ''}`.toLowerCase().includes(q))
     .sort((a, b) => (sort === 'name' ? 0 : a.order - b.order) || a.label.localeCompare(b.label));
   const intro = kind === 'games' ? `All 75 years, including the gaps. ${games.length} have a game file.` : kind === 'people' ? 'Look up a tribute or victor by name, district or Games.' : 'Browse the Capitol and the thirteen districts of Panem.';
   return <aside className="panel index-panel register-index" id="archive-panel" tabIndex={-1} aria-labelledby="panel-heading">
@@ -64,7 +65,7 @@ export default function IndexPage({ kind, districts, games, people, onOpen, onCl
     {visible.length === 0 && <p className="register-empty">No matches. <button type="button" onClick={() => setFilter('')}>Clear filter</button></p>}
     <ul className="index-list">{visible.map(r => <li key={`${r.selection.type}-${r.selection.id}`}><RecordLink selection={r.selection} onOpen={onOpen}>
       {r.number && <span aria-hidden="true" className="register-no">{r.number}</span>}
-      <span className="register-entry"><span className="index-label">{r.label}</span><span className="index-meta">{r.meta}</span></span>
+      <span className="register-entry"><span className="index-label">{r.label} <EvidenceBadge basis={r.basis} /></span><span className="index-meta">{r.meta} <EvidenceBadge basis={r.detailBasis} unless={r.basis} /></span></span>
       <span className="register-caret" aria-hidden="true">›</span>
     </RecordLink></li>)}</ul>
   </aside>;

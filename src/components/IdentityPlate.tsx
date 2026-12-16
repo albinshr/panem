@@ -33,8 +33,8 @@ function rosette(lobes: number) {
   }).join(' ');
 }
 
-export default function IdentityPlate({ districtId, industry, recordKey, name, industryUncertain }: {
-  districtId: string; industry: string; recordKey: string; name?: string; industryUncertain?: boolean;
+export default function IdentityPlate({ districtId, industry, recordKey, name, industryUncertain, industryEvidence }: {
+  districtId: string; industry: string; recordKey: string; name?: string; industryUncertain?: boolean; industryEvidence?: ReactNode;
 }) {
   const dieId = useId();
   const seed = seedFor(recordKey);
@@ -52,7 +52,7 @@ export default function IdentityPlate({ districtId, industry, recordKey, name, i
         </svg>
         <div className="plate-print"><span>{name ? 'Identity plate' : 'District plate'}</span><strong>{initials?.toUpperCase() ?? districtCode}</strong><small>{districtId === 'capitol' ? 'The Capitol' : `District ${districtCode}`} / {seed.toString(16).slice(-4).toUpperCase()}</small></div>
       </div>
-      <figcaption><span>District engraving</span>{industry}{industryUncertain ? ' (unconfirmed)' : ''}</figcaption>
+      <figcaption><span>District engraving</span><span>{industry}{industryUncertain ? ' (unconfirmed)' : ''}{industryEvidence}</span></figcaption>
     </figure>
   );
 }

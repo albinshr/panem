@@ -34,7 +34,11 @@
       "source": "adaptation",
       "uncertain": [
         "name"
-      ]
+      ],
+      "basis": "film",
+      "fieldBasis": {
+        "gameId": "inference"
+      }
     },
     {
       "id": "057-d12-female",
@@ -44,14 +48,17 @@
       "source": "adaptation",
       "uncertain": [
         "name"
-      ]
+      ],
+      "basis": "film",
+      "fieldBasis": {
+        "gameId": "inference"
+      }
     }
   ],
   "reaping": "The wiki assigns another District 12 reaping in the film montage to the 57th Games. Effie stands with two young tributes; neither is named.",
-  "outcome": "The montage cuts from reaping stages to coffins. Haymitch keeps coming home to District 12; the film never follows the victors home to theirs.",
+  "outcome": "The montage cuts from reaping stages to coffins. Haymitch keeps coming home to District 12; the film does not identify the victor.",
   "uncertain": [
     "reaping",
-    "outcome",
     "tributes"
   ],
   "mentors": [
@@ -60,5 +67,11 @@
       "districtId": "12",
       "personId": "haymitch-abernathy"
     }
-  ]
+  ],
+  "basis": "film",
+  "fieldBasis": {
+    "reaping": "inference",
+    "tributes": "inference",
+    "outcome": "film"
+  }
 }

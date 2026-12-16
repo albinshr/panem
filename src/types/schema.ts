@@ -1,10 +1,19 @@
 import { z } from 'zod';
 
-// `uncertain` lists fields whose value comes from fandom inference rather than
-// the books; `year` is the Games number (the in-universe calendar is unknown).
+// `uncertain` flags unknown or disputed values; it does not classify their source.
+// `year` is the Games number (the in-universe calendar is unknown).
 
 export const SourceSchema = z.enum(['canon', 'adaptation', 'fanon', 'theory']);
 export type Source = z.infer<typeof SourceSchema>;
+
+// `source` is the legacy record category. `basis` and `fieldBasis` identify the
+// underlying work, independently of uncertainty and of the wiki attribution URL.
+export const EvidenceBasisSchema = z.enum(['book', 'film', 'stage', 'companion', 'draft', 'adaptation', 'inference', 'theory']);
+export type EvidenceBasis = z.infer<typeof EvidenceBasisSchema>;
+const evidenceShape = {
+  basis: EvidenceBasisSchema.optional(),
+  fieldBasis: z.record(z.string(), EvidenceBasisSchema).optional(),
+};
 
 const idString = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'id must be kebab-case lowercase');
 
@@ -24,6 +33,7 @@ export const MentorSchema = z.strictObject({
   districtId: idString,
   personId: idString.optional(),
   uncertain: z.boolean().optional(),
+  basis: EvidenceBasisSchema.optional(),
 });
 export type Mentor = z.infer<typeof MentorSchema>;
 
@@ -32,11 +42,14 @@ type Shape = z.ZodRawShape;
 function strictWithUncertain<T extends Shape>(shape: T) {
   const keys = new Set(Object.keys(shape));
   return z
-    .strictObject(shape)
+    .strictObject({ ...shape, ...evidenceShape })
     .refine(
       (obj) => ((obj as { uncertain?: string[] }).uncertain ?? []).every((k) => keys.has(k)),
       { message: 'every uncertain entry must be a field of the object' },
-    );
+    )
+    .refine((obj) => Object.keys((obj as { fieldBasis?: Record<string, EvidenceBasis> }).fieldBasis ?? {}).every(
+      (key) => keys.has(key) && !['source', 'sources', 'uncertain'].includes(key) && Object.hasOwn(obj, key),
+    ), { path: ['fieldBasis'], message: 'evidence overrides must name a present factual field of this record' });
 }
 
 const placementShape = {
@@ -89,8 +102,16 @@ const gameShape = {
 export const GameSchema = strictWithUncertain(gameShape);
 export type Game = z.infer<typeof GameSchema>;
 
+export const VersionNoteSchema = z.strictObject({
+  topic: z.string().min(1),
+  book: z.string().min(1),
+  film: z.string().min(1),
+  sources: z.array(RecordSourceSchema).min(1),
+});
+
 export const GameFileSchema = strictWithUncertain({
   ...gameShape,
+  versionNotes: z.array(VersionNoteSchema).optional(),
   tributes: z.array(TributeSchema),
 });
 export type GameFile = z.infer<typeof GameFileSchema>;
@@ -102,6 +123,7 @@ const districtShape = {
   region: z.string().min(1),
   placementNote: z.string().min(1).optional(),
   svgPathId: z.string().min(1),
+  sources: sourcesField,
   source: SourceSchema,
   uncertain: uncertainField,
 };

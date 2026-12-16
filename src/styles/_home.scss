@@ -174,9 +174,4 @@
   summary::marker { color: var(--gold-dim); }
   p { margin-top: 8px; color: var(--muted-strong); line-height: 1.6; }
 }
-.source-key {
-  div { display: flex; align-items: baseline; gap: 9px; margin: 8px 0; }
-  dt { min-width: 96px; text-transform: capitalize; font-size: 13px; }
-  dd { color: var(--muted); font-size: 12px; }
-}
 .field-notes-link { display: inline-block; padding: 8px 0; color: var(--gold); font-size: 13px; text-underline-offset: 4px; }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import type { GameFile, Person } from '../../types/schema';
 import { gameLabel, ordinal } from '../archive/format';
-import { gameYears } from '../game/game-register';
+import { FIRST_GAME, LAST_GAME, gameYears } from '../game/game-register';
 import RecordLink from '../../components/RecordLink';
 
 interface Props {
@@ -22,7 +22,7 @@ function reveal(track: HTMLElement, link: HTMLElement) {
 export default function Timeline({ games, people, selectedGameId, onSelect }: Props) {
   const track = useRef<HTMLDivElement>(null);
   const [tabYear, setTabYear] = useState(selectedGameId ?? 1);
-  const [edges, setEdges] = useState({ first: !selectedGameId || selectedGameId === 1, last: selectedGameId === 75 });
+  const [edges, setEdges] = useState({ first: !selectedGameId || selectedGameId === FIRST_GAME, last: selectedGameId === LAST_GAME });
 
   useEffect(() => {
     const strip = track.current;
@@ -65,17 +65,17 @@ export default function Timeline({ games, people, selectedGameId, onSelect }: Pr
   function moveFocus(event: KeyboardEvent<HTMLAnchorElement>, year: number) {
     const strip = track.current;
     if (!strip || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    const next = { ArrowLeft: year - 1, ArrowRight: year + 1, Home: 1, End: 75 }[event.key];
+    const next = { ArrowLeft: year - 1, ArrowRight: year + 1, Home: FIRST_GAME, End: LAST_GAME }[event.key];
     if (next === undefined) return;
     event.preventDefault();
-    const target = strip.children[Math.min(75, Math.max(1, next)) - 1] as HTMLElement;
+    const target = strip.children[Math.min(LAST_GAME, Math.max(FIRST_GAME, next)) - FIRST_GAME] as HTMLElement;
     target.focus({ preventScroll: true });
     reveal(strip, target);
   }
   const yearsOnFile = new Set(games.map(g => g.id));
   const yearsWithVictor = new Set(people.flatMap(p => p.gamesWon));
   return <footer className="timeline year-ruler">
-    <div className="ruler-heading"><span>Games timeline</span><small>Years 1–75</small></div>
+    <div className="ruler-heading"><span>Games timeline</span><small>Years {FIRST_GAME}–{LAST_GAME}</small></div>
     <div className="ruler-window">
       <button type="button" aria-label="Scroll to earlier Games" title="Scroll to earlier Games" aria-controls="games-year-track" aria-disabled={edges.first} onClick={() => movePage(-1)}><span aria-hidden="true">‹</span></button>
       <div id="games-year-track" className="ruler-track" ref={track} role="group" aria-label="Hunger Games timeline" aria-describedby="ruler-instructions">
