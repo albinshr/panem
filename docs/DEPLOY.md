@@ -1,0 +1,36 @@
+# Deploying to Cloudflare Pages
+
+The site is static. Vite builds it into `dist/`, and one Pages Function (`functions/api/event.ts`) records anonymous events in Workers Analytics Engine.
+
+## 1. Create the Pages project
+
+1. In the Cloudflare dashboard, go to Workers & Pages, create a Pages project and connect this repository.
+2. Set the build command to `npm run build` and the output directory to `dist`.
+3. Or deploy from your machine: `npx wrangler pages deploy dist` (installs Wrangler on first use).
+
+`wrangler.jsonc` holds the project name, output directory and the Analytics Engine binding.
+
+## 2. Analytics Engine dataset
+
+Analytics Engine creates the `panem_events` dataset on the first write, so there is nothing to create by hand. Enable Analytics Engine on the account (Workers & Pages > Analytics Engine) if it is not on yet. The binding is `METRICS` in `wrangler.jsonc`; if you deploy through the dashboard, add the same binding under the project's Settings > Bindings.
+
+Each event stores: `blob1` event name, `blob2` path, `blob3` referrer host, `blob4` country, `double1` = 1. No IP addresses, cookies or user agents are stored. Browsers with Do Not Track on send nothing.
+
+## 3. Caching
+
+`public/_headers` caches hashed files in `/assets/` for a year and HTML for 60 seconds, with a day of stale-while-revalidate. A traffic spike is served from Cloudflare's edge cache. Only `/api/event` runs code.
+
+## 4. Querying
+
+Use the SQL API with an API token that has Account Analytics read access:
+
+```sh
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/analytics_engine/sql" \
+  -H "Authorization: Bearer $API_TOKEN" \
+  -d "SELECT blob2 AS path, SUM(_sample_interval) AS views
+      FROM panem_events
+      WHERE blob1 = 'pageview' AND timestamp > NOW() - INTERVAL '1' DAY
+      GROUP BY path ORDER BY views DESC LIMIT 20"
+```
+
+For shares, change `blob1 = 'pageview'` to `blob1 = 'share_copy'`. Use `SUM(_sample_interval)` rather than `COUNT()`, because Analytics Engine samples at high volume.
