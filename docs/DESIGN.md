@@ -2,7 +2,7 @@
 
 ## Current edition
 
-Home shows search, the atlas and a Games timeline along the bottom. Explore opens the indexes, the fan archive, and the reading room; the District 12 feature and quiz live there. The district map preserves the original shared borders. The North America edition uses a different projection and shows settlements, production zones and rail corridors; the two drawings cannot be overlaid. On a phone, the atlas comes first on the home page and the selected file comes first on a record link.
+Home shows search, the atlas and a continuous timeline of Games 1–75 along the bottom. Scroll or swipe the timeline to reach another year. The edition switch sits inside the lower-right corner of the map, leaving the space below the search header for the drawing. Explore opens the indexes, the fan archive, and the reading room; the District 12 feature and quiz live there. The district map preserves the original shared borders. The North America edition uses a different projection and shows settlements, production zones and rail corridors; the two drawings cannot be overlaid. On a phone, the atlas comes first on the home page and the selected file comes first on a record link.
 
 Science Gothic headings and brass rules carry through from map labels to record pages. The map uses numbered regions, and source labels are written out where the distinction matters. Each identity plate has an engraving of its district’s industry. It does not depict a character’s physical appearance.
 

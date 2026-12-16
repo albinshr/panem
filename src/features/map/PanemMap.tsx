@@ -651,7 +651,7 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
   }, [finishPointer, movePointer]);
 
   const onMapKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (isWithinMapUi(event.target) || event.ctrlKey || event.metaKey || event.altKey) return;
 
     if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
       event.preventDefault();
@@ -712,16 +712,13 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
 
   return (
     <section className="atlas" aria-label="Interactive atlas of Panem">
-      <div className="atlas-heading">
-        <div><span className="atlas-kicker">Cartographic collection</span><h2>Atlas of Panem</h2></div>
-        <div className="atlas-modes" role="group" aria-label="Map view">
-          <button type="button" aria-pressed={legacy} onClick={() => setMode('districts')}>District map</button>
-          <button type="button" aria-pressed={!legacy} onClick={() => setMode('geography')}>North America</button>
-        </div>
-      </div>
       <div className={`map-stage zoom-${zoomTier}${selectedId ? ' has-selection' : ''} ${mode}`} ref={stageRef}
         role="group" aria-label="Map. Arrow keys move between districts. Enter opens a record. Plus and minus zoom; zero resets."
         tabIndex={-1} onPointerDown={onPointerDown} onKeyDown={onMapKeyDown}>
+        <div className="atlas-modes" data-map-ui role="group" aria-label="Map view">
+          <button type="button" aria-pressed={legacy} onClick={() => setMode('districts')}>District map</button>
+          <button type="button" aria-pressed={!legacy} onClick={() => setMode('geography')}>North America</button>
+        </div>
         <div className="atlas-frame" aria-hidden="true"/><Compass/>
         <div className="atlas-plate" aria-hidden="true">PLATE {legacy ? 'I' : 'II'}</div>
       <svg

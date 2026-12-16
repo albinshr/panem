@@ -1,7 +1,7 @@
 // A sliding folio rule identifies the open map. Only the rule travels; the
 // controls, their labels and keyboard focus stay planted throughout the switch.
 @supports selector(:has(*)) {
-  .atlas .atlas-heading .atlas-modes {
+  .map-stage .atlas-modes {
     display: inline-grid;
     grid-template-columns: repeat(2, 1fr);
 
@@ -22,7 +22,7 @@
     &:has(button:last-child[aria-pressed='true'])::before { transform: translateX(100%); }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .atlas .atlas-heading .atlas-modes::before { transition: transform 210ms var(--ease-out); }
+    .map-stage .atlas-modes::before { transition: transform 210ms var(--ease-out); }
   }
 }
 

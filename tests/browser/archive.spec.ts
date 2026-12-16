@@ -114,20 +114,72 @@ test('games register links to all 75 years, including unarchived Games', async (
   await expect(page).toHaveURL(/\/games\/3\/$/);
 });
 
-test('timeline switches ranges and opens the last Games', async ({ page }) => {
+test('one continuous timeline scrolls to Games 75 without changing the record', async ({ page, isMobile }) => {
   await page.goto('/');
-  const range = page.getByRole('combobox', { name: /timeline year range/i });
-  const ruler = page.getByRole('group', { name: /Hunger Games timeline/i });
-  const paths: string[] = [];
-  for (let i = 0; i < 3; i++) {
-    await range.selectOption(String(i));
-    await expect(ruler.locator(`a[href="/games/${25 * (i + 1)}/"]`)).toBeAttached();
-    paths.push(...await ruler.getByRole('link').evaluateAll(els => els.map(el => el.getAttribute('href')!)));
-  }
+  const ruler = timeline(page);
+  await expect(page.getByRole('contentinfo').getByRole('combobox')).toHaveCount(0);
+  const paths = await ruler.getByRole('link').evaluateAll(els => els.map(el => el.getAttribute('href')));
   expect(paths).toEqual(Array.from({ length: 75 }, (_, i) => `/games/${i + 1}/`));
-  await ruler.getByRole('link', { name: /75th Hunger Games/i }).click();
+  const last = ruler.locator('a[href="/games/75/"]');
+  const earlier = page.getByRole('button', { name: /scroll to earlier games/i });
+  const later = page.getByRole('button', { name: /scroll to later games/i });
+  await expect(earlier).toBeDisabled();
+  await expect(later).toBeEnabled();
+  const remaining = () => ruler.evaluate(el => el.scrollWidth - el.clientWidth - el.scrollLeft);
+  expect(await remaining()).toBeGreaterThan(100);
+  const bounds = (await ruler.boundingBox())!;
+  if (isMobile) {
+    // Send trusted touch input to Chromium; setting scrollLeft would miss blocked swipes.
+    const cdp = await page.context().newCDPSession(page);
+    const y = bounds.y + bounds.height / 2;
+    const x = (fraction: number) => bounds.x + fraction * bounds.width;
+    try {
+      for (let i = 0; i < 55 && await remaining() > 2; i++) {
+        const before = await remaining();
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x(.88), y }] });
+        for (const fraction of [.70, .43, .12]) {
+          await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x(fraction), y }] });
+        }
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await expect.poll(remaining, { message: 'Horizontal swipe should move the year strip' }).toBeLessThan(before);
+      }
+    } finally { await cdp.detach(); }
+  } else {
+    await ruler.hover();
+    await page.mouse.wheel(await remaining() + 100, 0);
+  }
+  await expect.poll(remaining).toBeLessThanOrEqual(2);
+  await expect(last).toBeInViewport({ ratio: .95 });
+  await expect(later).toBeDisabled();
+  await expect(earlier).toBeEnabled();
+  await expect(page).toHaveURL(url => url.pathname === '/');
+  await expect(panel(page)).toHaveCount(0);
+  if (isMobile) await last.tap(); else await last.click();
   await expect(heading(page)).toHaveText(/75th Hunger Games/i);
-  await expect(ruler.locator('[aria-current="page"]')).toHaveAttribute('href', '/games/75/');
+  await expect(last).toHaveAttribute('aria-current', 'page');
+});
+
+test('deep-linked year is revealed and the timeline supports keyboard navigation', async ({ page }) => {
+  await page.goto('/games/51/');
+  const ruler = timeline(page);
+  const year = (n: number) => ruler.locator(`a[href="/games/${n}/"]`);
+  await expect(year(51)).toHaveAttribute('aria-current', 'page');
+  await expect(year(51)).toBeInViewport({ ratio: .95 });
+  await year(51).focus();
+  await page.keyboard.press('Home');
+  await expect(year(1)).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(year(75)).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  await expect(year(74)).toBeFocused();
+  await expect(year(74)).toBeInViewport({ ratio: .95 });
+  await expect(page).toHaveURL(/\/games\/51\/$/);
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/games\/74\/$/);
+  await expect(year(74)).toHaveAttribute('aria-current', 'page');
+  await page.goBack();
+  await expect(year(51)).toHaveAttribute('aria-current', 'page');
+  await expect(year(51)).toBeInViewport({ ratio: .95 });
 });
 
 test('each Games URL serves its own prerendered record without JavaScript', async ({ request, page }, info) => {
@@ -185,6 +237,8 @@ test('both map editions expose district records and the geographic layers work',
   const districts = atlas.getByRole('button', { name: 'District map', exact: true });
   const geography = atlas.getByRole('button', { name: 'North America', exact: true });
   const records = atlas.getByRole('button', { name: /open district record/i });
+  await expect(atlas.getByRole('heading', { name: /atlas of panem/i })).toHaveCount(0);
+  await expect(atlas.getByText('Cartographic collection', { exact: true })).not.toBeVisible();
   await expect(districts).toHaveAttribute('aria-pressed', 'true');
   // A collapsed SVG still exposes all fourteen accessible buttons: check the drawing itself.
   const map = atlas.locator('svg.panem-svg');
@@ -192,9 +246,22 @@ test('both map editions expose district records and the geographic layers work',
   expect(bounds?.width ?? 0, 'Map must have a usable drawing area').toBeGreaterThanOrEqual(280);
   expect(bounds?.height ?? 0, 'Map must have a usable drawing area').toBeGreaterThanOrEqual(180);
   await expect(map).toBeInViewport();
+  const switcher = atlas.getByRole('group', { name: 'Map view', exact: true });
+  const mapBox = bounds!;
+  const controlBox = (await switcher.boundingBox())!;
+  const rightInset = mapBox.x + mapBox.width - controlBox.x - controlBox.width;
+  const bottomInset = mapBox.y + mapBox.height - controlBox.y - controlBox.height;
+  expect(rightInset, 'Map switch must be inside the drawing, at its right edge').toBeGreaterThanOrEqual(-1);
+  expect(rightInset).toBeLessThanOrEqual(48);
+  expect(bottomInset, 'Map switch must be inside the drawing, at its bottom edge').toBeGreaterThanOrEqual(-1);
+  expect(bottomInset).toBeLessThanOrEqual(48);
   await expect(records).toHaveCount(14);
-  await geography.click();
+  if (info.project.use.hasTouch) await geography.tap(); else await geography.click();
   await expect(geography).toHaveAttribute('aria-pressed', 'true');
+  await expect(panel(page), 'Map under the switch must not receive the click').toHaveCount(0);
+  await geography.focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(switcher.locator(':focus'), 'Map arrow-key handler must not steal switch focus').toHaveCount(1);
   await expect(records).toHaveCount(14);
   const layers = atlas.getByText('Map layers', { exact: true });
   await layers.click();

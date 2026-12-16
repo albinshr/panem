@@ -9,11 +9,16 @@ test('a tribute without a separate person file is in the People register', async
   await expect(page.locator('#panel-heading')).toHaveText('Rue');
 });
 
-test('year range, mentor links, and revision citations are available from a game file', async ({ page }) => {
+test('the year ruler opens a game file with mentor links and revision citations', async ({ page }) => {
   await page.goto('/games/1/');
   const ruler = page.locator('.year-ruler');
-  await ruler.getByRole('combobox').selectOption('2');
-  await ruler.getByRole('link', { name: /^74: 74th Hunger Games\./ }).click();
+  const first = ruler.getByRole('link', { name: /^1: / });
+  await first.focus();
+  await first.press('End');
+  await ruler.getByRole('link', { name: /^75: / }).press('ArrowLeft');
+  const year = ruler.getByRole('link', { name: /^74: 74th Hunger Games\./ });
+  await expect(year).toBeFocused();
+  await year.press('Enter');
   const panel = page.locator('#archive-panel');
   await expect(panel.getByRole('heading', { name: 'The reaping' })).toBeVisible();
   await panel.locator('summary').filter({ hasText: 'Mentors' }).click();
