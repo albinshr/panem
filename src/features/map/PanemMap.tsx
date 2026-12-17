@@ -13,6 +13,7 @@ import {
 } from './inhabited-geography';
 import { usePlateEntry } from '../../components/ArchiveMotion';
 import HomeMapGuide from '../home/HomeMapGuide';
+import AtlasOrientation from './AtlasOrientation';
 import MapControls from './MapControls';
 import type { MapLayerKey, MapLayerState } from './MapControls';
 import type { AtlasMode } from './MapControls';
@@ -931,6 +932,7 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
           </>}
         </g>
       </svg>
+      {showHomeGuide && <AtlasOrientation onShowDistrict={() => activateDistrict('12')} />}
       </div>
       <MapControls mode={mode} layers={layers} onToggleLayer={toggleLayer} onZoomIn={zoomIn} onZoomOut={zoomOut} onReset={resetView} canZoomIn={zoomAbility.in} canZoomOut={zoomAbility.out} scaleBarRef={scaleBarRef} scaleTextRef={scaleTextRef}/>
       {showHomeGuide && <HomeMapGuide />}

@@ -127,3 +127,58 @@ $line: rgba(201,181,133,.32);
   padding: .35rem .7rem; border-top: 1px solid var(--line); color: var(--muted-strong); font-size: .76rem;
   button { min-height: 36px; border: 0; color: var(--gold); background: transparent; text-decoration: underline; text-underline-offset: .2em; }
 }
+.map-stage .atlas-orientation {
+  position: absolute;
+  z-index: 6;
+  top: clamp(12px, 3cqw, 24px);
+  left: clamp(12px, 3cqw, 24px);
+  width: min(330px, calc(100% - 24px));
+  padding: 14px 15px 13px;
+  border: 1px solid rgba(226, 202, 139, 0.58);
+  background: rgba(22, 34, 29, 0.94);
+  box-shadow: 0 10px 28px rgba(8, 16, 13, 0.46);
+  color: #ebe5cf;
+}
+.map-stage .atlas-orientation h2 {
+  margin: 0 0 5px;
+  color: #f0d99e;
+  font: 600 14px/1.25 'Science Gothic', system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.map-stage .atlas-orientation p {
+  margin: 0;
+  font: 12px/1.45 system-ui, sans-serif;
+}
+.map-stage .atlas-orientation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 11px;
+}
+.map-stage .atlas-orientation button {
+  min-height: 36px;
+  padding: 8px 10px;
+  border: 1px solid rgba(226, 202, 139, 0.48);
+  font: 600 12px/1.2 system-ui, sans-serif;
+}
+.map-stage .atlas-orientation-primary {
+  background: #d5bc78;
+  color: #18251f;
+}
+.map-stage .atlas-orientation-dismiss {
+  background: transparent;
+  color: #e8e2cd;
+}
+@container (max-width: 570px) {
+  .map-stage .atlas-orientation {
+    top: 9px;
+    left: 9px;
+    width: calc(100% - 18px);
+    padding: 11px 12px;
+  }
+  .map-stage .atlas-orientation h2 { font-size: 12px; }
+  .map-stage .atlas-orientation p { font-size: 11px; }
+  .map-stage .atlas-orientation-actions { margin-top: 8px; }
+  .map-stage .atlas-orientation button { min-height: 40px; }
+}
