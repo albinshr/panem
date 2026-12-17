@@ -117,6 +117,7 @@ export default function Timeline({ games, fanCanonEnabled, selectedGameId, onSel
 
   const gamesByYear = new Map(games.map(game => [game.id, game]));
   return <footer className={`timeline year-ruler${edges.first ? ' at-start' : ''}${edges.last ? ' at-end' : ''}`}>
+    <span className="ruler-context">{selectedGameId ? gameLabel(selectedGameId) : 'Games 1–75'}</span>
     <div id="games-year-track" className="ruler-track" ref={track} role="group" aria-label="Hunger Games timeline" aria-describedby="ruler-instructions"
       onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onClickCapture={stopClickAfterDrag}>
       {gameYears.map(year => {

@@ -96,7 +96,7 @@ $line: rgba(201,181,133,.32);
   .atlas-guide-links a { color: #dec48b; text-decoration: none; white-space: nowrap; }
   .atlas-guide-links a:hover, .atlas-guide-links a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 }
-@container (max-width: 700px) {
+@container (max-width: 1100px) {
   .atlas-guide { grid-template-columns: minmax(0,1fr); padding-inline: 14px; }
   .atlas-guide .atlas-guide-links { justify-content: flex-start; }
 }
