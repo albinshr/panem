@@ -4,7 +4,7 @@ import { EvidenceBadge } from '../../components/Badge';
 import { evidenceFor } from '../../components/evidence';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import CopyLinkButton from '../../components/CopyLinkButton';
-import CorrectionLink from '../../components/CorrectionLink';
+import CorrectionLink, { continuityForBasis, revisionSummary } from '../../components/CorrectionLink';
 import Uncertain from '../../components/Uncertain';
 import RecordSources from '../../components/RecordSources';
 import PlayerMark from '../../components/PlayerMark';
@@ -20,12 +20,12 @@ import './dossier.scss';
 type Actions = { fanCanonEnabled: boolean; onOpen: (s: ArchiveSelection) => void; onClose: () => void };
 type Props = Actions & { game: GameFile; districts: District[]; people: Person[] };
 
-function FileHeading({ year, name, onClose, stamp }: { year: number; name: string; onClose: () => void; stamp: ReactNode }) {
+function FileHeading({ year, name, onClose, stamp, game }: { year: number; name: string; onClose: () => void; stamp: ReactNode; game?: GameFile }) {
   return <>
     <button className="panel-close" onClick={onClose} aria-label={`Close ${name} panel`}>✕</button>
     <CopyLinkButton selection={{ type: 'game', id: year }} />
     <Breadcrumbs onHome={onClose} category="games" current={name} />
-    <CorrectionLink selection={{ type: 'game', id: year }} />
+    <CorrectionLink selection={{ type: 'game', id: year }} continuity={game ? continuityForBasis(evidenceFor(game)) : 'missing primary account'} sourceRevision={revisionSummary(game?.sources)} />
     <div className="file-caption"><span>Games register</span><span>No. {String(year).padStart(3, '0')}</span></div>
     <h1 id="panel-heading" tabIndex={-1}>{name}</h1>
     <p className="file-stamp">{stamp}</p>
@@ -93,7 +93,7 @@ export default function GamePanel({ game, districts, people, fanCanonEnabled, on
     ['notes', 'File notes', game.notes],
   ] as const;
   return <aside key={game.id} className="panel record-panel game-dossier" id="archive-panel" tabIndex={-1} aria-labelledby="panel-heading">
-    <FileHeading year={game.id} name={game.name} onClose={onClose} stamp={<><EvidenceBadge basis={primary} /> {game.era} {different(evidenceFor(game, 'era'), primary)}{game.uncertain?.includes('era') && mark}</>} />
+    <FileHeading year={game.id} name={game.name} game={game} onClose={onClose} stamp={<><EvidenceBadge basis={primary} /> {game.era} {different(evidenceFor(game, 'era'), primary)}{game.uncertain?.includes('era') && mark}</>} />
     <dl className="file-facts">
       <dt>{victors.length > 1 ? 'Victors' : 'Victor'}</dt><dd>
         {victors.length ? victors.map((p, i) => {

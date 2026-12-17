@@ -1,4 +1,5 @@
 import Breadcrumbs from '../../components/Breadcrumbs';
+import CorrectionLink, { revisionSummary } from '../../components/CorrectionLink';
 import { SITE_NAME } from '../../config/site';
 import type { FanChronicle } from '../../data/fan-chronicle/schema';
 import { ordinal } from '../archive/format';
@@ -16,6 +17,7 @@ export default function FanEditionPage({ entry, previous, next }: { entry: FanCh
     </a></header>
     <main id="fan-edition-main" tabIndex={-1}>
       <Breadcrumbs category="field-notes" current={entry.title} />
+      <CorrectionLink selection={{ type: 'game', id: entry.year }} path={`/field-notes/${entry.year}/`} recordKind="fan-written game account" continuity="fan-written continuity" sourceRevision={revisionSummary([entry.source])} />
       <article className="game-dossier">
         <div className="file-caption"><span>Games register</span><span>No. {String(entry.year).padStart(3, '0')}</span></div>
         <h1>{entry.title}</h1>

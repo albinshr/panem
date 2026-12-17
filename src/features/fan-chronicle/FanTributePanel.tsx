@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import CharacterFace from '../../components/CharacterFace';
 import CopyLinkButton from '../../components/CopyLinkButton';
+import CorrectionLink, { revisionSummary } from '../../components/CorrectionLink';
 import RecordLink from '../../components/RecordLink';
 import RecordSources from '../../components/RecordSources';
 import { getCachedFanChronicle, getFanChronicle } from '../../data/api';
@@ -71,6 +72,7 @@ export default function FanTributePanel({ selection, districts, onOpen, onClose 
     <button className="panel-close" onClick={onClose} aria-label={`Close ${tribute.name} panel`}>✕</button>
     <CopyLinkButton selection={selection} />
     <Breadcrumbs onHome={onClose} category="people" current={tribute.name} />
+    <CorrectionLink selection={selection} recordKind="fan-written tribute" continuity="fan-written continuity" sourceRevision={revisionSummary([source])} />
     <div className="record-kicker">{won ? 'Victor record' : 'Tribute record'} <span> / </span> <FanCanonLabel /></div>
     <h1 id="panel-heading" tabIndex={-1}>{tribute.name}</h1>
     <div className="dossier-byline">{districtSelection ? <RecordLink selection={districtSelection} onOpen={onOpen}>{district?.name ?? `District ${districtId}`}</RecordLink> : 'District unknown'}</div>

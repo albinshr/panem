@@ -4,6 +4,7 @@ import type { FanChronicle } from '../../data/fan-chronicle/schema';
 import { fanVictorFallbackId } from '../../data/fan-chronicle/records';
 import PlayerMark from '../../components/PlayerMark';
 import CopyLinkButton from '../../components/CopyLinkButton';
+import CorrectionLink, { revisionSummary } from '../../components/CorrectionLink';
 import RecordLink from '../../components/RecordLink';
 import { bandHeading, fanOrder } from '../game/elimination-order';
 import { ordinal } from '../archive/format';
@@ -83,6 +84,13 @@ export function FanEntry({ entry, standalone = false, credit = true, onOpen }: {
   const districts = new Map<number, FanTribute[]>();
   for (const tribute of entry.roster) districts.set(tribute.district, [...(districts.get(tribute.district) ?? []), tribute]);
   return <div className="fan-entry">
+    {!standalone && <CorrectionLink
+      selection={{ type: 'game', id: entry.year }}
+      path={`/games/${entry.year}/#fan-chronicle`}
+      recordKind="fan-written game account"
+      continuity="fan-written continuity"
+      sourceRevision={revisionSummary([entry.source])}
+    />}
     <dl className="file-facts fan-facts">
       <dt>{entry.victors.length > 1 ? 'Victors' : 'Victor'}</dt>
       <dd>{entry.victors.length ? entry.victors.map((name, i) => {

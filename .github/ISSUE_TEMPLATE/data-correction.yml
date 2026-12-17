@@ -11,6 +11,27 @@ body:
       placeholder: https://panem-io.pages.dev/people/mags-flanagan/
     validations:
       required: true
+  - type: input
+    id: continuity
+    attributes:
+      label: Continuity or interface
+      description: Write book canon, adaptation material, inference/theory, fan-written continuity, or interface behavior.
+    validations:
+      required: true
+  - type: input
+    id: displayed-field
+    attributes:
+      label: Displayed field
+      description: Examples are name, district, placement, arena, victor year, or interface behavior. Write unknown if unsure.
+    validations:
+      required: true
+  - type: input
+    id: source-revision
+    attributes:
+      label: Source revision
+      description: Prefilled when the record exposes one. Correct it if you are reporting a different revision or write unknown.
+    validations:
+      required: false
   - type: textarea
     id: wrong
     attributes:
