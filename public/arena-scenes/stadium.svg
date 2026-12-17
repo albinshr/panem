@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arena-specimen" viewBox="0 0 600 324" role="img" aria-label="Setting illustration: The old Capitol Arena">
+<defs>
+<pattern id="_R_0_grain" width="9" height="7" patternUnits="userSpaceOnUse">
+<path d="M1 2h.8m4 3h1" stroke="#4c573f" stroke-width=".65" opacity=".34">
+</path>
+</pattern>
+<pattern id="_R_0_hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+<path d="M0 0v6" stroke="#4c573f" opacity=".5" stroke-width="1">
+</path>
+</pattern>
+<pattern id="_R_0_waves" width="28" height="16" patternUnits="userSpaceOnUse">
+<path transform="translate(13 8) scale(0.7)" fill="none" stroke="#53796e" stroke-linecap="round" d="M-15 0q7 2 12 0t14 0m-16 4q5 1 10 0">
+</path>
+</pattern>
+<pattern id="_R_0_crops" width="17" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+<path d="M2 15V4m0 6-2-2m2 1 3-3m4 9V6m0 4 3-2" stroke="#766b43" stroke-width=".9" fill="none">
+</path>
+</pattern>
+<radialGradient id="_R_0_paper" cx=".44" cy=".4" r=".79">
+<stop stop-color="#ded7b7">
+</stop>
+<stop offset="1" stop-color="#bcb79a">
+</stop>
+</radialGradient>
+</defs>
+<rect data-layer="paper" width="600" height="324" fill="url(#_R_0_paper)">
+</rect>
+<g data-layer="registration" stroke="#878c71" fill="none" opacity=".65">
+<path d="M12 22V12h10m556 0h10v10m0 280v10h-10m-556 0H12v-10">
+</path>
+<path d="M26 12h548M26 312h548" stroke-width=".5">
+</path>
+</g>
+<g data-layer="setting">
+<g stroke-linejoin="round">
+<path d="M82 141Q99 55 298 44Q484 52 516 134L501 204Q462 266 304 273Q149 275 98 216Z" fill="#9b9d83" stroke="#344337" stroke-width="2">
+</path>
+<ellipse cx="300" cy="141" rx="215" ry="94" fill="#c4bfa2" stroke="#344337" stroke-width="1.6">
+</ellipse>
+<ellipse cx="300" cy="142" rx="210" ry="86" fill="none" stroke="#6d7761" stroke-width="1.7">
+</ellipse>
+<ellipse cx="300" cy="145" rx="191.1" ry="78.26" fill="none" stroke="#6d7761" stroke-width="1.7">
+</ellipse>
+<ellipse cx="300" cy="148" rx="172.2" ry="70.52" fill="none" stroke="#6d7761" stroke-width="1.7">
+</ellipse>
+<ellipse cx="300" cy="151" rx="153.29999999999998" ry="62.78" fill="none" stroke="#6d7761" stroke-width="1.7">
+</ellipse>
+<ellipse cx="300" cy="154" rx="134.4" ry="55.04" fill="none" stroke="#6d7761" stroke-width="3">
+</ellipse>
+<ellipse cx="300" cy="161" rx="128" ry="47" fill="#b9af85" stroke="#344337">
+</ellipse>
+<path d="M498.5253564596227 165.60979845850008l-2 26" fill="none" stroke="#69725b" stroke-width="2">
+</path>
+<path d="M491.16235977532585 178.88447851062043l-2 26" fill="none" stroke="#69725b" stroke-width="2">
+</path>
+<path d="M479.09231136186196 191.49717347734057l-2 26" fill="none" stroke="#69725b" stroke-width="2">
+</path>
+<path d="M462.61241586936444 203.13731694944516l-2 26" fill="none" stroke="#69725b" stroke-width="2">
+</path>
+<path d="M442.12846301849606 213.51828996322962l-2 26" fill="none" stroke="#69725b" stroke-width="2">
+</path>
+<path d="M418.1448357107871 222.38447851062043l-2 26" fill="none" stroke="#69725b" stroke-width="2">
+</path>
+<path d="M391.2520904476489 229.51756760438798l-2 26" fill="none" stroke="#69725b" stroke-width="2">
+</path>
+<path d="M362.11241586936444 234.74191691767834l-2 26" fill="none" stroke="#69725b" stroke-width="2">
+</path>
+<path d="M331.4433274730864 237.928885631777l-2 26" fill="none" stroke="#69725b" stroke-width="2">
+</path>
+<path d="M300 239l-2 26" fill="none" stroke="#69725b" stroke-width="2">
+</path>
+<path d="M268.5566725269136 237.92888563177698l-2 26" fill="none" stroke="#69725b" stroke-width="2">
+</path>
+<path d="M237.8875841306356 234.74191691767837l-2 26" fill="none" stroke="#69725b" stroke-width="2">
+</path>
+<path d="M208.7479095523511 229.517567604388l-2 26" fill="none" stroke="#69725b" stroke-width="2">
+</path>
+<path d="M181.85516428921292 222.38447851062043l-2 26" fill="none" stroke="#69725b" stroke-width="2">
+</path>
+<path d="M157.87153698150397 213.51828996322965l-2 26" fill="none" stroke="#69725b" stroke-width="2">
+</path>
+<path d="M137.3875841306356 203.13731694944516l-2 26" fill="none" stroke="#69725b" stroke-width="2">
+</path>
+<path d="M120.90768863813807 191.49717347734057l-2 26" fill="none" stroke="#69725b" stroke-width="2">
+</path>
+<path d="M108.83764022467415 178.88447851062043l-2 26" fill="none" stroke="#69725b" stroke-width="2">
+</path>
+<path d="M101.47464354037734 165.6097984585001l-2 26" fill="none" stroke="#69725b" stroke-width="2">
+</path>
+<path d="M111 218Q293 308 495 215Q430 284 302 286Q170 281 111 218Z" fill="url(#_R_0_hatch)">
+</path>
+</g>
+</g>
+<rect data-layer="texture" width="600" height="324" fill="url(#_R_0_grain)" opacity=".64" pointer-events="none">
+</rect>
+</svg>

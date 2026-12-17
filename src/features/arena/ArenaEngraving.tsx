@@ -1,10 +1,10 @@
-import { useId } from 'react';
+import * as React from 'react';
 
 // Original vector drawings. Coordinates describe this page, not real places.
 // The general plates show separate specimens at the editorial anchors; only the
 // Games with recorded spatial relationships get a continuous arena drawing.
 interface Mark { label: string; x: number; y: number }
-interface Drawing { scene: string; year: number; landmarks: readonly Mark[]; specimen?: boolean; title: string }
+interface Drawing { scene: string; year: number; landmarks: readonly Mark[]; specimen?: boolean; title: string; ref?: React.Ref<SVGSVGElement> }
 const ink = '#344337', light = '#d9cfab', water = '#8da89a';
 const seq = (n: number) => Array.from({ length: n }, (_, i) => i);
 
@@ -85,6 +85,7 @@ function Vignette({ kind }: {kind:string}) {
     case 'ruins': case 'industrial': return <g {...lines}><path fill="#9e9f88" d="M-44 17-39-5-16-11-11 0 5-3 13 17ZM13 16l1-35 12-8 12 8-2 35Z"/><path d="m-37-4 13 6 10-7m-11 7-3 13m44-32 8 3 10-5m-12 4-1 26m-48 16 29-2m18-1 19-2"/></g>;
     case 'maze': return <g {...lines}>{seq(5).map(i=><path key={i} d={`M${-49+i*8} ${19-i*7}V${-16+i*2}h${46-i*5}m${12+i*2} 0h${28-i*5}v${24-i*3}h-10`} strokeWidth="2"/>)}</g>;
     case 'billiards': return <g {...lines}>{[[-17,4,16], [13,8,15], [2,-14,12]].map(([x,y,r])=><g key={x}><circle cx={x} cy={y} r={r} fill="#a19c79"/><circle cx={x-3} cy={y-4} r="3" fill={light} stroke="none"/></g>)}</g>;
+    case 'clock': return <g {...lines}><circle r="36" fill={water}/>{seq(12).map(i=><path key={i} d="M0-13v-23" transform={`rotate(${i*30})`}/>)}<circle r="13" fill="#b7af82"/><path d="M-36 8q18 10 36 8t36-8" stroke="#6d8b7d"/></g>;
     case 'wilderness': case 'dark': default: return <g {...lines}><path d="M-52 18q14-5 27-3t27-2 24 0 26-1M-29 22q14 2 29-1m15-6 8-1"/><path d="M-5-14h10m-5-5v10" stroke="#8b8a6b"/></g>;
   }
 }
@@ -118,20 +119,20 @@ function Pins({ marks }: {marks: readonly Mark[]}) {
     <text y="4" textAnchor="middle" fill="#fff4cf" fontFamily="system-ui,sans-serif" fontSize="11" fontWeight="600">{index + 1}</text>
   </g>)}</g>;
 }
-export default function ArenaEngraving({ scene, landmarks, year, specimen=false, title }:Drawing) {
-  const id = useId().replace(/[^\w-]/g,'');
+export default function ArenaEngraving({ scene, landmarks, year, specimen=false, title, ref }:Drawing) {
+  const id = React.useId().replace(/[^\w-]/g,'');
   let illustration;
-  if (specimen) illustration=<Specimen scene={scene} id={id}/>;
+  if (specimen && scene!=='stadium') illustration=<Specimen scene={scene} id={id}/>;
   else if (scene==='clock') illustration=<Clock id={id}/>;
   else if (scene==='meadow' && year===50) illustration=<Meadow id={id}/>;
   else if (scene==='woodland' && year===74) illustration=<Woodland id={id}/>;
   else if (scene==='stadium') illustration=<Stadium damaged={year===10} id={id}/>;
   else illustration=<Symbols scene={scene} marks={landmarks}/>;
-  return <svg className={specimen?'arena-specimen':'arena-illustration'} viewBox="0 0 600 324" role="img" aria-label={`${specimen?'Setting illustration':'Interpretive arena diagram'}: ${title}`}>
-    <Definitions id={id}/><rect width="600" height="324" fill={`url(#${id}paper)`}/>
-    <g stroke="#878c71" fill="none" opacity=".65"><path d="M12 22V12h10m556 0h10v10m0 280v10h-10m-556 0H12v-10"/>
+  return <svg ref={ref} xmlns="http://www.w3.org/2000/svg" className={specimen?'arena-specimen':'arena-illustration'} viewBox="0 0 600 324" role="img" aria-label={`${specimen?'Setting illustration':'Interpretive arena diagram'}: ${title}`}>
+    <Definitions id={id}/><rect data-layer="paper" width="600" height="324" fill={`url(#${id}paper)`}/>
+    <g data-layer="registration" stroke="#878c71" fill="none" opacity=".65"><path d="M12 22V12h10m556 0h10v10m0 280v10h-10m-556 0H12v-10"/>
       <path d="M26 12h548M26 312h548" strokeWidth=".5"/>
     </g>
-    {illustration}{!specimen && <Pins marks={landmarks}/>}<rect width="600" height="324" fill={`url(#${id}grain)`} opacity=".64"/>
+    <g data-layer="setting">{illustration}</g>{!specimen && <Pins marks={landmarks}/>}<rect data-layer="texture" width="600" height="324" fill={`url(#${id}grain)`} opacity=".64" pointerEvents="none"/>
   </svg>;
 }

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arena-specimen" viewBox="0 0 600 324" role="img" aria-label="Setting illustration: wetland">
+<defs>
+<pattern id="_R_0_grain" width="9" height="7" patternUnits="userSpaceOnUse">
+<path d="M1 2h.8m4 3h1" stroke="#4c573f" stroke-width=".65" opacity=".34">
+</path>
+</pattern>
+<pattern id="_R_0_hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+<path d="M0 0v6" stroke="#4c573f" opacity=".5" stroke-width="1">
+</path>
+</pattern>
+<pattern id="_R_0_waves" width="28" height="16" patternUnits="userSpaceOnUse">
+<path transform="translate(13 8) scale(0.7)" fill="none" stroke="#53796e" stroke-linecap="round" d="M-15 0q7 2 12 0t14 0m-16 4q5 1 10 0">
+</path>
+</pattern>
+<pattern id="_R_0_crops" width="17" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+<path d="M2 15V4m0 6-2-2m2 1 3-3m4 9V6m0 4 3-2" stroke="#766b43" stroke-width=".9" fill="none">
+</path>
+</pattern>
+<radialGradient id="_R_0_paper" cx=".44" cy=".4" r=".79">
+<stop stop-color="#ded7b7">
+</stop>
+<stop offset="1" stop-color="#bcb79a">
+</stop>
+</radialGradient>
+</defs>
+<rect data-layer="paper" width="600" height="324" fill="url(#_R_0_paper)">
+</rect>
+<g data-layer="registration" stroke="#878c71" fill="none" opacity=".65">
+<path d="M12 22V12h10m556 0h10v10m0 280v10h-10m-556 0H12v-10">
+</path>
+<path d="M26 12h548M26 312h548" stroke-width=".5">
+</path>
+</g>
+<g data-layer="setting">
+<g transform="translate(300 160)">
+<ellipse rx="132" ry="88" fill="#c7c5a7" stroke="#84896c">
+</ellipse>
+<ellipse rx="125" ry="82" fill="url(#_R_0_grain)" stroke="#9d9e81" stroke-width=".7">
+</ellipse>
+<g transform="scale(1.94)">
+<g fill="none" stroke="#344337" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#8da89a" d="M-54 6q16 6 29-3T0-3Q18 1 27-5t28 0q-12 3-12 12 0 10 12 13-21-3-41 1t-45-1q-16 2-23-1Z">
+</path>
+<path transform="translate(-29 10) scale(0.75)" fill="none" stroke="#53796e" stroke-linecap="round" d="M-15 0q7 2 12 0t14 0m-16 4q5 1 10 0">
+</path>
+<path transform="translate(6 15) scale(0.75)" fill="none" stroke="#53796e" stroke-linecap="round" d="M-15 0q7 2 12 0t14 0m-16 4q5 1 10 0">
+</path>
+<path transform="translate(28 10) scale(0.75)" fill="none" stroke="#53796e" stroke-linecap="round" d="M-15 0q7 2 12 0t14 0m-16 4q5 1 10 0">
+</path>
+</g>
+</g>
+<g transform="scale(-1 1)" fill="none" stroke="#899073">
+<path d="M138 0h42m-20-4 4 4-4 4">
+</path>
+<circle cx="184" r="1.2">
+</circle>
+</g>
+<g transform="scale(1 1)" fill="none" stroke="#899073">
+<path d="M138 0h42m-20-4 4 4-4 4">
+</path>
+<circle cx="184" r="1.2">
+</circle>
+</g>
+</g>
+</g>
+<rect data-layer="texture" width="600" height="324" fill="url(#_R_0_grain)" opacity=".64" pointer-events="none">
+</rect>
+</svg>

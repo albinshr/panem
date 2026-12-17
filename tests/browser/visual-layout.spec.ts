@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-for (const [width, height] of [[1440, 1000], [1024, 768], [900, 700], [800, 900], [390, 844], [320, 568]]) {
+for (const [width, height] of [[1440, 1000], [1024, 768], [900, 700], [800, 900], [640, 900], [390, 844], [360, 800], [320, 568]]) {
   test(`atlas and search remain usable at ${width}×${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/');
@@ -32,18 +32,45 @@ for (const width of [320, 390, 900]) {
     expect(drawing!.height).toBeGreaterThanOrEqual(200);
     expect(caption!.y).toBeGreaterThanOrEqual(drawing!.y + drawing!.height);
     await expect(page.locator('.arena-landmarks p').first()).toBeVisible();
+    const plate = await page.locator('.arena-plate').boundingBox();
+    const footer = await page.locator('.arena-footer').boundingBox();
+    expect(footer!.y).toBeGreaterThanOrEqual(plate!.y + plate!.height);
+    if (width === 900) await expect(page.locator('.arena-footer')).toBeInViewport();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   });
 }
 
-test('arena scene images decode and book diagrams remain engravings', async ({ page }) => {
-  await page.goto('/games/2/');
-  const image = page.locator('.arena-scene-image img');
-  await expect(image).toBeVisible();
-  await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
-  await page.goto('/games/74/');
-  await expect(page.locator('.arena-illustration')).toBeVisible();
-  await expect(page.locator('.arena-scene-image')).toHaveCount(0);
+for (const [width, height] of [[844, 390], [640, 360], [568, 320]]) {
+  test(`landscape leaves room for the atlas and ruler at ${width}×${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await expect(page.locator('.map-stage')).toBeVisible();
+    const header = await page.locator('.shell > header').boundingBox();
+    const map = await page.locator('.map-stage').boundingBox();
+    expect(header!.height).toBeLessThanOrEqual(65);
+    expect(map!.height).toBeGreaterThan(150);
+    await expect(page.locator('.year-ruler')).toBeInViewport();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  });
+}
+
+test('arena settings and book diagrams remain accessible vector engravings', async ({ page }) => {
+  for (const year of [2, 74]) {
+    await page.goto(`/games/${year}/`);
+    await expect(page.locator('.arena-plate svg[role="img"][aria-label]')).toBeVisible();
+    await expect(page.locator('.arena-plate img, .arena-plate image, .arena-plate foreignObject')).toHaveCount(0);
+    await expect(page.locator(year === 2 ? '.arena-specimen' : '.arena-illustration')).toBeVisible();
+  }
+});
+
+test('search and timeline keep their dedicated route panels', async ({ page }) => {
+  await page.goto('/search/?q=Katniss');
+  await expect(page.locator('#panel-heading')).toHaveText('Search');
+  await expect(page.locator('#search-page-query')).toHaveValue('Katniss');
+  await expect(page.locator('.search-page a[href="/people/katniss-everdeen/"]')).toBeVisible();
+  await page.goto('/timeline/');
+  await expect(page.locator('#panel-heading')).toHaveText('Timeline');
+  await expect(page.locator('.timeline-register a[href^="/games/"]')).toHaveCount(75);
 });
 
 test('portrait and caption stack without a dead mat in a narrow dossier', async ({ page }) => {

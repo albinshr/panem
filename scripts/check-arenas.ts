@@ -56,22 +56,13 @@ function assertStudy(map: El, study: ArenaStudy) {
   check(study.sources.length && study.sources.some(s => links.includes(pinned(s))), 'Arena has no link to its actual source revision', y);
   check(nodes.some(e => e.tagName === 'button' && /panem map/i.test(text(e))), 'Arena lacks return to the national map', y);
   const pins = nodes.filter(e => cls(e,'arena-pin'));
-  const usesImage = study.scene !== 'unmapped' && (study.continuity === 'fan' || study.mode !== 'diagram');
-  const images = nodes.filter(e => e.tagName === 'img');
-  if (usesImage) {
-    const asset = `arena-scenes/${study.scene}.webp`;
-    check(images.length === 1 && attr(images[0], 'src') === `/${asset}`, 'Arena scene image absent or incorrect', y);
-    for (const root of ['public', dist]) {
-      const path = join(root, asset);
-      const bytes = existsSync(path) ? readFileSync(path) : undefined;
-      check(bytes && bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP', 'Missing or invalid arena WebP asset', `${y}: ${path}`);
-    }
-  } else check(!images.length && nodes.some(e => cls(e, 'arena-illustration')), 'Documented arena engraving missing', y);
+  check(!nodes.some(e => ['img', 'image', 'foreignObject'].includes(e.tagName)), 'Arena must use editable vector geometry without embedded images', y);
+  check(nodes.some(e => e.tagName === 'svg' && attr(e, 'role') === 'img' && attr(e, 'aria-label')), 'Accessible arena engraving missing', y);
   if (study.mode === 'diagram') {
     const legend = nodes.find(e => cls(e,'arena-landmarks'));
-    check(nodes.some(e => cls(e, usesImage ? 'arena-scene-image' : 'arena-illustration')) && pins.length === study.landmarks.length && pins.length > 0, 'Diagram missing its drawing or expected pins', y);
+    check(nodes.some(e => cls(e,'arena-illustration')) && pins.length === study.landmarks.length && pins.length > 0, 'Diagram missing its drawing or expected pins', y);
     for (const mark of study.landmarks) check(legend && text(legend).includes(mark.label), 'Missing sourced landmark in legend', `${y}: ${mark.label}`);
-  } else check(!pins.length && !study.landmarks.length && nodes.some(e => cls(e, usesImage ? 'arena-scene-image' : 'arena-specimen')), 'Setting-only record incorrectly has mapped landmarks or lacks its setting plate', y);
+  } else check(!pins.length && !study.landmarks.length && nodes.some(e => cls(e, 'arena-specimen')), 'Setting-only record incorrectly has mapped landmarks or lacks its setting plate', y);
 }
 const home = page('/');
 check(home.some(e => attr(e,'aria-label') === 'Interactive atlas of Panem') && !home.some(e => cls(e,'arena-atlas')), 'Home must retain the national atlas', '/');

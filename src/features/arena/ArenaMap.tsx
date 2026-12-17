@@ -1,4 +1,6 @@
+import { useRef } from 'react';
 import { EvidenceBadge } from '../../components/Badge';
+import { usePlateEntry } from '../../components/ArchiveMotion';
 import type { ArenaStudy } from '../../data/arena-studies';
 import type { RecordSource } from '../../types/schema';
 import { gameLabel } from '../archive/format';
@@ -13,9 +15,9 @@ function pinnedSourceUrl(source: RecordSource): string {
 
 export default function ArenaMap({ study, onShowPanem }: { study: ArenaStudy; onShowPanem: () => void }) {
   const diagram = study.mode === 'diagram';
+  const plate = useRef<SVGSVGElement>(null);
+  usePlateEntry(`${study.continuity}:${study.scene}:${study.mode}:${diagram ? study.year : ''}`, plate);
   const attribution = study.continuity === 'fan' ? 'The Hunger Games Archives Wiki contributors' : 'The Hunger Games Wiki contributors';
-  const sceneImage = study.scene !== 'unmapped' ? `/arena-scenes/${study.scene}.webp` : undefined;
-  const useSceneImage = !!sceneImage && (study.continuity === 'fan' || !diagram);
   return <section
     className="arena-map arena-atlas"
     aria-labelledby={`arena-${study.year}-title`}
@@ -36,16 +38,8 @@ export default function ArenaMap({ study, onShowPanem }: { study: ArenaStudy; on
     </header>
 
     <div className="arena-plate">
-      {useSceneImage ? <div className="arena-scene-image" role="img" aria-label={`${diagram ? 'Interpretive arena map' : 'Arena setting illustration'}: ${study.title}`}>
-        <img src={sceneImage} alt="" decoding="async" />
-        {diagram && <div className="arena-image-pins" aria-hidden="true">{study.landmarks.map((landmark, index) => <span
-          key={landmark.label}
-          className="arena-pin"
-          style={{ left: `${landmark.x}%`, top: `${landmark.y}%` }}
-        >{index + 1}</span>)}</div>}
-      </div> : <ArenaEngraving scene={study.scene} landmarks={study.landmarks} year={study.year} specimen={!diagram} title={study.title} />}
+      <ArenaEngraving ref={plate} scene={study.scene} landmarks={study.landmarks} year={study.year} specimen={!diagram} title={study.title} />
       <div className="arena-caption-card">
-        {useSceneImage && <span className="arena-art-note">AI interpretation</span>}
         <p>{study.description}</p>
         {diagram && <ol className="arena-landmarks">
           {study.landmarks.map((landmark, index) => <li key={landmark.label}>
