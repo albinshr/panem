@@ -99,6 +99,20 @@ test('open all three indexes, follow record links, and go back', async ({ page }
   }
 });
 
+test('district records open with industry instead of a decorative plate', async ({ page }) => {
+  await page.goto('/districts/6/');
+  await expect(heading(page)).toHaveText(/District 6/i);
+  await expect(panel(page).locator('.identity-plate')).toHaveCount(0);
+  await expect(panel(page).locator('.district-facts')).toHaveCount(0);
+  const industry = panel(page).locator('.dossier-byline');
+  await expect(industry).toContainText('Transportation');
+  await expect(industry).toContainText('Companion material');
+  await expect(panel(page).getByText('Game files', { exact: true })).toHaveCount(0);
+  await expect(panel(page).getByText('Best placement', { exact: true })).toHaveCount(0);
+  await expect(panel(page).getByRole('heading', { name: /Victors on file/ })).toBeVisible();
+  await expect(panel(page).getByRole('heading', { name: /Tribute appearances/ })).toBeVisible();
+});
+
 test('games register links to all 75 years, including unarchived Games', async ({ page }) => {
   await page.goto('/games/');
   const urls = await panel(page).locator('a[href^="/games/"]').evaluateAll(anchors => anchors.map(a => a.getAttribute('href')));

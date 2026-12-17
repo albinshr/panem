@@ -3,7 +3,6 @@ import Breadcrumbs from '../../components/Breadcrumbs';
 import { EvidenceBadge } from '../../components/Badge';
 import { evidenceFor } from '../../components/evidence';
 import PlayerMark from '../../components/PlayerMark';
-import IdentityPlate from '../../components/IdentityPlate';
 import RecordSources from '../../components/RecordSources';
 import RecordLink from '../../components/RecordLink';
 import CopyLinkButton from '../../components/CopyLinkButton';
@@ -88,7 +87,7 @@ export default function DistrictPanel({ district, games, people, onOpen, onClose
       <CorrectionLink selection={{ type: 'district', id: district.id }} />
       <div className="record-kicker">District archive <span> / </span> <EvidenceBadge basis={basis} /></div>
       <h1 id="panel-heading" tabIndex={-1}>{district.name}</h1>
-      <IdentityPlate districtId={district.id} industry={district.industry} industryEvidence={<EvidenceBadge basis={evidenceFor(district, 'industry')} unless={basis} />} industryUncertain={uncertain.has('industry')} recordKey={`district-${district.id}`} />
+      <p className="dossier-byline">{district.industry}{uncertain.has('industry') && <Uncertain />}<EvidenceBadge basis={evidenceFor(district, 'industry')} unless={basis} /></p>
       <section className="dossier-mapnote"><h2>Placement on the map</h2>
         <p><strong>Region:</strong> {district.region}{uncertain.has('region') && <Uncertain />}<EvidenceBadge basis={evidenceFor(district, 'region')} unless={basis} /></p>
         <p>{district.placementNote ?? 'The books do not give an exact location.'}{uncertain.has('placementNote') && <Uncertain />}<EvidenceBadge basis={evidenceFor(district, 'placementNote')} unless={basis} /></p>

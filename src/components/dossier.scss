@@ -1,39 +1,11 @@
 $brass: #d8be82;
 $parchment: #e7e2cf;
-$ink: #21382e;
 $rule: #585d4b;
 
 @mixin folio-label {
   font: 600 .63rem/1.5 system-ui, sans-serif;
   letter-spacing: .13em;
   text-transform: uppercase;
-}
-
-.identity-plate {
-  margin: 1.1rem 0 1.25rem;
-  border: 1px solid #a69a75;
-  color: $ink;
-  background: #cfc6a7;
-  .plate-art {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    grid-template-columns: minmax(5.5rem, .85fr) minmax(6.5rem, 1fr);
-    gap: .5rem;
-    align-items: center;
-    min-height: 7rem;
-    padding: .4rem 1rem;
-    background: repeating-linear-gradient(130deg, transparent 0 3px, #53634818 3px 4px), linear-gradient(110deg, #c4be9b, #e0d8ba 66%, #c6be9f);
-    &::before { content: ''; position: absolute; inset: 5px; border: 3px double #536348a6; pointer-events: none; }
-  }
-  .plate-die { width: 100%; max-width: 7.6rem; height: auto; justify-self: center; }
-  .plate-print {
-    min-width: 0; padding: .25rem 0 .25rem .8rem; border-left: 1px solid #68775d; line-height: 1;
-    strong { display: block; font: 500 clamp(2rem, 4vw, 3.4rem)/1.02 Georgia, serif; letter-spacing: -.045em; margin: .2rem 0 .35rem; }
-    span, small { display: block; @include folio-label; font-size: .59rem; }
-    small { font-family: ui-monospace, monospace; font-weight: 500; letter-spacing: .065em; }
-  }
-  figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem .6rem; border-top: 1px solid #868466; padding: .28rem .65rem; font: 600 .73rem/1.5 system-ui, sans-serif; > span:first-child { @include folio-label; font-size:.55rem; } }
 }
 
 .panel.dossier {
