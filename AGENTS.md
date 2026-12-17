@@ -27,7 +27,13 @@
 - `npm run typecheck:functions`: type-check the Cloudflare Pages Functions in `functions/` (`functions/api/event.ts` records anonymous events in Workers Analytics Engine).
 - `npm run scrape`: import victors for Games 1–75 from the Fandom MediaWiki API into `src/data/people/`. By default it only creates new person files. Every run writes `scripts/scrape/report.json`. Pass flags after `--`, for example `npm run scrape -- --update`. `--update` writes nothing to `src/data/` and reports differences between local records and the wiki. `--dry-run` writes nothing to `src/data/`. `--refresh` ignores the cache in `scripts/scrape/cache/`.
 - `npm run test:scrape`: run the wikitext parser tests.
+- `npm run test:unit`: run the archive unit tests.
 - `npm test`: run the wikitext parser tests, then the archive unit tests.
+- `npm run test:browser`: run the Playwright browser tests against the production build.
+- `npm run check:pages`: audit generated pages for identity, metadata, links, canonicals, structured data and share images.
+- `npm run check:seo`: audit crawl paths, indexing and sitemap output in the built site.
+- `npm run check:art`: audit character art references, captions and generated files.
+- `npm run postbuild`: run the page, SEO and art audits; npm runs it automatically after `npm run build`.
 
 Imported records keep their wiki page in `sources` for CC BY-SA attribution. Keep that field when editing scraped records.
 
