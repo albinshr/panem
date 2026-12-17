@@ -2,7 +2,7 @@ interface Env {
   METRICS: AnalyticsEngineDataset;
 }
 
-const EVENTS = new Set(["pageview", "share_copy", "search", "map_click", "archive_error"]);
+const EVENTS = new Set(["pageview", "share_copy", "share_native", "search", "map_click", "archive_error"]);
 const MAX_BODY = 1024;
 const MAX_PATH = 200;
 const MAX_HOST = 64;

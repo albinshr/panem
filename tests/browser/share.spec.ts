@@ -3,6 +3,17 @@ import { readFileSync } from 'node:fs';
 
 const policy = readFileSync('public/_headers', 'utf8').match(/Content-Security-Policy: (.+)/)![1];
 
+test('native share button shares the record URL when available', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', {
+      value: async ({ url }: ShareData) => { document.documentElement.dataset.nativeShare = url ?? ''; },
+    });
+  });
+  await page.goto('/games/74/');
+  await page.getByRole('button', { name: 'Share' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-native-share', page.url());
+});
+
 test('records and map controls work with production CSP and clipboard permission denied', async ({ page }) => {
   const violations: string[] = [];
   await page.exposeFunction('reportViolation', (name: string) => violations.push(name));

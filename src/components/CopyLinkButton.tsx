@@ -5,6 +5,7 @@ import { selectionToPath, type ArchiveSelection } from '../features/archive/sele
 export default function CopyLinkButton({ selection, fanAccount = false }: { selection: ArchiveSelection; fanAccount?: boolean }) {
   const path = selectionToPath(selection) + (fanAccount ? '#fan-chronicle' : '');
   const [copied, setCopied] = useState(false);
+  const [canShare, setCanShare] = useState(false);
   const [fallback, setFallback] = useState('');
   const manual = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -24,6 +25,10 @@ export default function CopyLinkButton({ selection, fanAccount = false }: { sele
     input.current?.select();
   }, [fallback]);
 
+  useEffect(() => {
+    setCanShare(typeof navigator !== 'undefined' && 'share' in navigator);
+  }, []);
+
   const copy = async () => {
     const url = new URL(path, import.meta.env.VITE_SITE_URL || window.location.origin).href;
     try {
@@ -38,10 +43,25 @@ export default function CopyLinkButton({ selection, fanAccount = false }: { sele
     }
   };
 
-  return <>
-    <button type="button" className={fanAccount ? "fan-share" : "copy-link"} aria-live="polite" onClick={copy}>{copied ? 'Copied' : fanAccount ? 'Copy fan account link' : 'Copy link'}</button>
-    {fallback && <dialog ref={manual} className="archive-guide share-fallback" aria-label="Share this record" onClose={() => setFallback('')}>
-      <form method="dialog"><label>Copy this record’s address<input readOnly value={fallback} ref={input} /></label><button>Done</button></form>
-    </dialog>}
-  </>;
+  const share = async () => {
+    const url = new URL(path, import.meta.env.VITE_SITE_URL || window.location.origin).href;
+    try {
+      await navigator.share({ title: document.title, url });
+      track('share_native', { path });
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === 'AbortError')) await copy();
+    }
+  };
+
+  const copyButton = <button type="button" className={fanAccount ? "fan-share" : "copy-link"} aria-live="polite" onClick={copy}>{copied ? 'Copied' : fanAccount ? 'Copy fan account link' : 'Copy link'}</button>;
+  const fallbackDialog = fallback && <dialog ref={manual} className="archive-guide share-fallback" aria-label="Share this record" onClose={() => setFallback('')}>
+    <form method="dialog"><label>Copy this record’s address<input readOnly value={fallback} ref={input} /></label><button>Done</button></form>
+  </dialog>;
+
+  if (fanAccount) return <>{copyButton}{fallbackDialog}</>;
+  return <span className="record-share-actions">
+    {canShare && <button type="button" className="share-link" onClick={share}>Share</button>}
+    {copyButton}
+    {fallbackDialog}
+  </span>;
 }

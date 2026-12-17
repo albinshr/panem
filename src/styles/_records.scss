@@ -138,11 +138,17 @@
 
 .panel-close:hover { color: var(--text); }
 
-.copy-link {
+.record-share-actions {
   position: absolute;
   top: 17px;
   right: 54px;
   z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.copy-link, .share-link {
   min-height: 26px;
   padding: 4px 7px;
   color: var(--muted);
@@ -155,7 +161,7 @@
   cursor: pointer;
 }
 
-.copy-link:hover { color: var(--gold); border-color: var(--gold-dim); }
+.copy-link:hover, .share-link:hover { color: var(--gold); border-color: var(--gold-dim); }
 
 .missing-record {
   padding: 8px 0;
@@ -198,6 +204,7 @@
   .panel-close { border: 1px solid var(--line); }
 }
 .record-panel .breadcrumbs { margin-right: 134px; }
+.record-panel:has(.share-link) .breadcrumbs { margin-right: 200px; }
 .index-controls { margin: 16px 0 10px; }
 .index-controls :is(input,select) { background: var(--surface-deep); border: 1px solid var(--line); border-radius: 0; font-size: 13px; }
 .index-controls select { max-width: 48%; }
@@ -205,6 +212,8 @@
 @media (pointer: coarse) {
   .panel-close, .victor-row, .continue-row, .thread-chip, .answer-button { min-height: 44px; }
   .panel-close { min-width: 44px; }
-  .copy-link { right: 66px; }
+  .record-share-actions { right: 66px; }
+  .record-share-actions button { min-height: 44px; }
   .record-panel .breadcrumbs { margin-right: 148px; }
+  .record-panel:has(.share-link) .breadcrumbs { margin-right: 214px; }
 }
