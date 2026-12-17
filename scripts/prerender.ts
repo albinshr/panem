@@ -124,7 +124,7 @@ const pages: Page[] = [
           victors.length ? `${victors.length > 3 ? 'Victors include' : victors.length > 1 ? 'Victors:' : 'Victor:'} ${list(victors.slice(0, 3))}.` : undefined,
           tributes ? `${tributes} recorded tributes.` : undefined, 'Open the district map and its Games records.');
       })(),
-      `/og/district/${d.id}.png`, d.id === 'capitol' ? 'The Capitol | Hunger Games seat of government' : `${d.name} | Hunger Games district of Panem`, false,
+      `/og/district/${d.id}.png`, d.id === 'capitol' ? 'The Capitol map | Hunger Games seat of government' : `${d.name} map | Hunger Games district of Panem`, false,
       { lastmod: lastmod(`src/data/districts/${d.id}.json`), entity: { '@type': 'Place', name: d.name,
         description: d.industry, containedInPlace: { '@type': 'Country', name: 'Panem' } } },
     ),

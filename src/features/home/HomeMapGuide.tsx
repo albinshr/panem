@@ -7,6 +7,8 @@ const links: [string, string][] = [
   ['/districts/', 'All districts'],
   ['/games/', 'Games by year'],
   ['/people/', 'Characters and victors'],
+  ['/reading-room/', 'Reading room'],
+  ['/field-notes/', 'Fan archive'],
   ['/about/', 'Sources and map notes'],
 ];
 
