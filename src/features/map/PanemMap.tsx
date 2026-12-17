@@ -13,6 +13,7 @@ import {
 } from './inhabited-geography';
 import { usePlateEntry } from '../../components/ArchiveMotion';
 import HomeMapGuide from '../home/HomeMapGuide';
+import AtlasMinimap from './AtlasMinimap';
 import AtlasOrientation from './AtlasOrientation';
 import MapControls from './MapControls';
 import type { MapLayerKey, MapLayerState } from './MapControls';
@@ -232,6 +233,8 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
   const poiTextRefs = useRef(new Map<string, SVGGElement>());
   const scaleBarRef = useRef<HTMLSpanElement>(null);
   const scaleTextRef = useRef<HTMLSpanElement>(null);
+  const minimapRectRef = useRef<SVGRectElement>(null);
+  const minimapVisibleRef = useRef(false);
   const labelLayoutRef = useRef('');
   const viewRef = useRef<ViewState>({ scale: 1, tx: 0, ty: 0 });
   const zoomTierRef = useRef<ZoomTier>(initialZoomTier);
@@ -246,6 +249,7 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
 
   const [zoomTier, setZoomTier] = useState<ZoomTier>(initialZoomTier);
   const [zoomAbility, setZoomAbility] = useState({ in: true, out: true });
+  const [minimapVisible, setMinimapVisible] = useState(false);
   const [layers, setLayers] = useState<MapLayerState>({ ...DEFAULT_ATLAS_LAYERS });
   const [urlRestoreVersion, setUrlRestoreVersion] = useState(0);
   const modeRef = useRef(mode);
@@ -298,6 +302,18 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
     const svg = svgRef.current;
     const unitsPerPixel = svg ? getSvgUnitsPerPixel(svg) : 1;
     const width = svg?.clientWidth ?? 0, height = svg?.clientHeight ?? 0;
+    const showMinimap = next.scale > defaultViewportForMode(modeRef.current).scale * 1.08;
+    if (showMinimap !== minimapVisibleRef.current) {
+      minimapVisibleRef.current = showMinimap;
+      setMinimapVisible(showMinimap);
+    }
+    const minimapRect = minimapRectRef.current;
+    if (minimapRect) {
+      minimapRect.setAttribute('x', String((0 - next.tx) / next.scale));
+      minimapRect.setAttribute('y', String((0 - next.ty) / next.scale));
+      minimapRect.setAttribute('width', String(VIEW_WIDTH / next.scale));
+      minimapRect.setAttribute('height', String(VIEW_HEIGHT / next.scale));
+    }
     const layoutKey = `${next.scale}/${unitsPerPixel}/${width}/${height}/${next.tx}/${next.ty}`;
     if (labelLayoutRef.current === layoutKey) return;
     labelLayoutRef.current = layoutKey;
@@ -404,6 +420,31 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
   const zoomOut = useCallback(() => {
     zoomAtPoint(MAP_CENTER, 1 / 1.35);
   }, [zoomAtPoint]);
+
+  const centerOnOverviewPoint = useCallback((point: Point) => {
+    const scale = viewRef.current.scale;
+    applyView({
+      scale,
+      tx: MAP_CENTER.x - point.x * scale,
+      ty: MAP_CENTER.y - point.y * scale,
+    }, true);
+  }, [applyView]);
+
+  const stepOverview = useCallback((dx: -1 | 0 | 1, dy: -1 | 0 | 1) => {
+    const view = viewRef.current;
+    const center = {
+      x: (MAP_CENTER.x - view.tx) / view.scale,
+      y: (MAP_CENTER.y - view.ty) / view.scale,
+    };
+    centerOnOverviewPoint({
+      x: center.x + dx * (VIEW_WIDTH / view.scale) * 0.22,
+      y: center.y + dy * (VIEW_HEIGHT / view.scale) * 0.22,
+    });
+  }, [centerOnOverviewPoint]);
+
+  const centerOverviewMap = useCallback(() => {
+    centerOnOverviewPoint(MAP_CENTER);
+  }, [centerOnOverviewPoint]);
 
   const centerOnDistrict = useCallback(
     (id: string, targetScale?: number, fly = false) => {
@@ -1085,6 +1126,14 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
           </>}
         </g>
       </svg>
+      <AtlasMinimap
+        legacy={legacy}
+        visible={minimapVisible}
+        rectRef={minimapRectRef}
+        onNavigate={centerOnOverviewPoint}
+        onStep={stepOverview}
+        onHome={centerOverviewMap}
+      />
       {showHomeGuide && <AtlasOrientation onShowDistrict={() => activateDistrict('12')} />}
       </div>
       <MapControls mode={mode} layers={layers} onToggleLayer={toggleLayer} onZoomIn={zoomIn} onZoomOut={zoomOut} onReset={resetViewManually} canZoomIn={zoomAbility.in} canZoomOut={zoomAbility.out} scaleBarRef={scaleBarRef} scaleTextRef={scaleTextRef}/>
