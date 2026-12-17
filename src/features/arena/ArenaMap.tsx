@@ -14,6 +14,8 @@ function pinnedSourceUrl(source: RecordSource): string {
 export default function ArenaMap({ study, onShowPanem }: { study: ArenaStudy; onShowPanem: () => void }) {
   const diagram = study.mode === 'diagram';
   const attribution = study.continuity === 'fan' ? 'The Hunger Games Archives Wiki contributors' : 'The Hunger Games Wiki contributors';
+  const sceneImage = study.scene !== 'unmapped' ? `/arena-scenes/${study.scene}.webp` : undefined;
+  const useSceneImage = !!sceneImage && (study.continuity === 'fan' || !diagram);
   return <section
     className="arena-map arena-atlas"
     aria-labelledby={`arena-${study.year}-title`}
@@ -23,28 +25,42 @@ export default function ArenaMap({ study, onShowPanem }: { study: ArenaStudy; on
     data-scene={study.scene}
   >
     <header className="arena-heading">
-      <p className="arena-kicker">{gameLabel(study.year)} <EvidenceBadge basis={study.basis} /></p>
-      <div className="arena-title-row">
+      <div>
+        <p className="arena-kicker">{gameLabel(study.year)} <EvidenceBadge basis={study.basis} /></p>
         <h2 id={`arena-${study.year}-title`}>{study.title}</h2>
-        <button type="button" onClick={onShowPanem}>Panem map</button>
       </div>
-      <p>{study.description}</p>
+      <div className="arena-view-switch" role="group" aria-label="Map view">
+        <button type="button" aria-pressed="true">Arena</button>
+        <button type="button" aria-pressed="false" onClick={onShowPanem}>Panem map</button>
+      </div>
     </header>
 
     <div className="arena-plate">
-      <ArenaEngraving scene={study.scene} landmarks={study.landmarks} year={study.year} specimen={!diagram} title={study.title} />
+      {useSceneImage ? <div className="arena-scene-image" role="img" aria-label={`${diagram ? 'Interpretive arena map' : 'Arena setting illustration'}: ${study.title}`}>
+        <img src={sceneImage} alt="" decoding="async" />
+        {diagram && <div className="arena-image-pins" aria-hidden="true">{study.landmarks.map((landmark, index) => <span
+          key={landmark.label}
+          className="arena-pin"
+          style={{ left: `${landmark.x}%`, top: `${landmark.y}%` }}
+        >{index + 1}</span>)}</div>}
+      </div> : <ArenaEngraving scene={study.scene} landmarks={study.landmarks} year={study.year} specimen={!diagram} title={study.title} />}
+      <div className="arena-caption-card">
+        {useSceneImage && <span className="arena-art-note">AI interpretation</span>}
+        <p>{study.description}</p>
+        {diagram && <ol className="arena-landmarks">
+          {study.landmarks.map((landmark, index) => <li key={landmark.label}>
+            <strong><span>{index + 1}</span>{landmark.label}</strong>
+            <p>{landmark.detail}</p>
+          </li>)}
+        </ol>}
+      </div>
     </div>
 
-    {diagram && <ol className="arena-landmarks">
-      {study.landmarks.map((landmark, index) => <li key={landmark.label}>
-        <strong><span>{index + 1}</span>{landmark.label}</strong>
-        <p>{landmark.detail}</p>
-      </li>)}
-    </ol>}
-
-    <p className="arena-caveat">{study.caveat}</p>
-    <p className="arena-source">Source: {attribution}, {study.sources.map((source, index) => <span key={`${source.url}-${source.revisionId}`}>
-      {index > 0 && '; '}<a href={pinnedSourceUrl(source)}>{source.title} (rev. {source.revisionId})</a>
-    </span>)}. <a href="https://www.fandom.com/licensing">CC BY-SA</a>.</p>
+    <footer className="arena-footer">
+      <p className="arena-caveat">{study.caveat}</p>
+      <p className="arena-source">Source: {attribution}, {study.sources.map((source, index) => <span key={`${source.url}-${source.revisionId}`}>
+        {index > 0 && '; '}<a href={pinnedSourceUrl(source)}>{source.title} (rev. {source.revisionId})</a>
+      </span>)}. <a href="https://www.fandom.com/licensing">CC BY-SA</a>.</p>
+    </footer>
   </section>;
 }
