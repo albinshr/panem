@@ -30,10 +30,11 @@
 - `npm run test:unit`: run the archive unit tests.
 - `npm test`: run the wikitext parser tests, then the archive unit tests.
 - `npm run test:browser`: run the Playwright browser tests against the production build.
+- `npm run check:perf`: enforce the gzipped main JavaScript and archive JSON budgets in the built site.
 - `npm run check:pages`: audit generated pages for identity, metadata, links, canonicals, structured data and share images.
 - `npm run check:seo`: audit crawl paths, indexing and sitemap output in the built site.
 - `npm run check:art`: audit character art references, captions and generated files.
-- `npm run postbuild`: run the page, SEO and art audits; npm runs it automatically after `npm run build`.
+- `npm run postbuild`: run the performance, page, SEO and art audits; npm runs it automatically after `npm run build`.
 
 Imported records keep their wiki page in `sources` for CC BY-SA attribution. Keep that field when editing scraped records.
 

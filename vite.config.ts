@@ -15,6 +15,7 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'react-vendor'
+          if (id.includes('/src/features/map/')) return 'atlas-map'
         },
       },
     },

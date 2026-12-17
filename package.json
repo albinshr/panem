@@ -18,8 +18,9 @@
     "test:unit": "tsx --test tests/unit/*.test.ts",
     "check:pages": "tsx scripts/check-pages.ts",
     "check:seo": "tsx scripts/check-seo.ts",
-    "postbuild": "npm run check:pages && npm run check:seo && npm run check:art",
-    "check:art": "tsx scripts/check-art.ts"
+    "postbuild": "npm run check:perf && npm run check:pages && npm run check:seo && npm run check:art",
+    "check:art": "tsx scripts/check-art.ts",
+    "check:perf": "tsx scripts/check-perf.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
