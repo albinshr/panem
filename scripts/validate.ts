@@ -301,6 +301,17 @@ if (gamesWithoutArena.length > 0) {
   console.log(`validation note: ${gamesWithoutArena.length} games have no sourced arena: ${gamesWithoutArena.map((game) => String(game.id).padStart(3, '0')).join(', ')}`);
 }
 
+const uncertainCounts = [
+  ['districts', validDistricts.filter((district) => district.uncertain?.length).length],
+  ['games', validGames.filter((game) => game.uncertain?.length).length],
+  ['people', validPeople.filter((person) => person.uncertain?.length).length],
+].map(([directory, count]) => `${directory} ${count}`);
+console.log(`validation note: uncertain records by directory: ${uncertainCounts.join(', ')}`);
+const placeholderPeople = validPeople.filter((person) => person.uncertain?.includes('name'));
+if (placeholderPeople.length > 0) {
+  console.log(`validation note: ${placeholderPeople.length} people have no confirmed proper name: ${placeholderPeople.map((person) => person.id).join(', ')}`);
+}
+
 if (errors.length > 0) {
   console.error(`validation failed with ${errors.length} error(s):`);
   for (const e of errors) console.error(`  ${e}`);
