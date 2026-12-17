@@ -26,6 +26,7 @@
 - Do not rerun `scripts/prerender.ts` against an existing `dist/`. It uses `dist/index.html` as its template, so the input must come from a fresh client build; otherwise route head tags duplicate.
 - `npm run preview`: serve the production build locally.
 - `npm run typecheck:functions`: type-check the Cloudflare Pages Functions in `functions/` (`functions/api/event.ts` records anonymous events in Workers Analytics Engine).
+- `npm run report:coverage`: write the informational archive coverage summary and machine-readable `reports/archive-coverage.json` (`scripts/coverage-report.ts`).
 - `npm run scrape`: import victors for Games 1–75 from the Fandom MediaWiki API into `src/data/people/`. By default it only creates new person files. Every run writes `scripts/scrape/report.json`. Pass flags after `--`, for example `npm run scrape -- --update`. `--update` writes nothing to `src/data/` and reports differences between local records and the wiki. `--dry-run` writes nothing to `src/data/`. `--refresh` ignores the cache in `scripts/scrape/cache/`.
 - `npm run test:scrape`: run the wikitext parser tests.
 - `npm run test:unit`: run the archive unit tests.

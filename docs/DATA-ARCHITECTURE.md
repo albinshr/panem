@@ -62,6 +62,17 @@ Likely next namespaces:
 
 Do not start with a full entity-attribute-value claim graph. It would make every simple edit slower and harder to review. The existing record plus `fieldBasis` model handles most of the archive. Add per-field source references only for fields that actually attract competing evidence. Use separate rows or `versionNotes` when adaptations genuinely disagree.
 
+## Coverage report
+
+Run `npm run report:coverage` after changing data or before planning a source pull. The command reads only local JSON and writes:
+
+- a maintainer-readable summary to stdout;
+- machine-readable `reports/archive-coverage.json`, with `schemaVersion: 1`.
+
+The report separates primary continuity, fan-written continuity, and theories. It counts namespaces, evidence labels, uncertainty, primary and fan coverage states, and citations. Its `gaps` list is the work queue: every row names a gap kind, record ID, local file, and maintainer note. Use it to find missing primary Games files, sparse Games records, uncertain victories or geography, fan years limited to the victor index, missing fan placements, and theory citations without pinned sources.
+
+The report is informational, not a quality score and not a build gate. Schema/reference failures still belong in `npm run validate`; incomplete source coverage should be triaged deliberately because some gaps reflect missing historical evidence rather than fixable data errors. The generated `reports/` directory is local-only and ignored by Git.
+
 ## Delivery format
 
 The authoring format and delivery format do not need to be identical.

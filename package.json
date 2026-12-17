@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "validate": "tsx scripts/validate.ts",
+    "report:coverage": "tsx scripts/coverage-report.ts",
     "generate:inhabited-geography": "tsx scripts/generate-inhabited-geography.ts",
     "generate:og": "tsx scripts/og/generate.ts",
     "build": "npm run validate && npm run generate:og && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && tsx scripts/prerender.ts",
