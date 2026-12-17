@@ -35,9 +35,17 @@ test('notes respect life stage and leave unattested traits unspecified', () => {
   assert.equal(young.lifeStage, 'teen'); assert.equal(older.lifeStage, 'adult');
   assert.equal(young.skinTone, undefined); assert.equal(older.skinTone, 'tan');
   assert.equal(portraitNotesFor('050-haymitch-abernathy')?.lifeStage, 'teen');
-  assert.equal(portraitNotesFor('haymitch-abernathy')?.lifeStage, 'adult');
+  assert.equal(portraitNotesFor('haymitch-abernathy')?.lifeStage, 'middle-aged');
   assert.equal(portraitNotesFor('lucy-gray-baird')?.skinTone, undefined);
   assert.equal(portraitNotesFor('074-rue')?.hairStyle, undefined);
+  assert.equal(portraitNotesFor('074-rue')?.hairVolume, 'thick');
+  assert.equal(portraitNotesFor('074-rue')?.filmFill?.traits.hairStyle, 'curls');
+  assert.equal(portraitNotesFor('peeta-mellark')?.build, 'broad');
+  assert.equal(portraitNotesFor('coriolanus-snow')?.skinTone, undefined);
+  assert.equal(portraitNotesFor('coriolanus-snow')?.filmFill?.traits.skinTone, 'fair');
+  assert.equal(portraitNotesFor('coriolanus-snow')?.lipShape, 'full');
+  assert.equal(portraitNotesFor('finnick-odair')?.hairStyle, undefined);
+  assert.equal(portraitNotesFor('finnick-odair')?.filmFill?.traits.hairStyle, 'waves');
   assert.equal(portraitNotesFor('011-mags-flanagan'), undefined);
 });
 
