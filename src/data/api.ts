@@ -2,6 +2,7 @@ import type { District, GameFile, Person } from '../types/schema';
 import type { FanChronicle } from './fan-chronicle/schema';
 import { getCachedFanChronicle, primeFanChronicle } from './fan-chronicle/cache';
 import archiveUrl from 'virtual:archive-url';
+import fanCoverageManifest from 'virtual:fan-coverage';
 
 export { getCachedFanChronicle, primeFanChronicle, subscribeFanChronicle } from './fan-chronicle/cache';
 
@@ -103,6 +104,8 @@ export function getArchiveSnapshot(): { districts: District[]; games: GameFile[]
 const fanPaths = new Set(Object.keys(import.meta.glob('./fan-chronicle/*.json')));
 const fanPath = (year: number) => `./fan-chronicle/${String(year).padStart(3, '0')}.json`;
 export const hasFanChronicle = (year: number) => fanPaths.has(fanPath(year));
+export type FanAccountCoverage = 'edition' | 'victor-index';
+export const fanChronicleCoverage = (year: number): FanAccountCoverage | undefined => fanCoverageManifest[year];
 
 const pendingFan = new Map<number, Promise<FanChronicle>>();
 export async function getFanChronicle(year: number): Promise<FanChronicle | undefined> {

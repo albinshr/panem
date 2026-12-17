@@ -14,3 +14,21 @@
   .register-empty button { cursor: pointer; background: none; color: var(--gold); border: 0; text-decoration: underline; }
 }
 .register-index .index-list a::after { content: none; }
+.register-index {
+  .register-coverage { display: flex; flex-wrap: wrap; gap: 3px 5px; margin-top: 3px; }
+  .coverage-tag {
+    padding: 1px 5px;
+    border: 1px solid var(--gold-dim);
+    border-left-width: 2px;
+    color: var(--muted-strong);
+    background: var(--surface-inset);
+    font: 600 10px/1.5 system-ui, sans-serif;
+    letter-spacing: .025em;
+  }
+  .coverage-tag--detailed-file { color: var(--gold); border-color: var(--gold-dim); }
+  .coverage-tag--victor-reference { border-style: dashed; }
+  .coverage-tag--no-primary-account, .coverage-tag--no-fan-account { opacity: .68; }
+  .coverage-tag--fan { border-color: #987a68; color: #e6caba; }
+  .coverage-tag--edition { border-left-style: solid; }
+  .coverage-tag--victor-index { border-style: dashed; }
+}

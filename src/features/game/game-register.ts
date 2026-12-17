@@ -11,3 +11,28 @@ export function confirmedVictor(game: GameFile, person: Person | undefined): boo
     !game.uncertain?.some(f => ['year', 'victorIds'].includes(f)) &&
     !person.uncertain?.some(f => ['gamesWon', 'name'].includes(f)));
 }
+
+export type PrimaryCoverageState = 'detailed-file' | 'victor-reference' | 'no-primary-account';
+export type FanCoverageState = 'edition' | 'victor-index' | 'no-fan-account';
+
+export const primaryCoverageLabels: Record<PrimaryCoverageState, string> = {
+  'detailed-file': 'Detailed file',
+  'victor-reference': 'Victor reference',
+  'no-primary-account': 'No primary account',
+};
+
+export const fanCoverageLabels: Record<FanCoverageState, string> = {
+  edition: 'Fan edition',
+  'victor-index': 'Fan victor index',
+  'no-fan-account': 'No fan account',
+};
+
+export function primaryCoverageForYear(year: number, games: GameFile[], people: Person[]): PrimaryCoverageState {
+  if (games.some((game) => game.id === year)) return 'detailed-file';
+  if (people.some((person) => person.gamesWon.includes(year))) return 'victor-reference';
+  return 'no-primary-account';
+}
+
+export function fanCoverageForYear(account: 'edition' | 'victor-index' | undefined): FanCoverageState {
+  return account ?? 'no-fan-account';
+}

@@ -25,3 +25,36 @@ test('the year ruler opens a game file with mentor links and revision citations'
   await expect(panel.locator('a[href="/people/haymitch-abernathy/"]').first()).toBeVisible();
   await expect(panel.locator('a[href*="oldid="]').first()).toBeAttached();
 });
+
+test('the Games register labels primary and fan coverage and filters without losing sorting controls', async ({ page }) => {
+  await page.goto('/games/');
+  const panel = page.locator('#archive-panel');
+  const rows = panel.locator('.index-list li');
+  await expect(rows).toHaveCount(75);
+
+  for (const row of await rows.all()) {
+    await expect(row.locator('.coverage-tag--primary')).toHaveCount(1);
+    await expect(row.locator('.coverage-tag--fan')).toHaveCount(1);
+  }
+
+  const first = rows.first();
+  await expect(first.locator('.coverage-tag--primary')).toHaveText('Detailed file');
+  await expect(first.locator('.coverage-tag--fan')).toHaveText('Fan edition');
+
+  const year26 = rows.nth(25);
+  await expect(year26).toContainText('26th Hunger Games');
+  await expect(year26.locator('.coverage-tag--primary')).toHaveText('No primary account');
+  await expect(year26.locator('.coverage-tag--fan')).toHaveText('Fan victor index');
+
+  const detailedCount = await panel.locator('.coverage-tag--detailed-file').count();
+  await panel.getByLabel('Filter by coverage').selectOption('primary:detailed-file');
+  await expect(rows).toHaveCount(detailedCount);
+  await expect(panel.getByLabel('Sort by')).toBeVisible();
+  await expect(rows.first().locator('.coverage-tag--primary')).toHaveText('Detailed file');
+
+  await panel.getByLabel('Filter by coverage').selectOption('fan:victor-index');
+  const victorIndexCount = await rows.count();
+  expect(victorIndexCount).toBeGreaterThan(0);
+  expect(victorIndexCount).toBeLessThan(75);
+  for (const row of await rows.all()) await expect(row.locator('.coverage-tag--fan')).toHaveText('Fan victor index');
+});

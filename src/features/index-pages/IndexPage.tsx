@@ -5,15 +5,15 @@ import PlayerMark from '../../components/PlayerMark';
 import RecordLink from '../../components/RecordLink';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import { selectionKey, type ArchiveSelection } from '../archive/selection';
-import { hasFanChronicle } from '../../data/api';
+import { fanChronicleCoverage, hasFanChronicle } from '../../data/api';
 import { unlinkedTributes } from '../archive/derive';
 import { gameLabel } from '../archive/format';
-import { gameYears } from '../game/game-register';
+import { fanCoverageForYear, fanCoverageLabels, gameYears, primaryCoverageForYear, primaryCoverageLabels, type FanCoverageState, type PrimaryCoverageState } from '../game/game-register';
 import type { District, EvidenceBasis, GameFile, Person } from '../../types/schema';
 import './register.scss';
 
 export type IndexKind = 'districts' | 'games' | 'people';
-interface Row { districtId?: string; gameId?: number; basis?: EvidenceKind; detailBasis?: EvidenceBasis; label: string; meta: string; order: number; number?: string; selection: ArchiveSelection }
+interface Row { districtId?: string; gameId?: number; basis?: EvidenceKind; detailBasis?: EvidenceBasis; label: string; meta: string; order: number; number?: string; selection: ArchiveSelection; primaryCoverage?: PrimaryCoverageState; fanCoverage?: FanCoverageState }
 const headings = { districts: 'Districts', games: 'Games', people: 'People' };
 
 export default function IndexPage({ kind, districts, games, people, fanCanonEnabled, onOpen, onClose }: {
@@ -22,6 +22,7 @@ export default function IndexPage({ kind, districts, games, people, fanCanonEnab
 }) {
   const [filter, setFilter] = useState('');
   const [sort, setSort] = useState<'order' | 'name'>(kind === 'people' ? 'name' : 'order');
+  const [coverageFilter, setCoverageFilter] = useState('all');
   const heading = headings[kind];
   const rows = useMemo<Row[]>(() => {
     const districtName = new Map(districts.map(d => [d.id, d.name]));
@@ -35,7 +36,8 @@ export default function IndexPage({ kind, districts, games, people, fanCanonEnab
       const fanAvailable = fanCanonEnabled && hasFanChronicle(year);
       return { label: g?.name ?? gameLabel(year), basis: g ? evidenceFor(g) : fanAvailable ? 'fan-story' : undefined,
         meta: g ? (g[detail] ?? g.era) : fanAvailable ? 'The Hunger Games Archives Wiki' : 'No book or film account on file', detailBasis: evidenceFor(g, detail), order: year,
-        number: String(year).padStart(3, '0'), selection: { type: 'game', id: year } };
+        number: String(year).padStart(3, '0'), selection: { type: 'game', id: year },
+        primaryCoverage: primaryCoverageForYear(year, games, people), fanCoverage: fanCoverageForYear(fanChronicleCoverage(year)) };
     });
     const profiles: Row[] = people.map(p => {
       const appearances = games.filter(g => g.tributes.some(t => t.personId === p.id)).map(g => g.id);
@@ -53,7 +55,12 @@ export default function IndexPage({ kind, districts, games, people, fanCanonEnab
     }))];
   }, [kind, districts, games, people, fanCanonEnabled]);
   const q = filter.trim().toLowerCase();
-  const visible = rows.filter(r => `${r.label} ${r.meta} ${r.number ?? ''} ${r.basis ? EVIDENCE_LABELS[r.basis] : ''} ${r.detailBasis ? EVIDENCE_LABELS[r.detailBasis] : ''}`.toLowerCase().includes(q))
+  const matchesCoverage = (row: Row) => {
+    if (kind !== 'games' || coverageFilter === 'all') return true;
+    const [continuity, state] = coverageFilter.split(':');
+    return continuity === 'primary' ? row.primaryCoverage === state : row.fanCoverage === state;
+  };
+  const visible = rows.filter(r => matchesCoverage(r) && `${r.label} ${r.meta} ${r.number ?? ''} ${r.basis ? EVIDENCE_LABELS[r.basis] : ''} ${r.detailBasis ? EVIDENCE_LABELS[r.detailBasis] : ''} ${r.primaryCoverage ? primaryCoverageLabels[r.primaryCoverage] : ''} ${r.fanCoverage ? fanCoverageLabels[r.fanCoverage] : ''}`.toLowerCase().includes(q))
     .sort((a, b) => (sort === 'name' ? 0 : a.order - b.order) || a.label.localeCompare(b.label));
   const intro = kind === 'games'
     ? fanCanonEnabled ? 'Browse all 75 Hunger Games by year. Each account labels book canon, film canon, inference, and fan-written history separately.' : 'Browse all 75 Hunger Games by year. Fan-written accounts are hidden.'
@@ -66,6 +73,15 @@ export default function IndexPage({ kind, districts, games, people, fanCanonEnab
       <select value={sort} onChange={e => setSort(e.target.value as 'order' | 'name')} aria-label="Sort by">
         <option value="order">{kind === 'people' ? 'By Games year' : 'By number'}</option><option value="name">By name</option>
       </select>
+      {kind === 'games' && <select value={coverageFilter} onChange={e => setCoverageFilter(e.target.value)} aria-label="Filter by coverage">
+        <option value="all">All coverage</option>
+        <option value="primary:detailed-file">Detailed primary files</option>
+        <option value="primary:victor-reference">Primary victor references</option>
+        <option value="primary:no-primary-account">No primary account</option>
+        <option value="fan:edition">Fan editions</option>
+        <option value="fan:victor-index">Fan victor index</option>
+        <option value="fan:no-fan-account">No fan account</option>
+      </select>}
     </div>
     <p className="index-count" role="status">{visible.length} of {rows.length} {kind === 'games' ? 'years' : 'entries'}</p>
     {visible.length === 0 && <p className="register-empty">No matches. <button type="button" onClick={() => setFilter('')}>Clear filter</button></p>}
@@ -74,7 +90,12 @@ export default function IndexPage({ kind, districts, games, people, fanCanonEnab
         <PlayerMark recordKey={selectionKey(r.selection)} name={r.label} districtId={r.districtId} gameId={r.gameId} />
       </span>}
       {r.number && <span aria-hidden="true" className="register-no">{r.number}</span>}
-      <span className="register-entry"><span className="index-label">{r.label} <EvidenceBadge basis={r.basis} /></span><span className="index-meta">{r.meta} <EvidenceBadge basis={r.detailBasis} unless={r.basis} /></span></span>
+      <span className="register-entry"><span className="index-label">{r.label} <EvidenceBadge basis={r.basis} /></span><span className="index-meta">{r.meta} <EvidenceBadge basis={r.detailBasis} unless={r.basis} /></span>
+        {kind === 'games' && r.primaryCoverage && r.fanCoverage && <span className="register-coverage" aria-label={`${primaryCoverageLabels[r.primaryCoverage]}; ${fanCoverageLabels[r.fanCoverage]}`}>
+          <span className={`coverage-tag coverage-tag--primary coverage-tag--${r.primaryCoverage}`}>{primaryCoverageLabels[r.primaryCoverage]}</span>
+          <span className={`coverage-tag coverage-tag--fan coverage-tag--${r.fanCoverage}`}>{fanCoverageLabels[r.fanCoverage]}</span>
+        </span>}
+      </span>
       <span className="register-caret" aria-hidden="true">›</span>
     </RecordLink></li>)}</ul>
   </aside>;
