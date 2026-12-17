@@ -57,10 +57,10 @@ test('visible shortcuts match the preserved district keyboard controls', async (
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('.district-core[role="button"]:focus')).not.toHaveAttribute('aria-label', firstName!);
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/districts\/(?:\d+|capitol)\/$/);
+  await expect(page).toHaveURL(/\/districts\/(?:\d+|capitol)\/(?:\?|$)/);
   await expect(page.locator('#panel-heading')).toBeFocused();
   await page.keyboard.press('Escape');
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(url => url.pathname === '/');
 });
 
 test('map keys do not fire while typing in the search field', async ({ page }) => {

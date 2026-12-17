@@ -17,6 +17,16 @@ import AtlasOrientation from './AtlasOrientation';
 import MapControls from './MapControls';
 import type { MapLayerKey, MapLayerState } from './MapControls';
 import type { AtlasMode } from './MapControls';
+import {
+  ATLAS_LAYER_KEYS,
+  ATLAS_MAX_SCALE,
+  ATLAS_MIN_SCALE,
+  DEFAULT_ATLAS_LAYERS,
+  defaultViewportForMode,
+  hasAtlasViewportParams,
+  parseAtlasUrlState,
+  writeAtlasQueryParams,
+} from './atlas-url-state';
 import { districtNames, districtPaths } from './mapData';
 import { Compass, EngravingDefs, Relief } from './AtlasEngraving';
 import './map.scss';
@@ -61,8 +71,8 @@ type ZoomTier = 'low' | 'mid' | 'high';
 const VIEW_WIDTH = 1000;
 const VIEW_HEIGHT = 744;
 const MAP_CENTER = { x: VIEW_WIDTH / 2, y: VIEW_HEIGHT / 2 };
-const MIN_SCALE = 0.8;
-const MAX_SCALE = 5.5;
+const MIN_SCALE = ATLAS_MIN_SCALE;
+const MAX_SCALE = ATLAS_MAX_SCALE;
 const LOW_DETAIL_BELOW = 0.98;
 const HIGH_DETAIL_AT = 2.45;
 const MAP_WIDTH_KM = mapKilometersPerViewWidth;
@@ -196,7 +206,7 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
   const [mode, setMode] = useState<AtlasMode>('districts');
   const [activeId, setActiveId] = useState(selectedId ?? '1');
   const legacy = mode === 'districts';
-  const home = useMemo(() => legacy ? { scale: .93, tx: 40, ty: 32 } : { scale: 1.42, tx: -88, ty: -80 }, [legacy]);
+  const home = useMemo(() => defaultViewportForMode(mode), [mode]);
   const landClipId = `${uid}-land-clip`;
 
   const stageRef = useRef<HTMLDivElement>(null);
@@ -224,14 +234,47 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
 
   const [zoomTier, setZoomTier] = useState<ZoomTier>(initialZoomTier);
   const [zoomAbility, setZoomAbility] = useState({ in: true, out: true });
-  const [layers, setLayers] = useState<MapLayerState>({
-    production: true,
-    rail: true,
-    ruins: true,
-    admin: false,
-  });
+  const [layers, setLayers] = useState<MapLayerState>({ ...DEFAULT_ATLAS_LAYERS });
+  const [urlRestoreVersion, setUrlRestoreVersion] = useState(0);
+  const modeRef = useRef(mode);
+  const layersRef = useRef(layers);
+  const viewportAutomaticRef = useRef(true);
+  const restoredViewportRef = useRef<{ mode: AtlasMode; viewport: ViewState } | null>(null);
+  const deferredRestoreRef = useRef<number | null>(null);
+  const lastUrlModeRef = useRef(mode);
+  const lastUrlRestoreVersionRef = useRef(0);
+  const atlasUrlTimerRef = useRef<number | null>(null);
 
   const highlightedSet = useMemo(() => new Set(highlightedIds ?? []), [highlightedIds]);
+
+  const writeAtlasUrl = useCallback(() => {
+    const url = new URL(window.location.href);
+    writeAtlasQueryParams(url.searchParams, {
+      mode: modeRef.current,
+      layers: layersRef.current,
+      viewport: viewportAutomaticRef.current ? undefined : viewRef.current,
+      homeViewport: defaultViewportForMode(modeRef.current),
+      homeViewportImplied: selectedIdRef.current == null,
+    });
+    const next = `${url.pathname}${url.search}${url.hash}`;
+    const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (next !== current) window.history.replaceState(null, '', next);
+  }, []);
+
+  const scheduleAtlasUrlSync = useCallback(() => {
+    if (atlasUrlTimerRef.current !== null) window.clearTimeout(atlasUrlTimerRef.current);
+    atlasUrlTimerRef.current = window.setTimeout(() => {
+      atlasUrlTimerRef.current = null;
+      writeAtlasUrl();
+    }, 140);
+  }, [writeAtlasUrl]);
+
+  const flushAtlasUrlSync = useCallback(() => {
+    if (atlasUrlTimerRef.current === null) return;
+    window.clearTimeout(atlasUrlTimerRef.current);
+    atlasUrlTimerRef.current = null;
+    writeAtlasUrl();
+  }, [writeAtlasUrl]);
 
   const writeView = useCallback((next: ViewState) => {
     contentRef.current?.setAttribute(
@@ -288,7 +331,7 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
   }, []);
 
   const applyView = useCallback(
-    (next: ViewState) => {
+    (next: ViewState, share = false) => {
       if (flightFrame.current !== null) cancelAnimationFrame(flightFrame.current);
       flightFrame.current = null;
       const clamped = clampView(next);
@@ -310,12 +353,20 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
           ? current
           : nextZoomAbility,
       );
+
+      if (share) {
+        viewportAutomaticRef.current = false;
+        scheduleAtlasUrlSync();
+      } else {
+        viewportAutomaticRef.current = true;
+        if (hasAtlasViewportParams(window.location.search)) scheduleAtlasUrlSync();
+      }
     },
-    [writeView],
+    [scheduleAtlasUrlSync, writeView],
   );
 
-  const resetView = useCallback(() => {
-    applyView(home);
+  const resetViewManually = useCallback(() => {
+    applyView(home, true);
   }, [applyView, home]);
 
   const zoomAtPoint = useCallback(
@@ -328,7 +379,7 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
         scale: nextScale,
         tx: point.x - (point.x - current.tx) * ratio,
         ty: point.y - (point.y - current.ty) * ratio,
-      });
+      }, true);
     },
     [applyView],
   );
@@ -454,6 +505,28 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
   }, []);
 
   useEffect(() => {
+    const restoreFromUrl = (notify: boolean) => {
+      const parsed = parseAtlasUrlState(window.location.search);
+      if (modeRef.current !== parsed.mode) {
+        modeRef.current = parsed.mode;
+        setMode(parsed.mode);
+      }
+      if (ATLAS_LAYER_KEYS.some((key) => layersRef.current[key] !== parsed.layers[key])) {
+        layersRef.current = parsed.layers;
+        setLayers(parsed.layers);
+      }
+      restoredViewportRef.current = parsed.viewport
+        ? { mode: parsed.mode, viewport: parsed.viewport }
+        : null;
+      if (notify) setUrlRestoreVersion((version) => version + 1);
+    };
+    restoreFromUrl(false);
+    const onPopState = () => restoreFromUrl(true);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
     selectedIdRef.current = selectedId;
   }, [selectedId]);
 
@@ -463,15 +536,45 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
   }, [layers, mode, writeView]);
 
   useEffect(() => {
+    if (restoredViewportRef.current !== null) {
+      if (selectedId !== null) setActiveId(selectedId);
+      return;
+    }
     const fly = requestedFlight.current === selectedId;
     requestedFlight.current = null;
     if (selectedId === null) {
-      resetView();
+      applyView(defaultViewportForMode(modeRef.current));
       return;
     }
     setActiveId(selectedId);
     centerOnDistrict(selectedId, undefined, fly);
-  }, [centerOnDistrict, resetView, selectedId]);
+  }, [applyView, centerOnDistrict, selectedId]);
+
+  useEffect(() => {
+    const pending = restoredViewportRef.current;
+    const modeChanged = lastUrlModeRef.current !== mode;
+    const restoreChanged = lastUrlRestoreVersionRef.current !== urlRestoreVersion;
+    lastUrlModeRef.current = mode;
+    lastUrlRestoreVersionRef.current = urlRestoreVersion;
+
+    if (pending) {
+      if (pending.mode !== mode) return;
+      restoredViewportRef.current = null;
+      if (deferredRestoreRef.current !== null) window.clearTimeout(deferredRestoreRef.current);
+      const viewport = pending.viewport;
+      // Selection effects from the same popstate can be committed separately;
+      // the explicit URL viewport wins after they settle.
+      deferredRestoreRef.current = window.setTimeout(() => {
+        deferredRestoreRef.current = null;
+        applyView(viewport, true);
+      }, 0);
+      return;
+    }
+    if (!modeChanged && !restoreChanged) return;
+    const id = selectedIdRef.current;
+    if (id) centerOnDistrict(id);
+    else applyView(defaultViewportForMode(mode));
+  }, [applyView, centerOnDistrict, mode, urlRestoreVersion]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -508,11 +611,14 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
       ) {
         return;
       }
-      if (event.key === 'Escape' && !event.defaultPrevented && !document.querySelector('dialog[open], [aria-modal="true"]')) onSelect(null);
+      if (event.key === 'Escape' && !event.defaultPrevented && !document.querySelector('dialog[open], [aria-modal="true"]')) {
+        flushAtlasUrlSync();
+        onSelect(null);
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onSelect]);
+  }, [flushAtlasUrlSync, onSelect]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -538,6 +644,8 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
   useEffect(
     () => () => {
       if (suppressTimerRef.current !== null) window.clearTimeout(suppressTimerRef.current);
+      if (atlasUrlTimerRef.current !== null) window.clearTimeout(atlasUrlTimerRef.current);
+      if (deferredRestoreRef.current !== null) window.clearTimeout(deferredRestoreRef.current);
       activePointersRef.current.clear();
       dragRef.current = null;
       pinchRef.current = null;
@@ -636,7 +744,7 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
           scale: nextScale,
           tx: mid.x + ratio * (pinch.startTx - pinch.startMid.x),
           ty: mid.y + ratio * (pinch.startTy - pinch.startMid.y),
-        });
+        }, true);
         return;
       }
 
@@ -661,7 +769,7 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
         scale: viewRef.current.scale,
         tx: drag.baseTx + dx * drag.unitsPerPixel,
         ty: drag.baseTy + dy * drag.unitsPerPixel,
-      });
+      }, true);
     },
     [applyView],
   );
@@ -689,7 +797,7 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
           scale: viewRef.current.scale,
           tx: viewRef.current.tx + (event.key === 'ArrowLeft' ? step : event.key === 'ArrowRight' ? -step : 0),
           ty: viewRef.current.ty + (event.key === 'ArrowUp' ? step : event.key === 'ArrowDown' ? -step : 0),
-        });
+        }, true);
         return;
       }
       const ids = districtPaths.map(d => d.id);
@@ -707,7 +815,7 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
       zoomOut();
     } else if (event.key === '0') {
       event.preventDefault();
-      resetView();
+      resetViewManually();
     }
   };
 
@@ -721,9 +829,10 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
       coreRefs.current.get(id)?.focus({ preventScroll: true });
       if (selectedIdRef.current === id) centerOnDistrict(id, undefined, true);
       else requestedFlight.current = id;
+      flushAtlasUrlSync();
       onSelect(id);
     },
-    [centerOnDistrict, onSelect],
+    [centerOnDistrict, flushAtlasUrlSync, onSelect],
   );
 
   const onDistrictKeyDown = (event: ReactKeyboardEvent<SVGPathElement>, id: string) => {
@@ -732,9 +841,19 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
     activateDistrict(id);
   };
 
+  const chooseMode = useCallback((nextMode: AtlasMode) => {
+    if (modeRef.current === nextMode) return;
+    modeRef.current = nextMode;
+    setMode(nextMode);
+    scheduleAtlasUrlSync();
+  }, [scheduleAtlasUrlSync]);
+
   const toggleLayer = useCallback((layer: MapLayerKey) => {
-    setLayers((current) => ({ ...current, [layer]: !current[layer] }));
-  }, []);
+    const next = { ...layersRef.current, [layer]: !layersRef.current[layer] };
+    layersRef.current = next;
+    setLayers(next);
+    scheduleAtlasUrlSync();
+  }, [scheduleAtlasUrlSync]);
 
   const bindDistrict = (id: string) => ({
     ref: (element: SVGPathElement | null) => { if (element) coreRefs.current.set(id, element); else coreRefs.current.delete(id); },
@@ -753,8 +872,8 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
         role="group" aria-label="Map. When the map is focused, arrow keys pan. When a district is focused, arrow keys move between districts. Enter opens a record. Plus and minus zoom; zero resets."
         tabIndex={0} onPointerDown={onPointerDown} onKeyDown={onMapKeyDown}>
         <div className="atlas-modes" data-map-ui role="group" aria-label="Map view">
-          <button type="button" aria-pressed={legacy} onClick={() => setMode('districts')}>District map</button>
-          <button type="button" aria-pressed={!legacy} onClick={() => setMode('geography')}>North America</button>
+          <button type="button" aria-pressed={legacy} onClick={() => chooseMode('districts')}>District map</button>
+          <button type="button" aria-pressed={!legacy} onClick={() => chooseMode('geography')}>North America</button>
         </div>
         <div className="atlas-frame" aria-hidden="true"/><Compass/>
         <div className="atlas-plate" aria-hidden="true">PLATE {legacy ? 'I' : 'II'}</div>
@@ -945,7 +1064,7 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
       </svg>
       {showHomeGuide && <AtlasOrientation onShowDistrict={() => activateDistrict('12')} />}
       </div>
-      <MapControls mode={mode} layers={layers} onToggleLayer={toggleLayer} onZoomIn={zoomIn} onZoomOut={zoomOut} onReset={resetView} canZoomIn={zoomAbility.in} canZoomOut={zoomAbility.out} scaleBarRef={scaleBarRef} scaleTextRef={scaleTextRef}/>
+      <MapControls mode={mode} layers={layers} onToggleLayer={toggleLayer} onZoomIn={zoomIn} onZoomOut={zoomOut} onReset={resetViewManually} canZoomIn={zoomAbility.in} canZoomOut={zoomAbility.out} scaleBarRef={scaleBarRef} scaleTextRef={scaleTextRef}/>
       {showHomeGuide && <HomeMapGuide />}
       {(onReturnToArena || atlasNote) && <div className="atlas-context">{onReturnToArena ? <button type="button" onClick={onReturnToArena}>Back to arena</button> : atlasNote}</div>}
     </section>

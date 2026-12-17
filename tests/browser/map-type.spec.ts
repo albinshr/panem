@@ -71,7 +71,7 @@ test('map type stays offshore; district numbers still open the full records', as
       const b = (await number.boundingBox())!;
       const x = b.x + b.width / 2, y = b.y + b.height / 2;
       if (isMobile) await page.touchscreen.tap(x, y); else await page.mouse.click(x, y);
-      await expect(page).toHaveURL(/\/districts\/12\/?$/);
+      await expect(page).toHaveURL(/\/districts\/12\/(?:\?|$)/);
       await expect(page.locator('#panel-heading')).toContainText('District 12');
       await expect(page.locator('#archive-panel')).toContainText(/coal/i);
       await page.goto('/');

@@ -1,9 +1,10 @@
 import type { RefObject } from 'react';
 import { plainClick } from '../../components/RecordLink';
 import { navigateTo } from '../archive/selection';
-export type MapLayerKey = 'production' | 'rail' | 'ruins' | 'admin';
-export type MapLayerState = Record<MapLayerKey, boolean>;
-export type AtlasMode = 'districts' | 'geography';
+import type { AtlasLayerKey, AtlasLayerState, AtlasMode } from './atlas-url-state';
+export type MapLayerKey = AtlasLayerKey;
+export type MapLayerState = AtlasLayerState;
+export type { AtlasMode };
 
 interface Props {
   mode: AtlasMode;

@@ -38,6 +38,7 @@ import {
   type ArchiveSelection,
   type IndexPath,
 } from './features/archive/selection';
+import { withAtlasQuery } from './features/map/atlas-url-state';
 import { getDailyQuestion } from './features/engagement/daily';
 import { useReadingHistory } from './features/engagement/reading-history';
 import { usePassport } from './features/engagement/usePassport';
@@ -135,7 +136,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
     if (window.location.pathname.replace(/\/$/, '') === '/search') document.querySelector<HTMLInputElement>('.search-page-input, .archive-search input')?.focus();
     const legacy = selectionFromHash(window.location.hash);
     if (legacy) {
-      window.history.replaceState(null, '', selectionToPath(legacy));
+      window.history.replaceState(null, '', withAtlasQuery(selectionToPath(legacy), window.location.search));
       window.dispatchEvent(new Event(ROUTE_CHANGE));
       syncFromLocation();
     }
@@ -153,8 +154,9 @@ export default function App({ initialPath }: { initialPath?: string }) {
     if (next && (origin instanceof HTMLElement || origin instanceof SVGElement) && !origin.closest('#archive-panel')) {
       returnFocus.current = origin;
     }
-    const path = selectionToPath(next);
-    if (window.location.pathname !== path) {
+    const basePath = selectionToPath(next);
+    const path = withAtlasQuery(basePath, window.location.search);
+    if (window.location.pathname !== basePath) {
       window.history.pushState(null, '', path);
       window.dispatchEvent(new Event(ROUTE_CHANGE));
     }
@@ -166,8 +168,9 @@ export default function App({ initialPath }: { initialPath?: string }) {
     userNavigated.current = true;
     if (document.activeElement instanceof HTMLElement) returnFocus.current = document.activeElement;
     setSelection(null);
-    const path = `/${next}/`;
-    if (window.location.pathname !== path) {
+    const basePath = `/${next}/`;
+    const path = withAtlasQuery(basePath, window.location.search);
+    if (window.location.pathname !== basePath) {
       window.history.pushState(null, '', path);
       window.dispatchEvent(new Event(ROUTE_CHANGE));
     }
@@ -453,7 +456,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
           onOpen={openSelection}
           onOpenFan={year => {
             openSelection({ type: 'game', id: year });
-            window.history.replaceState(null, '', `${selectionToPath({ type: 'game', id: year })}#fan-chronicle`);
+            window.history.replaceState(null, '', withAtlasQuery(`${selectionToPath({ type: 'game', id: year })}#fan-chronicle`, window.location.search));
             window.dispatchEvent(new HashChangeEvent('hashchange'));
           }}
         />

@@ -97,7 +97,7 @@ test('returning to the map preserves edition, view, and selection', async ({ pag
   const district = page.getByRole('button', { name: /^District 12,/ }).first();
   await district.focus();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/districts\/12\/$/);
+  await expect(page).toHaveURL(/\/districts\/12\/(?:\?|$)/);
   await page.waitForTimeout(400);
   const settled = await page.locator('.map-content').getAttribute('transform');
 
