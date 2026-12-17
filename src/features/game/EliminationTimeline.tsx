@@ -14,7 +14,7 @@ export default function EliminationTimeline({ game, onOpen }: { game: GameFile; 
   if (!groups.length) return null;
   const basis = evidenceFor(game, 'placements') ?? evidenceFor(game);
   const hasRanks = groups.some(g => g.kind === 'rank');
-  return <section className="elimination-study" id="primary-elimination-order" aria-labelledby="elimination-heading">
+  return <section className="elimination-study record-section-anchor" id="primary-elimination-order" tabIndex={-1} aria-labelledby="elimination-heading">
     <h2 id="elimination-heading">Elimination order <EvidenceBadge basis={basis} /></h2>
     <p className="chronology-note">{hasRanks ? 'Higher place numbers come first: they mark earlier eliminations. A placement alone does not establish a death or a time.' : 'This file does not establish an elimination order.'}
       {game.id === 75 && ' The arena was destroyed before a victor could be crowned.'}</p>

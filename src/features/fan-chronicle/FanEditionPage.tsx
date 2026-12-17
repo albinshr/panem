@@ -1,5 +1,6 @@
 import Breadcrumbs from '../../components/Breadcrumbs';
 import CorrectionLink, { revisionSummary } from '../../components/CorrectionLink';
+import RecordContents from '../../components/RecordContents';
 import { SITE_NAME } from '../../config/site';
 import type { FanChronicle } from '../../data/fan-chronicle/schema';
 import { ordinal } from '../archive/format';
@@ -10,6 +11,13 @@ export const editionTitle = (entry: FanChronicle) => `${entry.title}: fan accoun
 
 /** Rendered to static HTML; every action on this page is an ordinary link or disclosure. */
 export default function FanEditionPage({ entry, previous, next }: { entry: FanChronicle; previous?: number; next?: number }) {
+  const indexOnly = entry.coverage === 'victor-index';
+  const contents = [
+    { id: 'fan-overview', label: 'Overview' },
+    ...((indexOnly || entry.summary) ? [{ id: 'fan-account', label: indexOnly ? 'Victor index' : 'Account' }] : []),
+    ...(entry.roster.length > 0 && !indexOnly ? [{ id: 'fan-roster', label: 'Roster' }, { id: 'fan-elimination', label: 'Elimination' }] : []),
+    ...(entry.sections.length ? [{ id: 'fan-source-sections', label: 'Source sections' }] : []),
+  ];
   return <div className="fan-edition">
     <a className="skip-link" href="#fan-edition-main">Skip to the fan account</a>
     <header className="edition-masthead"><a href="/">
@@ -23,6 +31,7 @@ export default function FanEditionPage({ entry, previous, next }: { entry: FanCh
         <h1>{entry.title}</h1>
         <p className="file-stamp"><FanCanonLabel /> Fan-written account</p>
         <p className="edition-attribution">This is The Hunger Games Archives Wiki’s version of the Games, separate from the books and films.</p>
+        <RecordContents items={contents} />
         <FanEntry entry={entry} standalone credit={false} />
         <p className="edition-compare"><a href={`/games/${entry.year}/`}>Compare the archive record for the {entry.title}</a></p>
         <nav className="edition-neighbors" aria-label="Other fan accounts">

@@ -7,6 +7,7 @@ import CopyLinkButton from '../../components/CopyLinkButton';
 import CorrectionLink, { continuityForBasis, revisionSummary } from '../../components/CorrectionLink';
 import Uncertain from '../../components/Uncertain';
 import RecordSources from '../../components/RecordSources';
+import RecordContents from '../../components/RecordContents';
 import PlayerMark from '../../components/PlayerMark';
 import RecordLink from '../../components/RecordLink';
 import { placementFor, selectionForTribute } from '../archive/derive';
@@ -60,8 +61,8 @@ export function MissingGamePanel({ year, people, fanCanonEnabled, onOpen, onClos
   </aside>;
 }
 
-function Register({ label, count, basis, children }: { label: string; count: number; basis?: EvidenceBasis; children: ReactNode }) {
-  return <details className="file-register"><summary>{label} <span>{count}</span></summary>{basis && <p className="file-note">Source: <EvidenceBadge basis={basis} /></p>}{children}</details>;
+function Register({ id, label, count, basis, children }: { id: string; label: string; count: number; basis?: EvidenceBasis; children: ReactNode }) {
+  return <details id={id} className="file-register record-section-anchor" tabIndex={-1}><summary>{label} <span>{count}</span></summary>{basis && <p className="file-note">Source: <EvidenceBadge basis={basis} /></p>}{children}</details>;
 }
 
 // The stamp establishes the default; repeat a badge beside a fact only when its source changes.
@@ -92,9 +93,33 @@ export default function GamePanel({ game, districts, people, fanCanonEnabled, on
     ['outcome', 'How it ended', game.outcome],
     ['notes', 'File notes', game.notes],
   ] as const;
+  const narrativeIds = {
+    reaping: 'record-reaping',
+    arenaAccount: 'record-arena',
+    outcome: 'record-outcome',
+    notes: 'record-notes',
+  } as const;
+  const narrativeLabels = {
+    reaping: 'Reaping',
+    arenaAccount: 'Arena',
+    outcome: 'Outcome',
+    notes: 'Notes',
+  } as const;
+  const contents = [
+    { id: 'record-overview', label: 'Overview' },
+    ...sections.filter(([, , copy]) => copy).map(([field]) => ({ id: narrativeIds[field], label: narrativeLabels[field] })),
+    ...(game.theory ? [{ id: 'record-theory', label: 'Theory' }] : []),
+    ...(game.versionNotes?.length ? [{ id: 'record-differences', label: 'Differences' }] : []),
+    ...(game.tributes.length ? [{ id: 'record-roster', label: 'Tributes' }] : []),
+    ...(game.mentors?.length ? [{ id: 'record-mentors', label: 'Mentors' }] : []),
+    ...(game.tributes.length ? [{ id: 'primary-elimination-order', label: 'Elimination' }] : []),
+    ...(fanCanonEnabled ? [{ id: 'fan-chronicle', label: 'Fan canon' }] : []),
+    ...(game.sources?.length ? [{ id: 'record-sources', label: 'Sources' }] : []),
+  ];
   return <aside key={game.id} className="panel record-panel game-dossier" id="archive-panel" tabIndex={-1} aria-labelledby="panel-heading">
     <FileHeading year={game.id} name={game.name} game={game} onClose={onClose} stamp={<><EvidenceBadge basis={primary} /> {game.era} {different(evidenceFor(game, 'era'), primary)}{game.uncertain?.includes('era') && mark}</>} />
-    <dl className="file-facts">
+    <RecordContents items={contents} />
+    <dl id="record-overview" className="file-facts record-section-anchor" tabIndex={-1}>
       <dt>{victors.length > 1 ? 'Victors' : 'Victor'}</dt><dd>
         {victors.length ? victors.map((p, i) => {
           const basis = game.fieldBasis?.victorIds ?? p.fieldBasis?.gamesWon ?? evidenceFor(game, 'victorIds');
@@ -104,9 +129,9 @@ export default function GamePanel({ game, districts, people, fanCanonEnabled, on
       </dd>
       {game.arena && <><dt>Arena</dt><dd>{game.arena} {different(evidenceFor(game, 'arena'), primary)}{game.uncertain?.includes('arena') && mark}</dd></>}
     </dl>
-    {sections.map(([field, label, copy]) => copy && <section className="file-section" key={field}><h2>{label} {different(evidenceFor(game, field), primary)}</h2><p>{copy} {game.uncertain?.includes(field) && mark}</p></section>)}
-    {game.theory && <section className="file-section file-theory"><h2>Theory {different(game.fieldBasis?.theory ?? 'theory', primary)}</h2><p>{game.theory}</p></section>}
-    {!!game.versionNotes?.length && <Register label="Book and film differences" count={game.versionNotes.length}>
+    {sections.map(([field, label, copy]) => copy && <section id={narrativeIds[field]} className="file-section record-section-anchor" tabIndex={-1} key={field}><h2>{label} {different(evidenceFor(game, field), primary)}</h2><p>{copy} {game.uncertain?.includes(field) && mark}</p></section>)}
+    {game.theory && <section id="record-theory" className="file-section file-theory record-section-anchor" tabIndex={-1}><h2>Theory {different(game.fieldBasis?.theory ?? 'theory', primary)}</h2><p>{game.theory}</p></section>}
+    {!!game.versionNotes?.length && <Register id="record-differences" label="Book and film differences" count={game.versionNotes.length}>
       <ul className="file-list">{game.versionNotes.map(note => <li key={note.topic}>
         <h3>{note.topic}</h3>
         <p><EvidenceBadge basis="book" /> {note.book}</p>
@@ -116,7 +141,7 @@ export default function GamePanel({ game, districts, people, fanCanonEnabled, on
         </Fragment>)}</small></p>
       </li>)}</ul>
     </Register>}
-    {game.tributes.length > 0 && <Register label="Tributes by district" basis={rosterBasis !== primary ? rosterBasis : undefined} count={game.tributes.length}>
+    {game.tributes.length > 0 && <Register id="record-roster" label="Tributes by district" basis={rosterBasis !== primary ? rosterBasis : undefined} count={game.tributes.length}>
       {[...groups].sort(([a], [b]) => Number(a) - Number(b)).map(([id, tributes]) => <section key={id} className="file-district">
         <h3><RecordLink selection={{ type: 'district', id }} onOpen={onOpen}>{districtName(id)}</RecordLink></h3>
         {tributes.map(t => {
@@ -140,7 +165,7 @@ export default function GamePanel({ game, districts, people, fanCanonEnabled, on
         })}
       </section>)}
     </Register>}
-    {!!game.mentors?.length && <Register label="Mentors" basis={mentorBasis !== primary ? mentorBasis : undefined} count={game.mentors.length}>
+    {!!game.mentors?.length && <Register id="record-mentors" label="Mentors" basis={mentorBasis !== primary ? mentorBasis : undefined} count={game.mentors.length}>
       <ul className="file-list">{game.mentors.map((m, i) => <li key={`${m.districtId}-${i}`}>
         <div>{m.personId ? <RecordLink selection={{ type: 'person', id: m.personId }} onOpen={onOpen}>{m.name}</RecordLink> : m.name} {different(m.basis, mentorBasis)}{m.uncertain && mark}</div>
         <small>Mentored <RecordLink selection={{ type: 'district', id: m.districtId }} onOpen={onOpen}>{districtName(m.districtId)}</RecordLink></small>

@@ -1,0 +1,62 @@
+.record-contents {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 18px;
+  padding: 7px 2px;
+  overflow-x: auto;
+  color: var(--muted-strong);
+  background: var(--panel);
+  border-block: 1px solid var(--line);
+  scrollbar-width: none;
+}
+
+.record-contents::-webkit-scrollbar { display: none; }
+
+.record-contents-label {
+  flex: none;
+  color: var(--gold);
+  font: 500 10px/1 var(--font-label);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.record-contents a {
+  flex: none;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  color: var(--muted-strong);
+  font-size: 12px;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.record-contents a:hover,
+.record-contents a:focus-visible {
+  color: var(--gold);
+  border-color: var(--line);
+}
+
+.record-contents a[aria-current='location'] {
+  color: var(--gold);
+  background: #d8be8212;
+  border-color: var(--gold-dim);
+}
+
+.record-section-anchor {
+  scroll-margin-top: 76px;
+}
+
+.fan-edition .record-contents { background: var(--bg); }
+
+@media (max-width: 800px), (max-width: 960px) and (max-height: 560px) {
+  .record-contents { position: static; }
+  .record-contents a { min-height: 38px; }
+}

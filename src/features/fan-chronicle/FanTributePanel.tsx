@@ -5,6 +5,7 @@ import CopyLinkButton from '../../components/CopyLinkButton';
 import CorrectionLink, { revisionSummary } from '../../components/CorrectionLink';
 import RecordLink from '../../components/RecordLink';
 import RecordSources from '../../components/RecordSources';
+import RecordContents from '../../components/RecordContents';
 import { getCachedFanChronicle, getFanChronicle } from '../../data/api';
 import { fanTributeYearFromId } from '../../data/fan-chronicle/ids';
 import { findFanTributeRecord } from '../../data/fan-chronicle/records';
@@ -67,6 +68,12 @@ export default function FanTributePanel({ selection, districts, onOpen, onClose 
   const game = { type: 'game' as const, id: year };
   const districtSelection = districtId == null ? null : { type: 'district' as const, id: districtId };
   const source = { title: entry.source.title, url: entry.source.url, revisionId: entry.source.revisionId };
+  const contents = [
+    { id: 'record-overview', label: 'Overview' },
+    { id: 'record-score', label: 'Score sheet' },
+    { id: 'record-related', label: 'Related' },
+    { id: 'record-sources', label: 'Sources' },
+  ];
 
   return <aside className="panel record-panel dossier" id="archive-panel" tabIndex={-1} aria-labelledby="panel-heading">
     <button className="panel-close" onClick={onClose} aria-label={`Close ${tribute.name} panel`}>✕</button>
@@ -76,13 +83,17 @@ export default function FanTributePanel({ selection, districts, onOpen, onClose 
     <div className="record-kicker">{won ? 'Victor record' : 'Tribute record'} <span> / </span> <FanCanonLabel /></div>
     <h1 id="panel-heading" tabIndex={-1}>{tribute.name}</h1>
     <div className="dossier-byline">{districtSelection ? <RecordLink selection={districtSelection} onOpen={onOpen}>{district?.name ?? `District ${districtId}`}</RecordLink> : 'District unknown'}</div>
+    <RecordContents items={contents} />
+    <section id="record-overview" className="record-section-anchor" tabIndex={-1}>
     <CharacterFace recordKey={recordKey} name={tribute.name} />
     <dl className="dossier-ledger">
       <div><dt>Game files</dt><dd>1</dd></div>
       <div><dt>Victory record</dt><dd>{won ? <>1<small>victory</small></> : <small>None recorded</small>}</dd></div>
       <div><dt>Recorded kills</dt><dd><small>Not recorded</small></dd></div>
     </dl>
+    </section>
 
+    <section id="record-score" className="record-section-anchor" tabIndex={-1}>
     <h2 className="section-title">Score sheet</h2>
     <article className="dossier-score">
       <h3><RecordLink selection={game} onOpen={onOpen}>{gameLabel(year)}</RecordLink>{won && <span>Victor</span>}</h3>
@@ -93,7 +104,8 @@ export default function FanTributePanel({ selection, districts, onOpen, onClose 
         <div><dt>Recorded kills</dt><dd>Not recorded</dd></div>
       </dl>
     </article>
-    <section><h2 className="section-title">Continue exploring</h2>
+    </section>
+    <section id="record-related" className="record-section-anchor" tabIndex={-1}><h2 className="section-title">Continue exploring</h2>
       <RecordLink className="continue-row" selection={game} onOpen={onOpen}><span className="continue-label">{gameLabel(year)}</span><span className="continue-meta">Game</span></RecordLink>
       {districtSelection && <RecordLink className="continue-row" selection={districtSelection} onOpen={onOpen}><span className="continue-label">{district?.name ?? `District ${districtId}`}</span><span className="continue-meta">District</span></RecordLink>}
     </section>

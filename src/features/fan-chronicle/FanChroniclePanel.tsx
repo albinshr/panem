@@ -56,7 +56,7 @@ function FanEliminationOrder({ entry, onOpen }: { entry: FanChronicle; onOpen?: 
   const groups = fanOrder(entry);
   if (!groups.length) return null;
   const hasRanks = groups.some(group => group.kind === 'rank');
-  return <section className="elimination-study" aria-labelledby={`fan-elimination-heading-${entry.year}`}>
+  return <section id="fan-elimination" className="elimination-study record-section-anchor" tabIndex={-1} aria-labelledby={`fan-elimination-heading-${entry.year}`}>
     <h2 id={`fan-elimination-heading-${entry.year}`}>Elimination order <FanCanonLabel /></h2>
     <p className="chronology-note">{hasRanks
       ? 'The fan wiki’s placements run from the earliest elimination to the last. A place alone does not say when or how a tribute died.'
@@ -91,7 +91,7 @@ export function FanEntry({ entry, standalone = false, credit = true, onOpen }: {
       continuity="fan-written continuity"
       sourceRevision={revisionSummary([entry.source])}
     />}
-    <dl className="file-facts fan-facts">
+    <dl id="fan-overview" className="file-facts fan-facts record-section-anchor" tabIndex={-1}>
       <dt>{entry.victors.length > 1 ? 'Victors' : 'Victor'}</dt>
       <dd>{entry.victors.length ? entry.victors.map((name, i) => {
         const row = entry.roster.find(tribute => tribute.name === name);
@@ -102,10 +102,10 @@ export function FanEntry({ entry, standalone = false, credit = true, onOpen }: {
         {entry.roster[0].age != null && <><dt>Age</dt><dd>{entry.roster[0].age}</dd></>}</>}
       {entry.arena && <><dt>Arena</dt><dd>{entry.arena}</dd></>}
     </dl>
-    {(indexOnly || entry.summary) && <section className="file-section"><h2>{indexOnly ? 'Victor index' : 'The fan account'} <FanCanonLabel /></h2>
+    {(indexOnly || entry.summary) && <section id="fan-account" className="file-section record-section-anchor" tabIndex={-1}><h2>{indexOnly ? 'Victor index' : 'The fan account'} <FanCanonLabel /></h2>
       <p className="fan-story">{indexOnly ? 'Only the wiki’s victor list is on file for this year.' : entry.summary}</p>
     </section>}
-    {entry.roster.length > 0 && !indexOnly && <details className="file-register fan-register" open>
+    {entry.roster.length > 0 && !indexOnly && <details id="fan-roster" className="file-register fan-register record-section-anchor" tabIndex={-1} open>
       <summary>Fan roster by district <span>{entry.roster.length}</span></summary>
       <p className="fan-portrait-note">The portraits are AI interpretations, not sourced likenesses.</p>
       {[...districts].sort(([a], [b]) => a - b).map(([district, tributes]) => <section key={district} className="file-district">
@@ -114,7 +114,7 @@ export function FanEntry({ entry, standalone = false, credit = true, onOpen }: {
       </section>)}
     </details>}
     {!indexOnly && <FanEliminationOrder entry={entry} onOpen={onOpen} />}
-    {entry.sections.length > 0 && <nav className="fan-sources" aria-label="Sections of the source article">
+    {entry.sections.length > 0 && <nav id="fan-source-sections" className="fan-sources record-section-anchor" tabIndex={-1} aria-label="Sections of the source article">
       <p>Read on the fan wiki</p>
       <ul>{entry.sections.map((section, index) => <li key={`${section.url}-${index}`}><a href={section.url}>{section.title}</a></li>)}</ul>
     </nav>}
@@ -174,11 +174,11 @@ export default function FanChroniclePanel({ year, principal = false, after, onOp
     };
   }, [year]);
   const content = hasFanChronicle(year) ? <FanYear key={year} year={year} principal={principal} after={after} onOpen={onOpen} /> : <p className="fan-missing">No fan account is on file for these Games.</p>;
-  if (principal) return <section id="fan-chronicle" className="fan-chronicle fan-principal" aria-labelledby="fan-chronicle-title">
+  if (principal) return <section id="fan-chronicle" className="fan-chronicle fan-principal record-section-anchor" tabIndex={-1} aria-labelledby="fan-chronicle-title">
     <div className="fan-heading"><h2 ref={heading} id="fan-chronicle-title" tabIndex={-1}>Fan-written account</h2> <FanCanonLabel /></div>
     {content}
   </section>;
-  return <section id="fan-chronicle" className="fan-chronicle" aria-labelledby="fan-chronicle-title">
+  return <section id="fan-chronicle" className="fan-chronicle record-section-anchor" tabIndex={-1} aria-labelledby="fan-chronicle-title">
     <div className="fan-heading"><h2 ref={heading} id="fan-chronicle-title" tabIndex={-1}>Fan-written history</h2> <FanCanonLabel /></div>
     <p className="fan-byline">The Hunger Games Archives Wiki’s version, separate from the books and films.</p>
     {content}
