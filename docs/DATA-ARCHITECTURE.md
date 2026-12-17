@@ -62,6 +62,8 @@ Likely next namespaces:
 
 Do not start with a full entity-attribute-value claim graph. It would make every simple edit slower and harder to review. The existing record plus `fieldBasis` model handles most of the archive. Add per-field source references only for fields that actually attract competing evidence. Use separate rows or `versionNotes` when adaptations genuinely disagree.
 
+`src/features/archive/graph.ts` is the narrow relationship layer, not a general ontology. It indexes primary district, Game, person, tribute, and placement edges once per immutable archive input, exposes duplicate/dangling diagnostics to validation, and keeps fan-written and theory node namespaces type-distinct so future references cannot silently affect primary victory or placement statistics.
+
 ## Coverage report
 
 Run `npm run report:coverage` after changing data or before planning a source pull. The command reads only local JSON and writes:

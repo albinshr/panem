@@ -1,5 +1,6 @@
 import { FanChronicleSchema } from '../src/data/fan-chronicle/schema';
 import { TheorySchema } from '../src/data/theories/schema';
+import { buildArchiveGraph, type ArchiveGraphDiagnostic } from '../src/features/archive/graph';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
@@ -72,7 +73,24 @@ for (const d of validDistricts) {
 }
 
 const districtIdSet = new Set(validDistricts.map((d) => d.id));
-const personIdSet = new Set(people.filter((p) => p.parsed).map((p) => p.parsed!.id));
+const validPeople = people.filter((entry) => entry.parsed).map((entry) => entry.parsed!);
+const validGames = games.filter((entry) => entry.parsed).map((entry) => entry.parsed!);
+const personIdSet = new Set(validPeople.map((person) => person.id));
+const primaryGraph = buildArchiveGraph(validDistricts, validGames, validPeople);
+
+const gameFileById = new Map(games.filter((entry) => entry.parsed).map((entry) => [entry.parsed!.id, entry.file]));
+const personFileById = new Map(people.filter((entry) => entry.parsed).map((entry) => [entry.parsed!.id, entry.file]));
+const districtFileById = new Map(districts.filter((entry) => entry.parsed).map((entry) => [entry.parsed!.id, entry.file]));
+const tributeFileById = new Map(validGames.flatMap((game) => game.tributes.map((tribute) => [tribute.id, gameFileById.get(game.id) ?? 'src/data/games'])));
+
+function graphDiagnosticFile(diagnostic: ArchiveGraphDiagnostic): string {
+  if (diagnostic.gameId != null) return gameFileById.get(diagnostic.gameId) ?? 'src/data/games';
+  if (diagnostic.subject.type === 'person') return personFileById.get(String(diagnostic.subject.id)) ?? 'src/data/people';
+  if (diagnostic.subject.type === 'district') return districtFileById.get(String(diagnostic.subject.id)) ?? 'src/data/districts';
+  if (diagnostic.subject.type === 'game') return gameFileById.get(Number(diagnostic.subject.id)) ?? 'src/data/games';
+  if (diagnostic.subject.type === 'tribute') return tributeFileById.get(String(diagnostic.subject.id)) ?? 'src/data/games';
+  return 'src/data';
+}
 
 // inhabited geography covers every district; production hinterlands stay limited
 const geographyDisplayPath = 'src/features/map/inhabited-geography.ts';
@@ -131,13 +149,6 @@ if (!existsSync(geographyPath)) {
   }
 }
 
-// person.districtId exists
-for (const { file, parsed } of people) {
-  if (parsed && !districtIdSet.has(parsed.districtId)) {
-    errors.push(`${file}: districtId "${parsed.districtId}" does not exist`);
-  }
-}
-
 function checkGame(file: string, game: GameFile) {
   if (game.year !== game.id) errors.push(`${file}: year must match the Games number`);
   if (!game.tributes.length && !game.arena && !game.reaping && !game.arenaAccount && !game.outcome && !game.notes) {
@@ -149,16 +160,11 @@ function checkGame(file: string, game: GameFile) {
     if (!districtIdSet.has(mentor.districtId)) errors.push(`${file}: unknown mentor district ${mentor.districtId}`);
     if (mentor.personId && !personIdSet.has(mentor.personId)) errors.push(`${file}: unknown mentor person ${mentor.personId}`);
   }
-  const tributeIds = new Set<string>();
   for (const t of game.tributes) {
-    if (tributeIds.has(t.id)) errors.push(`${file}: duplicate tribute id "${t.id}"`);
-    tributeIds.add(t.id);
-    if (!districtIdSet.has(t.districtId)) errors.push(`${file}: tribute "${t.id}" districtId "${t.districtId}" does not exist`);
     if (t.gameId !== game.id) errors.push(`${file}: tribute "${t.id}" gameId ${t.gameId} != game id ${game.id}`);
-    if (t.personId && !personIdSet.has(t.personId)) errors.push(`${file}: tribute "${t.id}" personId "${t.personId}" does not exist in people`);
   }
 
-  // placements cover every tribute exactly once
+  // placements cover every tribute
   const placed = new Map<string, number>();
   for (const p of game.placements) {
     placed.set(p.tributeId, (placed.get(p.tributeId) ?? 0) + 1);
@@ -166,12 +172,7 @@ function checkGame(file: string, game: GameFile) {
   for (const t of game.tributes) {
     const count = placed.get(t.id) ?? 0;
     if (count === 0) errors.push(`${file}: tribute "${t.id}" has no placement`);
-    if (count > 1) errors.push(`${file}: tribute "${t.id}" has ${count} placements`);
   }
-  for (const [tid] of placed) {
-    if (!tributeIds.has(tid)) errors.push(`${file}: placement for unknown tribute "${tid}"`);
-  }
-
   // numeric placements sorted ascending; unplaced records come last
   let previousPlace = 0;
   let sawUnplaced = false;
@@ -232,17 +233,13 @@ function checkGame(file: string, game: GameFile) {
     }
   }
 
-  // killedBy refers to a tribute in the same game, not itself
+  // killedBy does not refer to the victim
   for (const p of game.placements) {
-    if (p.killedBy) {
-      if (!tributeIds.has(p.killedBy)) errors.push(`${file}: placement of "${p.tributeId}" killedBy unknown tribute "${p.killedBy}"`);
-      if (p.killedBy === p.tributeId) errors.push(`${file}: placement of "${p.tributeId}" killedBy itself`);
-    }
+    if (p.killedBy && p.killedBy === p.tributeId) errors.push(`${file}: placement of "${p.tributeId}" killedBy itself`);
   }
 
-  // victorIds exist in people and their linked tributes placed first
+  // victorIds have linked tributes placed first
   for (const vid of game.victorIds) {
-    if (!personIdSet.has(vid)) errors.push(`${file}: victorId "${vid}" does not exist in people`);
     const victorTributeIds = new Set(
       game.tributes.filter((tribute) => tribute.personId === vid).map((tribute) => tribute.id),
     );
@@ -259,9 +256,11 @@ for (const { file, parsed } of games) {
   if (parsed) checkGame(file, parsed);
 }
 
+for (const diagnostic of primaryGraph.diagnostics) {
+  errors.push(`${graphDiagnosticFile(diagnostic)}: ${diagnostic.message}`);
+}
+
 // archived victories agree in both directions: person.gamesWon, game.victorIds, and tribute.personId
-const validPeople = people.filter((entry) => entry.parsed).map((entry) => entry.parsed!);
-const validGames = games.filter((entry) => entry.parsed).map((entry) => entry.parsed!);
 for (const { file, parsed } of people) {
   if (!parsed) continue;
   for (const gameId of parsed.gamesWon) {

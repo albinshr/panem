@@ -6,6 +6,7 @@ import type { Theory } from '../../data/theories/schema';
 import type { District, GameFile, Person, Tribute } from '../../types/schema';
 import { fanCoverageLabels, gameYears, primaryCoverageLabels } from '../game/game-register';
 import { gameLabel } from './format';
+import { archiveGraphFor, gameRelationshipIndex } from './graph';
 import { victorByUnarchivedGameYear } from './record-utils';
 import { selectionToPath } from './selection';
 
@@ -104,13 +105,10 @@ function previewField<T extends District | GameFile>(record: T, field: keyof T &
 
 export function buildPrimaryRecordSummaries(districts: District[], games: GameFile[], people: Person[]): RecordSummary[] {
   const districtName = (id: string) => districts.find((district) => district.id === id)?.name ?? `District ${id}`;
+  const graph = archiveGraphFor(districts, games, people);
   const appearanceGames = new Map<string, Set<number>>();
-  for (const game of games) {
-    for (const tribute of game.tributes) {
-      if (!tribute.personId) continue;
-      if (!appearanceGames.has(tribute.personId)) appearanceGames.set(tribute.personId, new Set());
-      appearanceGames.get(tribute.personId)!.add(game.id);
-    }
+  for (const [personId, appearances] of graph.appearancesByPersonId) {
+    appearanceGames.set(personId, new Set(appearances.map((appearance) => appearance.game.id)));
   }
   const archivedGameIds = new Set(games.map((game) => game.id));
   const victorByMissingYear = victorByUnarchivedGameYear(people, archivedGameIds);
@@ -132,7 +130,7 @@ export function buildPrimaryRecordSummaries(districts: District[], games: GameFi
         portraitKey: null,
         plateKey: null,
         relationshipCounts: {
-          tributes: games.reduce((count, game) => count + game.tributes.filter((tribute) => tribute.districtId === district.id).length, 0),
+          tributes: graph.appearancesByDistrictId.get(district.id)?.length ?? 0,
           victors: people.filter((person) => person.districtId === district.id && (person.gamesWon.length > 0 || person.uncertain?.includes('gamesWon'))).length,
         },
         sparse: !district.placementNote,
@@ -212,7 +210,7 @@ export function buildPrimaryRecordSummaries(districts: District[], games: GameFi
         sparse: !person.bio || distinctGames.size === 0,
       });
     }),
-    ...games.flatMap((game) => game.tributes.filter((tribute) => !tribute.personId).map((tribute) => tributeSummary(game, tribute, districtName))),
+    ...graph.unlinkedTributeAppearances.map(({ game, tribute }) => tributeSummary(game, tribute, districtName)),
   ];
 }
 
@@ -232,9 +230,9 @@ function tributeSummary(game: GameFile, tribute: Tribute, districtName: (id: str
     plateKey: characterArtFor(tribute.id) ? `tribute:${tribute.id}` : null,
     relationshipCounts: {
       games: 1,
-      kills: game.placements.filter((placement) => placement.killedBy === tribute.id).length,
+      kills: gameRelationshipIndex(game).killsByKillerId.get(tribute.id)?.length ?? 0,
     },
-    sparse: !tribute.bio || !game.placements.some((placement) => placement.tributeId === tribute.id),
+    sparse: !tribute.bio || !gameRelationshipIndex(game).placementsByTributeId.has(tribute.id),
   });
 }
 

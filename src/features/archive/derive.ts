@@ -3,13 +3,15 @@ import { getCachedFanChronicle } from '../../data/fan-chronicle/cache';
 import { fanTributeYearFromId } from '../../data/fan-chronicle/ids';
 import { findFanTributeRecord } from '../../data/fan-chronicle/records';
 import { gameLabel } from './format';
+import {
+  archiveGraphFor,
+  firstTributeAppearance,
+  gameRelationshipIndex,
+  type ArchiveTributeAppearance,
+} from './graph';
 import type { ArchiveSelection } from './selection';
 
-export interface TributeAppearance {
-  game: GameFile;
-  tribute: Tribute;
-  placement: Placement | undefined;
-}
+export type TributeAppearance = ArchiveTributeAppearance;
 
 export interface ArchiveProfile {
   key: string;
@@ -23,11 +25,11 @@ export interface ArchiveProfile {
 }
 
 export function placementFor(game: GameFile, tributeId: string): Placement | undefined {
-  return game.placements.find((placement) => placement.tributeId === tributeId);
+  return gameRelationshipIndex(game).placementsByTributeId.get(tributeId);
 }
 
 export function tributeById(game: GameFile, tributeId: string): Tribute | undefined {
-  return game.tributes.find((tribute) => tribute.id === tributeId);
+  return gameRelationshipIndex(game).tributesById.get(tributeId);
 }
 
 export function tributeName(game: GameFile, tributeId: string): string {
@@ -35,7 +37,7 @@ export function tributeName(game: GameFile, tributeId: string): string {
 }
 
 export function killsForTribute(game: GameFile, tributeId: string): Placement[] {
-  return game.placements.filter((placement) => placement.killedBy === tributeId);
+  return [...(gameRelationshipIndex(game).killsByKillerId.get(tributeId) ?? [])];
 }
 
 export function selectionForTribute(tribute: Tribute): ArchiveSelection {
@@ -50,20 +52,19 @@ export function selectionForTributeId(game: GameFile, tributeId: string): Archiv
   return { type: 'tribute', id: tributeId };
 }
 
+const noDistricts: District[] = [];
+const noPeople: Person[] = [];
+
+function graphForGames(games: GameFile[]) {
+  return archiveGraphFor(noDistricts, games, noPeople);
+}
+
 function appearancesForPerson(games: GameFile[], personId: string): TributeAppearance[] {
-  return games.flatMap((game) =>
-    game.tributes
-      .filter((tribute) => tribute.personId === personId)
-      .map((tribute) => ({ game, tribute, placement: placementFor(game, tribute.id) })),
-  );
+  return [...(graphForGames(games).appearancesByPersonId.get(personId) ?? [])];
 }
 
 export function findTributeAppearance(games: GameFile[], tributeId: string): TributeAppearance | undefined {
-  for (const game of games) {
-    const tribute = tributeById(game, tributeId);
-    if (tribute) return { game, tribute, placement: placementFor(game, tributeId) };
-  }
-  return undefined;
+  return firstTributeAppearance(graphForGames(games), tributeId);
 }
 
 export function buildProfile(
@@ -104,11 +105,7 @@ export function buildProfile(
 }
 
 export function unlinkedTributes(games: GameFile[]): TributeAppearance[] {
-  return games.flatMap((game) =>
-    game.tributes
-      .filter((tribute) => !tribute.personId)
-      .map((tribute) => ({ game, tribute, placement: placementFor(game, tribute.id) })),
-  );
+  return [...graphForGames(games).unlinkedTributeAppearances];
 }
 
 export function allRecordSelections(
