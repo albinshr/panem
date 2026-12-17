@@ -11,7 +11,7 @@ $muted: #c1c5b6;
   align-self: stretch;
   display: flex;
   flex-direction: column;
-  overflow: auto;
+  overflow: hidden;
   color: $paper;
   background: #192622;
 
@@ -74,12 +74,12 @@ $muted: #c1c5b6;
 
 .arena-plate {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: minmax(0,1fr) auto;
   flex: 1 1 auto;
   min-height: 0;
   margin: clamp(8px,1.4cqw,14px);
-  overflow: auto;
+  overflow: hidden;
   border: 1px solid rgba(211,193,140,.38);
   outline: 1px solid rgba(211,193,140,.16);
   outline-offset: 3px;
@@ -87,10 +87,10 @@ $muted: #c1c5b6;
 
   > svg {
     display: block;
-    flex: 1 1 0;
-    min-height: 180px;
+    min-width: 0;
+    min-height: 0;
     width: 100%;
-    height: auto;
+    height: 100%;
     background: #bcb79a;
   }
 }
@@ -175,12 +175,8 @@ $muted: #c1c5b6;
 }
 
 @container (max-width: 850px) {
-  .arena-plate { display: flex; flex-direction: column; flex: 1 1 auto; overflow: auto; }
-  .arena-plate > svg { flex: 0 0 auto; height: clamp(220px,55cqw,480px); }
-  .arena-caption-card {
-    position: static; width: auto; max-height: none; overflow: visible; padding: 12px 14px;
-    border: 0; border-top: 1px solid $line; background: #192622; box-shadow: none;
-  }
+  .arena-plate { grid-template-rows: minmax(200px,1fr) auto; }
+  .arena-caption-card { padding: 12px 14px; }
 }
 
 @container (max-width: 700px) {
