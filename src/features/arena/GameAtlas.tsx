@@ -4,12 +4,10 @@ import { referenceArenaStudy, fanArenaStudy } from '../../data/arena-studies';
 import PanemMap from '../map/PanemMap';
 import ArenaMap from './ArenaMap';
 import { gameLabel } from '../archive/format';
-import type { GameFile } from '../../types/schema';
+import type { GameAtlasProps } from './arena-loader';
 
 /** A year selection owns its atlas state. No coordinates survive a change of Games. */
-export default function GameAtlas({ year, game, highlightedIds, fanCanonEnabled, onSelect }: {
-  year: number; game?: GameFile; highlightedIds: string[]; fanCanonEnabled: boolean; onSelect: (id: string | null) => void;
-}) {
+export default function GameAtlas({ year, game, highlightedIds, fanCanonEnabled, onSelect }: GameAtlasProps) {
   const [national, setNational] = useState(false);
   const subscribe = useCallback((notify: () => void) => subscribeFanChronicle(year, notify), [year]);
   const snapshot = useCallback(() => getCachedFanChronicle(year), [year]);

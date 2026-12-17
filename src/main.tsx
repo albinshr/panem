@@ -4,6 +4,7 @@ import App from './App';
 import { getFanChronicle, loadArchive, primeFanChronicle } from './data/api';
 import { fanTributeYearFromId } from './data/fan-chronicle/ids';
 import { selectionFromPath } from './features/archive/selection';
+import { loadGameAtlas } from './features/arena/arena-loader';
 import { track } from './lib/metrics';
 import { watchRouteHead } from './lib/routeHead';
 import './base.css';
@@ -35,7 +36,8 @@ try {
     }
     await getFanChronicle(fanYear);
   };
-  await Promise.all([loadArchive(), restoreInitialFan()]);
+  const arena = selection?.type === 'game' ? loadGameAtlas() : Promise.resolve();
+  await Promise.all([loadArchive(), restoreInitialFan(), arena]);
   if (hydrate) hydrateRoot(root, app);
   else createRoot(root).render(app);
 } catch {

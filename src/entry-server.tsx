@@ -7,11 +7,15 @@ import { fanTributeYearFromId } from './data/fan-chronicle/ids';
 import { fanTributeRecords } from './data/fan-chronicle/records';
 import type { Theory } from './data/theories/schema';
 import FanEditionPage, { editionTitle } from './features/fan-chronicle/FanEditionPage';
+import { registerGameAtlas } from './features/arena/arena-loader';
 import TheoryArticlePage, { TheoryIndexPage } from './features/theories/TheoryPages';
 import { gameYears } from './features/game/game-register';
 import { selectionLabel } from './features/archive/derive';
 import { selectionFromPath, selectionToPath } from './features/archive/selection';
 import './index.scss';
+
+const { default: GameAtlas } = await import('./features/arena/GameAtlas');
+registerGameAtlas(GameAtlas);
 
 export function render(path: string): string {
   return renderToString(

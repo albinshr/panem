@@ -3,7 +3,7 @@ import { ROUTE_CHANGE } from './lib/routeHead';
 import { FIRST_GAME, LAST_GAME } from './features/game/game-register';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import PanemMap from './features/map/PanemMap';
-import GameAtlas from './features/arena/GameAtlas';
+import GameAtlas from './features/arena/arena-loader';
 import DistrictPanel from './features/district/DistrictPanel';
 import { useRecordEntry } from './components/ArchiveMotion';
 import ExploreMenu from './components/ExploreMenu';
