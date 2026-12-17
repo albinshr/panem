@@ -7,6 +7,7 @@ import IdentityPlate from '../../components/IdentityPlate';
 import RecordSources from '../../components/RecordSources';
 import RecordLink from '../../components/RecordLink';
 import CopyLinkButton from '../../components/CopyLinkButton';
+import CorrectionLink from '../../components/CorrectionLink';
 import Uncertain from '../../components/Uncertain';
 import { placementFor, selectionForTribute } from '../archive/derive';
 import { gameLabel, ordinal, placementLabel } from '../archive/format';
@@ -84,6 +85,7 @@ export default function DistrictPanel({ district, games, people, onOpen, onClose
       <button className="panel-close" onClick={onClose} aria-label={`Close ${district.name} panel`}>✕</button>
       <CopyLinkButton selection={{ type: 'district', id: district.id }} />
       <Breadcrumbs onHome={onClose} category="districts" current={district.name} />
+      <CorrectionLink selection={{ type: 'district', id: district.id }} />
       <div className="record-kicker">District archive <span> / </span> <EvidenceBadge basis={basis} /></div>
       <h1 id="panel-heading" tabIndex={-1}>{district.name}</h1>
       <IdentityPlate districtId={district.id} industry={district.industry} industryEvidence={<EvidenceBadge basis={evidenceFor(district, 'industry')} unless={basis} />} industryUncertain={uncertain.has('industry')} recordKey={`district-${district.id}`} />

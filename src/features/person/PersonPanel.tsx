@@ -8,6 +8,7 @@ import RecordLink from '../../components/RecordLink';
 import CastReference from '../../components/CastReference';
 import RecordSources from '../../components/RecordSources';
 import CopyLinkButton from '../../components/CopyLinkButton';
+import CorrectionLink from '../../components/CorrectionLink';
 import Uncertain from '../../components/Uncertain';
 import {
   buildProfile,
@@ -124,6 +125,7 @@ export default function PersonPanel({ selection, games, districts, people, onOpe
       <button className="panel-close" onClick={onClose} aria-label={`Close ${profile.name} panel`}>✕</button>
       <CopyLinkButton selection={selection} />
       <Breadcrumbs onHome={onClose} category="people" current={profile.name} />
+      <CorrectionLink selection={selection} />
       <div className="record-kicker">{recordType} <span> / </span> {namedVersion && 'Name: '}<EvidenceBadge basis={basis} /></div>
       <h1 id="panel-heading" tabIndex={-1}>{profile.name}{ownFlags.has('name') && <Uncertain />}</h1>
       {nameBasis && nameBasis !== basis && <p className="evidence-field">Name in this record <EvidenceBadge basis={nameBasis} /></p>}

@@ -4,6 +4,7 @@ import { EvidenceBadge } from '../../components/Badge';
 import { evidenceFor } from '../../components/evidence';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import CopyLinkButton from '../../components/CopyLinkButton';
+import CorrectionLink from '../../components/CorrectionLink';
 import Uncertain from '../../components/Uncertain';
 import RecordSources from '../../components/RecordSources';
 import PlayerMark from '../../components/PlayerMark';
@@ -22,6 +23,7 @@ function FileHeading({ year, name, onClose, stamp }: { year: number; name: strin
     <button className="panel-close" onClick={onClose} aria-label={`Close ${name} panel`}>✕</button>
     <CopyLinkButton selection={{ type: 'game', id: year }} />
     <Breadcrumbs onHome={onClose} category="games" current={name} />
+    <CorrectionLink selection={{ type: 'game', id: year }} />
     <div className="file-caption"><span>Games register</span><span>No. {String(year).padStart(3, '0')}</span></div>
     <h1 id="panel-heading" tabIndex={-1}>{name}</h1>
     <p className="file-stamp">{stamp}</p>
