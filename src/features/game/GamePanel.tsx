@@ -14,6 +14,8 @@ import { placementFor, selectionForTribute } from '../archive/derive';
 import { gameLabel, placementLabel } from '../archive/format';
 import { selectionKey, type ArchiveSelection } from '../archive/selection';
 import EliminationTimeline from './EliminationTimeline';
+import KillGraph from './KillGraph';
+import { killEdges } from './kill-graph';
 import FanChroniclePanel, { FanCanonLabel } from '../fan-chronicle/FanChroniclePanel';
 import { hasFanChronicle } from '../../data/api';
 import './dossier.scss';
@@ -105,6 +107,7 @@ export default function GamePanel({ game, districts, people, fanCanonEnabled, on
     outcome: 'Outcome',
     notes: 'Notes',
   } as const;
+  const hasKillEdges = killEdges(game).length > 0;
   const contents = [
     { id: 'record-overview', label: 'Overview' },
     ...sections.filter(([, , copy]) => copy).map(([field]) => ({ id: narrativeIds[field], label: narrativeLabels[field] })),
@@ -112,6 +115,7 @@ export default function GamePanel({ game, districts, people, fanCanonEnabled, on
     ...(game.versionNotes?.length ? [{ id: 'record-differences', label: 'Differences' }] : []),
     ...(game.tributes.length ? [{ id: 'record-roster', label: 'Tributes' }] : []),
     ...(game.mentors?.length ? [{ id: 'record-mentors', label: 'Mentors' }] : []),
+    ...(hasKillEdges ? [{ id: 'record-kill-graph', label: 'Kill graph' }] : []),
     ...(game.tributes.length ? [{ id: 'primary-elimination-order', label: 'Elimination' }] : []),
     ...(fanCanonEnabled ? [{ id: 'fan-chronicle', label: 'Fan canon' }] : []),
     ...(game.sources?.length ? [{ id: 'record-sources', label: 'Sources' }] : []),
@@ -171,6 +175,7 @@ export default function GamePanel({ game, districts, people, fanCanonEnabled, on
         <small>Mentored <RecordLink selection={{ type: 'district', id: m.districtId }} onOpen={onOpen}>{districtName(m.districtId)}</RecordLink></small>
       </li>)}</ul>
     </Register>}
+    <KillGraph game={game} onOpen={onOpen} />
     <EliminationTimeline game={game} onOpen={onOpen} />
     {groups.size === 0 && <p className="file-note">No individual tribute records are on file for these Games.</p>}
     {fanCanonEnabled && <FanChroniclePanel year={game.id} onOpen={onOpen} />}

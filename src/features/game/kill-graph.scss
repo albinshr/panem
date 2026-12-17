@@ -1,0 +1,22 @@
+.kill-graph-study {
+  margin: 1.35rem 0; padding-top: .8rem; border-top: 1px solid var(--gold-dim);
+  h2 { color: var(--gold); font: 500 .82rem/1.5 var(--font-display); text-transform: uppercase; letter-spacing: .1em; }
+  .kill-graph-note { color: var(--muted-strong); font-size: .83rem; line-height: 1.5; margin-block: .3rem .8rem; }
+  .kill-graph-scroll { max-width: 100%; overflow-x: auto; margin-block: .4rem .9rem; border: 1px solid var(--hairline); background: rgba(16,23,19,.45); }
+  .kill-graph { display: block; max-width: none; }
+  .kill-edge { fill: none; stroke: #a89669; stroke-width: 1.7; opacity: .76; }
+  .kill-edge.uncertain { stroke-dasharray: 5 4; opacity: .58; }
+  .kill-graph marker path { fill: #a89669; }
+  .kill-node { cursor: pointer; }
+  .kill-node rect { fill: #243129; stroke: #bcae83; stroke-width: 1.2; transition: fill .15s, stroke .15s; }
+  .kill-node text { fill: #f1ead2; font: 10.5px/1 system-ui,sans-serif; text-anchor: middle; pointer-events: none; }
+  .kill-node:hover rect,.kill-node:focus-visible rect { fill: #4a452e; stroke: #f1dc9d; }
+  .kill-node:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .kill-edge-list { list-style: none; margin: 0; padding: 0; font-size: .875rem; line-height: 1.45; }
+  .kill-edge-list li { padding: .34rem 0; overflow-wrap: anywhere; }
+  .kill-edge-list li + li { border-top: 1px dotted var(--line); }
+}
+
+@media (max-width: 520px) {
+  .kill-graph-study .kill-graph-scroll { display: none; }
+}
