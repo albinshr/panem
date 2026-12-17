@@ -11,7 +11,7 @@
   }
 }
 .timeline.year-ruler {
-  display: grid; align-items: center; min-width: 0; padding: 4px var(--gutter) calc(4px + env(safe-area-inset-bottom));
+  position: relative; display: grid; align-items: center; min-width: 0; padding: 4px var(--gutter) calc(4px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--gold-dim); background: var(--surface-inset);
   .ruler-context { display: flex; justify-content: space-between; gap: 12px; color: var(--gold); font-size: 11px; line-height: 1.3; }
   .ruler-canon-key { color: var(--muted-strong); white-space: nowrap; }
@@ -50,6 +50,18 @@
   .ruler-year[aria-current]:hover { color: var(--ink-inverse); background: var(--gold); }
   .ruler-year:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
   .ruler-year[aria-current]:focus-visible { outline-color: var(--ink-inverse); }
+  .year-preview {
+    position: absolute; z-index: 45; left: 50%; bottom: calc(100% + 7px); transform: translateX(-50%);
+    width: min(282px, calc(100vw - 24px)); padding: 10px 12px 9px; border: 1px solid var(--gold-dim);
+    background: var(--panel); box-shadow: 0 8px 22px rgba(0,0,0,.42);
+    color: var(--text); pointer-events: none; font: 12px/1.42 system-ui,sans-serif;
+  }
+  .year-preview strong,.year-preview span,.year-preview em { display: block; }
+  .year-preview strong { color: var(--gold); font: 600 13px/1.25 system-ui,sans-serif; }
+  .year-preview span { margin-top: 3px; }
+  .year-preview .preview-fan { color: var(--muted-strong); font-style: italic; }
+  .year-preview .preview-arena { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .year-preview em { margin-top: 6px; color: var(--muted-strong); font-size: 10px; font-style: normal; text-transform: uppercase; letter-spacing: .08em; }
   @media (max-width: 650px) {
     padding-inline: 12px;
     .ruler-track { grid-auto-columns: 36px; }

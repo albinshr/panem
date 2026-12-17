@@ -34,6 +34,10 @@ export default function Timeline({ games, fanCanonEnabled, selectedGameId, onSel
   const suppressClick = useRef(false);
   const [tabYear, setTabYear] = useState(selectedGameId ?? 1);
   const [edges, setEdges] = useState({ first: !selectedGameId || selectedGameId === FIRST_GAME, last: selectedGameId === LAST_GAME });
+  const [previewYear, setPreviewYear] = useState<number | null>(null);
+  const pressTimer = useRef<number | null>(null);
+  const touchHideTimer = useRef<number | null>(null);
+  const press = useRef<{ pointerId: number; startX: number; startY: number } | null>(null);
 
   useEffect(() => {
     const strip = track.current;
@@ -59,6 +63,11 @@ export default function Timeline({ games, fanCanonEnabled, selectedGameId, onSel
     measure();
     return () => { resize.disconnect(); strip.removeEventListener('scroll', measure); };
   }, []);
+  useEffect(() => () => {
+    if (pressTimer.current !== null) window.clearTimeout(pressTimer.current);
+    if (touchHideTimer.current !== null) window.clearTimeout(touchHideTimer.current);
+  }, []);
+
   const firstCentre = useRef(true);
   useEffect(() => {
     const strip = track.current;
@@ -93,6 +102,7 @@ export default function Timeline({ games, fanCanonEnabled, selectedGameId, onSel
     if (!current.moved && Math.abs(distance) < 5) return;
     if (!current.moved) {
       current.moved = true;
+      setPreviewYear(null);
       event.currentTarget.setPointerCapture(event.pointerId);
       event.currentTarget.scrollLeft = current.startLeft - distance;
     } else {
@@ -115,7 +125,101 @@ export default function Timeline({ games, fanCanonEnabled, selectedGameId, onSel
     event.stopPropagation();
   }
 
+  function hoverPreview(event: MouseEvent<HTMLAnchorElement>, year: number) {
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && active !== event.currentTarget && track.current?.contains(active)) return;
+    showPreview(year);
+  }
+
+  function leavePreview() {
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && track.current?.contains(active)) return;
+    hidePreview();
+  }
+
+  function showPreview(year: number) {
+    if (touchHideTimer.current !== null) {
+      window.clearTimeout(touchHideTimer.current);
+      touchHideTimer.current = null;
+    }
+    setPreviewYear(year);
+  }
+
+  function hidePreview() {
+    if (touchHideTimer.current !== null) {
+      window.clearTimeout(touchHideTimer.current);
+      touchHideTimer.current = null;
+    }
+    setPreviewYear(null);
+  }
+
+  function startPress(event: PointerEvent<HTMLAnchorElement>, year: number) {
+    if (event.pointerType !== 'touch') return;
+    const pointerId = event.pointerId;
+    press.current = { pointerId, startX: event.clientX, startY: event.clientY };
+    if (pressTimer.current !== null) window.clearTimeout(pressTimer.current);
+    pressTimer.current = window.setTimeout(() => {
+      pressTimer.current = null;
+      if (press.current?.pointerId !== pointerId) return;
+      suppressClick.current = true;
+      showPreview(year);
+      touchHideTimer.current = window.setTimeout(() => {
+        touchHideTimer.current = null;
+        setPreviewYear(null);
+      }, 3600);
+    }, 520);
+  }
+
+  function movePress(event: PointerEvent<HTMLAnchorElement>) {
+    const current = press.current;
+    if (!current || current.pointerId !== event.pointerId) return;
+    if (Math.hypot(event.clientX - current.startX, event.clientY - current.startY) < 10) return;
+    if (pressTimer.current !== null) {
+      window.clearTimeout(pressTimer.current);
+      pressTimer.current = null;
+    }
+    press.current = null;
+    hidePreview();
+  }
+
+  function endPress(event: PointerEvent<HTMLAnchorElement>) {
+    if (press.current?.pointerId !== event.pointerId) return;
+    press.current = null;
+    if (pressTimer.current !== null) {
+      window.clearTimeout(pressTimer.current);
+      pressTimer.current = null;
+    }
+  }
+
   const gamesByYear = new Map(games.map(game => [game.id, game]));
+  function previewFor(year: number) {
+    const game = gamesByYear.get(year);
+    const basis = evidenceFor(game);
+    const fanExists = fanCanonEnabled && hasFanChronicle(year);
+    const victors = game
+      ? game.victorIds.flatMap((id) => {
+        const tribute = game.tributes.find((row) => row.personId === id || row.id === id);
+        return tribute ? [tribute.name] : [];
+      })
+      : [];
+    const detailed = Boolean(game?.reaping || game?.arenaAccount || game?.outcome);
+    const evidence = basis ? EVIDENCE_LABELS[basis] : 'Archive';
+    const coverage = game
+      ? `${evidence} ${detailed ? 'file' : victors.length ? 'victor record' : 'partial record'}`
+      : fanExists
+        ? 'No primary record'
+        : 'No primary or fan-written record yet';
+    return {
+      title: game?.name ?? gameLabel(year),
+      era: game && game.era !== game.name && !game.name.includes(game.era) ? game.era : null,
+      coverage,
+      fanLine: fanExists ? `Fan-written account${game ? ' also available' : ' only'}` : null,
+      victorLine: victors.length ? `${victors.length === 1 ? 'Victor' : 'Victors'}: ${victors.join(' and ')}` : null,
+      arenaLine: game?.arena ? `Arena: ${game.arena}` : null,
+    };
+  }
+  const previews = new Map(gameYears.map((year) => [year, previewFor(year)]));
+  const activePreview = previewYear === null ? null : previews.get(previewYear);
   return <footer className={`timeline year-ruler${edges.first ? ' at-start' : ''}${edges.last ? ' at-end' : ''}`}>
     <span className="ruler-context"><span>{selectedGameId ? gameLabel(selectedGameId) : 'Games 1–75'}</span><span className="ruler-canon-key"><span aria-hidden="true">★</span> canon</span></span>
     <div id="games-year-track" className="ruler-track" ref={track} role="group" aria-label="Hunger Games timeline" aria-describedby="ruler-instructions"
@@ -123,18 +227,38 @@ export default function Timeline({ games, fanCanonEnabled, selectedGameId, onSel
       {gameYears.map(year => {
         const game = gamesByYear.get(year);
         const basis = evidenceFor(game);
-        const fanAvailable = !game && fanCanonEnabled && hasFanChronicle(year);
-        const account = basis ? EVIDENCE_LABELS[basis] : fanAvailable ? 'Fan-written account' : 'No book or film file';
+        const preview = previews.get(year)!;
         const canon = basis === 'book' || basis === 'film';
-        const label = `${gameLabel(year)}. ${account}.`;
+        const spoken = [preview.era, preview.coverage, preview.fanLine, preview.victorLine, preview.arenaLine]
+          .filter((line): line is string => line !== null)
+          .join('. ');
         return <RecordLink key={year} selection={{ type: 'game', id: year }} onOpen={() => onSelect(year)}
-          tabIndex={tabYear === year ? 0 : -1} onFocus={() => setTabYear(year)} onKeyDown={event => moveFocus(event, year)} draggable={false}
+          tabIndex={tabYear === year ? 0 : -1}
+          onFocus={() => { setTabYear(year); showPreview(year); }}
+          onBlur={hidePreview}
+          onMouseEnter={event => hoverPreview(event, year)}
+          onMouseLeave={leavePreview}
+          onPointerDown={event => startPress(event, year)}
+          onPointerMove={movePress}
+          onPointerUp={endPress}
+          onPointerCancel={endPress}
+          onKeyDown={event => moveFocus(event, year)} draggable={false}
           className={`ruler-year${canon ? ' is-canon' : ''}`}
-          aria-label={`${year}: ${label}`} title={label} aria-current={selectedGameId === year ? 'page' : undefined}>
+          aria-label={`${year}: ${preview.title}. ${spoken}.`}
+          aria-current={selectedGameId === year ? 'page' : undefined}>
           {year}
         </RecordLink>;
       })}
     </div>
-    <span className="sr-only" id="ruler-instructions">Drag sideways or use the left and right arrow keys to move between years, Home and End to reach either end, and Enter to open a year.</span>
+    {activePreview && <div className="year-preview">
+      <strong>{activePreview.title}</strong>
+      {activePreview.era && <span>{activePreview.era}</span>}
+      <span>{activePreview.coverage}</span>
+      {activePreview.fanLine && <span className="preview-fan">{activePreview.fanLine}</span>}
+      {activePreview.victorLine && <span>{activePreview.victorLine}</span>}
+      {activePreview.arenaLine && <span className="preview-arena">{activePreview.arenaLine}</span>}
+      <em>Enter opens the year</em>
+    </div>}
+    <span className="sr-only" id="ruler-instructions">Drag sideways or use the left and right arrow keys to move between years, Home and End to reach either end, and Enter to open a year. Touch and hold a year for its preview.</span>
   </footer>;
 }
