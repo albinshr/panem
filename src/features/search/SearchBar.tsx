@@ -9,18 +9,9 @@ import { victorByUnarchivedGameYear } from '../archive/record-utils';
 import { selectionToPath, type ArchiveSelection } from '../archive/selection';
 import { plainClick } from '../../components/RecordLink';
 import { track } from '../../lib/metrics';
+import { diverseSearchResults, groupSearchResults, searchGroupOrder, searchGroupTitles, type SearchGroup, type SearchItem } from './search-groups';
 
-export type SearchItem = {
-  key: string;
-  label: string;
-  detail: string;
-  basis?: EvidenceKind;
-  group: 'district' | 'game' | 'person' | 'fan' | 'theory';
-} & (
-  | { selection: ArchiveSelection }
-  | { fanYear: number }
-  | { path: string }
-);
+export type { SearchItem } from './search-groups';
 
 function itemPath(item: SearchItem): string {
   if ('fanYear' in item) return `/games/${item.fanYear}/#fan-chronicle`;
@@ -121,7 +112,7 @@ export function buildItems(games: GameFile[], districts: District[], people: Per
         key: `tribute:${tribute.id}`,
         label: tribute.name,
         detail: `${districtById.get(tribute.districtId)?.name ?? `District ${tribute.districtId}`} · ${gameLabel(game.id)}`,
-        basis: evidenceFor(tribute, 'name'), group: 'person' as const,
+        basis: evidenceFor(tribute, 'name'), group: 'tribute' as const,
         selection: { type: 'tribute', id: tribute.id },
       });
     }
@@ -157,16 +148,18 @@ interface Props {
 
 export default function SearchBar({ games, districts, people, fanCanonEnabled, onOpen, onOpenFan }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [activeKey, setActiveKey] = useState<string>();
+  const [typeFilter, setTypeFilter] = useState<'all' | SearchGroup>('all');
   const [fanItems, setFanItems] = useState<SearchItem[] | null>(null);
   const [theoryItems, setTheoryItems] = useState<SearchItem[] | null>(null);
   const [fanError, setFanError] = useState(false);
   const [theoryError, setTheoryError] = useState(false);
   const showResults = open && Boolean(query.trim());
   useEffect(() => {
-    if (!showResults || fanItems || !fanCanonEnabled) return;
+    if (!showResults || fanItems || !fanCanonEnabled || !['all', 'fan'].includes(typeFilter)) return;
     let current = true;
     setFanError(false);
     import('virtual:fan-search-index').then(({ default: rows }) => {
@@ -178,9 +171,9 @@ export default function SearchBar({ games, districts, people, fanCanonEnabled, o
       })));
     }).catch(() => { if (current) setFanError(true); });
     return () => { current = false; };
-  }, [showResults, fanItems, fanCanonEnabled]);
+  }, [showResults, fanItems, fanCanonEnabled, typeFilter]);
   useEffect(() => {
-    if (!showResults || theoryItems) return;
+    if (!showResults || theoryItems || !['all', 'theory'].includes(typeFilter)) return;
     let current = true;
     setTheoryError(false);
     import('virtual:theory-search-index').then(({ default: rows }) => {
@@ -192,14 +185,23 @@ export default function SearchBar({ games, districts, people, fanCanonEnabled, o
       })));
     }).catch(() => { if (current) setTheoryError(true); });
     return () => { current = false; };
-  }, [showResults, theoryItems]);
+  }, [showResults, theoryItems, typeFilter]);
   const items = useMemo(() => buildItems(games, districts, people, fanCanonEnabled), [games, districts, people, fanCanonEnabled]);
-  const results = useMemo(() => searchArchiveItems([
+  const rankedResults = useMemo(() => searchArchiveItems([
     ...items,
     ...(fanCanonEnabled ? fanItems ?? [] : []),
     ...(theoryItems ?? []),
-  ], query, 8), [items, fanItems, theoryItems, query, fanCanonEnabled]);
-  const activeIndex = Math.max(0, results.findIndex(item => item.key === activeKey));
+  ], query), [items, fanItems, theoryItems, query, fanCanonEnabled]);
+  const limitedResults = useMemo(() => diverseSearchResults(
+    typeFilter === 'all' ? rankedResults : rankedResults.filter((item) => item.group === typeFilter),
+  ), [rankedResults, typeFilter]);
+  const groupedResults = useMemo(() => groupSearchResults(limitedResults), [limitedResults]);
+  const results = useMemo(() => groupedResults.flatMap(({ items: groupItems }) => groupItems), [groupedResults]);
+  const activeIndex = results.findIndex(item => item.key === activeKey);
+
+  useEffect(() => {
+    if (!fanCanonEnabled && typeFilter === 'fan') setTypeFilter('all');
+  }, [fanCanonEnabled, typeFilter]);
 
   useEffect(() => {
     const active = results[activeIndex];
@@ -239,14 +241,14 @@ export default function SearchBar({ games, districts, people, fanCanonEnabled, o
     if (event.key === 'ArrowDown' && results.length > 0) {
       event.preventDefault();
       setOpen(true);
-      setActiveKey(results[(activeIndex + 1) % results.length].key);
+      setActiveKey(results[activeIndex < 0 ? 0 : (activeIndex + 1) % results.length].key);
     } else if (event.key === 'ArrowUp' && results.length > 0) {
       event.preventDefault();
       setOpen(true);
-      setActiveKey(results[(activeIndex - 1 + results.length) % results.length].key);
+      setActiveKey(results[activeIndex < 0 ? results.length - 1 : (activeIndex - 1 + results.length) % results.length].key);
     } else if (event.key === 'Enter' && results.length > 0) {
       event.preventDefault();
-      choose(results[activeIndex] ?? results[0]);
+      choose(activeIndex >= 0 ? results[activeIndex] : results[0]);
     } else if (event.key === 'Escape') {
       setQuery('');
       setOpen(false);
@@ -254,13 +256,18 @@ export default function SearchBar({ games, districts, people, fanCanonEnabled, o
   };
 
   const showOptions = showResults && results.length > 0;
-  const fanReady = !fanCanonEnabled || fanItems != null;
-  const fanFailure = fanCanonEnabled && fanError;
-  const loadingMessage = fanCanonEnabled ? 'Searching the fan archive and theories…' : 'Searching theories…';
+  const fanRelevant = fanCanonEnabled && ['all', 'fan'].includes(typeFilter);
+  const theoryRelevant = ['all', 'theory'].includes(typeFilter);
+  const fanReady = !fanRelevant || fanItems != null;
+  const theoryReady = !theoryRelevant || theoryItems != null;
+  const fanFailure = fanRelevant && fanError;
+  const theoryFailure = theoryRelevant && theoryError;
+  const loadingMessage = fanRelevant && theoryRelevant ? 'Searching the fan archive and theories…' : fanRelevant ? 'Searching the fan archive…' : 'Searching theories…';
 
   return (
     <div className="archive-search" ref={rootRef} onBlur={closeOnBlur}>
       <input
+        ref={inputRef}
         type="search"
         role="combobox"
         aria-autocomplete="list"
@@ -281,34 +288,56 @@ export default function SearchBar({ games, districts, people, fanCanonEnabled, o
         onKeyDown={onKeyDown}
       />
       {showResults && <div className="search-results">
-        {(!fanReady || !theoryItems || !showOptions) && <div className="search-empty" role="status" aria-live="polite">{
-          fanFailure || theoryError ? (showOptions ? 'Some archive results are unavailable.' : 'No matching archive records. Some archive results are unavailable.')
-          : !fanReady || !theoryItems ? loadingMessage : 'No matching records. Try a name, district number, or Games year.'
+        <select
+          className="search-type-select"
+          aria-label="Filter search results by type"
+          value={typeFilter}
+          onChange={(event) => {
+            setTypeFilter(event.target.value as 'all' | SearchGroup);
+            setActiveKey(undefined);
+            inputRef.current?.focus();
+          }}
+        >
+          <option value="all">All types</option>
+          {searchGroupOrder.filter((group) => group !== 'fan' || fanCanonEnabled).map((group) => <option key={group} value={group}>{searchGroupTitles[group]}</option>)}
+        </select>
+        {(!fanReady || !theoryReady || !showOptions) && <div className="search-empty" role="status" aria-live="polite">{
+          fanFailure || theoryFailure ? (showOptions ? 'Some archive results are unavailable.' : 'No matching archive records. Some archive results are unavailable.')
+          : !fanReady || !theoryReady ? loadingMessage : 'No matching records. Try a name, district number, or Games year.'
         }</div>}
         {showOptions && <div id="archive-search-results" role="listbox" aria-label="Matching archive records">
-          {results.map((item, index) => (
-            <a
-              href={itemPath(item)}
-              role="option"
-              aria-selected={index === activeIndex}
-              id={`search-result-${item.key}`}
-              className={`search-result${index === activeIndex ? ' active' : ''}`}
-              key={item.key}
-              tabIndex={-1}
-              onClick={(event) => {
-                if (!plainClick(event)) return;
-                event.preventDefault();
-                choose(item);
-              }}
-              onMouseDown={(event) => event.preventDefault()}
-              onMouseEnter={() => setActiveKey(item.key)}
-            >
-              <span className="result-label">
-                <span>{item.label}</span>
-                {item.basis && <EvidenceBadge basis={item.basis} />}
-              </span>
-              <span className="result-detail">{item.detail}</span>
-            </a>
+          {groupedResults.map(({ group, title, items: groupItems }) => (
+            <div role="group" aria-labelledby={`search-group-${group}`} key={group}>
+              <div className="search-group-heading" id={`search-group-${group}`}>
+                <span>{title}</span>
+                <span className="search-group-count">{groupItems.length} {groupItems.length === 1 ? 'result' : 'results'}</span>
+              </div>
+              {groupItems.map((item) => {
+                const index = results.indexOf(item);
+                return <a
+                  href={itemPath(item)}
+                  role="option"
+                  aria-selected={index === activeIndex}
+                  id={`search-result-${item.key}`}
+                  className={`search-result${index === activeIndex ? ' active' : ''}`}
+                  key={item.key}
+                  tabIndex={-1}
+                  onClick={(event) => {
+                    if (!plainClick(event)) return;
+                    event.preventDefault();
+                    choose(item);
+                  }}
+                  onMouseDown={(event) => event.preventDefault()}
+                  onMouseEnter={() => setActiveKey(item.key)}
+                >
+                  <span className="result-label">
+                    <span>{item.label}</span>
+                    {item.basis && <EvidenceBadge basis={item.basis} />}
+                  </span>
+                  <span className="result-detail">{item.detail}</span>
+                </a>;
+              })}
+            </div>
           ))}
         </div>}
       </div>}

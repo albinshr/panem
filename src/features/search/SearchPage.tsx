@@ -12,6 +12,7 @@ const groupTitles = [
   ['district', 'Districts'],
   ['game', 'Games'],
   ['person', 'People'],
+  ['tribute', 'Tributes'],
 ] as const;
 
 export default function SearchPage({ games, districts, people, fanCanonEnabled = false, onOpen, onClose }: {
