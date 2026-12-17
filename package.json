@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "scrape": "tsx scripts/scrape/index.ts",
     "test:scrape": "tsx --test scripts/scrape/*.test.ts",
+    "test": "npm run test:scrape && npm run test:unit",
     "typecheck:functions": "tsc -p functions",
     "test:browser": "playwright test",
     "test:unit": "tsx --test tests/unit/*.test.ts",
