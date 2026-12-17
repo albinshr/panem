@@ -296,6 +296,11 @@ for (const { file, data } of readJson('fan-chronicle')) {
 }
 if (fanYears.size !== 75) errors.push(`Expected 75 sourced fan edition or victor-index records; found ${fanYears.size}`);
 
+const gamesWithoutArena = validGames.filter((game) => !game.arena);
+if (gamesWithoutArena.length > 0) {
+  console.log(`validation note: ${gamesWithoutArena.length} games have no sourced arena: ${gamesWithoutArena.map((game) => String(game.id).padStart(3, '0')).join(', ')}`);
+}
+
 if (errors.length > 0) {
   console.error(`validation failed with ${errors.length} error(s):`);
   for (const e of errors) console.error(`  ${e}`);
