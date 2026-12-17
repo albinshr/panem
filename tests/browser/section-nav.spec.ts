@@ -1,7 +1,12 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+async function gotoApp(page: Page, path: string) {
+  await page.goto(path);
+  await page.waitForLoadState('networkidle');
+}
 
 test('archive sections are one visible action away and expose the active section', async ({ page }) => {
-  await page.goto('/');
+  await gotoApp(page, '/');
   const nav = page.getByRole('navigation', { name: 'Archive sections' });
   await expect(nav.getByRole('link', { name: 'Districts' })).toBeVisible();
   await expect(nav.getByRole('link', { name: 'Games' })).toBeVisible();
@@ -19,14 +24,14 @@ test('archive sections are one visible action away and expose the active section
   await expect(page).toHaveURL(/\/people\/$/);
   await expect(nav.getByRole('link', { name: 'People' })).toHaveAttribute('aria-current', 'page');
 
-  await page.goto('/districts/12/');
+  await gotoApp(page, '/districts/12/');
   await expect(nav.getByRole('link', { name: 'Districts' })).toHaveAttribute('aria-current', 'page');
   await nav.getByRole('link', { name: 'Games' }).click();
   await expect(page).toHaveURL(/\/games\/$/);
 });
 
 test('fan archive navigation follows the fan canon preference', async ({ page }) => {
-  await page.goto('/');
+  await gotoApp(page, '/');
   const nav = page.getByRole('navigation', { name: 'Archive sections' });
   await expect(nav.getByRole('link', { name: 'Fan archive' })).toBeVisible();
   await page.getByRole('switch', { name: 'Show fan-written accounts' }).click();
@@ -43,7 +48,7 @@ test('section navigation stays in flow and does not cover the map, ruler, or rec
     { width: 844, height: 390 },
   ]) {
     await page.setViewportSize(size);
-    await page.goto('/games/74/');
+    await gotoApp(page, '/games/74/');
     const nav = page.locator('.section-nav');
     await expect(nav).toBeVisible();
     const layout = await page.evaluate(() => {
