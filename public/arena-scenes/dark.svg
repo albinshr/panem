@@ -39,10 +39,38 @@
 </ellipse>
 <g transform="scale(1.94)">
 <g fill="none" stroke="#344337" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-<path d="M-52 18q14-5 27-3t27-2 24 0 26-1M-29 22q14 2 29-1m15-6 8-1">
+<path d="M-40 -30H40" stroke="#4c573f" stroke-width=".7">
 </path>
-<path d="M-5-14h10m-5-5v10" stroke="#8b8a6b">
+<path d="M-43.5 -23H-18.329709716755893M18.329709716755893 -23H43.5" stroke="#4c573f" stroke-width=".7">
 </path>
+<path d="M-47 -16H-24.908902300206645M24.908902300206645 -16H47" stroke="#4c573f" stroke-width=".7">
+</path>
+<path d="M-50.5 -9H-28.03996805109783M28.03996805109783 -9H50.5" stroke="#4c573f" stroke-width=".7">
+</path>
+<path d="M-54 -2H-29M29 -2H54" stroke="#4c573f" stroke-width=".7">
+</path>
+<path d="M-50.5 5H-28.03996805109783M28.03996805109783 5H50.5" stroke="#4c573f" stroke-width=".7">
+</path>
+<path d="M-47 12H-24.908902300206645M24.908902300206645 12H47" stroke="#4c573f" stroke-width=".7">
+</path>
+<path d="M-43.5 19H-18.329709716755893M18.329709716755893 19H43.5" stroke="#4c573f" stroke-width=".7">
+</path>
+<path d="M-40 26H40" stroke="#4c573f" stroke-width=".7">
+</path>
+<circle cy="-2" r="26" fill="#d9cfab">
+</circle>
+<path fill="#9a9a80" d="M0-28A26 26 0 0 1 0 24A12 26 0 0 0 0-28Z">
+</path>
+<path d="M14 -23.908902300206645V19.908902300206645" stroke-width=".7">
+</path>
+<path d="M17 -21.672315572906V17.672315572906" stroke-width=".7">
+</path>
+<path d="M20 -18.61324772583615V14.61324772583615" stroke-width=".7">
+</path>
+<path d="M23 -14.12435565298214V10.12435565298214" stroke-width=".7">
+</path>
+<circle cx="-9" cy="-12" r="3" fill="#f0e7c6" stroke="none">
+</circle>
 </g>
 </g>
 <g transform="scale(-1 1)" fill="none" stroke="#899073">

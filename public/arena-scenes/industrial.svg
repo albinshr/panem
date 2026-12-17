@@ -39,9 +39,37 @@
 </ellipse>
 <g transform="scale(1.94)">
 <g fill="none" stroke="#344337" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-<path fill="#9e9f88" d="M-44 17-39-5-16-11-11 0 5-3 13 17ZM13 16l1-35 12-8 12 8-2 35Z">
+<path d="M-56 25h112" stroke="#6b6e58" stroke-width=".9">
 </path>
-<path d="m-37-4 13 6 10-7m-11 7-3 13m44-32 8 3 10-5m-12 4-1 26m-48 16 29-2m18-1 19-2">
+<path fill="#9e9f88" d="M-50 24V0L-38-10V0L-26-10V0L-14-10V0L-2-10V24Z">
+</path>
+<path d="M-47 4v17" stroke-width=".6">
+</path>
+<path d="M-41 4v17" stroke-width=".6">
+</path>
+<path d="M-35 4v17" stroke-width=".6">
+</path>
+<path d="M-29 4v17" stroke-width=".6">
+</path>
+<path d="M-23 4v17" stroke-width=".6">
+</path>
+<path d="M-17 4v17" stroke-width=".6">
+</path>
+<path d="M-11 4v17" stroke-width=".6">
+</path>
+<path d="M-5 4v17" stroke-width=".6">
+</path>
+<path d="M-38-8v6m12-6v6m12-6v6m12-6v6" stroke="#d9cfab" stroke-width="1.4">
+</path>
+<path fill="#8c8c74" d="M8 24 11-30h8l3 54Z">
+</path>
+<path d="M10.2-18h9.6M9.6-4h10.8M9 10h12" stroke-width=".8">
+</path>
+<path fill="#a19c79" d="M30 24V0a12 4 0 0 1 24 0V24Z">
+</path>
+<ellipse cx="42" rx="12" ry="4" fill="#d9cfab">
+</ellipse>
+<path d="M30 8q12 4 24 0M30 16q12 4 24 0" stroke-width=".8">
 </path>
 </g>
 </g>

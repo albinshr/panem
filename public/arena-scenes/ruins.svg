@@ -39,10 +39,16 @@
 </ellipse>
 <g transform="scale(1.94)">
 <g fill="none" stroke="#344337" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-<path fill="#9e9f88" d="M-44 17-39-5-16-11-11 0 5-3 13 17ZM13 16l1-35 12-8 12 8-2 35Z">
+<path d="M-54 25h108" stroke="#6b6e58" stroke-width=".9">
 </path>
-<path d="m-37-4 13 6 10-7m-11 7-3 13m44-32 8 3 10-5m-12 4-1 26m-48 16 29-2m18-1 19-2">
+<path fill="#9e9f88" d="M-38 24h16v-3h-2V-18l-3 4-3-6-3 5-3-3V21h-2ZM-14 24V6l5-3 4 2 6-6 5 2 6 4V24ZM22 24v-10h20v10ZM46 24l2-5 7 1-1 4Z">
 </path>
+<path d="M-33-14v35m4-38v38m4-34v34" stroke-width=".6">
+</path>
+<path d="M-14 12h26m-26 6h26M-6 6v6m8 0v6" stroke-width=".7">
+</path>
+<ellipse cx="42" cy="19" rx="3" ry="5" fill="#d9cfab" stroke-width=".9">
+</ellipse>
 </g>
 </g>
 <g transform="scale(-1 1)" fill="none" stroke="#899073">

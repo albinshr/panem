@@ -34,6 +34,19 @@ test('documented diagrams retain their sourced landmark count in vector output',
   }
 });
 
+test('different arena settings have distinct engraving motifs', () => {
+  const setting = (scene: string) => renderToStaticMarkup(createElement(ArenaEngraving, {
+    scene, year: 1, landmarks: [], specimen: true, title: 'Arena setting',
+  }));
+  for (const [first, second] of [
+    ['ice', 'cavern'], ['ice', 'mirrors'], ['wetland', 'coast'], ['flood', 'wetland'],
+    ['garden', 'grassland'], ['meadow', 'grassland'], ['volcano', 'mountain'],
+    ['ruins', 'industrial'], ['dark', 'wilderness'],
+  ]) {
+    assert.ok(setting(first) !== setting(second), `${first} and ${second} must not reuse the same drawing`);
+  }
+});
+
 test('standalone SVG plates stay editable and match the live drawing source', () => {
   const directory = new URL('../../public/arena-scenes/', import.meta.url);
   const files = readdirSync(directory).filter(file => file.endsWith('.svg'));

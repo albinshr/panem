@@ -39,13 +39,17 @@
 </ellipse>
 <g transform="scale(1.94)">
 <g fill="none" stroke="#344337" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-<path fill="#8da89a" d="M-54 6q16 6 29-3T0-3Q18 1 27-5t28 0q-12 3-12 12 0 10 12 13-21-3-41 1t-45-1q-16 2-23-1Z">
+<path fill="#c9b887" d="M-52 25Q-14 15 54 4Q58 16 50 25Z">
 </path>
-<path transform="translate(-29 10) scale(0.75)" fill="none" stroke="#53796e" stroke-linecap="round" d="M-15 0q7 2 12 0t14 0m-16 4q5 1 10 0">
+<path fill="#8da89a" d="M-54 4Q-40-6-24-2T6-4Q22-14 36-6Q28-4 30 4Q4 14-50 18Q-58 10-54 4Z">
 </path>
-<path transform="translate(6 15) scale(0.75)" fill="none" stroke="#53796e" stroke-linecap="round" d="M-15 0q7 2 12 0t14 0m-16 4q5 1 10 0">
+<path d="M-50 21q20-4 40-6t40-6" stroke="#d9cfab" stroke-width="1.2">
 </path>
-<path transform="translate(28 10) scale(0.75)" fill="none" stroke="#53796e" stroke-linecap="round" d="M-15 0q7 2 12 0t14 0m-16 4q5 1 10 0">
+<path d="M14-6l2 6m4-8 2 7m4-7 1 6" stroke="#53796e" stroke-width=".7">
+</path>
+<path d="M-20 23h.5m14-2h.5m14-4h.5m12-3h.5" stroke="#8a7448" stroke-width="1.2">
+</path>
+<path transform="translate(-36 6) scale(0.6)" fill="none" stroke="#53796e" stroke-linecap="round" d="M-15 0q7 2 12 0t14 0m-16 4q5 1 10 0">
 </path>
 </g>
 </g>

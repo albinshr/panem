@@ -39,14 +39,46 @@
 </ellipse>
 <g transform="scale(1.94)">
 <g fill="none" stroke="#344337" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-<path fill="#8da89a" d="M-54 6q16 6 29-3T0-3Q18 1 27-5t28 0q-12 3-12 12 0 10 12 13-21-3-41 1t-45-1q-16 2-23-1Z">
+<path fill="#8da89a" d="M-52 14Q-20 10 0 13T52 12Q57 18 50 24Q0 28-50 24Q-57 19-52 14Z">
 </path>
-<path transform="translate(-29 10) scale(0.75)" fill="none" stroke="#53796e" stroke-linecap="round" d="M-15 0q7 2 12 0t14 0m-16 4q5 1 10 0">
+<path transform="translate(-8 19) scale(0.6)" fill="none" stroke="#53796e" stroke-linecap="round" d="M-15 0q7 2 12 0t14 0m-16 4q5 1 10 0">
 </path>
-<path transform="translate(6 15) scale(0.75)" fill="none" stroke="#53796e" stroke-linecap="round" d="M-15 0q7 2 12 0t14 0m-16 4q5 1 10 0">
+<path transform="translate(34 20) scale(0.6)" fill="none" stroke="#53796e" stroke-linecap="round" d="M-15 0q7 2 12 0t14 0m-16 4q5 1 10 0">
 </path>
-<path transform="translate(28 10) scale(0.75)" fill="none" stroke="#53796e" stroke-linecap="round" d="M-15 0q7 2 12 0t14 0m-16 4q5 1 10 0">
+<path d="M-34 16q-8-10-16-14m22 14q4-14 12-20M24 16q-6-12-14-18m22 18q6-10 14-14" stroke="#5f6a4c" stroke-width="1">
 </path>
+<g>
+<path d="M-40 16Q-39 2 -37 -12" stroke="#4c573f" stroke-width="1">
+</path>
+<ellipse cx="-37.4" cy="-4" rx="2.2" ry="5.5" fill="#8a7448" stroke-width=".8">
+</ellipse>
+</g>
+<g>
+<path d="M-31 16Q-30 -5 -28 -26" stroke="#4c573f" stroke-width="1">
+</path>
+<ellipse cx="-28.4" cy="-18" rx="2.2" ry="5.5" fill="#8a7448" stroke-width=".8">
+</ellipse>
+</g>
+<g>
+<path d="M-22 16Q-21 5 -19 -6" stroke="#4c573f" stroke-width="1">
+</path>
+</g>
+<g>
+<path d="M18 16Q19 -3 21 -22" stroke="#4c573f" stroke-width="1">
+</path>
+<ellipse cx="20.6" cy="-14" rx="2.2" ry="5.5" fill="#8a7448" stroke-width=".8">
+</ellipse>
+</g>
+<g>
+<path d="M28 16Q29 -8 31 -32" stroke="#4c573f" stroke-width="1">
+</path>
+<ellipse cx="30.6" cy="-24" rx="2.2" ry="5.5" fill="#8a7448" stroke-width=".8">
+</ellipse>
+</g>
+<g>
+<path d="M40 16Q41 1 43 -14" stroke="#4c573f" stroke-width="1">
+</path>
+</g>
 </g>
 </g>
 <g transform="scale(-1 1)" fill="none" stroke="#899073">
