@@ -1,4 +1,5 @@
 import type { District, GameFile, Person } from '../types/schema';
+import { buildPrimaryRecordSummaries, type RecordSummary } from '../features/archive/record-summary';
 import type { FanChronicle } from './fan-chronicle/schema';
 import { getCachedFanChronicle, primeFanChronicle } from './fan-chronicle/cache';
 import archiveUrl from 'virtual:archive-url';
@@ -16,6 +17,7 @@ let people: Person[] = [];
 let districtById = new Map<string, District>();
 let gameById = new Map<number, GameFile>();
 let personById = new Map<string, Person>();
+let recordSummaries: RecordSummary[] = [];
 
 function index() {
   districts.sort((a, b) => {
@@ -29,6 +31,7 @@ function index() {
   districtById = new Map(districts.map((d) => [d.id, d]));
   gameById = new Map(games.map((g) => [g.id, g]));
   personById = new Map(people.map((p) => [p.id, p]));
+  recordSummaries = buildPrimaryRecordSummaries(districts, games, people);
 }
 
 // The data is validated against the zod schemas at build time (scripts/validate.ts),
@@ -96,6 +99,11 @@ export async function listDistrictVictors(districtId: string): Promise<Person[]>
 /** Synchronous snapshot of all records, used for prerendering and hydration. */
 export function getArchiveSnapshot(): { districts: District[]; games: GameFile[]; people: Person[] } {
   return { districts, games, people };
+}
+
+/** Small routable-record projection compiled once with each archive load. */
+export function getArchiveRecordSummaries(): RecordSummary[] {
+  return recordSummaries;
 }
 
 // Only the build server has the full alternate history. The client gets a URL

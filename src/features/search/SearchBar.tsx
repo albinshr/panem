@@ -1,15 +1,16 @@
-import { hasFanChronicle } from '../../data/api';
+import { getArchiveRecordSummaries, hasFanChronicle } from '../../data/api';
 import { gameYears } from '../game/game-register';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { District, GameFile, Person } from '../../types/schema';
 import { EvidenceBadge } from '../../components/Badge';
-import { EVIDENCE_LABELS, evidenceFor, type EvidenceKind } from '../../components/evidence';
+import { evidenceFor } from '../../components/evidence';
 import { gameLabel } from '../archive/format';
 import { victorByUnarchivedGameYear } from '../archive/record-utils';
 import { selectionToPath, type ArchiveSelection } from '../archive/selection';
 import { plainClick } from '../../components/RecordLink';
 import { track } from '../../lib/metrics';
 import { diverseSearchResults, groupSearchResults, searchGroupOrder, searchGroupTitles, type SearchGroup, type SearchItem } from './search-groups';
+import type { RecordSummary } from '../archive/record-summary';
 
 export type { SearchItem } from './search-groups';
 
@@ -48,41 +49,40 @@ export function scoreText(text: string, normalizedQuery: string, fuzzy = true): 
   return 20 - (normalizedText.length - normalizedQuery.length) / 100;
 }
 
-// A district can be named in the books while its industry comes from a film.
-// Qualify only details whose source differs from the badge beside the result name.
-function previewField<T extends District | GameFile>(record: T, field: keyof T & string, headline?: EvidenceKind): string {
-  const value = record[field];
-  if (typeof value !== 'string' || value === 'Unknown') return '';
-  const basis = evidenceFor(record, field);
-  return basis && basis !== headline ? `${value} (${EVIDENCE_LABELS[basis]})` : value;
-}
-
-export function buildItems(games: GameFile[], districts: District[], people: Person[], fanCanonEnabled = false): SearchItem[] {
-  const districtById = new Map(districts.map((district) => [district.id, district]));
+export function buildItems(games: GameFile[], districts: District[], people: Person[], summaries: RecordSummary[], fanCanonEnabled = false): SearchItem[] {
+  const summaryByKey = new Map(summaries.map((summary) => [summary.key, summary]));
+  const summaryFor = (key: string) => {
+    const summary = summaryByKey.get(key);
+    if (!summary) throw new Error(`Missing record summary: ${key}`);
+    return summary;
+  };
   const items: SearchItem[] = [
     ...districts.map((district) => {
-      const basis = evidenceFor(district, 'name');
+      const summary = summaryFor(`district:${district.id}`);
       return {
-        key: `district:${district.id}`, label: district.name, basis, group: 'district' as const,
-        detail: [previewField(district, 'industry', basis), previewField(district, 'region', basis)].filter(Boolean).join(' · '),
+        key: summary.key, label: summary.title, basis: summary.evidence.title ?? undefined, group: 'district' as const,
+        detail: summary.description,
         selection: { type: 'district' as const, id: district.id },
       };
     }),
     ...games.map((game) => {
-      const basis = evidenceFor(game);
+      const summary = summaryFor(`game:${game.id}`);
       return {
-        key: `game:${game.id}`, label: game.name, basis, group: 'game' as const,
-        detail: [previewField(game, 'era', basis), previewField(game, 'arena', basis)].filter(Boolean).join(' · '),
+        key: summary.key, label: summary.title, basis: summary.evidence.record ?? undefined, group: 'game' as const,
+        detail: summary.description,
         selection: { type: 'game' as const, id: game.id },
       };
     }),
-    ...people.map((person) => ({
-      key: `person:${person.id}`,
-      label: person.name,
-      detail: `${districtById.get(person.districtId)?.name ?? `District ${person.districtId}`} · ${person.gamesWon.length || person.uncertain?.includes('gamesWon') ? 'victor' : 'person'}`,
-      basis: evidenceFor(person, 'name'), group: 'person' as const,
-      selection: { type: 'person' as const, id: person.id },
-    })),
+    ...people.map((person) => {
+      const summary = summaryFor(`person:${person.id}`);
+      return {
+        key: summary.key,
+        label: summary.title,
+        detail: summary.description,
+        basis: summary.evidence.title ?? undefined, group: 'person' as const,
+        selection: { type: 'person' as const, id: person.id },
+      };
+    }),
   ];
 
   const partialVictorByYear = victorByUnarchivedGameYear(
@@ -108,11 +108,12 @@ export function buildItems(games: GameFile[], districts: District[], people: Per
   for (const game of games) {
     for (const tribute of game.tributes) {
       if (tribute.personId) continue;
+      const summary = summaryFor(`tribute:${tribute.id}`);
       items.push({
-        key: `tribute:${tribute.id}`,
-        label: tribute.name,
-        detail: `${districtById.get(tribute.districtId)?.name ?? `District ${tribute.districtId}`} · ${gameLabel(game.id)}`,
-        basis: evidenceFor(tribute, 'name'), group: 'tribute' as const,
+        key: summary.key,
+        label: summary.title,
+        detail: summary.description,
+        basis: summary.evidence.title ?? undefined, group: 'tribute' as const,
         selection: { type: 'tribute', id: tribute.id },
       });
     }
@@ -186,7 +187,7 @@ export default function SearchBar({ games, districts, people, fanCanonEnabled, o
     }).catch(() => { if (current) setTheoryError(true); });
     return () => { current = false; };
   }, [showResults, theoryItems, typeFilter]);
-  const items = useMemo(() => buildItems(games, districts, people, fanCanonEnabled), [games, districts, people, fanCanonEnabled]);
+  const items = useMemo(() => buildItems(games, districts, people, getArchiveRecordSummaries(), fanCanonEnabled), [games, districts, people, fanCanonEnabled]);
   const rankedResults = useMemo(() => searchArchiveItems([
     ...items,
     ...(fanCanonEnabled ? fanItems ?? [] : []),

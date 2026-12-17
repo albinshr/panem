@@ -15,6 +15,7 @@ import { EVIDENCE_LABELS, evidenceFor, type EvidenceRecord } from '../src/compon
 import type { District, GameFile, Person } from '../src/types/schema.ts';
 import type { Theory } from '../src/data/theories/schema.ts';
 import { fanTributeYearFromId } from '../src/data/fan-chronicle/ids.ts';
+import type { RecordSummary } from '../src/features/archive/record-summary.ts';
 
 type Selection =
   | { type: 'district'; id: string }
@@ -86,13 +87,21 @@ try {
 const lastmod = (file: string) => dirty.has(file) ? buildDate : lastmods.get(file) ?? buildDate;
 const gameFile = (id: number) => `src/data/games/${String(id).padStart(3, '0')}.json`;
 const fanFile = (id: number) => `src/data/fan-chronicle/${String(id).padStart(3, '0')}.json`;
-const listItems = <T,>(xs: T[], name: (x: T) => string, path: (x: T) => string) => xs.map(x => ({ name: name(x), path: path(x) }));
 
 type FanEdition = { year: number; title: string; label?: string; description: string; indexable: boolean };
 const editions: FanEdition[] = server.getFanEditions();
 const fanYearByPath = new Map(editions.map(e => [`/field-notes/${e.year}/`, e.year]));
 const theories: Theory[] = server.getTheories();
 const theoryIdByPath = new Map(theories.map(theory => [`/theories/${theory.id}/`, theory.id]));
+const recordSummaries = server.getBuildRecordSummaries() as RecordSummary[];
+const summaryByKey = new Map(recordSummaries.map((summary) => [summary.key, summary]));
+const summaryFor = (key: string) => {
+  const summary = summaryByKey.get(key);
+  if (!summary) throw new Error(`Missing record summary: ${key}`);
+  return summary;
+};
+const summaryItems = (type: RecordSummary['type']) => recordSummaries.filter((summary) => summary.type === type)
+  .map((summary) => ({ name: summary.title, path: summary.route }));
 
 function sitePage(path: string, label: string, title: string, description: string, options: Partial<Page> = {}): Page {
   return { path, label, title: pageTitle(title), description, ...defaultCard, ...options };
@@ -106,10 +115,10 @@ const pages: Page[] = [
   sitePage('/arena/', 'Daily arena', 'Daily Hunger Games arena', 'Choose a fan-written tribute, send one sponsor gift, and reveal a generated Hunger Games what-if.', { noindex: true }),
   sitePage('/reaping/', 'Reaping Sixteen', 'Reaping Sixteen daily puzzle', 'Group sixteen canonical tribute and victor names into four hidden sets before the torches go out.', { noindex: true }),
   sitePage('/field-notes/', 'Fan archive', 'Fan-written Hunger Games chronology', 'Read the Hunger Games Archives Wiki’s own history of the Games, with its fan-created tributes and arenas kept separate from the novels and films.', { collection: true }),
-  sitePage('/districts/', 'Districts', 'Districts of Panem in The Hunger Games', 'Browse the Capitol and all 13 districts of Panem. Open a Hunger Games district for its industry, map location, tributes, and victors.', { collection: true, items: listItems(districts, d => d.name, d => `/districts/${d.id}/`) }),
-  sitePage('/games/', 'Games', 'The Hunger Games timeline by year', `Browse a timeline of the first ${gameYears.length} Hunger Games. Open a Games file to see what the books, films and other sources say about its tributes and outcome.`, { collection: true, items: listItems(games, g => gameLabel(g.id), g => server.selectionToPath({ type: 'game', id: g.id })) }),
-  sitePage('/people/', 'People', 'Hunger Games characters, tributes and victors', 'Look up Hunger Games characters, tributes, and victors by name or district, then follow their appearances across all 75 Games.', { collection: true, items: listItems(people, p => p.name, p => server.selectionToPath({ type: 'person', id: p.id })) }),
-  sitePage('/theories/', 'Theories', 'Hunger Games fan theories and open questions', 'Read evidence-reviewed Hunger Games theories, with book canon, film canon and inference kept separate.', { collection: true, items: listItems(theories, theory => theory.title, theory => `/theories/${theory.id}/`) }),
+  sitePage('/districts/', 'Districts', 'Districts of Panem in The Hunger Games', 'Browse the Capitol and all 13 districts of Panem. Open a Hunger Games district for its industry, map location, tributes, and victors.', { collection: true, items: summaryItems('district') }),
+  sitePage('/games/', 'Games', 'The Hunger Games timeline by year', `Browse a timeline of the first ${gameYears.length} Hunger Games. Open a Games file to see what the books, films and other sources say about its tributes and outcome.`, { collection: true, items: games.map(g => ({ name: gameLabel(g.id), path: summaryFor(`game:${g.id}`).route })) }),
+  sitePage('/people/', 'People', 'Hunger Games characters, tributes and victors', 'Look up Hunger Games characters, tributes, and victors by name or district, then follow their appearances across all 75 Games.', { collection: true, items: summaryItems('person') }),
+  sitePage('/theories/', 'Theories', 'Hunger Games fan theories and open questions', 'Read evidence-reviewed Hunger Games theories, with book canon, film canon and inference kept separate.', { collection: true, items: summaryItems('theory') }),
   ...theories.map(theory => sitePage(`/theories/${theory.id}/`, theory.title, theory.title, clip(theory.summary), {
     parent: { path: '/theories/', label: 'Theories' }, article: true, lastmod: lastmod(`src/data/theories/${theory.id}.json`),
   })),

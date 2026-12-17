@@ -5,6 +5,7 @@ import RecordLink from '../../components/RecordLink';
 import { selectionToPath, type ArchiveSelection } from '../archive/selection';
 import { track } from '../../lib/metrics';
 import type { District, GameFile, Person } from '../../types/schema';
+import { getArchiveRecordSummaries } from '../../data/api';
 import { buildItems, searchArchiveItems, type SearchItem } from './SearchBar';
 import './search-page.scss';
 
@@ -31,7 +32,7 @@ export default function SearchPage({ games, districts, people, fanCanonEnabled =
     return () => window.removeEventListener('popstate', readQuery);
   }, []);
 
-  const items = useMemo(() => buildItems(games, districts, people, fanCanonEnabled), [games, districts, people, fanCanonEnabled]);
+  const items = useMemo(() => buildItems(games, districts, people, getArchiveRecordSummaries(), fanCanonEnabled), [games, districts, people, fanCanonEnabled]);
   const results = useMemo(() => searchArchiveItems(items, query), [items, query]);
   const groups = groupTitles.map(([group, title]) => ({
     group,

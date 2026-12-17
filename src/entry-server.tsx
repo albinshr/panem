@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import App from './App';
-import { getArchiveSnapshot, getCachedFanChronicle, primeFanChronicle } from './data/api';
+import { getArchiveRecordSummaries, getArchiveSnapshot, getCachedFanChronicle, primeFanChronicle } from './data/api';
 import type { FanChronicle } from './data/fan-chronicle/schema';
 import { fanTributeYearFromId } from './data/fan-chronicle/ids';
 import { fanTributeRecords } from './data/fan-chronicle/records';
@@ -13,6 +13,7 @@ import { registerReapingSixteenPanel } from './features/reaping-sixteen/reaping-
 import TheoryArticlePage, { TheoryIndexPage } from './features/theories/TheoryPages';
 import { gameYears } from './features/game/game-register';
 import { selectionLabel } from './features/archive/derive';
+import { buildFanRecordSummaries, buildTheoryRecordSummaries } from './features/archive/record-summary';
 import { selectionFromPath, selectionToPath } from './features/archive/selection';
 import './index.scss';
 
@@ -79,6 +80,17 @@ const theories = Object.values(import.meta.glob<Theory>('./data/theories/*.json'
 
 export function getTheories() {
   return theories;
+}
+
+const buildRecordSummaries = [
+  ...getArchiveRecordSummaries(),
+  ...buildFanRecordSummaries(fanEditions),
+  ...buildTheoryRecordSummaries(theories),
+];
+
+/** Build-time record summaries for metadata, previews, share tooling, and machine output. */
+export function getBuildRecordSummaries() {
+  return buildRecordSummaries;
 }
 
 export function renderTheoryIndex() {
