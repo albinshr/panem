@@ -103,11 +103,7 @@ function highlightedSvgIdsForSelection(selection: ArchiveSelection, data: Archiv
     const victor = data.people.find((person) => person.id === victorId);
     return victor ? [victor.districtId] : [];
   });
-  const districtIds =
-    victorDistrictIds.length > 0
-      ? victorDistrictIds
-      : game.tributes.map((tribute) => tribute.districtId);
-  return svgIdsForDistrictIds(districtIds, data.districts);
+  return svgIdsForDistrictIds(victorDistrictIds, data.districts);
 }
 
 function selectionFromLocation(): ArchiveSelection | null {
@@ -416,7 +412,8 @@ export default function App({ initialPath }: { initialPath?: string }) {
 
   const home = !validSelection && !indexPage;
   const selectedGame = validSelection?.type === 'game' ? data.games.find(game => game.id === validSelection.id) : undefined;
-  const map = validSelection?.type === 'game'
+  const showGameAtlas = false;
+  const map = showGameAtlas && validSelection?.type === 'game'
     ? <GameAtlas key={`game-atlas-${validSelection.id}`} year={validSelection.id} game={selectedGame} highlightedIds={highlightedIds} fanCanonEnabled={fanCanonEnabled} onSelect={onMapSelect} />
     : <PanemMap key="atlas" selectedId={selectedSvgId} highlightedIds={highlightedIds} visitedIds={visitedDistrictIds} onSelect={onMapSelect} showHomeGuide={home} />;
   const file = <Fragment key="file">{panel}</Fragment>;
