@@ -430,6 +430,12 @@ export default function App({ initialPath }: { initialPath?: string }) {
     heading?.focus({ preventScroll: true });
     heading?.scrollIntoView({ block: 'start' });
   }}><span>Read {readLabel}</span><span aria-hidden="true">↓</span></a> : null;
+  const backToMap = readLabel ? <a key="back-to-map" className="back-to-map" href="#atlas-main" onClick={(event) => {
+    event.preventDefault();
+    const target = document.querySelector<HTMLElement>('#atlas-main');
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'start' });
+  }}><span aria-hidden="true">↑</span><span>Back to map</span></a> : null;
   return (
     <div className="shell" data-view={validSelection?.type ?? indexPage ?? 'home'}>
       <a className="skip-link" href={panel ? '#archive-panel' : '#atlas-main'}>{panel ? 'Skip to archive panel' : 'Skip to map'}</a>
@@ -458,7 +464,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
         <SectionNav active={sectionForRoute(validSelection, indexPage)} fanCanonEnabled={fanCanonEnabled} onOpen={openIndex} />
       </header>
       <main id="atlas-main" tabIndex={-1}>
-        {[map, readBelow, file]}
+        {[map, readBelow, backToMap, file]}
       </main>
       <Timeline
         games={data.games}

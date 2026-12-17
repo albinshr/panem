@@ -54,6 +54,24 @@ for (const [width, height] of [[320, 568], [390, 844], [844, 390]]) {
     await expect(heading).toBeFocused();
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
     expect(await heading.evaluate(el => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(0);
+
+    const back = page.getByRole('link', { name: 'Back to map' });
+    await expect(back).toBeVisible();
+    const headingBox = await heading.boundingBox();
+    const backBox = await back.boundingBox();
+    expect(backBox!.y + backBox!.height).toBeLessThanOrEqual(headingBox!.y + 1);
+    await page.evaluate(() => window.scrollBy(0, 600));
+    await expect(back).toBeInViewport();
+    expect((await back.boundingBox())!.y).toBeLessThanOrEqual(1);
+    await back.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#atlas-main')).toBeFocused();
+    await expect(page.locator('.map-stage')).toBeInViewport();
+    await expect(back).toBeVisible();
+
+    await jump.focus();
+    await page.keyboard.press('Enter');
+    await expect(heading).toBeFocused();
     await page.locator('#archive-panel a[href="/people/katniss-everdeen/"]').first().click();
     await expect(heading).toHaveText(/Katniss Everdeen/i);
     await expect(heading).toBeFocused();
@@ -66,6 +84,31 @@ for (const [width, height] of [[320, 568], [390, 844], [844, 390]]) {
     await expect(page.locator('#archive-panel')).toHaveCount(0);
   });
 }
+
+test('returning to the map preserves edition, view, and selection', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Phone layout');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const geography = page.getByRole('button', { name: 'North America', exact: true });
+  await geography.click();
+  await page.locator('.map-stage').focus();
+  await page.keyboard.press('+');
+  await page.keyboard.press('ArrowRight');
+  const district = page.getByRole('button', { name: /^District 12,/ }).first();
+  await district.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/districts\/12\/$/);
+  await page.waitForTimeout(400);
+  const settled = await page.locator('.map-content').getAttribute('transform');
+
+  await page.getByRole('link', { name: /Read District 12/ }).click();
+  await expect(page.locator('#panel-heading')).toBeFocused();
+  await page.getByRole('link', { name: 'Back to map' }).click();
+  await expect(page.locator('#atlas-main')).toBeFocused();
+  expect(await page.locator('.map-content').getAttribute('transform')).toBe(settled);
+  await expect(geography).toHaveAttribute('aria-pressed', 'true');
+  await expect(district).toHaveAttribute('aria-pressed', 'true');
+});
 
 test('a vertical touch swipe over the open-record map scrolls the document', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'Native touch scrolling');
