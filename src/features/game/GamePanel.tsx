@@ -9,13 +9,15 @@ import Uncertain from '../../components/Uncertain';
 import RecordSources from '../../components/RecordSources';
 import PlayerMark from '../../components/PlayerMark';
 import RecordLink from '../../components/RecordLink';
-import { placementFor, selectionForTribute, tributeById } from '../archive/derive';
+import { placementFor, selectionForTribute } from '../archive/derive';
 import { gameLabel, placementLabel } from '../archive/format';
 import { selectionKey, type ArchiveSelection } from '../archive/selection';
-import FanChroniclePanel from '../fan-chronicle/FanChroniclePanel';
+import EliminationTimeline from './EliminationTimeline';
+import FanChroniclePanel, { FanCanonLabel } from '../fan-chronicle/FanChroniclePanel';
+import { hasFanChronicle } from '../../data/api';
 import './dossier.scss';
 
-type Actions = { onOpen: (s: ArchiveSelection) => void; onClose: () => void };
+type Actions = { fanCanonEnabled: boolean; onOpen: (s: ArchiveSelection) => void; onClose: () => void };
 type Props = Actions & { game: GameFile; districts: District[]; people: Person[] };
 
 function FileHeading({ year, name, onClose, stamp }: { year: number; name: string; onClose: () => void; stamp: ReactNode }) {
@@ -37,11 +39,14 @@ function PageTurns({ year, onOpen }: { year: number; onOpen: Actions['onOpen'] }
   </nav>;
 }
 
-export function MissingGamePanel({ year, people, onOpen, onClose }: Actions & { year: number; people: Person[] }) {
+export function MissingGamePanel({ year, people, fanCanonEnabled, onOpen, onClose }: Actions & { year: number; people: Person[] }) {
   const victors = people.filter(p => p.gamesWon.includes(year));
-  return <aside className="panel record-panel game-dossier" id="archive-panel" tabIndex={-1} aria-labelledby="panel-heading">
-    <FileHeading year={year} name={gameLabel(year)} stamp="No game file" onClose={onClose} />
-    <p className="file-copy">The archive has no book or adaptation file for these Games.</p>
+  const fanLed = fanCanonEnabled && hasFanChronicle(year);
+  const stamp = fanLed
+    ? <><FanCanonLabel /> Fan-written account; no book or released-film account is on file.</>
+    : 'No book or released-film account is on file for this year.';
+  return <aside className="panel record-panel game-dossier fan-led-dossier" id="archive-panel" tabIndex={-1} aria-labelledby="panel-heading">
+    <FileHeading year={year} name={gameLabel(year)} stamp={stamp} onClose={onClose} />
     {year >= 2 && year <= 7 && <section className="file-section"><h2>The early Games <EvidenceBadge basis="book" /></h2>
       <p>For the first nine Games, the tributes waited in the Peacekeepers’ stables before entering the Capitol Arena. The <a href="https://thehungergames.fandom.com/wiki/List_of_Hunger_Games?oldid=976204">wiki’s chronology</a> describes these years together.</p>
     </section>}
@@ -49,8 +54,9 @@ export function MissingGamePanel({ year, people, onOpen, onClose }: Actions & { 
       {victors.map(p => <p key={p.id}><RecordLink selection={{ type: 'person', id: p.id }} onOpen={onOpen}>{p.name}</RecordLink>{' '}
         is listed for this year. <EvidenceBadge basis={evidenceFor(p, 'gamesWon')} />{p.uncertain?.includes('gamesWon') && mark}</p>)}
     </section>}
-    <FanChroniclePanel year={year} />
-    <PageTurns year={year} onOpen={onOpen} />
+    {fanCanonEnabled
+      ? <FanChroniclePanel year={year} principal={fanLed} after={<PageTurns year={year} onOpen={onOpen} />} onOpen={onOpen} />
+      : <PageTurns year={year} onOpen={onOpen} />}
   </aside>;
 }
 
@@ -65,7 +71,7 @@ function different(basis: EvidenceBasis | undefined, inherited: EvidenceBasis | 
 
 const mark = <Uncertain />;
 
-export default function GamePanel({ game, districts, people, onOpen, onClose }: Props) {
+export default function GamePanel({ game, districts, people, fanCanonEnabled, onOpen, onClose }: Props) {
   const districtName = (id: string) => districts.find(d => d.id === id)?.name ?? `District ${id}`;
   const peopleById = new Map(people.map(p => [p.id, p]));
   const groups = new Map<string, Tribute[]>();
@@ -80,7 +86,6 @@ export default function GamePanel({ game, districts, people, onOpen, onClose }: 
     ['place', 'placeMin', 'placeMax'].map(field => placementFact(p, field)).filter(b => b && b !== inherited)
   )].map(b => <EvidenceBadge key={b} basis={b} />);
   const rankUncertain = (p?: Placement) => p?.uncertain?.some(f => ['place', 'placeMin', 'placeMax'].includes(f));
-  const placements = [...game.placements].sort((a, b) => (a.place ?? a.placeMin ?? Infinity) - (b.place ?? b.placeMin ?? Infinity));
   const sections = [
     ['reaping', 'The reaping', game.reaping],
     ['arenaAccount', 'Inside the arena', game.arenaAccount],
@@ -141,19 +146,10 @@ export default function GamePanel({ game, districts, people, onOpen, onClose }: 
         <small>Mentored <RecordLink selection={{ type: 'district', id: m.districtId }} onOpen={onOpen}>{districtName(m.districtId)}</RecordLink></small>
       </li>)}</ul>
     </Register>}
-    {placements.length > 0 && <Register label="Placements and fates" basis={placementBasis !== primary ? placementBasis : undefined} count={placements.length}>
-      <ol className="file-list">{placements.map(p => {
-        const t = tributeById(game, p.tributeId); if (!t) return null;
-        const killer = p.killedBy ? tributeById(game, p.killedBy) : undefined;
-        return <li key={p.tributeId}><div><strong>{placementLabel(p)}</strong> {rankBadges(p, placementBasis)}{rankUncertain(p) && mark} <RecordLink selection={selectionForTribute(t)} onOpen={onOpen}>{t.name}</RecordLink> {different(evidenceFor(t, 'name'), placementBasis)}</div>
-          {p.causeOfDeath && <p>{p.causeOfDeath} {different(placementFact(p, 'causeOfDeath'), placementBasis)}{p.uncertain?.includes('causeOfDeath') && mark}</p>}
-          {killer && <small>Killed by <RecordLink selection={selectionForTribute(killer)} onOpen={onOpen}>{killer.name}</RecordLink> {different(placementFact(p, 'killedBy'), placementBasis)}{p.uncertain?.includes('killedBy') && mark}</small>}
-        </li>;
-      })}</ol>
-    </Register>}
+    <EliminationTimeline game={game} onOpen={onOpen} />
     {groups.size === 0 && <p className="file-note">No individual tribute records are on file for these Games.</p>}
-    <RecordSources sources={game.sources ?? []} />
-    <FanChroniclePanel year={game.id} />
+    {fanCanonEnabled && <FanChroniclePanel year={game.id} onOpen={onOpen} />}
     <PageTurns year={game.id} onOpen={onOpen} />
+    <RecordSources sources={game.sources ?? []} />
   </aside>;
 }

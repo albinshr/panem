@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
 import { EvidenceBadge } from '../../components/Badge';
-import { EVIDENCE_LABELS, evidenceFor } from '../../components/evidence';
+import { EVIDENCE_LABELS, evidenceFor, type EvidenceKind } from '../../components/evidence';
 import PlayerMark from '../../components/PlayerMark';
 import RecordLink from '../../components/RecordLink';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import { selectionKey, type ArchiveSelection } from '../archive/selection';
+import { hasFanChronicle } from '../../data/api';
 import { unlinkedTributes } from '../archive/derive';
 import { gameLabel } from '../archive/format';
 import { gameYears } from '../game/game-register';
@@ -12,11 +13,11 @@ import type { District, EvidenceBasis, GameFile, Person } from '../../types/sche
 import './register.scss';
 
 export type IndexKind = 'districts' | 'games' | 'people';
-interface Row { districtId?: string; gameId?: number; basis?: EvidenceBasis; detailBasis?: EvidenceBasis; label: string; meta: string; order: number; number?: string; selection: ArchiveSelection }
+interface Row { districtId?: string; gameId?: number; basis?: EvidenceKind; detailBasis?: EvidenceBasis; label: string; meta: string; order: number; number?: string; selection: ArchiveSelection }
 const headings = { districts: 'Districts', games: 'Games', people: 'People' };
 
-export default function IndexPage({ kind, districts, games, people, onOpen, onClose }: {
-  kind: IndexKind; districts: District[]; games: GameFile[]; people: Person[];
+export default function IndexPage({ kind, districts, games, people, fanCanonEnabled, onOpen, onClose }: {
+  kind: IndexKind; districts: District[]; games: GameFile[]; people: Person[]; fanCanonEnabled: boolean;
   onOpen: (selection: ArchiveSelection) => void; onClose: () => void;
 }) {
   const [filter, setFilter] = useState('');
@@ -31,7 +32,9 @@ export default function IndexPage({ kind, districts, games, people, onOpen, onCl
     if (kind === 'games') return gameYears.map(year => {
       const g = games.find(g => g.id === year);
       const detail = g?.era.includes('Quell') ? 'era' : 'arena';
-      return { label: g?.name ?? gameLabel(year), basis: evidenceFor(g), meta: g ? (g[detail] ?? 'Game file') : 'No game file', detailBasis: evidenceFor(g, detail), order: year,
+      const fanAvailable = fanCanonEnabled && hasFanChronicle(year);
+      return { label: g?.name ?? gameLabel(year), basis: g ? evidenceFor(g) : fanAvailable ? 'fan-story' : undefined,
+        meta: g ? (g[detail] ?? g.era) : fanAvailable ? 'The Hunger Games Archives Wiki' : 'No book or film account on file', detailBasis: evidenceFor(g, detail), order: year,
         number: String(year).padStart(3, '0'), selection: { type: 'game', id: year } };
     });
     const profiles: Row[] = people.map(p => {
@@ -48,15 +51,17 @@ export default function IndexPage({ kind, districts, games, people, onOpen, onCl
       label: tribute.name, districtId: tribute.districtId, gameId: game.id, basis: evidenceFor(tribute, 'name') ?? evidenceFor(tribute), detailBasis: evidenceFor(tribute, 'gameId'), meta: `${districtName.get(tribute.districtId) ?? `District ${tribute.districtId}`} · Tribute, Games ${game.id}`,
       order: game.id, selection: { type: 'tribute', id: tribute.id },
     }))];
-  }, [kind, districts, games, people]);
+  }, [kind, districts, games, people, fanCanonEnabled]);
   const q = filter.trim().toLowerCase();
   const visible = rows.filter(r => `${r.label} ${r.meta} ${r.number ?? ''} ${r.basis ? EVIDENCE_LABELS[r.basis] : ''} ${r.detailBasis ? EVIDENCE_LABELS[r.detailBasis] : ''}`.toLowerCase().includes(q))
     .sort((a, b) => (sort === 'name' ? 0 : a.order - b.order) || a.label.localeCompare(b.label));
-  const intro = kind === 'games' ? `All 75 years, including the gaps. ${games.length} have a game file.` : kind === 'people' ? 'Look up a tribute or victor by name, district or Games.' : 'Browse the Capitol and the thirteen districts of Panem.';
+  const intro = kind === 'games'
+    ? fanCanonEnabled ? 'Browse all 75 Hunger Games by year. Each account labels book canon, film canon, inference, and fan-written history separately.' : 'Browse all 75 Hunger Games by year. Fan-written accounts are hidden.'
+    : kind === 'people' ? 'Look up Hunger Games characters, tributes, and victors by name, district, or Games year.' : 'Browse the Capitol and all 13 districts of Panem. The books place District 12 in Appalachia and the Capitol in the Rockies, but they do not print official borders. Each district page separates book canon, adaptation evidence, and map interpretation.';
   return <aside className="panel index-panel register-index" id="archive-panel" tabIndex={-1} aria-labelledby="panel-heading">
     <button className="panel-close" onClick={onClose} aria-label={`Close ${heading} list`}>✕</button>
     <Breadcrumbs onHome={onClose} current={heading} />
-    <h1 id="panel-heading" tabIndex={-1}>{heading}</h1><p className="register-intro">{intro}</p>
+    <h1 id="panel-heading" tabIndex={-1}>{heading}</h1><p className="register-intro">{intro}{kind === 'people' && <> Portraits are AI interpretations.</>}</p>
     <div className="index-controls"><input type="search" value={filter} onChange={e => setFilter(e.target.value)} placeholder={`Filter ${heading.toLowerCase()}`} aria-label={`Filter ${heading.toLowerCase()}`} />
       <select value={sort} onChange={e => setSort(e.target.value as 'order' | 'name')} aria-label="Sort by">
         <option value="order">{kind === 'people' ? 'By Games year' : 'By number'}</option><option value="name">By name</option>

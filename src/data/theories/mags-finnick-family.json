@@ -1,0 +1,89 @@
+{
+  "id": "mags-finnick-family",
+  "title": "Was Mags Finnick’s mother?",
+  "question": "Does “family” mean Mags was biologically related to Finnick?",
+  "verdict": "unsupported",
+  "spoilerScope": "catching-fire",
+  "related": [
+    {
+      "type": "person",
+      "id": "mags-flanagan",
+      "label": "Mags Flanagan"
+    },
+    {
+      "type": "person",
+      "id": "finnick-odair",
+      "label": "Finnick Odair"
+    },
+    {
+      "type": "game",
+      "id": 75,
+      "label": "75th Hunger Games"
+    }
+  ],
+  "summary": "Canon calls Mags Finnick’s mentor and chosen family. It gives no evidence that she was his mother or another biological relative.",
+  "analysis": [
+    "The theory grows out of Finnick’s grief and Johanna’s description of Mags as family. Both fit a mentor who has known him since his own Games and who volunteers beside him in the Quell.",
+    "Nothing in the books supplies a parentage link. Mags’s age, district history, and mentoring role explain the bond without a hidden family secret. This is a case where the emotional meaning of “family” is enough."
+  ],
+  "evidence": [
+    {
+      "side": "against",
+      "text": "Johanna’s remark ties family status to Mags’s role as mentor. The explanation is already in the scene.",
+      "citations": [
+        {
+          "label": "Catching Fire, chapter 22",
+          "basis": "book",
+          "source": {
+            "title": "Mags Flanagan",
+            "url": "https://thehungergames.fandom.com/wiki/Mags_Flanagan",
+            "revisionId": 976336
+          }
+        }
+      ]
+    },
+    {
+      "side": "context",
+      "text": "Mags mentors Finnick in the 65th Games and later volunteers for Annie. Those facts explain their closeness without adding an undocumented relative.",
+      "citations": [
+        {
+          "label": "Catching Fire, chapters 14 and 22",
+          "basis": "book",
+          "source": {
+            "title": "Finnick Odair",
+            "url": "https://thehungergames.fandom.com/wiki/Finnick_Odair",
+            "revisionId": 976281
+          }
+        }
+      ]
+    },
+    {
+      "side": "against",
+      "text": "Neither the novels nor the wiki’s sourced biography identifies Mags as Finnick’s mother. A theory with no positive evidence stays out of the factual record.",
+      "citations": [
+        {
+          "label": "Hunger Games Wiki, Mags Flanagan",
+          "basis": "inference",
+          "source": {
+            "title": "Mags Flanagan",
+            "url": "https://thehungergames.fandom.com/wiki/Mags_Flanagan",
+            "revisionId": 976336
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Mags Flanagan",
+      "url": "https://thehungergames.fandom.com/wiki/Mags_Flanagan",
+      "revisionId": 976336
+    },
+    {
+      "title": "Finnick Odair",
+      "url": "https://thehungergames.fandom.com/wiki/Finnick_Odair",
+      "revisionId": 976281
+    }
+  ],
+  "reviewedOn": "2026-12-16"
+}

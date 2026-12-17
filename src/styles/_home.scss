@@ -177,3 +177,13 @@
 .field-notes-link { display: inline-block; padding: 8px 0; color: var(--gold); font-size: 13px; text-underline-offset: 4px; }
 
 a.thread-chip, a.small-action { display: inline-block; text-decoration: none; }
+
+.home-empty {
+  align-self: center;
+  margin-inline: auto;
+  max-inline-size: 34rem;
+  padding: clamp(36px, 10vh, 64px) clamp(12px, 2vw, 20px);
+  border: 1px solid var(--art-rule);
+  background: var(--art-mat);
+  text-align: center;
+}

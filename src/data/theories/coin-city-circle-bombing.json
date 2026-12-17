@@ -1,0 +1,99 @@
+{
+  "id": "coin-city-circle-bombing",
+  "title": "Did Coin order the City Circle bombing?",
+  "question": "Was the parachute bombing Snow’s atrocity or Coin’s final false-flag operation?",
+  "verdict": "supported",
+  "spoilerScope": "mockingjay",
+  "related": [
+    {
+      "type": "person",
+      "id": "alma-coin",
+      "label": "Alma Coin"
+    },
+    {
+      "type": "person",
+      "id": "coriolanus-snow",
+      "label": "Coriolanus Snow"
+    },
+    {
+      "type": "person",
+      "id": "primrose-everdeen",
+      "label": "Primrose Everdeen"
+    }
+  ],
+  "summary": "No independent trial settles the question, but the evidence points to Coin. Snow benefits from accusing her, yet the false Capitol markings, second explosions, and political result all fit her gain.",
+  "analysis": [
+    "Snow is the wrong witness to trust on his own. He is imprisoned, defeated, and trying to turn Katniss against Coin. The theory becomes strong only when his accusation is read beside the design of the attack.",
+    "The parachutes imitate Capitol aid, then a second wave kills rescuers. That pattern matches rebel weapons planning, gives Coin the Capitol, and removes the remaining barrier to her power. Katniss’s final choice shows how much weight the text gives the accusation."
+  ],
+  "evidence": [
+    {
+      "side": "for",
+      "text": "The attack uses false Capitol markings and a delayed second explosion. Those details are difficult to explain as a direct act by Snow against his own human shield.",
+      "citations": [
+        {
+          "label": "Mockingjay, chapter 24",
+          "basis": "book",
+          "source": {
+            "title": "Bombings",
+            "url": "https://thehungergames.fandom.com/wiki/Bombings",
+            "revisionId": 968256
+          }
+        }
+      ]
+    },
+    {
+      "side": "for",
+      "text": "Coin receives the political benefit. Snow’s defeat follows the bombing, and the public reads the attack as his final crime.",
+      "citations": [
+        {
+          "label": "Mockingjay, chapters 24–27",
+          "basis": "book",
+          "source": {
+            "title": "Alma Coin",
+            "url": "https://thehungergames.fandom.com/wiki/Alma_Coin",
+            "revisionId": 975901
+          }
+        }
+      ]
+    },
+    {
+      "side": "against",
+      "text": "The direct accusation comes from Snow, who has every reason to damage Coin. The books provide no independent document, witness, or confession.",
+      "citations": [
+        {
+          "label": "Mockingjay, chapters 25–27",
+          "basis": "book",
+          "source": {
+            "title": "Alma Coin",
+            "url": "https://thehungergames.fandom.com/wiki/Alma_Coin",
+            "revisionId": 975901
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Alma Coin",
+      "url": "https://thehungergames.fandom.com/wiki/Alma_Coin",
+      "revisionId": 975901
+    },
+    {
+      "title": "Bombings",
+      "url": "https://thehungergames.fandom.com/wiki/Bombings",
+      "revisionId": 968256
+    },
+    {
+      "title": "Primrose Everdeen",
+      "url": "https://thehungergames.fandom.com/wiki/Primrose_Everdeen",
+      "revisionId": 976013
+    },
+    {
+      "title": "The Hunger Games: Mockingjay - Part 2",
+      "url": "https://thehungergames.fandom.com/wiki/The_Hunger_Games:_Mockingjay_-_Part_2",
+      "revisionId": 971970
+    }
+  ],
+  "reviewedOn": "2026-12-16"
+}

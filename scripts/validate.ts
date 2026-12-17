@@ -1,4 +1,5 @@
 import { FanChronicleSchema } from '../src/data/fan-chronicle/schema';
+import { TheorySchema } from '../src/data/theories/schema';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
@@ -296,6 +297,24 @@ for (const { file, data } of readJson('fan-chronicle')) {
 }
 if (fanYears.size !== 75) errors.push(`Expected 75 sourced fan edition or victor-index records; found ${fanYears.size}`);
 
+// Theory files comment on records; they never rewrite their facts.
+const tributeIdSet = new Set(validGames.flatMap((game) => game.tributes.map((tribute) => tribute.id)));
+const theoryIds = new Set<string>();
+for (const { file, data } of readJson('theories')) {
+  const theory = parseWith(TheorySchema, file, data);
+  if (!theory) continue;
+  if (!file.endsWith(`/${theory.id}.json`) || theoryIds.has(theory.id)) {
+    errors.push(`${file}: duplicate or mismatched theory id "${theory.id}"`);
+  }
+  theoryIds.add(theory.id);
+  for (const ref of theory.related) {
+    if (ref.type === 'district' && !districtIdSet.has(ref.id)) errors.push(`${file}: unknown related district "${ref.id}"`);
+    if (ref.type === 'person' && !personIdSet.has(ref.id)) errors.push(`${file}: unknown related person "${ref.id}"`);
+    if (ref.type === 'tribute' && !tributeIdSet.has(ref.id)) errors.push(`${file}: unknown related tribute "${ref.id}"`);
+    if (ref.type === 'game' && (ref.id < 1 || ref.id > 75)) errors.push(`${file}: related game ${ref.id} is outside Games 1-75`);
+  }
+}
+
 const gamesWithoutArena = validGames.filter((game) => !game.arena);
 if (gamesWithoutArena.length > 0) {
   console.log(`validation note: ${gamesWithoutArena.length} games have no sourced arena: ${gamesWithoutArena.map((game) => String(game.id).padStart(3, '0')).join(', ')}`);
@@ -317,4 +336,4 @@ if (errors.length > 0) {
   for (const e of errors) console.error(`  ${e}`);
   process.exit(1);
 }
-console.log(`validation ok: ${validDistricts.length} districts, ${games.length} games, ${people.length} people; ${fanYears.size} separately sourced fan years`);
+console.log(`validation ok: ${validDistricts.length} districts, ${games.length} games, ${people.length} people; ${fanYears.size} separately sourced fan years; ${theoryIds.size} theory files`);

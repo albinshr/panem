@@ -5,7 +5,7 @@ test('a victor with no known Games year keeps the victory', async ({ page }) => 
   const panel = page.locator('#archive-panel');
   const record = panel.locator('.dossier-ledger > div').filter({ has: page.getByText('Victory record', { exact: true }) });
   await expect(record.locator('dd')).toHaveText(/Victor\s*Year unknown/);
-  await expect(panel.getByRole('figure', { name: /Woof.*archive mark/i })).toBeVisible();
+  await expect(panel.locator('.character-face img')).toBeVisible();
 });
 
 test('a supporting character has a source and no arena score', async ({ page }) => {

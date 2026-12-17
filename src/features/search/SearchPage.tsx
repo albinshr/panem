@@ -14,10 +14,11 @@ const groupTitles = [
   ['person', 'People'],
 ] as const;
 
-export default function SearchPage({ games, districts, people, onOpen, onClose }: {
+export default function SearchPage({ games, districts, people, fanCanonEnabled = false, onOpen, onClose }: {
   games: GameFile[];
   districts: District[];
   people: Person[];
+  fanCanonEnabled?: boolean;
   onOpen: (selection: ArchiveSelection) => void;
   onClose: () => void;
 }) {
@@ -29,7 +30,7 @@ export default function SearchPage({ games, districts, people, onOpen, onClose }
     return () => window.removeEventListener('popstate', readQuery);
   }, []);
 
-  const items = useMemo(() => buildItems(games, districts, people), [games, districts, people]);
+  const items = useMemo(() => buildItems(games, districts, people, fanCanonEnabled), [games, districts, people, fanCanonEnabled]);
   const results = useMemo(() => searchArchiveItems(items, query), [items, query]);
   const groups = groupTitles.map(([group, title]) => ({
     group,

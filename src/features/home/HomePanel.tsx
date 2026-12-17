@@ -17,6 +17,7 @@ interface Props {
   question: DailyQuestion | null;
   daily: DailyState;
   visited: string[];
+  fanCanonEnabled: boolean;
   onAnswerDaily: (correct: boolean, answer: string) => void;
   onOpen: (selection: ArchiveSelection) => void;
   onClose?: () => void;
@@ -29,6 +30,7 @@ export default function HomePanel({
   question,
   daily,
   visited,
+  fanCanonEnabled,
   onAnswerDaily,
   onOpen,
   onClose,
@@ -183,7 +185,7 @@ export default function HomePanel({
       </button>
 
       <div className="map-guide-block">
-        <MapInsights />
+        <MapInsights fanCanonEnabled={fanCanonEnabled} />
       </div>
     </aside>
   );

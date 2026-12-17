@@ -1,0 +1,14 @@
+// Thumbnails reserve their space before the lazy image arrives. Full credits live in the dossier.
+img.player-mark {
+  display: inline-block;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--art-rule);
+  border-radius: 2px;
+  background: var(--surface-inset);
+  vertical-align: middle;
+  object-fit: cover;
+  object-position: 50% 34%;
+}

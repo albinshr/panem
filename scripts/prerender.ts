@@ -5,8 +5,7 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { Resvg } from '@resvg/resvg-js';
-import { primaryArtUrl } from '../src/features/character-art/urls.ts';
-import { characterArtFor } from '../src/data/character-art.ts';
+import { faceImageUrl } from '../src/features/portraits/face.ts';
 import { pageHeadUrl, type PageHeadPayload } from '../src/config/seo.ts';
 import { absoluteUrl, esc, renderHead, siteOrigin, type Page } from './seo/head.ts';
 import { gameLabel } from '../src/features/archive/format.ts';
@@ -14,12 +13,15 @@ import { SITE_NAME, SITE_DESCRIPTION, pageTitle } from '../src/config/site.ts';
 import { gameYears } from '../src/features/game/game-register.ts';
 import { EVIDENCE_LABELS, evidenceFor, type EvidenceRecord } from '../src/components/evidence.ts';
 import type { District, GameFile, Person } from '../src/types/schema.ts';
+import type { Theory } from '../src/data/theories/schema.ts';
+import { fanTributeYearFromId } from '../src/data/fan-chronicle/ids.ts';
 
 type Selection =
   | { type: 'district'; id: string }
   | { type: 'game'; id: number }
   | { type: 'person'; id: string }
-  | { type: 'tribute'; id: string };
+  | { type: 'tribute'; id: string }
+  | { type: 'fan-tribute'; id: string };
 
 const dist = resolve('dist');
 const ssrDir = resolve('dist-ssr');
@@ -31,15 +33,15 @@ const { districts, games, people }: { districts: District[]; games: GameFile[]; 
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
 
 const clip = (s: string, n = 160) => s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`;
-const defaultCard = { image: '/og/default.png', imageAlt: `${SITE_NAME}, a fan archive of The Hunger Games.` };
-const parent = { game: { label: 'Games', path: '/games/' }, district: { label: 'Districts', path: '/districts/' }, person: { label: 'People', path: '/people/' }, tribute: { label: 'People', path: '/people/' } };
+const defaultCard = { image: '/og/default.png', imageAlt: `Interactive Hunger Games map of Panem and the ${SITE_NAME} archive.` };
+const parent = { game: { label: 'Games', path: '/games/' }, district: { label: 'Districts', path: '/districts/' }, person: { label: 'People', path: '/people/' }, tribute: { label: 'People', path: '/people/' }, 'fan-tribute': { label: 'People', path: '/people/' } };
 
 function selectionPage(selection: Selection, description: string, image: string, title?: string, noindex = false, extra: Partial<Page> = {}): Page {
   const label = server.selectionLabel(selection, games, districts, people);
-  const identity = selection.type === 'person' || selection.type === 'tribute';
-  const motif = identity ? characterArtFor(String(selection.id)) : undefined;
-  const illustration = identity ? { path: primaryArtUrl(`${selection.type}:${selection.id}`),
-    caption: motif ? `${motif.label}, an original illustration for ${label}. ${motif.reason}` : `Archive mark for ${label}; not a portrait.` } : undefined;
+  const identity = selection.type === 'person' || selection.type === 'tribute' || selection.type === 'fan-tribute';
+  const fanYear = selection.type === 'fan-tribute' ? fanTributeYearFromId(selection.id) : null;
+  const key = selection.type === 'fan-tribute' && fanYear != null ? `fan:${fanYear}:${selection.id}` : `${selection.type}:${selection.id}`;
+  const illustration = identity ? { path: faceImageUrl(key), caption: `AI interpretation of ${label}; not an official likeness.` } : undefined;
   return { ...extra, illustration,
     path: server.selectionToPath(selection), label, title: pageTitle(title ?? label), description: clip(description), image,
     imageAlt: image === '/og/gaps.png' ? 'Missing Hunger Games record.' : `${title ?? label}, ${SITE_NAME} archive card.`,
@@ -83,25 +85,32 @@ try {
 } catch { /* not a git checkout */ }
 const lastmod = (file: string) => dirty.has(file) ? buildDate : lastmods.get(file) ?? buildDate;
 const gameFile = (id: number) => `src/data/games/${String(id).padStart(3, '0')}.json`;
+const fanFile = (id: number) => `src/data/fan-chronicle/${String(id).padStart(3, '0')}.json`;
 const listItems = <T,>(xs: T[], name: (x: T) => string, path: (x: T) => string) => xs.map(x => ({ name: name(x), path: path(x) }));
 
 type FanEdition = { year: number; title: string; label?: string; description: string; indexable: boolean };
 const editions: FanEdition[] = server.getFanEditions();
 const fanYearByPath = new Map(editions.map(e => [`/field-notes/${e.year}/`, e.year]));
+const theories: Theory[] = server.getTheories();
+const theoryIdByPath = new Map(theories.map(theory => [`/theories/${theory.id}/`, theory.id]));
 
 function sitePage(path: string, label: string, title: string, description: string, options: Partial<Page> = {}): Page {
   return { path, label, title: pageTitle(title), description, ...defaultCard, ...options };
 }
 const pages: Page[] = [
-  sitePage('/', 'Home', 'Map of Panem and the Hunger Games archive', SITE_DESCRIPTION),
+  sitePage('/', 'Home', 'Interactive Hunger Games map of Panem', SITE_DESCRIPTION),
   sitePage('/about/', 'About', 'Sources, maps and editorial notes', 'How this fan archive labels book canon, adaptations and theories, where the map comes from, how AI was used, and how to suggest a correction.'),
   sitePage('/timeline/', 'Timeline', 'Timeline of the Hunger Games', `Browse the first ${gameYears.length} Hunger Games in order, including the years with no surviving Games file.`, { collection: true, items: gameYears.map(year => ({ name: gameLabel(year), path: `/games/${year}/` })) }),
   sitePage('/search/', 'Search', 'Search the Hunger Games archive', 'Look up a tribute, victor, district or edition of the Hunger Games by name.', { noindex: true }),
   sitePage('/reading-room/', 'Reading room', 'Hunger Games reading room', 'Start with District 12, try the Daily Reaping, or open a record you haven’t read.'),
   sitePage('/field-notes/', 'Fan archive', 'Fan-written Hunger Games chronology', 'Read the Hunger Games Archives Wiki’s own history of the Games, with its fan-created tributes and arenas kept separate from the novels and films.', { collection: true }),
-  sitePage('/districts/', 'Districts', 'Districts of Panem in The Hunger Games', 'Browse the Capitol and all thirteen districts. Open a district to find its industry, map location and tributes.', { collection: true, items: listItems(districts, d => d.name, d => `/districts/${d.id}/`) }),
-  sitePage('/games/', 'Games', 'The Hunger Games by year', `Browse the first ${gameYears.length} Hunger Games by year. Open a Games file to see what the books, films and other sources say about its tributes and outcome.`, { collection: true, items: listItems(games, g => gameLabel(g.id), g => server.selectionToPath({ type: 'game', id: g.id })) }),
-  sitePage('/people/', 'People', 'Hunger Games characters, tributes and victors', 'Look up people from the Capitol and the districts. Find their appearances in the Games and follow the records of their fellow tributes.', { collection: true, items: listItems(people, p => p.name, p => server.selectionToPath({ type: 'person', id: p.id })) }),
+  sitePage('/districts/', 'Districts', 'Districts of Panem in The Hunger Games', 'Browse the Capitol and all 13 districts of Panem. Open a Hunger Games district for its industry, map location, tributes, and victors.', { collection: true, items: listItems(districts, d => d.name, d => `/districts/${d.id}/`) }),
+  sitePage('/games/', 'Games', 'The Hunger Games timeline by year', `Browse a timeline of the first ${gameYears.length} Hunger Games. Open a Games file to see what the books, films and other sources say about its tributes and outcome.`, { collection: true, items: listItems(games, g => gameLabel(g.id), g => server.selectionToPath({ type: 'game', id: g.id })) }),
+  sitePage('/people/', 'People', 'Hunger Games characters, tributes and victors', 'Look up Hunger Games characters, tributes, and victors by name or district, then follow their appearances across all 75 Games.', { collection: true, items: listItems(people, p => p.name, p => server.selectionToPath({ type: 'person', id: p.id })) }),
+  sitePage('/theories/', 'Theories', 'Hunger Games fan theories and open questions', 'Read evidence-reviewed Hunger Games theories, with book canon, film canon and inference kept separate.', { collection: true, items: listItems(theories, theory => theory.title, theory => `/theories/${theory.id}/`) }),
+  ...theories.map(theory => sitePage(`/theories/${theory.id}/`, theory.title, theory.title, clip(theory.summary), {
+    parent: { path: '/theories/', label: 'Theories' }, article: true, lastmod: lastmod(`src/data/theories/${theory.id}.json`),
+  })),
   ...editions.map(e => sitePage(`/field-notes/${e.year}/`, e.label ?? e.title, e.title, clip(e.description), {
     parent: { path: '/field-notes/', label: 'Fan archive' }, noindex: !e.indexable, article: true,
   })),
@@ -115,7 +124,7 @@ const pages: Page[] = [
           victors.length ? `${victors.length > 3 ? 'Victors include' : victors.length > 1 ? 'Victors:' : 'Victor:'} ${list(victors.slice(0, 3))}.` : undefined,
           tributes ? `${tributes} recorded tributes.` : undefined, 'Open the district map and its Games records.');
       })(),
-      `/og/district/${d.id}.png`, `${d.name} of Panem`, false,
+      `/og/district/${d.id}.png`, d.id === 'capitol' ? 'The Capitol | Hunger Games seat of government' : `${d.name} | Hunger Games district of Panem`, false,
       { lastmod: lastmod(`src/data/districts/${d.id}.json`), entity: { '@type': 'Place', name: d.name,
         description: d.industry, containedInPlace: { '@type': 'Country', name: 'Panem' } } },
     ),
@@ -138,7 +147,10 @@ const pages: Page[] = [
   }),
   ...gameYears
     .filter(id => !games.some((g: { id: number }) => g.id === id))
-    .map(id => selectionPage({ type: 'game', id }, `The archive has no full record for the ${gameLabel(id)}. Browse the neighboring years in the Games register.`, '/og/gaps.png', undefined, true)),
+    .map(id => {
+      const fan = editions.find(entry => entry.year === id);
+      return selectionPage({ type: 'game', id }, fan?.description ?? `No sourced Games account is on file for the ${gameLabel(id)}.`, fan ? `/og/games/${id}.png` : '/og/gaps.png', undefined, true);
+    }),
   ...people.map((p) =>
     selectionPage(
       { type: 'person', id: p.id },
@@ -168,6 +180,16 @@ const pages: Page[] = [
             entity: { '@type': 'Person', name: t.name, homeLocation: { '@type': 'Place', name: districtName(t.districtId) } } });
       }),
   ),
+  ...server.getFanTributeRecords().map(({ entry, tribute }) => {
+    const place = tribute.placement != null ? `${tribute.placement}` : tribute.placementRange?.join('–');
+    const title = `${tribute.name} | ${gameLabel(entry.year)} fan account`;
+    const standing = place ? `Placement: ${place}.` : 'Placement not listed.';
+    const origin = tribute.district == null ? 'a fan-written tribute' : `a fan-written tribute from District ${tribute.district}`;
+    return selectionPage({ type: 'fan-tribute', id: tribute.id },
+      `${tribute.name}, ${origin} in the ${gameLabel(entry.year)}. ${standing}`,
+      `/og/games/${entry.year}.png`, title, true, { lastmod: lastmod(fanFile(entry.year)),
+        entity: { '@type': 'Person', name: tribute.name, ...(tribute.district == null ? {} : { homeLocation: { '@type': 'Place', name: `District ${tribute.district}` } }) } });
+  }),
 ];
 
 const baseTemplate = template
@@ -180,16 +202,27 @@ const staticTemplate = baseTemplate
 for (const page of pages) {
   if (!existsSync(join(dist, page.image))) throw new Error(`Missing share card: ${page.image}`);
   const head = renderHead(page, site, staging);
-  const metadata: PageHeadPayload = { head };
-  const payloadFile = join(dist, pageHeadUrl(page.path));
-  mkdirSync(dirname(payloadFile), { recursive: true });
-  writeFileSync(payloadFile, JSON.stringify(metadata));
-
   const year = fanYearByPath.get(page.path);
-  const html = (year ? staticTemplate : baseTemplate)
+  const theoryId = theoryIdByPath.get(page.path);
+  const theoryIndex = page.path === '/theories/';
+  const staticReading = year != null || theoryId != null || theoryIndex;
+  if (!staticReading) {
+    const metadata: PageHeadPayload = { head };
+    const payloadFile = join(dist, pageHeadUrl(page.path));
+    mkdirSync(dirname(payloadFile), { recursive: true });
+    writeFileSync(payloadFile, JSON.stringify(metadata));
+  }
+
+  const initialFan = !staticReading && server.getInitialFanEdition(page.path);
+  // Inert data outside the hydrated tree. Escape '<' so arbitrary story text
+  // cannot terminate this element. No inline executable script or CSP exception.
+  const fanSeed = initialFan ? `<script id="initial-fan-edition" type="application/json">${JSON.stringify(initialFan).replace(/</g, '\\u003c')}</script>` : '';
+  const html = (staticReading ? staticTemplate : baseTemplate)
     .replace('</head>', () => `    ${head}\n  </head>`)
     .replace('<div id="root"></div>', () => year ? server.renderFanEdition(year)
-      : `<div id="root" data-page="${esc(page.path)}">${server.render(page.path)}</div>`);
+      : theoryIndex ? server.renderTheoryIndex()
+      : theoryId ? server.renderTheory(theoryId)
+      : `<div id="root" data-page="${esc(page.path)}">${server.render(page.path)}</div>${fanSeed}`);
   const file = join(dist, page.path, 'index.html');
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);

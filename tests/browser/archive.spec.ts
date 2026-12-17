@@ -121,7 +121,7 @@ test('games register links to all 75 years, including unarchived Games', async (
   await expect(heading(page)).toHaveText(/1st Hunger Games/i);
   await panel(page).getByRole('link', { name: /Games 2/ }).click();
   await expect(page).toHaveURL(/\/games\/2\/$/);
-  await expect(panel(page)).toContainText(/no (?:game|separate) file|not (?:archived|recorded)|unknown/i);
+  await expect(panel(page).locator('.file-stamp')).toContainText(/no book or released-film account/i);
   await page.reload();
   await expect(heading(page)).toHaveText(/2nd Hunger Games/i);
   await panel(page).getByRole('link', { name: /Games 3/ }).click();
@@ -339,15 +339,15 @@ test('matching book and fan names lead to distinct records', async ({ page }) =>
   const results = page.getByRole('listbox').getByRole('option');
   await expect(results.first()).toContainText('Katniss Everdeen');
   await expect(results.first()).toContainText('Book canon');
-  const fan = results.filter({ hasText: 'Fan-written' }).filter({ hasText: 'Non-canon' });
+  const fan = results.filter({ hasText: 'Fan-written' });
   await expect(fan.filter({ hasText: /75th Hunger Games/i })).toHaveCount(1);
   await fan.filter({ hasText: /74th Hunger Games/i }).click();
-  await expect(page).toHaveURL(/\/games\/74\/#fan-chronicle$/);
-  await expect(page.locator('#fan-chronicle > details')).toHaveJSProperty('open', true);
-  await expect(page.locator('#fan-chronicle .fan-facts')).toBeVisible();
+  await expect(page).toHaveURL(/\/tributes\/fan-g074-d12-2\/$/);
+  await expect(page.locator('#archive-panel h1')).toHaveText('Katniss Everdeen');
+  await expect(page.locator('#archive-panel')).toContainText('Fan canon');
 });
 
-test('search labels film evidence without labeling missing records', async ({ page }) => {
+test('search distinguishes a film record from a fan-only Games year', async ({ page }) => {
   await page.goto('/');
   const search = page.getByRole('combobox', { name: /search/i });
   const first = page.getByRole('listbox').getByRole('option').first();
@@ -357,8 +357,8 @@ test('search labels film evidence without labeling missing records', async ({ pa
   await expect(first).toContainText('Book canon');
   await expect(first).toContainText('Power (Film canon)');
   await search.fill('2nd Hunger Games');
-  await expect(first).toContainText('No Games file');
-  await expect(first.locator('.evidence-tag')).toHaveCount(0);
+  await expect(first).toContainText('Fan-written · No book or film file');
+  await expect(first.locator('.evidence-tag')).toHaveText('Fan-written');
 });
 
 test('search results support keyboard selection', async ({ page }) => {

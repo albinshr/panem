@@ -45,10 +45,7 @@ export function renderHead(page: Page, origin: string, staging: boolean): string
     { label: page.label, url },
   ];
   const graph = [
-    { '@type': 'WebSite', '@id': websiteId, name: SITE_NAME, url: siteUrl, inLanguage: 'en',
-      ...(page.path === '/' ? { potentialAction: { '@type': 'SearchAction',
-        target: { '@type': 'EntryPoint', urlTemplate: `${absoluteUrl(origin, '/search/')}?q={search_term_string}` },
-        'query-input': 'required name=search_term_string' } } : {}) },
+    { '@type': 'WebSite', '@id': websiteId, name: SITE_NAME, url: siteUrl, inLanguage: 'en' },
     { '@type': page.collection ? 'CollectionPage' : 'WebPage', '@id': `${url}#webpage`, url,
       name: page.title, description: page.description, inLanguage: 'en', isPartOf: { '@id': websiteId },
       ...(page.illustration ? { primaryImageOfPage: { '@type': 'ImageObject', contentUrl: absoluteUrl(origin, page.illustration.path), caption: page.illustration.caption } } : {}),

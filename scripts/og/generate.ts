@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { primaryArtUrl } from '../../src/features/character-art/urls.ts';
+import { makeFaces } from './faces.ts';
+import { portraitUrl } from '../../src/features/portraits/urls.ts';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import { createServer } from 'vite';
@@ -15,6 +17,7 @@ import { SITE_NAME, SITE_DESCRIPTION } from '../../src/config/site.ts';
 import { gameYears } from '../../src/features/game/game-register.ts';
 import { gameLabel, ordinal } from '../../src/features/archive/format.ts';
 import { evidenceFor, EVIDENCE_LABELS, type EvidenceRecord } from '../../src/components/evidence.ts';
+import type { FanChronicle } from '../../src/data/fan-chronicle/schema.ts';
 import type { District, EvidenceBasis, GameFile, Person } from '../../src/types/schema.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -23,7 +26,7 @@ const displayFont = join(root, 'src/assets/fonts/science-gothic-latin.woff2');
 const bodyFont = join(root, 'scripts/og/assets/source-sans-3-latin.woff2');
 const seal = join(root, 'public/atlas-seal.svg');
 const ink = '#18201d', brass = '#d6b777', paper = '#efe5ce', rule = '#647064';
-type CharacterIdentity = { recordKey: string; name: string; districtId: string; gameId?: number };
+type CharacterIdentity = { recordKey: string; name: string; districtId: string; gameId?: number; age?: number };
 const artPath = (recordKey: string) => join(root, 'public', primaryArtUrl(recordKey));
 type Card = { identity?: CharacterIdentity; file: string; collection: string; kicker: string; title: string; field: string; value: string };
 
@@ -76,7 +79,7 @@ function cardsFor(districts: District[], games: GameFile[], people: Person[]): C
     }),
     // Tributes linked to a person share that person's page and image.
     ...games.flatMap((g) => g.tributes.filter((t) => !t.personId).map((t) => ({
-      identity: { recordKey: `tribute:${t.id}`, name: t.name, districtId: t.districtId, gameId: g.id }, file: `tribute/${t.id}.png`, collection: qualified('Tributes', evidenceFor(t), undefined),
+      identity: { recordKey: `tribute:${t.id}`, name: t.name, districtId: t.districtId, gameId: g.id, age: t.age }, file: `tribute/${t.id}.png`, collection: qualified('Tributes', evidenceFor(t), undefined),
       kicker: nameKicker(t, districtName(t.districtId)), title: t.name, field: 'Tribute',
       value: qualified(gameLabel(g.id), evidenceFor(t, 'gameId'), evidenceFor(t)),
     }))),
@@ -100,7 +103,7 @@ function cardTree(card: Card, sealUrl: string) {
         h({ ...label, marginBottom: 16 }, card.kicker),
         h({ fontFamily: 'Science Gothic', fontWeight: 500, textTransform: 'uppercase', fontSize: titleSize, letterSpacing: '0.08em', lineHeight: 1.06 }, card.title),
       ]),
-      { type: 'img', props: { src: sealUrl, width: card.identity ? 420 : 282, height: card.identity ? 196 : 282 } },
+      { type: 'img', props: { src: sealUrl, width: card.identity ? 256 : 282, height: card.identity ? 303 : 282 } },
     ]),
     h({ padding: '24px 30px', alignItems: 'center', backgroundColor: paper, color: ink, minHeight: 100 }, [
       h({ ...label, color: '#455044', fontSize: 23, paddingRight: 28, borderRight: '1px solid #a89f8b', flexShrink: 0 }, card.field),
@@ -117,27 +120,38 @@ async function main() {
     const api = await vite.ssrLoadModule('/src/data/api.ts');
     const { districts, games, people } = api.getArchiveSnapshot();
     cards = cardsFor(districts, games, people);
-    const { CharacterPlateSvg } = await vite.ssrLoadModule('/src/features/character-art/CharacterPlateSvg.tsx');
-    for (const { identity } of cards) {
-      if (!identity) continue;
+    const { HumanPortraitSvg } = await vite.ssrLoadModule('/src/features/portraits/HumanPortraitSvg.tsx');
+    // Build-only input. Never import all 75 fan rosters into the browser entry.
+    const fanDir = join(root, 'src/data/fan-chronicle');
+    const editions: FanChronicle[] = readdirSync(fanDir).filter(f => /^\d{3}\.json$/.test(f)).sort()
+      .map(file => JSON.parse(readFileSync(join(fanDir, file), 'utf8')));
+    for (const fan of editions) {
+      if (games.some((game: GameFile) => game.id === fan.year)) continue;
+      cards.push({ file: `games/${fan.year}.png`, collection: 'Fan canon', kicker: 'The Hunger Games Archives Wiki',
+        title: gameLabel(fan.year), field: fan.victors.length > 1 ? 'Fan victors' : 'Fan victor',
+        value: fan.victors.length ? fan.victors.join(' and ') : 'No victor listed in this account.' });
+    }
+    makeFaces(root, cards.flatMap(c => c.identity ? [c.identity] : []), editions, HumanPortraitSvg);
+    const { CharacterPlateSvg, artForKey } = await vite.ssrLoadModule('/src/features/character-art/CharacterPlateSvg.tsx');
+    const plateIdentities = cards.flatMap(c => c.identity && artForKey(c.identity.recordKey) ? [c.identity] : []);
+    rmSync(join(root, 'public/images/characters'), { recursive: true, force: true });
+    for (const identity of plateIdentities) {
       const path = artPath(identity.recordKey);
       const xml = renderToStaticMarkup(createElement(CharacterPlateSvg, identity));
-      // Compare content, so adding source art updates exactly the affected images.
-      if (existsSync(path) && readFileSync(path, 'utf8') === xml) continue;
       mkdirSync(dirname(path), { recursive: true });
       writeFileSync(path, xml);
     }
   } finally {
     await vite.close();
   }
-  const data = ['districts', 'games', 'people'].flatMap((dir) => {
+  const data = ['districts', 'games', 'people', 'fan-chronicle'].flatMap((dir) => {
     const path = join(root, 'src/data', dir);
     return readdirSync(path).filter((file) => file.endsWith('.json')).map((file) => join(path, file));
   });
   const inputs = [fileURLToPath(import.meta.url), displayFont, bodyFont, seal, join(root, 'src/features/archive/format.ts'), join(root, 'src/config/site.ts'), join(root, 'src/features/game/game-register.ts'), join(root, 'src/components/evidence.ts'), join(root, 'src/types/source-basis.ts'), ...data];
   const modified = Math.max(...inputs.map((file) => statSync(file).mtimeMs));
   const stale = cards.filter(({ file, identity }) => {
-    try { return statSync(join(outDir, file)).mtimeMs < Math.max(modified, identity ? statSync(artPath(identity.recordKey)).mtimeMs : 0); } catch { return true; }
+    try { return statSync(join(outDir, file)).mtimeMs < Math.max(modified, identity ? statSync(join(root, 'public', portraitUrl(identity.recordKey))).mtimeMs : 0); } catch { return true; }
   });
   if (stale.length) {
     const decode = async (path: string) => Buffer.from(await wawoff2.decompress(readFileSync(path)));
@@ -156,7 +170,7 @@ async function main() {
         let graphic = sealUrl;
         if (card.identity) {
           const family = 'Source Sans 3';
-          const plate = new Resvg(readFileSync(artPath(card.identity.recordKey)), { fitTo: { mode: 'width', value: 840 },
+          const plate = new Resvg(readFileSync(join(root, 'public', portraitUrl(card.identity.recordKey))), { fitTo: { mode: 'width', value: 840 },
             font: { loadSystemFonts: false, fontFiles: [typefile], defaultFontFamily: family, serifFamily: family, sansSerifFamily: family, monospaceFamily: family } });
           graphic = `data:image/png;base64,${plate.render().asPng().toString('base64')}`;
         }

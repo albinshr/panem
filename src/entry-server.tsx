@@ -1,11 +1,16 @@
 import { StrictMode } from 'react';
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import App from './App';
-import { getArchiveSnapshot, getFanChronicle, hasFanChronicle } from './data/api';
+import { getArchiveSnapshot, getCachedFanChronicle, primeFanChronicle } from './data/api';
+import type { FanChronicle } from './data/fan-chronicle/schema';
+import { fanTributeYearFromId } from './data/fan-chronicle/ids';
+import { fanTributeRecords } from './data/fan-chronicle/records';
+import type { Theory } from './data/theories/schema';
 import FanEditionPage, { editionTitle } from './features/fan-chronicle/FanEditionPage';
+import TheoryArticlePage, { TheoryIndexPage } from './features/theories/TheoryPages';
 import { gameYears } from './features/game/game-register';
 import { selectionLabel } from './features/archive/derive';
-import { selectionToPath } from './features/archive/selection';
+import { selectionFromPath, selectionToPath } from './features/archive/selection';
 import './index.scss';
 
 export function render(path: string): string {
@@ -18,12 +23,28 @@ export function render(path: string): string {
 
 export { getArchiveSnapshot, selectionLabel, selectionToPath };
 
-// Build-only: reuse the same validated records as the on-demand Games disclosure.
-const fanEditions = await Promise.all(gameYears.filter(hasFanChronicle).map(async year => {
-  const entry = await getFanChronicle(year);
+// Build-only: the same validated year backs static readers, dossier HTML and
+// the inert hydration payload. Keep eager imports out of the browser module graph.
+const fanRecords = import.meta.glob<FanChronicle>('./data/fan-chronicle/*.json', { eager: true, import: 'default' });
+for (const record of Object.values(fanRecords)) primeFanChronicle(record.year, record);
+const fanEditions = gameYears.map(year => {
+  const entry = getCachedFanChronicle(year);
   if (!entry) throw new Error(`Missing fan edition ${year}`);
   return entry;
-}));
+});
+export function getInitialFanEdition(path: string) {
+  const selection = selectionFromPath(path);
+  if (selection?.type === 'game') return getCachedFanChronicle(selection.id);
+  if (selection?.type === 'fan-tribute') {
+    const year = fanTributeYearFromId(selection.id);
+    return year == null ? undefined : getCachedFanChronicle(year);
+  }
+  return undefined;
+}
+
+export function getFanTributeRecords() {
+  return fanEditions.flatMap(entry => fanTributeRecords(entry).map(tribute => ({ entry, tribute })));
+}
 
 export function getFanEditions() {
   return fanEditions.map(entry => {
@@ -39,4 +60,23 @@ export function renderFanEdition(year: number) {
   const i = fanEditions.findIndex(entry => entry.year === year);
   if (i < 0) throw new Error(`Unknown fan edition ${year}`);
   return renderToStaticMarkup(<FanEditionPage entry={fanEditions[i]} previous={fanEditions[i - 1]?.year} next={fanEditions[i + 1]?.year} />);
+}
+
+// Theories are editorial reading files, so they use the same zero-script static
+// delivery as fan editions instead of hydrating the atlas.
+const theories = Object.values(import.meta.glob<Theory>('./data/theories/*.json', { eager: true, import: 'default' }))
+  .sort((a, b) => a.title.localeCompare(b.title));
+
+export function getTheories() {
+  return theories;
+}
+
+export function renderTheoryIndex() {
+  return renderToStaticMarkup(<TheoryIndexPage theories={theories} />);
+}
+
+export function renderTheory(id: string) {
+  const i = theories.findIndex(theory => theory.id === id);
+  if (i < 0) throw new Error(`Unknown theory ${id}`);
+  return renderToStaticMarkup(<TheoryArticlePage theory={theories[i]} previous={theories[i - 1]} next={theories[i + 1]} />);
 }

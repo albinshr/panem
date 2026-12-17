@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { primaryArtUrl } from '../../src/features/character-art/urls';
 import { characterArt, characterArtFor } from '../../src/data/character-art';
 import { EvidenceBasisSchema, RecordSourceSchema, type GameFile, type Person, type RecordSource } from '../../src/types/schema';
 
@@ -38,4 +39,10 @@ test('lookup cannot match fan characters, display names, inherited keys or an un
   for (const id of ['fan:katniss-everdeen', 'Katniss Everdeen', 'constructor', '__proto__', 'titus']) {
     assert.equal(characterArtFor(id), undefined, id);
   }
+});
+
+test('only stable primary IDs generate downloadable primary art URLs', () => {
+  assert.equal(primaryArtUrl('person:peeta-mellark'), '/images/characters/person/peeta-mellark.svg');
+  assert.equal(primaryArtUrl('tribute:074-rue'), '/images/characters/tribute/074-rue.svg');
+  for (const key of ['fan:1:fan-g001-d01-1', 'fan:1:../fan-g001-d01-1', 'person:../katniss', 'Katniss Everdeen']) assert.throws(() => primaryArtUrl(key));
 });

@@ -1,0 +1,6 @@
+/** Panem uses the same warm atlas palette for every mounted art box. */
+@mixin art-box { border: 1px solid var(--art-rule); background: var(--art-mat); }
+@mixin mount { @include art-box; }
+@mixin box { @include art-box; }
+@mixin caption { color: var(--muted-strong); font: .84rem/1.55 system-ui, sans-serif; }
+@mixin imprint { color: var(--gold); font: 600 .65rem/1.5 var(--font-label); letter-spacing: .07em; text-transform: uppercase; }

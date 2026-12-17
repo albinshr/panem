@@ -12,6 +12,7 @@ import {
   wildernessPois,
 } from './inhabited-geography';
 import { usePlateEntry } from '../../components/ArchiveMotion';
+import HomeMapGuide from '../home/HomeMapGuide';
 import MapControls from './MapControls';
 import type { MapLayerKey, MapLayerState } from './MapControls';
 import type { AtlasMode } from './MapControls';
@@ -22,6 +23,9 @@ import './map.scss';
 interface Props {
   selectedId: string | null;
   highlightedIds?: string[];
+  atlasNote?: string;
+  showHomeGuide?: boolean;
+  onReturnToArena?: () => void;
   onSelect: (id: string | null) => void;
 }
 
@@ -184,7 +188,7 @@ function districtShortLabel(id: string) {
 
 const initialZoomTier = tierForScale(1);
 
-export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props) {
+export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNote, showHomeGuide = false, onReturnToArena }: Props) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const titleId = `${uid}-panem-map-title`;
   const descId = `${uid}-panem-map-desc`;
@@ -751,7 +755,7 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
         role="group"
         aria-labelledby={`${titleId} ${descId}`}
       >
-        <title id={titleId}>{legacy ? 'District map of Panem' : 'Inhabited North America'}</title>
+        <title id={titleId}>{legacy ? 'Hunger Games district map of Panem' : 'Inhabited North America'}</title>
         <desc id={descId}>{legacy ? 'Thirteen districts and the Capitol in the original fan map.' : 'Settlements, production zones and rail corridors on a North American coastline.'} Placements are approximate.</desc>
         <defs>
           <EngravingDefs id={uid}/>
@@ -929,6 +933,8 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect }: Props
       </svg>
       </div>
       <MapControls mode={mode} layers={layers} onToggleLayer={toggleLayer} onZoomIn={zoomIn} onZoomOut={zoomOut} onReset={resetView} canZoomIn={zoomAbility.in} canZoomOut={zoomAbility.out} scaleBarRef={scaleBarRef} scaleTextRef={scaleTextRef}/>
+      {showHomeGuide && <HomeMapGuide />}
+      {(onReturnToArena || atlasNote) && <div className="atlas-context">{onReturnToArena ? <button type="button" onClick={onReturnToArena}>Back to arena</button> : atlasNote}</div>}
     </section>
   );
 }

@@ -1,8 +1,11 @@
 import { expect, test } from '@playwright/test';
 
-test('a character’s sourced illustration and film casting photo say different things', async ({ page, request }) => {
+test('a character’s portrait and documented story object are distinct', async ({ page, request }) => {
   await page.goto('/people/katniss-everdeen/');
   const panel = page.locator('#archive-panel');
+  await expect(panel.locator('.character-face')).toHaveAttribute('data-face-kind', 'illustration');
+  await expect(panel.locator('.secondary-art')).toHaveJSProperty('open', false);
+  await panel.locator('.secondary-art summary').click();
   const illustration = panel.locator('figure[data-art-key="person:katniss-everdeen"]');
   await expect(illustration).toHaveAttribute('data-art-kind', 'illustration');
   await expect(illustration).toContainText(/mockingjay pin/i);
@@ -12,16 +15,15 @@ test('a character’s sourced illustration and film casting photo say different 
   expect(image.ok()).toBe(true);
   expect(image.headers()['content-type']).toContain('image/svg+xml');
   expect(await image.text()).toContain('<svg');
-  const photo = panel.locator('figure').filter({has: page.locator('img[src*="cast-references/"]')});
-  await expect(photo).toContainText('Jennifer Lawrence');
-  await expect(photo.locator('a[href*="creativecommons.org/licenses/"]')).toHaveCount(1);
-  expect(await photo.locator('img').evaluate(async (node: HTMLImageElement) => { await node.decode(); return node.naturalWidth > 0; })).toBe(true);
+  await expect(panel.locator('.character-face img')).toHaveAttribute('src', '/images/faces/person/katniss-everdeen.svg');
 });
 
-test('an unnamed tribute gets its own mark without inheriting a cast photo', async ({ page }) => {
+test('an unnamed tribute gets an imagined portrait and no secondary art', async ({ page }) => {
   await page.goto('/tributes/051-d12-female/');
-  const art = page.locator('#archive-panel figure[data-art-key="tribute:051-d12-female"]');
-  await expect(art).toHaveAttribute('data-art-kind', 'archive-mark');
-  await expect(page.locator('#archive-panel img[src*="cast-references/"]')).toHaveCount(0);
-  await expect(art.locator('a[href$="/tribute/051-d12-female.svg"]')).toHaveCount(1);
+  const hero = page.locator('#archive-panel .character-face');
+  await expect(hero).toHaveAttribute('data-face-kind', 'illustration');
+  await expect(hero).toContainText('AI interpretation');
+  await expect(hero.locator('img')).toHaveAttribute('src', '/images/faces/tribute/051-d12-female.svg');
+  await expect(page.locator('#archive-panel .secondary-art')).toHaveCount(0);
+  await expect(page.locator('#archive-panel figure[data-art-key="tribute:051-d12-female"]')).toHaveCount(0);
 });

@@ -54,6 +54,7 @@ for (const path of files(dist).filter(p => p.endsWith(`${sep}index.html`) || p =
   const excluded = directives.includes('noindex') || directives.includes('none');
   const h1s = all.filter(e => e.tagName === 'h1');
   check(h1s.length === 1 && nonempty(text(h1s[0]) || attr(h1s[0], 'aria-label')), 'Expected a single meaningful prerendered H1', route);
+  if (route === '/') check(/hunger games map/i.test(title) && /hunger games map/i.test(text(h1s[0])), 'Homepage title and H1 must match the Hunger Games map search intent', route);
   if (route === '/404.html') {
     check(excluded && !canonical.length && /not found|404/i.test(title) && all.some(e => e.tagName === 'a' && attr(e, 'href') === '/'), '404 must be a noindex error document with a way home and no canonical', route);
     continue;

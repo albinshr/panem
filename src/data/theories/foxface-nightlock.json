@@ -1,0 +1,89 @@
+{
+  "id": "foxface-nightlock",
+  "title": "Did Foxface know the berries were nightlock?",
+  "question": "Was Foxface’s death an accident or a choice?",
+  "verdict": "unresolved",
+  "spoilerScope": "the-hunger-games",
+  "related": [
+    {
+      "type": "tribute",
+      "id": "074-foxface",
+      "label": "Foxface"
+    },
+    {
+      "type": "game",
+      "id": 74,
+      "label": "74th Hunger Games"
+    },
+    {
+      "type": "person",
+      "id": "katniss-everdeen",
+      "label": "Katniss Everdeen"
+    },
+    {
+      "type": "person",
+      "id": "peeta-mellark",
+      "label": "Peeta Mellark"
+    }
+  ],
+  "summary": "The book never says whether Foxface recognized the berries. Her caution supports an accident; the film’s plant-quiz scene leaves the intentional reading available.",
+  "analysis": [
+    "Foxface survives by staying out of fights, watching other tributes, and taking small amounts of food. That pattern supports an accident. She trusts the wrong food source because Peeta himself does not know the berries are poisonous.",
+    "The contrary reading depends on competence. The film shows Foxface testing herself on plants, so a viewer can infer that she recognized nightlock and chose death. The book does not include that scene or any statement of intent."
+  ],
+  "evidence": [
+    {
+      "side": "against",
+      "text": "Katniss finds Foxface with berries taken from Peeta’s supply and treats the death as a mistake. The narration gives Foxface no motive or final decision.",
+      "citations": [
+        {
+          "label": "The Hunger Games, chapters 23–24",
+          "basis": "book",
+          "source": {
+            "title": "\"Foxface\"",
+            "url": "https://thehungergames.fandom.com/wiki/%22Foxface%22",
+            "revisionId": 975910
+          }
+        }
+      ]
+    },
+    {
+      "side": "for",
+      "text": "The film adds plant study, which can support the inference that she knew what nightlock was. Jacqueline Emerson later said she personally played the death as intentional, while recalling that director Gary Ross saw it as accidental.",
+      "citations": [
+        {
+          "label": "The Hunger Games film and production comments",
+          "basis": "film",
+          "source": {
+            "title": "\"Foxface\"",
+            "url": "https://thehungergames.fandom.com/wiki/%22Foxface%22",
+            "revisionId": 975910
+          }
+        }
+      ]
+    },
+    {
+      "side": "context",
+      "text": "This is a real ambiguity in the text, not a hidden answer the archive can settle. The two readings change Foxface’s characterization, not the outcome of the Games.",
+      "citations": [
+        {
+          "label": "The Hunger Games, chapter 24",
+          "basis": "book",
+          "source": {
+            "title": "\"Foxface\"",
+            "url": "https://thehungergames.fandom.com/wiki/%22Foxface%22",
+            "revisionId": 975910
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "\"Foxface\"",
+      "url": "https://thehungergames.fandom.com/wiki/%22Foxface%22",
+      "revisionId": 975910
+    }
+  ],
+  "reviewedOn": "2026-12-16"
+}

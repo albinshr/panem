@@ -1,3 +1,5 @@
+import { hasFanChronicle } from '../../data/api';
+import { gameYears } from '../game/game-register';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { District, GameFile, Person } from '../../types/schema';
 import { EvidenceBadge } from '../../components/Badge';
@@ -13,11 +15,18 @@ export type SearchItem = {
   label: string;
   detail: string;
   basis?: EvidenceKind;
-  group: 'district' | 'game' | 'person' | 'fan';
+  group: 'district' | 'game' | 'person' | 'fan' | 'theory';
 } & (
   | { selection: ArchiveSelection }
   | { fanYear: number }
+  | { path: string }
 );
+
+function itemPath(item: SearchItem): string {
+  if ('fanYear' in item) return `/games/${item.fanYear}/#fan-chronicle`;
+  if ('path' in item) return item.path;
+  return selectionToPath(item.selection);
+}
 
 export function normalize(value: string): string {
   return value
@@ -57,7 +66,7 @@ function previewField<T extends District | GameFile>(record: T, field: keyof T &
   return basis && basis !== headline ? `${value} (${EVIDENCE_LABELS[basis]})` : value;
 }
 
-export function buildItems(games: GameFile[], districts: District[], people: Person[]): SearchItem[] {
+export function buildItems(games: GameFile[], districts: District[], people: Person[], fanCanonEnabled = false): SearchItem[] {
   const districtById = new Map(districts.map((district) => [district.id, district]));
   const items: SearchItem[] = [
     ...districts.map((district) => {
@@ -99,9 +108,10 @@ export function buildItems(games: GameFile[], districts: District[], people: Per
     });
   }
 
-  for (let year = 1; year <= 75; year++) {
+  for (const year of gameYears) {
     if (games.some(g => g.id === year) || partialVictorByYear.has(year)) continue;
-    items.push({ key: `year:${year}`, label: gameLabel(year), detail: 'No Games file', group: 'game', selection: { type: 'game', id: year } });
+    const fanAvailable = fanCanonEnabled && hasFanChronicle(year);
+    items.push({ key: `year:${year}`, label: gameLabel(year), detail: fanAvailable ? 'Fan-written · No book or film file' : 'No book or film file', basis: fanAvailable ? 'fan-story' : undefined, group: 'game' as const, selection: { type: 'game', id: year } });
   }
 
   for (const game of games) {
@@ -140,33 +150,55 @@ interface Props {
   games: GameFile[];
   districts: District[];
   people: Person[];
+  fanCanonEnabled: boolean;
   onOpen: (selection: ArchiveSelection) => void;
   onOpenFan?: (year: number) => void;
 }
 
-export default function SearchBar({ games, districts, people, onOpen, onOpenFan }: Props) {
+export default function SearchBar({ games, districts, people, fanCanonEnabled, onOpen, onOpenFan }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [activeKey, setActiveKey] = useState<string>();
   const [fanItems, setFanItems] = useState<SearchItem[] | null>(null);
+  const [theoryItems, setTheoryItems] = useState<SearchItem[] | null>(null);
   const [fanError, setFanError] = useState(false);
+  const [theoryError, setTheoryError] = useState(false);
   const showResults = open && Boolean(query.trim());
   useEffect(() => {
-    if (!showResults || fanItems) return;
+    if (!showResults || fanItems || !fanCanonEnabled) return;
     let current = true;
     setFanError(false);
     import('virtual:fan-search-index').then(({ default: rows }) => {
       if (!current) return;
-      setFanItems(rows.map(([name, year, district, victor], i) => ({
-        key: `fan:${i}`, label: name, fanYear: year, basis: 'fan-story' as const, group: 'fan' as const,
-        detail: ['Non-canon', gameLabel(year), district && `District ${district}`, victor ? 'victor' : 'tribute'].filter(Boolean).join(' · '),
+      setFanItems(rows.map(([name, year, district, victor, id], i) => ({
+        key: `fan:${i}`, label: name, basis: 'fan-story' as const, group: 'fan' as const,
+        detail: ['Fan-written', gameLabel(year), district && `District ${district}`, victor ? 'victor' : 'tribute'].filter(Boolean).join(' · '),
+        ...(id ? { selection: { type: 'fan-tribute' as const, id } } : { fanYear: year }),
       })));
     }).catch(() => { if (current) setFanError(true); });
     return () => { current = false; };
-  }, [showResults, fanItems]);
-  const items = useMemo(() => buildItems(games, districts, people), [games, districts, people]);
-  const results = useMemo(() => searchArchiveItems([...items, ...(fanItems ?? [])], query, 8), [items, fanItems, query]);
+  }, [showResults, fanItems, fanCanonEnabled]);
+  useEffect(() => {
+    if (!showResults || theoryItems) return;
+    let current = true;
+    setTheoryError(false);
+    import('virtual:theory-search-index').then(({ default: rows }) => {
+      if (!current) return;
+      setTheoryItems(rows.map(([title, id, question]) => ({
+        key: `theory:${id}`, label: title, basis: 'theory' as const, group: 'theory' as const,
+        detail: question,
+        path: `/theories/${id}/`,
+      })));
+    }).catch(() => { if (current) setTheoryError(true); });
+    return () => { current = false; };
+  }, [showResults, theoryItems]);
+  const items = useMemo(() => buildItems(games, districts, people, fanCanonEnabled), [games, districts, people, fanCanonEnabled]);
+  const results = useMemo(() => searchArchiveItems([
+    ...items,
+    ...(fanCanonEnabled ? fanItems ?? [] : []),
+    ...(theoryItems ?? []),
+  ], query, 8), [items, fanItems, theoryItems, query, fanCanonEnabled]);
   const activeIndex = Math.max(0, results.findIndex(item => item.key === activeKey));
 
   useEffect(() => {
@@ -191,13 +223,14 @@ export default function SearchBar({ games, districts, people, onOpen, onOpenFan 
 
   const choose = (item: SearchItem) => {
     // Fan entries never resolve to official people, even when a name matches exactly.
-    const path = 'fanYear' in item ? `/games/${item.fanYear}/#fan-chronicle` : selectionToPath(item.selection);
+    const path = itemPath(item);
     // Record the chosen result's path, never the raw query text.
     track('search', { path: `/search${path}`.slice(0, 64) });
     if ('fanYear' in item) {
       if (onOpenFan) onOpenFan(item.fanYear);
       else window.location.assign(path);
-    } else onOpen(item.selection);
+    } else if ('path' in item) window.location.assign(item.path);
+    else onOpen(item.selection);
     setQuery('');
     setOpen(false);
   };
@@ -221,6 +254,9 @@ export default function SearchBar({ games, districts, people, onOpen, onOpenFan 
   };
 
   const showOptions = showResults && results.length > 0;
+  const fanReady = !fanCanonEnabled || fanItems != null;
+  const fanFailure = fanCanonEnabled && fanError;
+  const loadingMessage = fanCanonEnabled ? 'Searching the fan archive and theories…' : 'Searching theories…';
 
   return (
     <div className="archive-search" ref={rootRef} onBlur={closeOnBlur}>
@@ -245,14 +281,14 @@ export default function SearchBar({ games, districts, people, onOpen, onOpenFan 
         onKeyDown={onKeyDown}
       />
       {showResults && <div className="search-results">
-        {(!fanItems || !showOptions) && <div className="search-empty" role="status" aria-live="polite">{
-          fanError ? (showOptions ? 'Fan chronicle search is unavailable.' : 'No matching archive records. Fan chronicle search is unavailable.')
-          : !fanItems ? 'Searching fan chronicles…' : 'No matching records. Try a name, district number, or Games year.'
+        {(!fanReady || !theoryItems || !showOptions) && <div className="search-empty" role="status" aria-live="polite">{
+          fanFailure || theoryError ? (showOptions ? 'Some archive results are unavailable.' : 'No matching archive records. Some archive results are unavailable.')
+          : !fanReady || !theoryItems ? loadingMessage : 'No matching records. Try a name, district number, or Games year.'
         }</div>}
         {showOptions && <div id="archive-search-results" role="listbox" aria-label="Matching archive records">
           {results.map((item, index) => (
             <a
-              href={'fanYear' in item ? `/games/${item.fanYear}/#fan-chronicle` : selectionToPath(item.selection)}
+              href={itemPath(item)}
               role="option"
               aria-selected={index === activeIndex}
               id={`search-result-${item.key}`}

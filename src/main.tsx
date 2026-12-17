@@ -1,7 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App';
-import { loadArchive } from './data/api';
+import { getFanChronicle, loadArchive, primeFanChronicle } from './data/api';
+import { fanTributeYearFromId } from './data/fan-chronicle/ids';
+import { selectionFromPath } from './features/archive/selection';
 import { track } from './lib/metrics';
 import { watchRouteHead } from './lib/routeHead';
 import './base.css';
@@ -16,9 +18,25 @@ const app = (
 );
 
 try {
-  await loadArchive();
   const path = (s: string) => s.replace(/\/+$/, '') || '/';
-  if (root.hasChildNodes() && path(root.dataset.page ?? '/') === path(location.pathname)) hydrateRoot(root, app);
+  const hydrate = root.hasChildNodes() && path(root.dataset.page ?? '/') === path(location.pathname);
+  const selection = selectionFromPath(location.pathname);
+  const restoreInitialFan = async () => {
+    const fanYear = selection?.type === 'game' ? selection.id
+      : selection?.type === 'fan-tribute' ? fanTributeYearFromId(selection.id)
+      : null;
+    if (!hydrate || fanYear == null) return;
+    const seed = document.getElementById('initial-fan-edition');
+    if (seed?.textContent) {
+      try {
+        primeFanChronicle(fanYear, JSON.parse(seed.textContent));
+        return;
+      } catch { /* Stale or damaged HTML: get only this year's validated asset. */ }
+    }
+    await getFanChronicle(fanYear);
+  };
+  await Promise.all([loadArchive(), restoreInitialFan()]);
+  if (hydrate) hydrateRoot(root, app);
   else createRoot(root).render(app);
 } catch {
   // Leave the prerendered record and its links readable when the data asset is unavailable.

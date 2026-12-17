@@ -1,0 +1,94 @@
+{
+  "id": "cinna-rebellion",
+  "title": "Was Cinna part of the rebellion?",
+  "question": "Did Cinna only sympathize with Katniss, or was he already working with the rebels?",
+  "verdict": "supported",
+  "spoilerScope": "catching-fire",
+  "related": [
+    {
+      "type": "person",
+      "id": "cinna",
+      "label": "Cinna"
+    },
+    {
+      "type": "person",
+      "id": "plutarch-heavensbee",
+      "label": "Plutarch Heavensbee"
+    },
+    {
+      "type": "game",
+      "id": 74,
+      "label": "74th Hunger Games"
+    },
+    {
+      "type": "game",
+      "id": 75,
+      "label": "75th Hunger Games"
+    }
+  ],
+  "summary": "The novels never call Cinna a member of the rebel network, but his choices point that way. The careful answer is supported involvement, not confirmed membership.",
+  "analysis": [
+    "Cinna asks for District 12, builds the girl on fire image, turns the wedding dress into a mockingjay, and trusts his later designs to people inside the conspiracy. Those choices give the rebels a symbol before the arena rescue becomes public.",
+    "The limit is explicitness. No chapter shows him taking orders, attending a rebel meeting, or knowing the details of the escape plan. His arrest proves that the Capitol read his work as defiance; it does not prove a formal chain of command."
+  ],
+  "evidence": [
+    {
+      "side": "for",
+      "text": "The mockingjay dress converts a Capitol wedding spectacle into rebel imagery. Cinna knows exactly what the transformation will mean to the districts and to Snow.",
+      "citations": [
+        {
+          "label": "Catching Fire, chapters 16–18",
+          "basis": "book",
+          "source": {
+            "title": "Cinna",
+            "url": "https://thehungergames.fandom.com/wiki/Cinna",
+            "revisionId": 973882
+          }
+        }
+      ]
+    },
+    {
+      "side": "for",
+      "text": "Cinna’s later designs reach Plutarch’s circle. That connection makes isolated protest less likely than cooperation, even though the books do not describe the arrangement.",
+      "citations": [
+        {
+          "label": "Catching Fire, chapter 27",
+          "basis": "book",
+          "source": {
+            "title": "Cinna",
+            "url": "https://thehungergames.fandom.com/wiki/Cinna",
+            "revisionId": 973882
+          }
+        }
+      ]
+    },
+    {
+      "side": "context",
+      "text": "The wiki draws the same boundary: involvement is likely, while the novels give no specific confirmation. The archive keeps that distinction instead of upgrading him to a proven operative.",
+      "citations": [
+        {
+          "label": "Hunger Games Wiki, Cinna",
+          "basis": "inference",
+          "source": {
+            "title": "Cinna",
+            "url": "https://thehungergames.fandom.com/wiki/Cinna",
+            "revisionId": 973882
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cinna",
+      "url": "https://thehungergames.fandom.com/wiki/Cinna",
+      "revisionId": 973882
+    },
+    {
+      "title": "The Hunger Games: Catching Fire",
+      "url": "https://thehungergames.fandom.com/wiki/The_Hunger_Games:_Catching_Fire",
+      "revisionId": 971968
+    }
+  ],
+  "reviewedOn": "2026-12-16"
+}

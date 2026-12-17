@@ -1,0 +1,94 @@
+{
+  "id": "gale-bomb-design",
+  "title": "Did Gale design the bomb that killed Prim?",
+  "question": "How much of the City Circle weapon came from Gale and Beetee?",
+  "verdict": "supported",
+  "spoilerScope": "mockingjay",
+  "related": [
+    {
+      "type": "person",
+      "id": "gale-hawthorne",
+      "label": "Gale Hawthorne"
+    },
+    {
+      "type": "person",
+      "id": "primrose-everdeen",
+      "label": "Primrose Everdeen"
+    },
+    {
+      "type": "person",
+      "id": "alma-coin",
+      "label": "Alma Coin"
+    }
+  ],
+  "summary": "Gale helped design the double-explosion tactic, but that does not prove he chose the target or ordered the drop. The narrow design link is supported; full culpability is not.",
+  "analysis": [
+    "Gale and Beetee work on weapons that use a first explosion to draw in rescuers and a second to kill them. The City Circle attack follows that logic closely enough that Katniss cannot separate the weapon from the people who devised it.",
+    "Design is not command. The books do not show Gale selecting Capitol children, marking the craft as Capitol aid, or authorizing Prim’s deployment. Coin’s role in ordering the operation matters when assigning responsibility."
+  ],
+  "evidence": [
+    {
+      "side": "for",
+      "text": "Gale works with Beetee on weapons built around a delayed second blast. The same tactical pattern appears in the City Circle.",
+      "citations": [
+        {
+          "label": "Mockingjay, chapters 13 and 24",
+          "basis": "book",
+          "source": {
+            "title": "Gale Hawthorne",
+            "url": "https://thehungergames.fandom.com/wiki/Gale_Hawthorne",
+            "revisionId": 975932
+          }
+        }
+      ]
+    },
+    {
+      "side": "context",
+      "text": "Prim is killed while serving as a medic. Her presence in the Capitol is itself suspicious because she is below District 13’s normal soldier age.",
+      "citations": [
+        {
+          "label": "Mockingjay, chapter 24",
+          "basis": "book",
+          "source": {
+            "title": "Primrose Everdeen",
+            "url": "https://thehungergames.fandom.com/wiki/Primrose_Everdeen",
+            "revisionId": 976013
+          }
+        }
+      ]
+    },
+    {
+      "side": "against",
+      "text": "No passage shows Gale ordering the drop or choosing the victims. Treating him as the sole author of Prim’s death goes beyond the evidence.",
+      "citations": [
+        {
+          "label": "Mockingjay, chapters 24–27",
+          "basis": "book",
+          "source": {
+            "title": "Gale Hawthorne",
+            "url": "https://thehungergames.fandom.com/wiki/Gale_Hawthorne",
+            "revisionId": 975932
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Gale Hawthorne",
+      "url": "https://thehungergames.fandom.com/wiki/Gale_Hawthorne",
+      "revisionId": 975932
+    },
+    {
+      "title": "Primrose Everdeen",
+      "url": "https://thehungergames.fandom.com/wiki/Primrose_Everdeen",
+      "revisionId": 976013
+    },
+    {
+      "title": "Bombings",
+      "url": "https://thehungergames.fandom.com/wiki/Bombings",
+      "revisionId": 968256
+    }
+  ],
+  "reviewedOn": "2026-12-16"
+}

@@ -31,6 +31,7 @@ test('records and map controls work with production CSP and clipboard permission
   const manual = page.getByRole('dialog', { name: 'Share this record' });
   await expect(manual.getByRole('textbox')).toHaveValue(page.url());
   await manual.getByRole('button', { name: 'Done' }).click();
+  await page.getByRole('button', { name: 'Panem map', exact: true }).click();
   await page.getByRole('button', { name: 'North America', exact: true }).click();
   await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
   expect(violations).toEqual([]);

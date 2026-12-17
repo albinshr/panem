@@ -3,7 +3,7 @@ import { plainClick } from './RecordLink';
 import { SITE_NAME } from '../config/site';
 import { navigateTo } from '../features/archive/selection';
 
-const categories = { games: 'Games', districts: 'Districts', people: 'People', 'field-notes': 'Fan archive' } as const;
+const categories = { games: 'Games', districts: 'Districts', people: 'People', 'field-notes': 'Fan archive', theories: 'Theories' } as const;
 
 // The final crumb is text. Both ancestors remain useful links in the prerendered page.
 export default function Breadcrumbs({ category, current, onHome }: {

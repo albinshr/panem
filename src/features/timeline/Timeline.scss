@@ -1,0 +1,6 @@
+.timeline.year-ruler {
+  display: none !important;
+}
+.timeline.year-ruler[aria-hidden="true"] {
+  opacity: 0;
+}

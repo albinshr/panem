@@ -1,6 +1,9 @@
 import type { District, GameFile, Person } from '../types/schema';
 import type { FanChronicle } from './fan-chronicle/schema';
+import { getCachedFanChronicle, primeFanChronicle } from './fan-chronicle/cache';
 import archiveUrl from 'virtual:archive-url';
+
+export { getCachedFanChronicle, primeFanChronicle, subscribeFanChronicle } from './fan-chronicle/cache';
 
 function all<T>(modules: Record<string, unknown>): T[] {
   return Object.values(modules) as T[];
@@ -94,11 +97,32 @@ export function getArchiveSnapshot(): { districts: District[]; games: GameFile[]
   return { districts, games, people };
 }
 
-// This wiki tells an alternative history. Its records are loaded per year on
-// demand, and never enter the official rosters, victory counts or daily quiz.
-const fanFiles = import.meta.glob<FanChronicle>('./fan-chronicle/*.json', { import: 'default' });
+// Only the build server has the full alternate history. The client gets a URL
+// manifest, NOT imported rosters (including for tiny victor-index files).
+// Object.keys(glob) lets Vite list files without importing any of them in dev.
+const fanPaths = new Set(Object.keys(import.meta.glob('./fan-chronicle/*.json')));
 const fanPath = (year: number) => `./fan-chronicle/${String(year).padStart(3, '0')}.json`;
-export const hasFanChronicle = (year: number) => Object.hasOwn(fanFiles, fanPath(year));
+export const hasFanChronicle = (year: number) => fanPaths.has(fanPath(year));
+
+const pendingFan = new Map<number, Promise<FanChronicle>>();
 export async function getFanChronicle(year: number): Promise<FanChronicle | undefined> {
-  return fanFiles[fanPath(year)]?.();
+  const cached = getCachedFanChronicle(year);
+  if (cached) return cached;
+  if (import.meta.env.SSR || !hasFanChronicle(year)) return undefined;
+  let pending = pendingFan.get(year);
+  if (!pending) {
+    // A plain JSON request, unlike a rejected ES module import, can be retried.
+    pending = (async () => {
+      // Dev serves raw JSON directly. Do not evaluate the production URL glob:
+      // its 75 tiny wrapper modules otherwise become 75 separate dev requests.
+      const path = fanPath(year);
+      const url = import.meta.env.DEV ? new URL(/* @vite-ignore */ path, import.meta.url).href
+        : (await import('./fan-asset-urls')).default[path];
+      const response = await fetch(url, { headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error(`Fan account ${year}: HTTP ${response.status}`);
+      return primeFanChronicle(year, await response.json());
+    })().finally(() => { pendingFan.delete(year); });
+    pendingFan.set(year, pending);
+  }
+  return pending;
 }

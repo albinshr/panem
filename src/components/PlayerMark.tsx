@@ -1,9 +1,9 @@
-import { markPath, markSeed, type PlayerIdentity } from '../features/character-art/mark';
-import '../features/character-art/character-art.scss';
+import { faceImageUrl } from '../features/portraits/face';
+import type { PlayerIdentity } from '../features/character-art/mark';
+import './human-thumbnail.scss';
 
-/** Decorative beside an existing record name. One path; no external artwork or extra tab stop. */
-export default function PlayerMark({ recordKey }: PlayerIdentity) {
-  return <svg className="player-mark" data-art-key={recordKey} aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 32 32">
-    <path d={markPath(markSeed(recordKey))} stroke="currentColor" fill="none" strokeWidth="1.9" strokeLinejoin="bevel" />
-  </svg>;
+/** The adjacent text names the player; the face is decorative and never a separate control. */
+export default function PlayerMark({ recordKey, name }: PlayerIdentity) {
+  return <img className="player-mark" data-art-key={recordKey} src={faceImageUrl(recordKey)}
+    width="44" height="44" loading="lazy" decoding="async" alt="" aria-hidden="true" title={`${name} · AI interpretation`} />;
 }

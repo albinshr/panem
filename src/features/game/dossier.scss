@@ -10,7 +10,7 @@
   .file-attribution, .file-note { color: var(--muted-strong); font-size: 13px; line-height: 1.5; }
   .file-attribution { display: block; margin-top: 4px; }
   .file-note { margin: 14px 0; }
-  .file-copy, .file-section p { font-size: 15px; line-height: 1.65; color: var(--text); }
+  .file-section p { font-size: 15px; line-height: 1.65; color: var(--text); }
   .file-section { margin: 22px 0; }
   .file-section h2 { margin-bottom: 6px; font: 500 13px/1.5 'Science Gothic',system-ui,sans-serif; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); }
   .file-register { border-top: 1px solid var(--line); }
@@ -40,6 +40,12 @@
   .file-turns { display: flex; gap: 10px; margin-top: 20px; padding-top: 5px; border-top: 1px solid var(--line); }
   .file-turns a { padding: 12px 2px; font-size: 13px; }
   .file-turns a + a { margin-left: auto; }
+}
+// When the fan account is the principal reading, give it the full text column.
+.game-dossier.fan-led-dossier {
+  .file-stamp { margin-block: 8px 18px; color: var(--muted); font-size: 12px; }
+  .fan-chronicle { margin: 18px 0; padding: 14px 0 0; border-inline-start: 0; }
+  .fan-chronicle h2 { color: var(--gold); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .game-dossier .file-register[open] > :not(summary) { animation: file-open 160ms ease-out both; }

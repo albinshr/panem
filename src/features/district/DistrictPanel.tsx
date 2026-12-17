@@ -109,8 +109,8 @@ export default function DistrictPanel({ district, games, people, onOpen, onClose
         {otherPeople.map(person => <RecordLink className="victor-row" key={person.id} selection={{ type: 'person', id: person.id }} onOpen={onOpen}><RosterName record={person} districtBasis={basis} /></RecordLink>)}
       </section>}
       <p className="dossier-note">Source tags identify the account used here. A question mark marks a detail the books don’t confirm.</p>
-      <RecordSources sources={district.sources ?? []} />
       {relatedLinks.length > 0 && <section><h2 className="section-title">Continue exploring</h2>{relatedLinks.map(link => <RecordLink className="continue-row" key={selectionKey(link.selection)} selection={link.selection} onOpen={onOpen}><span className="continue-label">{link.label}</span><span className="continue-meta">{link.meta}</span></RecordLink>)}</section>}
+      <RecordSources sources={district.sources ?? []} />
     </aside>
   );
 }

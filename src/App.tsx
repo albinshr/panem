@@ -1,8 +1,9 @@
 import { SITE_NAME, pageTitle } from './config/site';
 import { ROUTE_CHANGE } from './lib/routeHead';
 import { FIRST_GAME, LAST_GAME } from './features/game/game-register';
-import { Fragment, useSyncExternalStore, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import PanemMap from './features/map/PanemMap';
+import GameAtlas from './features/arena/GameAtlas';
 import DistrictPanel from './features/district/DistrictPanel';
 import { useRecordEntry } from './components/ArchiveMotion';
 import ExploreMenu from './components/ExploreMenu';
@@ -17,7 +18,12 @@ import SearchPage from './features/search/SearchPage';
 import Timeline from './features/timeline/Timeline';
 import TimelinePage from './features/timeline/TimelinePage';
 import { getArchiveSnapshot } from './data/api';
+import { fanTributeDistrictFromId, fanTributeYearFromId } from './data/fan-chronicle/ids';
 import { findTributeAppearance, selectionForTribute, selectionLabel } from './features/archive/derive';
+import FanTributePanel from './features/fan-chronicle/FanTributePanel';
+import FanHiddenPanel from './features/fan-chronicle/FanHiddenPanel';
+import FanCanonToggle from './components/FanCanonToggle';
+import { useFanCanonPreference } from './features/archive/useFanCanon';
 import FieldNotes from './features/field-notes/FieldNotes';
 import IndexPage from './features/index-pages/IndexPage';
 import {
@@ -49,6 +55,9 @@ function selectionExists(selection: ArchiveSelection, data: ArchiveData): boolea
   if (selection.type === 'person') {
     return data.people.some((person) => person.id === selection.id);
   }
+  if (selection.type === 'fan-tribute') {
+    return fanTributeYearFromId(selection.id) != null;
+  }
   return Boolean(findTributeAppearance(data.games, selection.id));
 }
 
@@ -77,6 +86,11 @@ function highlightedSvgIdsForSelection(selection: ArchiveSelection, data: Archiv
     return appearance ? svgIdsForDistrictIds([appearance.tribute.districtId], data.districts) : [];
   }
 
+  if (selection.type === 'fan-tribute') {
+    const districtId = fanTributeDistrictFromId(selection.id);
+    return districtId ? svgIdsForDistrictIds([districtId], data.districts) : [];
+  }
+
   const game = data.games.find((candidate) => candidate.id === selection.id);
   if (!game) return [];
 
@@ -96,16 +110,6 @@ function selectionFromLocation(): ArchiveSelection | null {
   return selectionFromHash(window.location.hash) ?? selectionFromPath(window.location.pathname);
 }
 
-// Match sequential keyboard navigation to the reading order of the stacked layout.
-const compactQuery = '(max-width: 800px)';
-const compactSnapshot = () => window.matchMedia(compactQuery).matches;
-function onLayoutChange(notify: () => void) {
-  const media = window.matchMedia(compactQuery);
-  media.addEventListener('change', notify);
-  return () => media.removeEventListener('change', notify);
-}
-const serverLayout = () => false;
-
 export default function App({ initialPath }: { initialPath?: string }) {
   const [data] = useState<ArchiveData | null>(getArchiveSnapshot);
   const [selection, setSelection] = useState<ArchiveSelection | null>(() =>
@@ -114,8 +118,8 @@ export default function App({ initialPath }: { initialPath?: string }) {
   const [indexPage, setIndexPage] = useState<IndexPath | null>(() =>
     indexFromPath(initialPath ?? window.location.pathname),
   );
-  const compact = useSyncExternalStore(onLayoutChange, compactSnapshot, serverLayout);
   const { passport, markVisited, answerDaily } = usePassport();
+  const [fanCanonEnabled, setFanCanonEnabled] = useFanCanonPreference();
 
   useEffect(() => {
     const syncFromLocation = () => {
@@ -169,11 +173,12 @@ export default function App({ initialPath }: { initialPath?: string }) {
     if (!data || !selection || !selectionExists(selection, data)) return null;
     return selection;
   }, [data, selection]);
+  const fanTributeHidden = validSelection?.type === 'fan-tribute' && !fanCanonEnabled;
 
   useRecordEntry(validSelection ? selectionToPath(validSelection) : indexPage ?? '/');
 
   useEffect(() => {
-    if (!data || !validSelection) return;
+    if (!data || !validSelection || fanTributeHidden) return;
     if (validSelection.type === 'game' && !data.games.some(g => g.id === validSelection.id)) return;
     if (validSelection.type === 'tribute') {
       const appearance = findTributeAppearance(data.games, validSelection.id);
@@ -183,7 +188,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
       }
     }
     markVisited(validSelection);
-  }, [data, validSelection, markVisited]);
+  }, [data, validSelection, fanTributeHidden, markVisited]);
 
   // Date-dependent: compute after mount so prerendered HTML hydrates cleanly.
   const [dailyQuestion, setDailyQuestion] = useState<ReturnType<typeof getDailyQuestion>>(null);
@@ -207,28 +212,32 @@ export default function App({ initialPath }: { initialPath?: string }) {
     track('pageview', { path: !selection && indexPage ? `/${indexPage}` : selectionToPath(selection) });
   }, [selection, indexPage]);
 
+  const fanTitleOverride = useRef(false);
   useEffect(() => {
-    if (!import.meta.env.DEV) return; // Production titles come from the same head as the static HTML.
-    if (!data || !validSelection) {
+    // Production titles normally come from the route head. Override only while
+    // a fan record is hidden, then restore that record's title if it is switched back on.
+    if (!import.meta.env.DEV && !fanTributeHidden && !fanTitleOverride.current) return;
+    if (!data) return;
+    if (fanTributeHidden) document.title = pageTitle('Fan canon hidden');
+    else if (validSelection) document.title = pageTitle(selectionLabel(validSelection, data.games, data.districts, data.people));
+    else if (import.meta.env.DEV) {
       document.title = indexPage
         ? pageTitle(indexPage === 'field-notes' ? 'Fan archive' : indexPage === 'reading-room' ? 'Reading room' : indexPage[0].toUpperCase() + indexPage.slice(1))
         : SITE_NAME;
-      return;
     }
-    const label = selectionLabel(validSelection, data.games, data.districts, data.people);
-    document.title = pageTitle(label);
-  }, [data, validSelection, indexPage]);
+    fanTitleOverride.current = fanTributeHidden;
+  }, [data, validSelection, indexPage, fanTributeHidden]);
 
   const announcement =
     data && validSelection
-      ? selectionLabel(validSelection, data.games, data.districts, data.people)
+      ? fanTributeHidden ? 'Fan canon hidden' : selectionLabel(validSelection, data.games, data.districts, data.people)
       : indexPage ? `${indexPage} index` : 'Atlas home';
 
   useEffect(() => {
     if (!userNavigated.current) return;
     userNavigated.current = false;
     if (validSelection || indexPage) {
-      document.querySelector<HTMLElement>('#panel-heading')?.focus();
+      document.querySelector<HTMLElement>('#panel-heading')?.focus({ preventScroll: window.scrollY === 0 });
       return;
     }
     const target =
@@ -240,9 +249,9 @@ export default function App({ initialPath }: { initialPath?: string }) {
   }, [validSelection, indexPage]);
 
   const highlightedIds = useMemo(() => {
-    if (!data || !validSelection) return [];
+    if (!data || !validSelection || fanTributeHidden) return [];
     return highlightedSvgIdsForSelection(validSelection, data);
-  }, [data, validSelection]);
+  }, [data, validSelection, fanTributeHidden]);
 
   const onMapSelect = useCallback(
     (svgId: string | null) => {
@@ -285,6 +294,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
       question={dailyQuestion}
       daily={passport.daily}
       visited={passport.visited}
+      fanCanonEnabled={fanCanonEnabled}
       onClose={() => openSelection(null)}
       onAnswerDaily={answerDaily}
       onOpen={openSelection}
@@ -294,11 +304,13 @@ export default function App({ initialPath }: { initialPath?: string }) {
   if (!validSelection && indexPage === 'about') {
     panel = <AboutPanel onClose={() => openSelection(null)} />;
   } else if (!validSelection && indexPage === 'field-notes') {
-    panel = <FieldNotes onOpen={openSelection} onClose={() => openSelection(null)} />;
+    panel = fanCanonEnabled
+      ? <FieldNotes onOpen={openSelection} onClose={() => openSelection(null)} />
+      : <FanHiddenPanel onClose={() => openSelection(null)} onEnable={() => setFanCanonEnabled(true)} />;
   } else if (!validSelection && indexPage === 'timeline') {
     panel = <TimelinePage games={data.games} people={data.people} onOpen={openSelection} onClose={() => openSelection(null)} />;
   } else if (!validSelection && indexPage === 'search') {
-    panel = <SearchPage games={data.games} districts={data.districts} people={data.people} onOpen={openSelection} onClose={() => openSelection(null)} />;
+    panel = <SearchPage games={data.games} districts={data.districts} people={data.people} fanCanonEnabled={fanCanonEnabled} onOpen={openSelection} onClose={() => openSelection(null)} />;
   } else if (!validSelection && indexPage && indexPage !== 'field-notes' && indexPage !== 'reading-room' && indexPage !== 'about' && indexPage !== 'timeline' && indexPage !== 'search') {
     panel = (
       <IndexPage
@@ -307,6 +319,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
         districts={data.districts}
         games={data.games}
         people={data.people}
+        fanCanonEnabled={fanCanonEnabled}
         onOpen={openSelection}
         onClose={() => openSelection(null)}
       />
@@ -324,18 +337,29 @@ export default function App({ initialPath }: { initialPath?: string }) {
   } else if (validSelection?.type === 'game') {
     const game = data.games.find((candidate) => candidate.id === validSelection.id);
     if (!game) {
-      panel = <MissingGamePanel year={validSelection.id} people={data.people} onOpen={openSelection} onClose={() => openSelection(null)} />;
+      panel = <MissingGamePanel year={validSelection.id} people={data.people} fanCanonEnabled={fanCanonEnabled} onOpen={openSelection} onClose={() => openSelection(null)} />;
     } else {
       panel = (
         <GamePanel
           game={game}
           districts={data.districts}
           people={data.people}
+          fanCanonEnabled={fanCanonEnabled}
           onOpen={openSelection}
           onClose={() => openSelection(null)}
         />
       );
     }
+  } else if (validSelection?.type === 'fan-tribute') {
+    panel = fanCanonEnabled ? (
+      <FanTributePanel
+        key={validSelection.id}
+        selection={validSelection}
+        districts={data.districts}
+        onOpen={openSelection}
+        onClose={() => openSelection(null)}
+      />
+    ) : <FanHiddenPanel onClose={() => openSelection(null)} onEnable={() => setFanCanonEnabled(true)} />;
   } else if (validSelection?.type === 'person' || validSelection?.type === 'tribute') {
     panel = (
       <PersonPanel
@@ -349,22 +373,41 @@ export default function App({ initialPath }: { initialPath?: string }) {
     );
   }
 
-  const map = <PanemMap key="atlas" selectedId={selectedSvgId} highlightedIds={highlightedIds} onSelect={onMapSelect} />;
+  const home = !validSelection && !indexPage;
+  const selectedGame = validSelection?.type === 'game' ? data.games.find(game => game.id === validSelection.id) : undefined;
+  const map = validSelection?.type === 'game'
+    ? <GameAtlas key={`game-atlas-${validSelection.id}`} year={validSelection.id} game={selectedGame} highlightedIds={highlightedIds} fanCanonEnabled={fanCanonEnabled} onSelect={onMapSelect} />
+    : <PanemMap key="atlas" selectedId={selectedSvgId} highlightedIds={highlightedIds} onSelect={onMapSelect} showHomeGuide={home} />;
   const file = <Fragment key="file">{panel}</Fragment>;
-  const Masthead = panel ? 'div' : 'h1';
+  const indexReadLabel = indexPage === 'field-notes' ? 'Fan archive'
+    : indexPage === 'reading-room' ? 'Reading room'
+    : indexPage === 'about' ? 'About the archive'
+    : indexPage ? indexPage[0].toUpperCase() + indexPage.slice(1)
+    : null;
+  const selectedReadLabel = validSelection ? selectionLabel(validSelection, data.games, data.districts, data.people) : null;
+  const readLabel = fanTributeHidden ? 'fan canon notice'
+    : validSelection?.type === 'fan-tribute' && selectedReadLabel === validSelection.id ? 'fan tribute record'
+    : selectedReadLabel ?? indexReadLabel;
+  const readBelow = readLabel ? <a key="read-below" className="read-below" href="#panel-heading" onClick={(event) => {
+    event.preventDefault();
+    const heading = document.querySelector<HTMLElement>('#panel-heading');
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: 'start' });
+  }}><span>Read {readLabel}</span><span aria-hidden="true">↓</span></a> : null;
   return (
     <div className="shell" data-view={validSelection?.type ?? indexPage ?? 'home'}>
       <a className="skip-link" href={panel ? '#archive-panel' : '#atlas-main'}>{panel ? 'Skip to archive panel' : 'Skip to map'}</a>
       <div className="sr-only" aria-live="polite" aria-atomic="true">{announcement}</div>
       <header>
-        <Masthead className="brand"><a className="brand-link" href="/" onClick={event => {
+        <div className="brand"><a className="brand-link" href="/" onClick={event => {
           if (!plainClick(event)) return;
           event.preventDefault(); openSelection(null);
-        }}><img className="brand-seal" src="/atlas-seal.svg" alt="" width="36" height="36" /><span>{SITE_NAME}</span></a>{!panel && <span className="sr-only">: Hunger Games map and archive</span>}</Masthead>
+        }}><img className="brand-seal" src="/atlas-seal.svg" alt="" width="36" height="36" /><span>{SITE_NAME}</span></a></div>
         <SearchBar
           games={data.games}
           districts={data.districts}
           people={data.people}
+          fanCanonEnabled={fanCanonEnabled}
           onOpen={openSelection}
           onOpenFan={year => {
             openSelection({ type: 'game', id: year });
@@ -372,13 +415,17 @@ export default function App({ initialPath }: { initialPath?: string }) {
             window.dispatchEvent(new HashChangeEvent('hashchange'));
           }}
         />
-        <ExploreMenu current={validSelection ? null : indexPage} onOpen={openIndex} />
+        <div className="header-actions">
+          <FanCanonToggle enabled={fanCanonEnabled} onChange={setFanCanonEnabled} />
+          <ExploreMenu current={validSelection ? null : indexPage} fanCanonEnabled={fanCanonEnabled} onOpen={openIndex} />
+        </div>
       </header>
       <main id="atlas-main" tabIndex={-1}>
-        {compact && (validSelection || indexPage) ? [file, map] : [map, file]}
+        {[map, readBelow, file]}
       </main>
       <Timeline
         games={data.games}
+        fanCanonEnabled={fanCanonEnabled}
         selectedGameId={validSelection?.type === 'game' ? validSelection.id : null}
         onSelect={(gameId) => openSelection({ type: 'game', id: gameId })}
       />

@@ -25,11 +25,11 @@ export function fanIndex() {
       for (const filename of readdirSync(directory).filter(f => /^\d{3}\.json$/.test(f)).sort()) {
         const path = join(directory, filename)
         if (isBuild) this.addWatchFile(path)
-        const { year, roster, victors } = JSON.parse(readFileSync(path, 'utf8'))
-        for (const { name, district } of roster) rows.push([name, year, district, victors.includes(name) ? 1 : 0])
-        for (const name of victors) {
-          if (!roster.some(row => row.name === name)) rows.push([name, year, null, 1])
-        }
+        const { id: entryId, year, roster, victors } = JSON.parse(readFileSync(path, 'utf8'))
+        for (const { id, name, district } of roster) rows.push([name, year, district, victors.includes(name) ? 1 : 0, id])
+        victors.forEach((name, index) => {
+          if (!roster.some(row => row.name === name)) rows.push([name, year, null, 1, `${entryId}-victor-${index + 1}`])
+        })
       }
       return `export default ${JSON.stringify(rows)}`
     },

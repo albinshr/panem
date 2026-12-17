@@ -5,7 +5,8 @@ import Breadcrumbs from '../../components/Breadcrumbs';
 import CharacterIllustration from '../../components/CharacterIllustration';
 import '../../components/dossier.scss';
 import RecordLink from '../../components/RecordLink';
-import CastReference from '../../components/CastReference';
+import CharacterFace from '../../components/CharacterFace';
+import { characterArtFor } from '../../data/character-art';
 import RecordSources from '../../components/RecordSources';
 import CopyLinkButton from '../../components/CopyLinkButton';
 import CorrectionLink from '../../components/CorrectionLink';
@@ -69,6 +70,8 @@ export default function PersonPanel({ selection, games, districts, people, onOpe
     : 'Tribute record';
   const ownFlags = new Set(profile.person?.uncertain ?? profile.tribute?.uncertain ?? []);
   const record = profile.person ?? profile.tribute;
+  const identityKey = profile.person ? `person:${profile.person.id}` : `tribute:${profile.key}`;
+  const motif = characterArtFor(profile.key);
   const basis = evidenceFor(record);
   const nameBasis = evidenceFor(record, 'name');
   const namedVersion = !!record?.fieldBasis?.name && nameBasis === basis && basis !== 'book';
@@ -130,9 +133,11 @@ export default function PersonPanel({ selection, games, districts, people, onOpe
       <h1 id="panel-heading" tabIndex={-1}>{profile.name}{ownFlags.has('name') && <Uncertain />}</h1>
       {nameBasis && nameBasis !== basis && <p className="evidence-field">Name in this record <EvidenceBadge basis={nameBasis} /></p>}
       <div className="dossier-byline"><RecordLink selection={{ type: 'district', id: profile.districtId }} onOpen={onOpen}>{district?.name ?? `District ${profile.districtId}`}</RecordLink>{ownFlags.has('districtId') && <Uncertain />}<EvidenceBadge basis={evidenceFor(record, 'districtId')} unless={basis} /></div>
-      <CharacterIllustration recordKey={profile.person ? `person:${profile.person.id}` : `tribute:${profile.key}`} name={profile.name} districtId={profile.districtId} gameId={profile.tribute?.gameId} />
+      <CharacterFace recordKey={identityKey} name={profile.name} />
+      {motif && <details className="secondary-art"><summary>Story object: {motif.label}</summary>
+        <CharacterIllustration recordKey={identityKey} name={profile.name} districtId={profile.districtId} gameId={profile.tribute?.gameId} />
+      </details>}
       {(profile.person?.bio ?? profile.tribute?.bio) && <p className="person-bio">{profile.person?.bio ?? profile.tribute?.bio}{ownFlags.has('bio') && <Uncertain />} <EvidenceBadge basis={evidenceFor(record, 'bio')} unless={basis} /></p>}
-      {profile.person && <CastReference personId={profile.person.id} />}
       {(profile.appearances.length > 0 || isVictorRecord) && <dl className="dossier-ledger">
         <div><dt>Game files</dt><dd>{profile.appearances.length}</dd></div>
         <div><dt>Victory record</dt><dd>{unknownWin ? <>Victor<small>Year unknown</small></> : profile.gamesWon.length ? <>{profile.gamesWon.length}<small>{profile.gamesWon.length === 1 ? 'victory' : 'victories'}</small></> : <small>None recorded</small>}</dd></div>
@@ -163,8 +168,8 @@ export default function PersonPanel({ selection, games, districts, people, onOpe
       })}
       {unarchivedWins.length > 0 && <section><h2 className="section-title">Victories without a game file</h2>{unarchivedWins.map(id => <p className="missing-record" key={id}><RecordLink selection={{ type: 'game', id }} onOpen={onOpen}>{gameLabel(id)}</RecordLink>{ownFlags.has('gamesWon') && <Uncertain />}<EvidenceBadge basis={winYearBasis} unless={basis} /></p>)}</section>}
       {(ownFlags.size > 0 || hasUncertainKills || profile.appearances.some(({ tribute, placement }) => tribute.uncertain?.length || placement?.uncertain?.length)) && <p className="dossier-note">A question mark marks a detail the books don’t confirm. Source tags identify the account used here; other versions may share the detail.</p>}
-      <RecordSources sources={sources} />
       {relatedLinks.length > 0 && <section><h2 className="section-title">Continue exploring</h2>{relatedLinks.map(link => <RecordLink className="continue-row" key={selectionKey(link.selection)} selection={link.selection} onOpen={onOpen}><span className="continue-label">{link.label}</span><span className="continue-meta">{link.meta}</span></RecordLink>)}</section>}
+      <RecordSources sources={sources} />
     </aside>
   );
 }

@@ -1,0 +1,15 @@
+.elimination-study {
+  margin: 1.35rem 0; padding-top: .8rem; border-top: 1px solid var(--gold-dim);
+  h2 { color: var(--gold); font: 500 .82rem/1.5 var(--font-display); text-transform: uppercase; letter-spacing: .1em; }
+  .chronology-note { color: var(--muted-strong); font-size: .83rem; line-height: 1.5; margin-block: .3rem 1rem; }
+  ol, ul { list-style: none; margin: 0; padding: 0; }
+  .elimination-groups { margin-left: 3px; border-left: 1px solid var(--line); padding-left: 15px; }
+  .elimination-groups > li { position: relative; padding-bottom: .9rem; }
+  .elimination-groups > li::before { content: ''; position: absolute; top: .42rem; left: -18px; height: 5px; width: 5px; background: var(--gold-dim); }
+  h3 { color: var(--gold); font: 600 .78rem/1.45 system-ui,sans-serif; }
+  ul li { padding: .35rem 0; font-size: .875rem; line-height: 1.4; overflow-wrap: anywhere; }
+  ul li + li { border-top: 1px dotted var(--line); }
+  small { color: var(--muted); font-size: .72rem; margin-left: .3rem; }
+  ul p { font-size: .78rem; color: var(--muted-strong); }
+  [data-band='unknown']::before { border: 1px solid var(--gold-dim); background: var(--panel); }
+}

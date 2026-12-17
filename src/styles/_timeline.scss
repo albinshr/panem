@@ -1,9 +1,13 @@
 // On record routes the year ruler stays within reach while the document scrolls.
 @media (max-width: 800px), (max-width: 960px) and (max-height: 560px) {
-  .shell .year-ruler {
-    position: fixed; bottom: 0; inset-inline: 0; z-index: 20;
-    height: calc(var(--timeline-height) + env(safe-area-inset-bottom));
-    padding-bottom: calc(3px + env(safe-area-inset-bottom));
+  .shell[data-view]:not([data-view='home']) {
+    display: flex; flex-direction: column; padding-bottom: 0;
+    // Keep the footer pinned to the viewport, but reserve its actual size in the flow.
+    > .year-ruler {
+      position: sticky; bottom: 0; z-index: 20; margin-top: auto;
+      min-height: calc(var(--timeline-height) + env(safe-area-inset-bottom));
+      padding-bottom: calc(3px + env(safe-area-inset-bottom));
+    }
   }
 }
 .timeline.year-ruler {

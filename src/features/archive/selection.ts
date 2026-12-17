@@ -1,8 +1,11 @@
+import { fanTributeYearFromId } from '../../data/fan-chronicle/ids';
+
 export type ArchiveSelection =
   | { type: 'district'; id: string }
   | { type: 'game'; id: number }
   | { type: 'person'; id: string }
-  | { type: 'tribute'; id: string };
+  | { type: 'tribute'; id: string }
+  | { type: 'fan-tribute'; id: string };
 
 export function selectionKey(selection: ArchiveSelection): string {
   return `${selection.type}:${selection.id}`;
@@ -25,7 +28,8 @@ export function selectionFromHash(hash: string): ArchiveSelection | null {
 
   if (type === 'district') return { type, id };
   if (type === 'person') return { type, id };
-  if (type === 'tribute') return { type, id };
+  if (type === 'fan-tribute' && fanTributeYearFromId(id) != null) return { type, id };
+  if (type === 'tribute') return fanTributeYearFromId(id) != null ? { type: 'fan-tribute', id } : { type, id };
   if (type === 'game') {
     const gameId = Number(id);
     if (Number.isInteger(gameId) && gameId > 0) return { type, id: gameId };
@@ -38,7 +42,7 @@ export function sameSelection(a: ArchiveSelection | null, b: ArchiveSelection | 
   return a.type === b.type && String(a.id) === String(b.id);
 }
 
-const pathSegment = { district: 'districts', game: 'games', person: 'people', tribute: 'tributes' } as const;
+const pathSegment = { district: 'districts', game: 'games', person: 'people', tribute: 'tributes', 'fan-tribute': 'tributes' } as const;
 
 export function selectionToPath(selection: ArchiveSelection | null): string {
   if (!selection) return '/';

@@ -1,0 +1,89 @@
+{
+  "id": "seneca-crane-nightlock",
+  "title": "Did Seneca Crane die by nightlock?",
+  "question": "Does the bowl of berries explain Seneca Crane’s execution?",
+  "verdict": "adaptation-dependent",
+  "spoilerScope": "the-hunger-games",
+  "related": [
+    {
+      "type": "person",
+      "id": "seneca-crane",
+      "label": "Seneca Crane"
+    },
+    {
+      "type": "person",
+      "id": "coriolanus-snow",
+      "label": "Coriolanus Snow"
+    },
+    {
+      "type": "game",
+      "id": 74,
+      "label": "74th Hunger Games"
+    }
+  ],
+  "summary": "The book says Snow had Seneca executed but does not give the method. The film leaves him in a room with nightlock, which implies the method without showing the death.",
+  "analysis": [
+    "In the novel, Seneca’s death is reported as an execution after he allows two victors. No poison, weapon, or final scene is named. Any exact method is outside the book record.",
+    "The film gives a stronger visual cue. Seneca is shut in a room with a bowl of nightlock berries. A viewer can reasonably infer that he is expected to eat them, but the film still does not show him doing so."
+  ],
+  "evidence": [
+    {
+      "side": "context",
+      "text": "The book establishes execution and motive, then stops. It does not support a more specific cause of death.",
+      "citations": [
+        {
+          "label": "The Hunger Games and Catching Fire references",
+          "basis": "book",
+          "source": {
+            "title": "Seneca Crane",
+            "url": "https://thehungergames.fandom.com/wiki/Seneca_Crane",
+            "revisionId": 971715
+          }
+        }
+      ]
+    },
+    {
+      "side": "for",
+      "text": "The film’s locked room and bowl create the nightlock interpretation. That is film evidence, not a fact that can be carried back into the novel.",
+      "citations": [
+        {
+          "label": "The Hunger Games film",
+          "basis": "film",
+          "source": {
+            "title": "The Hunger Games (film)",
+            "url": "https://thehungergames.fandom.com/wiki/The_Hunger_Games_(film)",
+            "revisionId": 969854
+          }
+        }
+      ]
+    },
+    {
+      "side": "against",
+      "text": "Even in the film, the berries are an implication. Seneca could refuse them and be killed by another means, so “forced to eat nightlock” remains stronger than the evidence.",
+      "citations": [
+        {
+          "label": "The Hunger Games film",
+          "basis": "film",
+          "source": {
+            "title": "Seneca Crane",
+            "url": "https://thehungergames.fandom.com/wiki/Seneca_Crane",
+            "revisionId": 971715
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Seneca Crane",
+      "url": "https://thehungergames.fandom.com/wiki/Seneca_Crane",
+      "revisionId": 971715
+    },
+    {
+      "title": "The Hunger Games (film)",
+      "url": "https://thehungergames.fandom.com/wiki/The_Hunger_Games_(film)",
+      "revisionId": 969854
+    }
+  ],
+  "reviewedOn": "2026-12-16"
+}

@@ -3,9 +3,12 @@ import type { GameFile } from '../../types/schema';
 import { gameLabel } from '../archive/format';
 import { FIRST_GAME, LAST_GAME, gameYears } from '../game/game-register';
 import RecordLink from '../../components/RecordLink';
+import { EVIDENCE_LABELS, evidenceFor } from '../../components/evidence';
+import { hasFanChronicle } from '../../data/api';
 
 interface Props {
   games: GameFile[];
+  fanCanonEnabled: boolean;
   selectedGameId: number | null;
   onSelect: (gameId: number) => void;
 }
@@ -25,7 +28,7 @@ function reveal(track: HTMLElement, link: HTMLElement) {
   }
 }
 
-export default function Timeline({ games, selectedGameId, onSelect }: Props) {
+export default function Timeline({ games, fanCanonEnabled, selectedGameId, onSelect }: Props) {
   const track = useRef<HTMLDivElement>(null);
   const drag = useRef<{ pointerId: number; startX: number; lastX: number; startLeft: number; moved: boolean } | null>(null);
   const suppressClick = useRef(false);
@@ -118,8 +121,11 @@ export default function Timeline({ games, selectedGameId, onSelect }: Props) {
       onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onClickCapture={stopClickAfterDrag}>
       {gameYears.map(year => {
         const game = gamesByYear.get(year);
-        const canon = game?.source === 'canon' || game?.source === 'adaptation';
-        const label = `${gameLabel(year)}.${canon ? ' Canon.' : ''}`;
+        const basis = evidenceFor(game);
+        const fanAvailable = !game && fanCanonEnabled && hasFanChronicle(year);
+        const account = basis ? EVIDENCE_LABELS[basis] : fanAvailable ? 'Fan-written account' : 'No book or film file';
+        const canon = basis === 'book' || basis === 'film';
+        const label = `${gameLabel(year)}. ${account}.`;
         return <RecordLink key={year} selection={{ type: 'game', id: year }} onOpen={() => onSelect(year)}
           tabIndex={tabYear === year ? 0 : -1} onFocus={() => setTabYear(year)} onKeyDown={event => moveFocus(event, year)} draggable={false}
           className={`ruler-year${canon ? ' is-canon' : ''}`}

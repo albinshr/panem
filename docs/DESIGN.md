@@ -2,11 +2,15 @@
 
 ## Current edition
 
-Home shows search, the atlas and a continuous timeline of Games 1–75 along the bottom. Scroll or swipe the timeline to reach another year. The edition switch sits inside the lower-right corner of the map, leaving the space below the search header for the drawing. Explore opens the indexes, the fan archive, and the reading room; the District 12 feature and quiz live there. The district map preserves the original shared borders. The North America edition uses a different projection and shows settlements, production zones and rail corridors; the two drawings cannot be overlaid. On a phone, the atlas comes first on the home page and the selected file comes first on a record link.
+Home shows search, the atlas and a continuous timeline of Games 1–75 along the bottom. Scroll or swipe the timeline to reach another year. The edition switch sits inside the lower-right corner of the map, leaving the space below the search header for the drawing. Explore opens the indexes, the fan archive, and the reading room; the District 12 feature and quiz live there. The district map preserves the original shared borders. The North America edition uses a different projection and shows settlements, production zones and rail corridors; the two drawings cannot be overlaid. On a phone, the map stays above the selected record. Scroll down or use the reading link beneath the map to reach the file; links within a file take you to the next record’s heading.
 
-Science Gothic headings and brass rules carry through from map labels to record pages. The map uses numbered regions, and source labels are written out where the distinction matters. District records lead with the district industry, then list victors, tribute appearances and other people on file. Character records use their own visual identities: an original, sourced object illustration when available, otherwise a deterministic archive mark. Neither claims to show the character’s physical appearance.
+Science Gothic headings and brass rules carry through from map labels to record pages. The map uses numbered regions, and source labels are written out where the distinction matters. District records lead with the district industry, then list victors, tribute appearances and other people on file. Character records lead with human portrait studies. Documented details are cited; the illustrated likeness itself is an interpretation. Objects and identifying marks are secondary.
 
-Game files separate the reaping, arena events and outcome when sources describe them. A year with no file still has a URL and stays on the timeline. Fan-written Games from The Hunger Games Archives Wiki have their own disclosure and source revision. `/field-notes/` lists those accounts without adding them to the book rosters.
+Use one portrait study per identity: the same human illustration, palette and crop in the index, roster, and dossier. Use the same fine rule and small imprint on character art.
+
+On a Games route, the map slot follows the selected year. Prefer a sourced arena diagram to the national map only when the record supports it. A setting study is not a floor plan. Label the source continuity, leave uncertain geography unresolved, and allow a return to Panem. Show recorded elimination order from earliest to latest without inventing days or a precise order inside an unresolved group.
+
+Game files separate the reaping, arena events and outcome when sources describe them. A year with no file still has a URL and stays on the timeline. Fan-written Games from The Hunger Games Archives Wiki are printed in full on the year page, with a separate source label and revision. `/field-notes/` lists those accounts without adding them to the book rosters.
 
 ## Original design brief
 

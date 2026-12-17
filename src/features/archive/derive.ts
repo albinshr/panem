@@ -1,4 +1,7 @@
 import type { District, GameFile, Person, Placement, Source, Tribute } from '../../types/schema';
+import { getCachedFanChronicle } from '../../data/fan-chronicle/cache';
+import { fanTributeYearFromId } from '../../data/fan-chronicle/ids';
+import { findFanTributeRecord } from '../../data/fan-chronicle/records';
 import { gameLabel } from './format';
 import type { ArchiveSelection } from './selection';
 
@@ -137,6 +140,11 @@ export function selectionLabel(
   }
   if (selection.type === 'person') {
     return people.find((person) => person.id === selection.id)?.name ?? selection.id;
+  }
+  if (selection.type === 'fan-tribute') {
+    const year = fanTributeYearFromId(selection.id);
+    const entry = year == null ? undefined : getCachedFanChronicle(year);
+    return (entry && findFanTributeRecord(entry, selection.id)?.name) ?? selection.id;
   }
   return findTributeAppearance(games, selection.id)?.tribute.name ?? selection.id;
 }

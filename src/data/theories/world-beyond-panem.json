@@ -1,0 +1,84 @@
+{
+  "id": "world-beyond-panem",
+  "title": "Does any other country survive outside Panem?",
+  "question": "Is Panem the last civilization, or only the part of the world the Capitol lets readers see?",
+  "verdict": "unresolved",
+  "spoilerScope": "the-hunger-games",
+  "related": [
+    {
+      "type": "district",
+      "id": "capitol",
+      "label": "The Capitol"
+    },
+    {
+      "type": "district",
+      "id": "12",
+      "label": "District 12"
+    }
+  ],
+  "summary": "Canon places Panem in North America after disasters and wars. It never gives reliable information about other surviving nations, so extinction and isolation are both guesses.",
+  "analysis": [
+    "The novels are narrated from inside a closed state. Katniss knows what school, Capitol media, and surviving local memory tell her. That narrow point of view cannot settle the condition of the rest of the world.",
+    "The text does establish that Panem occupies part of North America after sea-level rise and conflict. It does not establish contact with other nations, their destruction, or their absence. A lone surviving state and a secretive regional state both remain compatible with the evidence."
+  ],
+  "evidence": [
+    {
+      "side": "context",
+      "text": "Panem is explicitly located in North America, with territory drawn from former North American states. That is geography, not proof about the rest of the planet.",
+      "citations": [
+        {
+          "label": "The Hunger Games, chapter 1",
+          "basis": "book",
+          "source": {
+            "title": "Panem",
+            "url": "https://thehungergames.fandom.com/wiki/Panem",
+            "revisionId": 976192
+          }
+        }
+      ]
+    },
+    {
+      "side": "context",
+      "text": "The Dark Days and earlier disasters explain why information is scarce, but they do not say whether foreign governments survived.",
+      "citations": [
+        {
+          "label": "Hunger Games Wiki, Dark Days",
+          "basis": "inference",
+          "source": {
+            "title": "Dark Days",
+            "url": "https://thehungergames.fandom.com/wiki/Dark_Days",
+            "revisionId": 975562
+          }
+        }
+      ]
+    },
+    {
+      "side": "context",
+      "text": "Any definite answer needs a source outside the districts’ limited knowledge. The books do not provide one.",
+      "citations": [
+        {
+          "label": "Hunger Games Wiki, Panem",
+          "basis": "inference",
+          "source": {
+            "title": "Panem",
+            "url": "https://thehungergames.fandom.com/wiki/Panem",
+            "revisionId": 976192
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Panem",
+      "url": "https://thehungergames.fandom.com/wiki/Panem",
+      "revisionId": 976192
+    },
+    {
+      "title": "Dark Days",
+      "url": "https://thehungergames.fandom.com/wiki/Dark_Days",
+      "revisionId": 975562
+    }
+  ],
+  "reviewedOn": "2026-12-16"
+}
