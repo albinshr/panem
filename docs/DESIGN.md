@@ -84,20 +84,37 @@ scripts/scrape/  →  data/  →  zod validate  →  bundle
 
 ```
 src/
-  types/schema.ts      # contract — build this FIRST
+  types/schema.ts      # contract
   data/api.ts          # access layer
-  data/games/*.json    # one per game
-  data/districts/*.json
-  data/people/*.json
+  data/games/          # one file per archived game
+  data/districts/
+  data/people/
+  data/fan-chronicle/
   features/
-    map/               # SVG map, zoom to districts
-    timeline/          # games 1–75 scrubber
-    game/              # per-game view: tribute grid + victor callout + kill timeline
-    district/          # per-district view: industry, victors, tributes
-    person/            # person profile: score sheet (games, placement, kills)
-    search/            # client-side name search
-  components/          # shared primitives (Badge, Panel, Modal)
-  scripts/scrape/      # dev-time wiki importer
+    archive/           # shared record derivation, formatting and routing helpers
+    character-art/
+    district/
+    engagement/
+    fan-chronicle/
+    field-notes/
+    game/
+    home/
+    index-pages/
+    map/
+    person/
+    search/
+    timeline/
+  components/          # shared primitives
+  config/
+  lib/
+  styles/
+scripts/
+  scrape/              # dev-time wiki importer
+  fan-chronicle/
+  og/
+  seo/
+functions/
+  api/                 # Cloudflare Pages Functions
 ```
 
 ## App shell (CSS Grid)
@@ -149,12 +166,10 @@ V1 loop:
 
 The daily pool is generated from archive data and rotated by question type. Tribute, placement, killer, age, district, victor, and game-history questions appear on a weighted cycle so one format does not dominate. Questions skip facts marked as uncertain when the answer depends on them.
 
-Shareable hash URLs let fans send records to each other and use browser back through a rabbit hole. Community corrections, submissions, comments, and notifications need accounts or a backend later.
+Shareable record URLs let fans send pages to each other and use browser back through a rabbit hole. Community corrections, submissions, comments, and notifications need accounts or a backend later.
 
 The loop fails if the archive stays shallow. Content completeness is a retention feature. The canon-detailed game files are the 10th, 50th, 74th, and 75th Games; most other years are represented only through victor records until reliable data exists.
 
 ## Later (not v1)
 
-- Deploy: static host (Cloudflare Pages/Workers static assets)
 - D1 only if user accounts/favorites/submissions appear
-- Clean routed URLs (/games/74, /districts/12) to replace hash URLs
