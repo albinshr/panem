@@ -373,7 +373,6 @@ export default function App({ initialPath }: { initialPath?: string }) {
       </main>
       <Timeline
         games={data.games}
-        people={data.people}
         selectedGameId={validSelection?.type === 'game' ? validSelection.id : null}
         onSelect={(gameId) => openSelection({ type: 'game', id: gameId })}
       />

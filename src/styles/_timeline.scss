@@ -7,65 +7,52 @@
   }
 }
 .timeline.year-ruler {
-  display: grid; grid-template-columns: max-content minmax(0,1fr); align-items: center;
-  min-width: 0; padding: 6px var(--gutter); gap: clamp(12px,2vw,32px);
+  display: grid; align-items: center; min-width: 0; padding: 4px var(--gutter) calc(4px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--gold-dim); background: var(--surface-inset);
-  .ruler-heading { display: grid; gap: 3px; }
-  .ruler-heading span { color: var(--gold); font: 500 11px/1.3 var(--font-display); text-transform: uppercase; letter-spacing: .1em; }
-  .ruler-legend { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; color: var(--muted-strong); font-size: 10px; }
-  .ruler-legend li { display: flex; align-items: center; gap: 4px; }
-  .ruler-legend i { display: inline-block; width: 10px; height: 10px; border: 1px solid var(--line); }
-  .ruler-legend .key-selected { background: var(--gold); border-color: var(--gold); }
-  .ruler-legend .key-file { border: 0; height: 2px; width: 8px; background: var(--gold); box-shadow: 0 -4px 0 -1px transparent; }
-  .ruler-legend .key-gap { border-style: dashed; opacity: .6; }
-  .ruler-heading small { color: var(--muted-strong); font-size: 11px; }
-  .ruler-window { display: grid; grid-template-columns: 36px minmax(0,1fr) 36px; gap: 4px; align-items: center; min-width: 0; }
-  .ruler-window > button { display: grid; place-content: center; height: 36px; padding: 0; color: var(--gold); background: transparent; border: 1px solid var(--line); cursor: pointer; font: 24px/1 system-ui,sans-serif; }
-  .ruler-window > button:hover:not([aria-disabled='true']) { border-color: var(--gold-dim); background: var(--panel-2); }
-  .ruler-window > button[aria-disabled='true'] { color: var(--muted); opacity: .5; cursor: default; }
   .ruler-track {
-    position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 40px; min-width: 0;
+    position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 42px; min-width: 0;
     overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 24px;
-    scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent; padding: 3px 0;
-    --fade-l: 24px; --fade-r: 24px;
+    cursor: grab; user-select: none; touch-action: pan-x; scrollbar-width: none;
+    --fade-l: 28px; --fade-r: 28px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
     mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
   }
-  .ruler-track::-webkit-scrollbar { height: 3px; }
-  .ruler-track::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 45%, transparent); border-radius: 2px; }
-  .at-start .ruler-track { --fade-l: 0px; }
-  .at-end .ruler-track { --fade-r: 0px; }
-  @media (pointer: coarse) { .ruler-track { scrollbar-width: none; &::-webkit-scrollbar { display: none; } } }
-  .ruler-year { position: relative; display: grid; place-items: center; min-width: 32px; min-height: 36px; scroll-snap-align: center; border-bottom: 1px solid var(--line); font: 12px/1 var(--font-label); font-variant-numeric: tabular-nums; color: var(--muted-strong); text-decoration: none; transition: background-color .16s, color .16s; }
-  .ruler-year::before { content: ''; position: absolute; bottom: 0; left: 50%; height: 5px; width: 1px; background: var(--muted); }
-  .on-file { color: var(--gold); background: #2b3328; font-weight: 700; }
-  .on-file::before { width: 8px; left: calc(50% - 4px); height: 2px; background: var(--gold); }
-  .is-gap { color: var(--muted); opacity: .7; }
-  .tick-5::before { height: 8px; background: var(--muted-strong); }
-  .tick-10 { font-weight: 700; color: var(--ink, var(--muted-strong)); }
-  .tick-10::before { height: 11px; width: 2px; left: calc(50% - 1px); background: var(--muted-strong); }
-  .on-file::after { content: ''; position: absolute; top: 4px; left: calc(50% - 2px); width: 4px; height: 4px; background: var(--gold); transform: rotate(45deg); }
-  .is-quell { border-top: 2px solid var(--gold-dim); }
-  .ruler-year:hover, .ruler-year[aria-current] { color: var(--ink-inverse); background: var(--gold); }
+  .ruler-track:active { cursor: grabbing; }
+  .ruler-track::-webkit-scrollbar,
+  .ruler-track::-webkit-scrollbar-thumb,
+  .ruler-track::-webkit-scrollbar-track,
+  .ruler-track::-webkit-scrollbar-corner { display: none; width: 0; height: 0; background: transparent; }
+  &.at-start .ruler-track { --fade-l: 0px; }
+  &.at-end .ruler-track { --fade-r: 0px; }
+  .ruler-year {
+    position: relative; display: grid; place-items: end center; min-width: 34px; min-height: 44px; padding: 17px 3px 8px;
+    scroll-snap-align: center; border-bottom: 1px solid var(--line);
+    color: var(--muted); font: 12px/1 var(--font-label); font-variant-numeric: tabular-nums; text-decoration: none;
+    cursor: grab; transition: color .16s, background-color .16s;
+  }
+  .ruler-year:active { cursor: grabbing; }
+  .ruler-year.is-canon::before {
+    content: '★'; position: absolute; top: 2px; left: 50%; transform: translateX(-50%);
+    color: var(--gold); font-size: 10px; line-height: 1; text-shadow: 0 0 7px color-mix(in srgb, var(--gold) 36%, transparent);
+  }
+  .ruler-year:hover { color: var(--text); background: color-mix(in srgb, var(--gold) 13%, transparent); }
+  .ruler-year[aria-current] {
+    color: var(--ink-inverse); background: var(--gold); border-bottom-color: var(--gold); font-weight: 700;
+  }
+  .ruler-year[aria-current].is-canon::before { color: var(--ink-inverse); text-shadow: none; }
+  .ruler-year[aria-current]:hover { color: var(--ink-inverse); background: var(--gold); }
   .ruler-year:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
-  .ruler-year[aria-current] { font-weight: 700; box-shadow: inset 0 -3px 0 var(--ink-inverse); }
-  .ruler-year[aria-current]::after { background: var(--ink-inverse); }
-  .ruler-year[aria-current]:focus-visible, .ruler-year:hover:focus-visible { outline-color:var(--ink-inverse); }
+  .ruler-year[aria-current]:focus-visible { outline-color: var(--ink-inverse); }
   @media (max-width: 650px) {
-    grid-template-columns: minmax(0,1fr); gap: 0; padding: 3px 12px calc(3px + env(safe-area-inset-bottom));
-    .ruler-heading { display: flex; align-items: baseline; justify-content: space-between; }
-    .ruler-legend { font-size: 9px; gap: 6px; }
+    padding-inline: 12px;
     .ruler-track { grid-auto-columns: 36px; }
-    .ruler-window > button, .ruler-year { min-height: 31px; height: 31px; }
+    .ruler-year { min-height: 38px; }
   }
 }
 @media (pointer: coarse) {
-  .timeline.year-ruler .ruler-window > button, .timeline.year-ruler .ruler-year { min-height: 44px; height: 44px; }
+  .timeline.year-ruler .ruler-year { min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .timeline.year-ruler .ruler-year { transition: none; } }
 @media (pointer: coarse) and (orientation: portrait) {
-  .timeline.year-ruler {
-    .ruler-window { grid-template-columns: 44px minmax(0,1fr) 44px; }
-    .ruler-track { grid-auto-columns: 44px; }
-    .ruler-window > button, .ruler-year { min-height: 44px; height: 44px; }
-  }
+  .timeline.year-ruler .ruler-track { grid-auto-columns: 44px; }
 }

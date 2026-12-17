@@ -114,25 +114,22 @@ test('games register links to all 75 years, including unarchived Games', async (
   await expect(page).toHaveURL(/\/games\/3\/$/);
 });
 
-test('one continuous timeline scrolls to Games 75 without changing the record', async ({ page, isMobile }) => {
+test('one continuous timeline drags to Games 75 without changing the record', async ({ page, isMobile }) => {
   await page.goto('/');
   const ruler = timeline(page);
   await expect(page.getByRole('contentinfo').getByRole('combobox')).toHaveCount(0);
+  await expect(page.getByRole('contentinfo').getByRole('button')).toHaveCount(0);
   const paths = await ruler.getByRole('link').evaluateAll(els => els.map(el => el.getAttribute('href')));
   expect(paths).toEqual(Array.from({ length: 75 }, (_, i) => `/games/${i + 1}/`));
   const last = ruler.locator('a[href="/games/75/"]');
-  const earlier = page.getByRole('button', { name: /scroll to earlier games/i });
-  const later = page.getByRole('button', { name: /scroll to later games/i });
-  await expect(earlier).toBeDisabled();
-  await expect(later).toBeEnabled();
   const remaining = () => ruler.evaluate(el => el.scrollWidth - el.clientWidth - el.scrollLeft);
   expect(await remaining()).toBeGreaterThan(100);
   const bounds = (await ruler.boundingBox())!;
+  const y = bounds.y + bounds.height / 2;
+  const x = (fraction: number) => bounds.x + fraction * bounds.width;
   if (isMobile) {
     // Send trusted touch input to Chromium; setting scrollLeft would miss blocked swipes.
     const cdp = await page.context().newCDPSession(page);
-    const y = bounds.y + bounds.height / 2;
-    const x = (fraction: number) => bounds.x + fraction * bounds.width;
     try {
       for (let i = 0; i < 55 && await remaining() > 2; i++) {
         const before = await remaining();
@@ -145,13 +142,17 @@ test('one continuous timeline scrolls to Games 75 without changing the record', 
       }
     } finally { await cdp.detach(); }
   } else {
-    await ruler.hover();
-    await page.mouse.wheel(await remaining() + 100, 0);
+    for (let i = 0; i < 12 && await remaining() > 2; i++) {
+      const before = await remaining();
+      await page.mouse.move(x(.88), y);
+      await page.mouse.down();
+      for (const fraction of [.70, .43, .12]) await page.mouse.move(x(fraction), y);
+      await page.mouse.up();
+      await expect.poll(remaining, { message: 'Mouse drag should move the year strip' }).toBeLessThan(before);
+    }
   }
   await expect.poll(remaining).toBeLessThanOrEqual(2);
   await expect(last).toBeInViewport({ ratio: .95 });
-  await expect(later).toBeDisabled();
-  await expect(earlier).toBeEnabled();
   await expect(page).toHaveURL(url => url.pathname === '/');
   await expect(panel(page)).toHaveCount(0);
   if (isMobile) await last.tap(); else await last.click();

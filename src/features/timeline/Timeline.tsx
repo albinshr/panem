@@ -1,12 +1,11 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import type { GameFile, Person } from '../../types/schema';
-import { gameLabel, ordinal } from '../archive/format';
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
+import type { GameFile } from '../../types/schema';
+import { gameLabel } from '../archive/format';
 import { FIRST_GAME, LAST_GAME, gameYears } from '../game/game-register';
 import RecordLink from '../../components/RecordLink';
 
 interface Props {
   games: GameFile[];
-  people: Person[];
   selectedGameId: number | null;
   onSelect: (gameId: number) => void;
 }
@@ -26,8 +25,10 @@ function reveal(track: HTMLElement, link: HTMLElement) {
   }
 }
 
-export default function Timeline({ games, people, selectedGameId, onSelect }: Props) {
+export default function Timeline({ games, selectedGameId, onSelect }: Props) {
   const track = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ pointerId: number; startX: number; lastX: number; startLeft: number; moved: boolean } | null>(null);
+  const suppressClick = useRef(false);
   const [tabYear, setTabYear] = useState(selectedGameId ?? 1);
   const [edges, setEdges] = useState({ first: !selectedGameId || selectedGameId === FIRST_GAME, last: selectedGameId === LAST_GAME });
 
@@ -40,13 +41,13 @@ export default function Timeline({ games, people, selectedGameId, onSelect }: Pr
       setEdges(old => old.first === first && old.last === last ? old : { first, last });
       // After a swipe, Tab should enter at a visible year, not snap the strip back to its start.
       if (strip.contains(document.activeElement)) return;
-      const links = strip.children;
+      const links = Array.from(strip.children);
       const left = strip.scrollLeft, right = left + strip.clientWidth;
       setTabYear(previous => {
         const old = links[previous - 1] as HTMLElement;
         if (old.offsetLeft >= left - 1 && old.offsetLeft + old.offsetWidth <= right + 1) return previous;
-        const visible = Array.from(links).find(link => (link as HTMLElement).offsetLeft >= left - 1);
-        return Number(visible?.textContent) || previous;
+        const visible = links.findIndex(link => (link as HTMLElement).offsetLeft >= left - 1);
+        return visible >= 0 ? visible + FIRST_GAME : previous;
       });
     };
     const resize = new ResizeObserver(measure);
@@ -67,13 +68,6 @@ export default function Timeline({ games, people, selectedGameId, onSelect }: Pr
     firstCentre.current = false;
   }, [selectedGameId]);
 
-  function movePage(direction: number) {
-    const strip = track.current;
-    if (!strip || (direction < 0 ? edges.first : edges.last)) return;
-    const width = (strip.children[0] as HTMLElement).offsetWidth;
-    const count = Math.max(1, Math.floor(strip.clientWidth / width) - 1);
-    strip.scrollBy({ left: direction * count * width, behavior: smooth() });
-  }
   function moveFocus(event: KeyboardEvent<HTMLAnchorElement>, year: number) {
     const strip = track.current;
     if (!strip || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -84,36 +78,56 @@ export default function Timeline({ games, people, selectedGameId, onSelect }: Pr
     target.focus({ preventScroll: true });
     reveal(strip, target);
   }
-  const yearsOnFile = new Set(games.map(g => g.id));
-  const yearsWithVictor = new Set(people.flatMap(p => p.gamesWon));
-  return <footer className="timeline year-ruler">
-    <div className="ruler-heading"><span>Games timeline</span>
-      <ul className="ruler-legend" aria-label="Legend">
-        <li><i className="key-selected" aria-hidden="true" />Selected</li>
-        <li><i className="key-file" aria-hidden="true" />Game file</li>
-        <li><i className="key-gap" aria-hidden="true" />No record</li>
-      </ul>
+
+  function startDrag(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    drag.current = { pointerId: event.pointerId, startX: event.clientX, lastX: event.clientX, startLeft: event.currentTarget.scrollLeft, moved: false };
+  }
+  function moveDrag(event: PointerEvent<HTMLDivElement>) {
+    const current = drag.current;
+    if (!current || current.pointerId !== event.pointerId) return;
+    const distance = event.clientX - current.startX;
+    if (!current.moved && Math.abs(distance) < 5) return;
+    if (!current.moved) {
+      current.moved = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      event.currentTarget.scrollLeft = current.startLeft - distance;
+    } else {
+      event.currentTarget.scrollLeft -= event.clientX - current.lastX;
+    }
+    current.lastX = event.clientX;
+    event.preventDefault();
+  }
+  function endDrag(event: PointerEvent<HTMLDivElement>) {
+    const current = drag.current;
+    if (!current || current.pointerId !== event.pointerId) return;
+    if (current.moved) suppressClick.current = true;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+    drag.current = null;
+  }
+  function stopClickAfterDrag(event: MouseEvent<HTMLDivElement>) {
+    if (!suppressClick.current) return;
+    suppressClick.current = false;
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
+  const gamesByYear = new Map(games.map(game => [game.id, game]));
+  return <footer className={`timeline year-ruler${edges.first ? ' at-start' : ''}${edges.last ? ' at-end' : ''}`}>
+    <div id="games-year-track" className="ruler-track" ref={track} role="group" aria-label="Hunger Games timeline" aria-describedby="ruler-instructions"
+      onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onClickCapture={stopClickAfterDrag}>
+      {gameYears.map(year => {
+        const game = gamesByYear.get(year);
+        const canon = game?.source === 'canon' || game?.source === 'adaptation';
+        const label = `${gameLabel(year)}.${canon ? ' Canon.' : ''}`;
+        return <RecordLink key={year} selection={{ type: 'game', id: year }} onOpen={() => onSelect(year)}
+          tabIndex={tabYear === year ? 0 : -1} onFocus={() => setTabYear(year)} onKeyDown={event => moveFocus(event, year)} draggable={false}
+          className={`ruler-year${canon ? ' is-canon' : ''}`}
+          aria-label={`${year}: ${label}`} title={label} aria-current={selectedGameId === year ? 'page' : undefined}>
+          {year}
+        </RecordLink>;
+      })}
     </div>
-    <div className={`ruler-window${edges.first ? ' at-start' : ''}${edges.last ? ' at-end' : ''}`}>
-      <button type="button" aria-label="Scroll to earlier Games" title="Scroll to earlier Games" aria-controls="games-year-track" aria-disabled={edges.first} onClick={() => movePage(-1)}><span aria-hidden="true">‹</span></button>
-      <div id="games-year-track" className="ruler-track" ref={track} role="group" aria-label="Hunger Games timeline" aria-describedby="ruler-instructions">
-        {gameYears.map(year => {
-          const hasFile = yearsOnFile.has(year);
-          const quell = year % 25 === 0;
-          const gap = !hasFile && !yearsWithVictor.has(year);
-          const tick = year % 10 === 0 ? ' tick-10' : year % 5 === 0 ? ' tick-5' : '';
-          const status = hasFile ? 'Game file' : yearsWithVictor.has(year) ? 'Victor record only' : 'No game file';
-          const label = `${gameLabel(year)}${quell ? `, ${ordinal(year / 25)} Quarter Quell` : ''}. ${status}.`;
-          return <RecordLink key={year} selection={{ type: 'game', id: year }} onOpen={() => onSelect(year)}
-            tabIndex={tabYear === year ? 0 : -1} onFocus={() => setTabYear(year)} onKeyDown={event => moveFocus(event, year)}
-            className={`ruler-year${hasFile ? ' on-file' : ''}${gap ? ' is-gap' : ''}${quell ? ' is-quell' : ''}${tick}`}
-            aria-label={`${year}: ${label}`} title={label} aria-current={selectedGameId === year ? 'page' : undefined}>
-            {year}
-          </RecordLink>;
-        })}
-      </div>
-      <button type="button" aria-label="Scroll to later Games" title="Scroll to later Games" aria-controls="games-year-track" aria-disabled={edges.last} onClick={() => movePage(1)}><span aria-hidden="true">›</span></button>
-    </div>
-    <span className="sr-only" id="ruler-instructions">Use the left and right arrow keys to move between years, Home and End to reach either end, and Enter to open a year.</span>
+    <span className="sr-only" id="ruler-instructions">Drag sideways or use the left and right arrow keys to move between years, Home and End to reach either end, and Enter to open a year.</span>
   </footer>;
 }

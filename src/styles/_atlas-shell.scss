@@ -64,7 +64,7 @@
     > header { min-height: 43px; padding-block: 2px; }
     > header .brand-seal { width: 28px; height: 28px; }
     > header .explore-menu > summary, > header .brand-link { min-height: 34px; }
-    > .year-ruler { min-height: 41px; padding-block: 1px max(2px,env(safe-area-inset-bottom)); grid-template-columns: max-content minmax(0,1fr); gap: 14px; }
+    > .year-ruler { min-height: 41px; padding-block: 1px max(2px,env(safe-area-inset-bottom)); }
     .ruler-track { padding-block: 2px; }
     .ruler-year { min-height: 29px; }
     .atlas { display: grid; grid-template-columns: clamp(132px,19vw,166px) minmax(0,1fr); grid-template-rows: minmax(0,1fr) max-content; }
