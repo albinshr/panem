@@ -342,3 +342,16 @@ test('search announces when no records match', async ({ page }) => {
   await expect(search).toHaveValue('zzzzzz');
   await expect(page).toHaveURL(/\/$/);
 });
+
+test('reduced motion leaves no running animations', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const running = () => page.evaluate(() => document.getAnimations()
+    .filter(animation => animation.playState === 'running' || animation.playState === 'pending').length);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'North America' }).click();
+  expect(await running()).toBe(0);
+  await page.goto('/games/60/');
+  await page.getByRole('link', { name: /Games 61/ }).click();
+  expect(await running()).toBe(0);
+  await expect(page).toHaveURL(/\/games\/61\/$/);
+});
