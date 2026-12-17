@@ -64,10 +64,11 @@ $line: rgba(201,181,133,.32);
   .district-core.selected { fill: #ffe6a0; stroke: #7e5216; stroke-width: 2.4; }
   .district-label { cursor: pointer; }
   .label-leader { stroke: #f2e8c2; stroke-width: 1; vector-effect: non-scaling-stroke; pointer-events: none; }
-  .district-label rect { fill: #293d31; stroke: #ded6af; stroke-width: 1; }
+  .district-label-hit { fill: transparent; stroke: none; pointer-events: all; }
+  .district-label-badge { fill: #293d31; stroke: #ded6af; stroke-width: 1; }
   .district-label text { fill: #fff6d7; font: 500 17px 'Science Gothic',sans-serif; text-anchor: middle; dominant-baseline: central; }
-  .district-label.highlighted rect,.district-label.selected rect { fill: #766444; stroke: white; stroke-width: 2; }
-  &:has(.district-core:focus-visible) .district-label.kbd-current rect { fill: #785d34; stroke: white; stroke-width: 3; }
+  .district-label.highlighted .district-label-badge,.district-label.selected .district-label-badge { fill: #766444; stroke: white; stroke-width: 2; }
+  &:has(.district-core:focus-visible) .district-label.kbd-current .district-label-badge { fill: #785d34; stroke: white; stroke-width: 3; }
 }
 .atlas-controls {
   display: flex; align-items: center; gap: 14px; padding: 6px 16px; border-bottom: 1px solid $line; color: #d6d7c6; font: 12px/1.35 system-ui,sans-serif;

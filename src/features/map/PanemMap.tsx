@@ -923,7 +923,8 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
                 onClick={() => activateDistrict(geo.districtId)}
               >
                 <g transform="translate(0 -21)">
-                  <rect x="-15" y="-12" width="30" height="24" rx="2" />
+                  <rect className="district-label-hit" x="-16.5" y="-16.5" width="33" height="33" rx="4" />
+                  <rect className="district-label-badge" x="-15" y="-12" width="30" height="24" rx="2" />
                   <text x="0" y="1">{districtShortLabel(geo.districtId)}</text>
                 </g>
               </g>

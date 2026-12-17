@@ -4,7 +4,7 @@ test('geographic district badges remain distinct on a short landscape screen', a
   await page.setViewportSize({ width: 844, height: 390 });
   await page.goto('/');
   await page.getByRole('button', { name: 'North America', exact: true }).click();
-  const badges = page.locator('.district-label rect');
+  const badges = page.locator('.district-label-badge');
   await expect(badges).toHaveCount(14);
   const overlap = () => badges.evaluateAll(elements => {
     const boxes = elements.map(el => el.getBoundingClientRect());
