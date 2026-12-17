@@ -1,4 +1,4 @@
-export type MetricEvent = "pageview" | "share_copy" | "search" | "map_click";
+export type MetricEvent = "pageview" | "share_copy" | "search" | "map_click" | "archive_error";
 
 /** Sends an anonymous event to /api/event. No-op in dev or when Do Not Track is on. */
 export function track(event: MetricEvent, props?: { path?: string }): void {

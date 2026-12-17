@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App';
 import { loadArchive } from './data/api';
+import { track } from './lib/metrics';
 import { watchRouteHead } from './lib/routeHead';
 import './base.css';
 import './index.scss';
@@ -21,6 +22,7 @@ try {
   else createRoot(root).render(app);
 } catch {
   // Leave the prerendered record and its links readable when the data asset is unavailable.
+  track('archive_error');
   const note = document.createElement('aside');
   note.className = 'archive-offline';
   note.setAttribute('role', 'alert');
