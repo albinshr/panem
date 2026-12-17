@@ -7,6 +7,7 @@ import GameAtlas from './features/arena/arena-loader';
 import DistrictPanel from './features/district/DistrictPanel';
 import { useRecordEntry } from './components/ArchiveMotion';
 import ExploreMenu from './components/ExploreMenu';
+import SectionNav, { sectionForRoute } from './components/SectionNav';
 import { AboutPanel } from './components/ArchiveGuide';
 import { plainClick } from './components/RecordLink';
 import GamePanel, { MissingGamePanel } from './features/game/GamePanel';
@@ -447,6 +448,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
           <FanCanonToggle enabled={fanCanonEnabled} onChange={setFanCanonEnabled} />
           <ExploreMenu current={validSelection ? null : indexPage} fanCanonEnabled={fanCanonEnabled} onOpen={openIndex} />
         </div>
+        <SectionNav active={sectionForRoute(validSelection, indexPage)} fanCanonEnabled={fanCanonEnabled} onOpen={openIndex} />
       </header>
       <main id="atlas-main" tabIndex={-1}>
         {[map, readBelow, file]}
