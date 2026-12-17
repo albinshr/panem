@@ -1,3 +1,0 @@
-# Legacy index alias. Keep its HTML fallback for generic static hosts.
-/timeline/ /games/ 301
-/timeline /games/ 301

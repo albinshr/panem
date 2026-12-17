@@ -124,6 +124,15 @@ if (!preview) {
   check(siteDefined, 'Home must define the shared WebSite @id', '/');
   for (const required of ['/', '/about/', '/timeline/', '/field-notes/', '/field-notes/1/', '/districts/', '/games/', '/people/', '/games/74/', '/districts/12/', '/people/katniss-everdeen/']) check(indexed.has(required), 'Core route unexpectedly absent or noindex', required);
 }
+if (existsSync(join(dist, '_redirects'))) {
+  for (const line of read('_redirects').split(/\r?\n/)) {
+    const source = line.trim().split(/\s+/)[0];
+    if (source?.startsWith('/')) {
+      const redirected = routeOf(new URL(source, origin));
+      check(!indexed.has(redirected), 'Indexable route redirected', redirected);
+    }
+  }
+}
 for (const key of ['title', 'description'] as const) {
   const seen = new Map<string, string>();
   for (const [route, fields] of indexed) {
