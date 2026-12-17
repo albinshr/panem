@@ -1,0 +1,48 @@
+{
+  "subject": "Original portrait study using Katniss Everdeen book traits; no actor likeness requested or used",
+  "fixedCanonTraits": [
+    "female",
+    "sixteen years old",
+    "olive skin",
+    "gray eyes",
+    "black hair in one practical braid"
+  ],
+  "model": "argmaxinc/mlx-FLUX.1-schnell-4bit-quantized",
+  "runner": "diffusionkit 0.5.2 on MLX, Apple Silicon",
+  "width": 528,
+  "height": 624,
+  "steps": 4,
+  "notes": "Text-to-image generations from scratch. The existing procedural portrait was not used as an input, reference, or filter layer. These are direction tests; production use still needs manual rejection for age and eye-color drift.",
+  "styles": [
+    {
+      "file": "01-painted-book-cover.png",
+      "label": "Painted book cover",
+      "seed": 4101,
+      "prompt": "Painterly dystopian book-cover oil portrait of a sixteen-year-old girl: olive skin, steel-gray eyes, lean weathered face, black hair in one practical braid over her shoulder. Fully clothed poor coal-district hunter, wary expression, dirt-smudged cheek, simple dark-green jacket, small gold bird pin. Head-and-shoulders, centered, muted background. Thick visible brushwork, dramatic cool side light, canvas texture, charcoal and olive atmosphere, grounded realism, not glossy. Natural skin texture, no glamour makeup, no earrings, no text, no watermark, no actor likeness."
+    },
+    {
+      "file": "02-graphic-novel-ink.png",
+      "label": "Graphic novel ink",
+      "seed": 4101,
+      "prompt": "Modern graphic novel ink portrait of a sixteen-year-old girl: olive skin, steel-gray eyes, lean weathered face, black hair in one practical braid over her shoulder. Fully clothed poor coal-district hunter, wary expression, dirt-smudged cheek, simple dark-green jacket, small gold bird pin. Head-and-shoulders, centered, muted background. Clean ink contours, cel shading, textured halftone shadows, forest-green sepia charcoal brass palette. No glamour makeup, no text, no actor likeness."
+    },
+    {
+      "file": "03-watercolor-field-study.png",
+      "label": "Watercolor field study",
+      "seed": 5207,
+      "prompt": "Loose traditional watercolor and pencil portrait of a sixteen-year-old teenage girl, warm olive skin, pale silver-gray eyes, lean angular weathered face, black hair in one long practical braid, wary expression, dirt-smudged cheek, dark-green hunter jacket, small gold bird pin, head-and-shoulders, centered. Transparent wet-on-wet washes, visible pigment blooms, cold-press paper grain, pencil contour lines, soft unfinished edges, olive sepia charcoal faded-brass palette, quiet field-sketch mood, no glamour makeup, no actor likeness."
+    },
+    {
+      "file": "04-art-deco-archive.png",
+      "label": "Art deco archive",
+      "seed": 7311,
+      "prompt": "Art deco archival portrait of a sixteen-year-old teenage girl, warm olive skin, pale silver-gray irises, lean angular weathered face, black hair in one long practical braid, wary expression, dark-green hunter jacket, small gold bird pin, head-and-shoulders, centered. Sculptural facial planes, deep green charcoal brass aged-paper palette, geometric halo, refined printmaking texture, dignified poster composition, no typography, no glamour makeup, no actor likeness."
+    },
+    {
+      "file": "05-poster-screenprint.png",
+      "label": "Poster screenprint",
+      "seed": 5207,
+      "prompt": "Bold flat risograph screenprint portrait of a sixteen-year-old teenage girl, warm olive skin, pale silver-gray eyes, lean angular weathered face, black hair in one long practical braid, wary expression, dirt-smudged cheek, dark-green hunter jacket, small gold bird pin, head-and-shoulders, centered. Simplified anatomy, strong vector shapes, limited charcoal cream brick-red brass deep-green palette, high contrast, visible ink grain, underground revolutionary poster feeling, no words, no letters, no glamour makeup, no actor likeness."
+    }
+  ]
+}
