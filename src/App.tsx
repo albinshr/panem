@@ -13,6 +13,7 @@ import { plainClick } from './components/RecordLink';
 import GamePanel, { MissingGamePanel } from './features/game/GamePanel';
 import PersonPanel from './features/person/PersonPanel';
 import HomePanel from './features/home/HomePanel';
+import HomeEngagement from './features/home/HomeEngagement';
 import ArenaPanel from './features/daily-arena/arena-panel-loader';
 import ReapingSixteenPanel from './features/reaping-sixteen/reaping-panel-loader';
 import { track } from './lib/metrics';
@@ -34,6 +35,7 @@ import {
   sameSelection,
   selectionFromHash,
   selectionFromPath,
+  selectionKey,
   selectionToPath,
   type ArchiveSelection,
   type IndexPath,
@@ -200,15 +202,19 @@ export default function App({ initialPath }: { initialPath?: string }) {
     markVisited(validSelection);
   }, [data, validSelection, fanTributeHidden, markVisited, markOpened]);
 
+  const dailyEngagementRoute = indexPage === 'reading-room' || (!validSelection && !indexPage);
+
   // Date-dependent: compute after mount so prerendered HTML hydrates cleanly.
   const [dailyQuestion, setDailyQuestion] = useState<ReturnType<typeof getDailyQuestion>>(null);
+  const [dailyQuestionReady, setDailyQuestionReady] = useState(false);
   useEffect(() => {
-    if (!data || indexPage !== 'reading-room') return;
+    if (!data || !dailyEngagementRoute) return;
     let timer: number;
     const refresh = () => {
       window.clearTimeout(timer);
       const now = new Date();
       setDailyQuestion(getDailyQuestion(data.games, data.districts, now, data.people));
+      setDailyQuestionReady(true);
       const midnight = new Date(now);
       midnight.setHours(24, 0, 0, 0);
       timer = window.setTimeout(refresh, midnight.getTime() - now.getTime() + 50);
@@ -216,7 +222,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
     refresh();
     document.addEventListener('visibilitychange', refresh);
     return () => { window.clearTimeout(timer); document.removeEventListener('visibilitychange', refresh); };
-  }, [data, indexPage]);
+  }, [data, dailyEngagementRoute]);
 
   useEffect(() => {
     track('pageview', { path: !selection && indexPage ? `/${indexPage}` : selectionToPath(selection) });
@@ -226,6 +232,18 @@ export default function App({ initialPath }: { initialPath?: string }) {
     track('daily_question_answer', { path: `/reading-room/daily/${correct ? 'correct' : 'missed'}` });
     answerDaily(correct, answer);
   }, [answerDaily]);
+
+  const openRandomUnopened = useCallback(() => {
+    const selections: ArchiveSelection[] = [
+      ...data.games.map((game) => ({ type: 'game' as const, id: game.id })),
+      ...data.districts.map((district) => ({ type: 'district' as const, id: district.id })),
+      ...data.people.map((person) => ({ type: 'person' as const, id: person.id })),
+    ];
+    const visited = new Set(passport.visited);
+    const unopened = selections.filter((candidate) => !visited.has(selectionKey(candidate)));
+    const pool = unopened.length > 0 ? unopened : selections;
+    if (pool.length > 0) openSelection(pool[Math.floor(Math.random() * pool.length)]);
+  }, [data, passport.visited, openSelection]);
 
   const fanTitleOverride = useRef(false);
   useEffect(() => {
@@ -412,9 +430,22 @@ export default function App({ initialPath }: { initialPath?: string }) {
 
   const home = !validSelection && !indexPage;
   const selectedGame = validSelection?.type === 'game' ? data.games.find(game => game.id === validSelection.id) : undefined;
+  const homeEngagement = home ? (
+    <HomeEngagement
+      question={dailyQuestion}
+      questionReady={dailyQuestionReady}
+      daily={passport.daily}
+      games={data.games}
+      districts={data.districts}
+      people={data.people}
+      onAnswerDaily={answerDailyQuestion}
+      onOpen={openSelection}
+      onOpenRandom={openRandomUnopened}
+    />
+  ) : undefined;
   const map = validSelection?.type === 'game'
     ? <GameAtlas key={`game-atlas-${validSelection.id}`} year={validSelection.id} game={selectedGame} highlightedIds={highlightedIds} fanCanonEnabled={fanCanonEnabled} onSelect={onMapSelect} />
-    : <PanemMap key="atlas" selectedId={selectedSvgId} highlightedIds={highlightedIds} visitedIds={visitedDistrictIds} onSelect={onMapSelect} showHomeGuide={home} />;
+    : <PanemMap key="atlas" selectedId={selectedSvgId} highlightedIds={highlightedIds} visitedIds={visitedDistrictIds} onSelect={onMapSelect} showHomeGuide={home} homeEngagement={homeEngagement} />;
   const file = <Fragment key="file">{panel}</Fragment>;
   const indexReadLabel = indexPage === 'field-notes' ? 'Fan archive'
     : indexPage === 'reading-room' ? 'Reading room'

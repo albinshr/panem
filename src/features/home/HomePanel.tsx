@@ -1,11 +1,10 @@
 import Breadcrumbs from '../../components/Breadcrumbs';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { District, GameFile, Person } from '../../types/schema';
 import { selectionLabel, unlinkedTributes } from '../archive/derive';
 import { navigateTo, selectionFromKey, selectionKey, type ArchiveSelection } from '../archive/selection';
 import type { DailyQuestion } from '../engagement/daily';
 import { continuationSelection } from '../engagement/continue-reading';
-import { dateKey } from '../engagement/date';
 import type { ReadingHistoryEntry } from '../engagement/reading-history';
 import type { DailyState } from '../engagement/usePassport';
 import { progressKeys, summarizeProgress, type FanIndexRow } from '../engagement/progress';
@@ -14,6 +13,7 @@ import MapInsights from '../map/MapInsights';
 import RecordLink, { plainClick } from '../../components/RecordLink';
 import { track } from '../../lib/metrics';
 import DistrictFeature from './DistrictFeature';
+import DailyReapingCard from './DailyReapingCard';
 
 interface Props {
   games: GameFile[];
@@ -44,10 +44,8 @@ export default function HomePanel({
   onOpen,
   onClose,
 }: Props) {
-  const [copied, setCopied] = useState(false);
   const [fanRows, setFanRows] = useState<FanIndexRow[] | null>(null);
   const [fanProgressError, setFanProgressError] = useState(false);
-  const copyTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (!fanCanonEnabled) {
@@ -92,22 +90,6 @@ export default function HomePanel({
     (fanRows ?? []).flatMap((row) => typeof row[4] === 'string' ? [[selectionKey({ type: 'fan-tribute' as const, id: row[4] }), row[0]]] : []),
   ), [fanRows]);
   const visitedSet = useMemo(() => new Set(visited), [visited]);
-  const answeredToday = daily.date === dateKey();
-
-  useEffect(() => {
-    setCopied(false);
-    if (copyTimeoutRef.current !== null) {
-      window.clearTimeout(copyTimeoutRef.current);
-      copyTimeoutRef.current = null;
-    }
-  }, [question?.id]);
-
-  useEffect(
-    () => () => {
-      if (copyTimeoutRef.current !== null) window.clearTimeout(copyTimeoutRef.current);
-    },
-    [],
-  );
 
   const canonSegments = progress.segments.filter((segment) => segment.id !== 'fan-tributes');
   const canonTotal = canonSegments.reduce((sum, segment) => sum + segment.total, 0);
@@ -174,29 +156,6 @@ export default function HomePanel({
     onOpen(pool[Math.floor(Math.random() * pool.length)]);
   };
 
-  const answerQuestion = (option: string) => {
-    if (!question || answeredToday) return;
-    onAnswerDaily(option === question.answer, option);
-  };
-
-  const copyResult = async () => {
-    if (!question || !answeredToday || !('clipboard' in navigator)) return;
-    const result = daily.lastCorrect ? 'correct' : 'missed';
-    try {
-      await navigator.clipboard.writeText(
-        `Panem daily reaping ${dateKey()}: ${result}, ${daily.streak}-day streak`,
-      );
-      setCopied(true);
-      if (copyTimeoutRef.current !== null) window.clearTimeout(copyTimeoutRef.current);
-      copyTimeoutRef.current = window.setTimeout(() => {
-        setCopied(false);
-        copyTimeoutRef.current = null;
-      }, 1600);
-    } catch {
-      setCopied(false);
-    }
-  };
-
   return (
     <aside className="panel home-panel" id="archive-panel" tabIndex={-1} aria-labelledby="panel-heading">
       <Breadcrumbs onHome={onClose} current="Reading room" />
@@ -204,60 +163,15 @@ export default function HomePanel({
         <h1 id="panel-heading" tabIndex={-1}>Reading room</h1>
         {onClose && <button type="button" className="panel-close" aria-label="Close reading room" onClick={onClose}>✕</button>}
       </div>
-      {question && (
-        <section className="daily-card" aria-labelledby="daily-heading">
-          <div className="daily-topline">
-            <span>Daily reaping</span>
-            <span>{daily.streak > 0 ? `${daily.streak}-day streak` : question.kind}</span>
-          </div>
-          <h2 id="daily-heading">{question.prompt}</h2>
-          <div className="answer-grid">
-            {question.options.map((option) => {
-              const isAnswer = option === question.answer;
-              const isPicked = option === daily.lastAnswer;
-              const state = answeredToday
-                ? isAnswer
-                  ? ' correct'
-                  : isPicked
-                    ? ' wrong'
-                    : ' faded'
-                : '';
-              return (
-                <button
-                  type="button"
-                  className={`answer-button${state}`}
-                  key={option}
-                  disabled={answeredToday}
-                  onClick={() => answerQuestion(option)}
-                >
-                  {option}{answeredToday && isAnswer && <span className="answer-mark" aria-label="Correct answer"> ✓</span>}{answeredToday && isPicked && !isAnswer && <span className="answer-mark" aria-label="Your answer, incorrect"> ×</span>}
-                </button>
-              );
-            })}
-          </div>
-          {answeredToday && (
-            <div className="daily-result" aria-live="polite">
-              <strong>{daily.lastCorrect ? 'Correct.' : 'Not quite.'}</strong> {question.fact}
-              <div className="daily-actions">
-                <RecordLink className="small-action" selection={question.selection} onOpen={onOpen}>
-                  Open the record: {selectionLabel(question.selection, games, districts, people)}
-                </RecordLink>
-                {typeof navigator !== 'undefined' && 'clipboard' in navigator && (
-                  <button type="button" className="small-action secondary" onClick={copyResult}>
-                    {copied ? 'Copied' : 'Copy result'}
-                  </button>
-                )}
-                <a className="small-action secondary" href="/reaping/" onClick={(event) => {
-                  if (!plainClick(event)) return;
-                  event.preventDefault();
-                  navigateTo('/reaping/');
-                }}>Open Reaping Sixteen</a>
-              </div>
-            </div>
-          )}
-          {!answeredToday && <p className="daily-note">A new question each day.</p>}
-        </section>
-      )}
+      <DailyReapingCard
+        question={question}
+        daily={daily}
+        games={games}
+        districts={districts}
+        people={people}
+        onAnswerDaily={onAnswerDaily}
+        onOpen={onOpen}
+      />
 
       <DistrictFeature onOpen={onOpen} />
 

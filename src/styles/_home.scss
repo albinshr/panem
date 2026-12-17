@@ -215,3 +215,118 @@ a.thread-chip, a.small-action { display: inline-block; text-decoration: none; }
   background: var(--art-mat);
   text-align: center;
 }
+
+.home-engagement {
+  position: relative;
+  z-index: 6;
+  flex: none;
+  border-bottom: 1px solid var(--hairline);
+  background: #1b2924;
+  color: #e5e2cf;
+}
+
+.home-engagement-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 12px;
+}
+
+.home-engagement-copy {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 1px;
+}
+
+.home-engagement-kicker {
+  color: var(--gold);
+  font: 700 9px/1.2 var(--font-label);
+  letter-spacing: .095em;
+  text-transform: uppercase;
+}
+
+.home-engagement-teaser {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-engagement-toggle {
+  flex: none;
+  min-height: 34px;
+  padding: 6px 9px;
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+  background: transparent;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.home-engagement-toggle:hover {
+  border-color: var(--gold);
+  background: rgba(222, 196, 139, .09);
+}
+
+.home-engagement-detail {
+  position: absolute;
+  z-index: 6;
+  top: 100%;
+  right: 0;
+  left: 0;
+  border-top: 1px solid var(--hairline);
+  background: #202b24;
+  box-shadow: 0 10px 22px rgba(9, 13, 10, .34);
+}
+
+.home-engagement .daily-card {
+  margin-top: 0;
+  padding: 9px 12px 10px;
+  border-width: 0;
+  background: #202b24;
+}
+
+.home-engagement .daily-card h2 {
+  margin-top: 6px;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.home-engagement .answer-grid { gap: 6px; margin-top: 7px; }
+
+.home-engagement .answer-button {
+  min-height: 35px;
+  padding: 6px 8px;
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-engagement .daily-note,
+.home-engagement .daily-result { margin-top: 7px; font-size: 11px; }
+
+.home-engagement .daily-actions { gap: 6px; margin-top: 7px; }
+.home-engagement .small-action { padding: 6px 7px; font-size: 11px; }
+
+.home-engagement-empty {
+  padding: 10px 12px;
+  color: var(--muted-strong);
+  font-size: 12px;
+}
+
+.home-engagement-empty .small-action { margin-top: 8px; }
+
+@media (max-width: 420px) {
+  .home-engagement-bar { align-items: flex-start; flex-direction: column; gap: 5px; padding-block: 7px; }
+  .home-engagement-copy { width: 100%; }
+  .home-engagement-toggle { min-height: 32px; }
+}
+
+.atlas:has(.home-engagement:not(.collapsed)) .atlas-guide { visibility: hidden; }

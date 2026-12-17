@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react';
+import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
 import {
   capitolClaims,
   districtGeographies,
@@ -40,6 +40,7 @@ interface Props {
   visitedIds?: string[];
   atlasNote?: string;
   showHomeGuide?: boolean;
+  homeEngagement?: ReactNode;
   onReturnToArena?: () => void;
   onSelect: (id: string | null) => void;
 }
@@ -82,6 +83,7 @@ const HIGH_DETAIL_AT = 2.45;
 const MAP_WIDTH_KM = mapKilometersPerViewWidth;
 const SCALE_TARGET_PIXELS = 120;
 const SCALE_DISTANCES_KM = [100, 200, 500, 1000];
+const TOUCH_PREVIEW_SUPPRESS_MS = 700;
 const MIN_LABEL_SCREEN_WIDTH = 22;
 const LABEL_WIDTH_UNITS = 30;
 // These horizontal strips lie seaward of the original district polygons.
@@ -214,7 +216,7 @@ function VisitStamp({ capitol, x = 0, y = 0 }: { capitol: boolean; x?: number; y
 
 const initialZoomTier = tierForScale(1);
 
-export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSelect, atlasNote, showHomeGuide = false, onReturnToArena }: Props) {
+export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSelect, atlasNote, showHomeGuide = false, homeEngagement, onReturnToArena }: Props) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const titleId = `${uid}-panem-map-title`;
   const descId = `${uid}-panem-map-desc`;
@@ -242,6 +244,7 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
   const previewCloseTimerRef = useRef<number | null>(null);
   const previewPressTimerRef = useRef<number | null>(null);
   const suppressPreviewFocusRef = useRef(false);
+  const touchPointerDownAtRef = useRef(0);
   const labelLayoutRef = useRef('');
   const viewRef = useRef<ViewState>({ scale: 1, tx: 0, ty: 0 });
   const zoomTierRef = useRef<ZoomTier>(initialZoomTier);
@@ -329,8 +332,15 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
     if (previewIdRef.current === id) event.preventDefault();
   }, []);
 
+  const showHoverDistrictPreview = useCallback((id: string) => {
+    // Touch taps produce compatibility hover events before the click.
+  if (performance.now() - touchPointerDownAtRef.current < TOUCH_PREVIEW_SUPPRESS_MS) return;
+    showDistrictPreview(id);
+  }, [showDistrictPreview]);
+
   const startPreviewPress = useCallback((event: ReactPointerEvent<SVGElement>, id: string) => {
     if (event.pointerType === 'mouse') return;
+    touchPointerDownAtRef.current = performance.now();
     cancelPreviewPress();
     previewPressTimerRef.current = window.setTimeout(() => {
       previewPressTimerRef.current = null;
@@ -1006,14 +1016,14 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
     'aria-describedby': previewId === id ? 'district-preview-copy' : undefined,
     onFocus: () => {
       setActiveId(id);
-      if (suppressPreviewFocusRef.current) {
+      if (suppressPreviewFocusRef.current || performance.now() - touchPointerDownAtRef.current < TOUCH_PREVIEW_SUPPRESS_MS) {
         suppressPreviewFocusRef.current = false;
         return;
       }
       showDistrictPreview(id);
     },
     onBlur: schedulePreviewClose,
-    onMouseEnter: () => showDistrictPreview(id),
+    onMouseEnter: () => showHoverDistrictPreview(id),
     onPointerDown: (event: ReactPointerEvent<SVGPathElement>) => startPreviewPress(event, id),
     onContextMenu: (event: ReactMouseEvent<SVGPathElement>) => preventPreviewContextMenu(event, id),
     onClick: () => activateDistrict(id),
@@ -1097,7 +1107,7 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
                     }`}
                     d={geo.hinterland}
                     aria-hidden="true"
-                    onMouseEnter={() => showDistrictPreview(geo.districtId)}
+                    onMouseEnter={() => showHoverDistrictPreview(geo.districtId)}
                     onPointerDown={(event) => startPreviewPress(event, geo.districtId)}
                     onContextMenu={(event) => preventPreviewContextMenu(event, geo.districtId)}
                     onClick={() => activateDistrict(geo.districtId)}
@@ -1217,7 +1227,7 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
                   highlightedSet.has(geo.districtId) ? ' highlighted' : ''
                 }${visitedSet.has(geo.districtId) ? ' visited' : ''}`}
                 transform={`translate(${geo.labelX} ${geo.labelY})`}
-                onMouseEnter={() => showDistrictPreview(geo.districtId)}
+                onMouseEnter={() => showHoverDistrictPreview(geo.districtId)}
                 onPointerDown={(event) => startPreviewPress(event, geo.districtId)}
                 onContextMenu={(event) => preventPreviewContextMenu(event, geo.districtId)}
                 onClick={() => activateDistrict(geo.districtId)}
@@ -1254,6 +1264,7 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
         onScheduleClose={schedulePreviewClose}
       />}
       <MapControls mode={mode} layers={layers} onToggleLayer={toggleLayer} onZoomIn={zoomIn} onZoomOut={zoomOut} onReset={resetViewManually} canZoomIn={zoomAbility.in} canZoomOut={zoomAbility.out} scaleBarRef={scaleBarRef} scaleTextRef={scaleTextRef}/>
+      {homeEngagement}
       {showHomeGuide && <HomeMapGuide />}
       {(onReturnToArena || atlasNote) && <div className="atlas-context">{onReturnToArena ? <button type="button" onClick={onReturnToArena}>Back to arena</button> : atlasNote}</div>}
     </section>

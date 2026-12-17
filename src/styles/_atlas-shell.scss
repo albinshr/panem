@@ -161,3 +161,25 @@
     .atlas-controls { padding: 4px 10px; gap: 2px; }
   }
 }
+
+// Short landscape screens use the otherwise empty control column for the
+// engagement entry. The full question opens in the reading room there.
+@media (orientation: landscape) and (min-width: 400px) and (max-height: 560px) {
+  .shell[data-view='home'] {
+    .atlas .home-engagement {
+      grid-area: 2 / 1;
+      align-self: start;
+      width: 100%;
+      border-bottom: 0;
+    }
+    .atlas .home-engagement-bar {
+      align-items: stretch;
+      flex-direction: column;
+      gap: 5px;
+      min-height: 0;
+      padding: 6px 9px;
+    }
+    .atlas .home-engagement-copy { width: 100%; }
+    .atlas .home-engagement-toggle { width: 100%; min-height: 32px; padding-inline: 6px; white-space: normal; }
+  }
+}
