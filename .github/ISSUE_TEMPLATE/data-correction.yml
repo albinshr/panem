@@ -1,0 +1,34 @@
+name: Data correction
+description: Correct a Panem.io record
+title: "[Data]: "
+labels: [data]
+body:
+  - type: input
+    id: record
+    attributes:
+      label: Record
+      description: Paste the record URL or name.
+      placeholder: https://panem-io.pages.dev/people/mags-flanagan/
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: Wrong value
+      description: What does the archive currently say?
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: Correct value
+      description: What should it say instead?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Give a book and chapter, or a Hunger Games wiki link.
+    validations:
+      required: true

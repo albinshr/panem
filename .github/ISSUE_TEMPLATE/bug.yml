@@ -1,0 +1,31 @@
+name: Bug report
+description: Report broken behavior on Panem.io
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or URL
+      description: Where does the problem happen?
+      placeholder: https://panem-io.pages.dev/games/74/
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Describe the broken behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen?
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Browser and device details
+      description: Browser, device, screen size, console errors, or anything else that helps reproduce it.
