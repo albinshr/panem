@@ -138,7 +138,10 @@ function FanYear({ year, principal = false, after, onOpen }: { year: number; pri
     <p className="fan-load" role="status">The fan account didn’t load. <button type="button" onClick={() => { setFailed(false); setAttempt(n => n + 1); }}>Try again</button> or <a href={`/field-notes/${year}/`}>open the reader</a>.</p>
     {after}
   </>;
-  return <p className="fan-load" role="status">Loading the fan account…</p>;
+  return <>
+    <p className="fan-load" role="status">Loading the fan account…</p>
+    {after}
+  </>;
 }
 
 export default function FanChroniclePanel({ year, principal = false, after, onOpen }: { year: number; principal?: boolean; after?: ReactNode; onOpen?: OpenArchive }) {
