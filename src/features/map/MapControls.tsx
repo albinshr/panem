@@ -40,6 +40,7 @@ function GeographyLegend() {
     <div className="legend-item"><span className="legend-swatch swatch-poi" aria-hidden="true"><i/><i/><i/></span>Arena and ruin markers</div>
     <div className="legend-item"><span className="legend-swatch swatch-core" aria-hidden="true"/>District core</div>
     <div className="legend-item"><span className="legend-swatch swatch-selected" aria-hidden="true"/>Selected district</div>
+    <div className="legend-item"><span className="legend-swatch swatch-visited" aria-hidden="true"/>Visited record</div>
     <MoreMapNotes/>
   </div>;
 }
@@ -49,6 +50,7 @@ export default function MapControls(p: Props) {
     {p.mode === 'districts' ? <details key="district-legend" className="atlas-layers atlas-legend"><summary>District legend</summary><div className="legend-popover">
       <div className="legend-item"><span className="legend-swatch swatch-boundary" aria-hidden="true"/>District boundary</div>
       <div className="legend-item"><span className="legend-swatch swatch-selected" aria-hidden="true"/>Selected district</div>
+      <div className="legend-item"><span className="legend-swatch swatch-visited" aria-hidden="true"/>Visited record</div>
       <MoreMapNotes/>
     </div></details> :
       <details key="layer-menu" className="atlas-layers"><summary>Map layers</summary><fieldset><legend>Show on map</legend>

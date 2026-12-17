@@ -124,6 +124,10 @@ export default function App({ initialPath }: { initialPath?: string }) {
     indexFromPath(initialPath ?? window.location.pathname),
   );
   const { passport, markVisited, answerDaily } = usePassport();
+  const visitedDistrictIds = useMemo(
+    () => passport.visited.flatMap((key) => key.startsWith('district:') ? [key.slice('district:'.length)] : []),
+    [passport.visited],
+  );
   const { entries: recentHistory, markOpened, clearHistory } = useReadingHistory();
   const [fanCanonEnabled, setFanCanonEnabled] = useFanCanonPreference();
 
@@ -414,7 +418,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
   const selectedGame = validSelection?.type === 'game' ? data.games.find(game => game.id === validSelection.id) : undefined;
   const map = validSelection?.type === 'game'
     ? <GameAtlas key={`game-atlas-${validSelection.id}`} year={validSelection.id} game={selectedGame} highlightedIds={highlightedIds} fanCanonEnabled={fanCanonEnabled} onSelect={onMapSelect} />
-    : <PanemMap key="atlas" selectedId={selectedSvgId} highlightedIds={highlightedIds} onSelect={onMapSelect} showHomeGuide={home} />;
+    : <PanemMap key="atlas" selectedId={selectedSvgId} highlightedIds={highlightedIds} visitedIds={visitedDistrictIds} onSelect={onMapSelect} showHomeGuide={home} />;
   const file = <Fragment key="file">{panel}</Fragment>;
   const indexReadLabel = indexPage === 'field-notes' ? 'Fan archive'
     : indexPage === 'reading-room' ? 'Reading room'

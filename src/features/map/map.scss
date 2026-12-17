@@ -69,6 +69,9 @@ $line: rgba(201,181,133,.32);
   .district-label text { fill: #fff6d7; font: 500 17px 'Science Gothic',sans-serif; text-anchor: middle; dominant-baseline: central; }
   .district-label.highlighted .district-label-badge,.district-label.selected .district-label-badge { fill: #766444; stroke: white; stroke-width: 2; }
   &:has(.district-core:focus-visible) .district-label.kbd-current .district-label-badge { fill: #785d34; stroke: white; stroke-width: 3; }
+  .visited-stamp { pointer-events: none; }
+  .visited-stamp .stamp-shape { fill: #f0d88d; stroke: #44351f; stroke-width: 1.1; }
+  .visited-stamp .stamp-check { fill: none; stroke: #263128; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 }
 .atlas-controls {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; padding: 6px 16px; border-bottom: 1px solid $line; color: #d6d7c6; font: 12px/1.35 system-ui,sans-serif;
@@ -99,6 +102,8 @@ $line: rgba(201,181,133,.32);
   .swatch-water { border: 1px solid #949c7c; background: #344d46; }
   .swatch-core { width: 18px; flex-basis: 18px; margin-inline: 3px; border: 1px solid #3e4635; border-radius: 2px; background: #eee0a6; }
   .swatch-selected { width: 18px; flex-basis: 18px; margin-inline: 3px; border: 2px solid #7e5216; border-radius: 2px; background: #ffe6a0; }
+  .swatch-visited { width: 16px; flex-basis: 16px; height: 16px; margin-inline: 4px; border: 1px solid #44351f; border-radius: 50%; background: #f0d88d; }
+  .swatch-visited::after { content: '✓'; color: #263128; font: 700 12px/15px system-ui,sans-serif; margin: auto; }
   .swatch-boundary { border: 1px solid #d3c9a0; background: #858963; }
   .swatch-poi i { display: block; width: 6px; height: 6px; background: #bda578; border: 1px solid #433c2c; }
   .swatch-poi i:first-child { border-radius: 50%; }

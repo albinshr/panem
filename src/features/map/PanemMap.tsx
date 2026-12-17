@@ -34,6 +34,7 @@ import './map.scss';
 interface Props {
   selectedId: string | null;
   highlightedIds?: string[];
+  visitedIds?: string[];
   atlasNote?: string;
   showHomeGuide?: boolean;
   onReturnToArena?: () => void;
@@ -197,9 +198,20 @@ function districtShortLabel(id: string) {
   return id === 'capitol' ? 'C' : id;
 }
 
+function VisitStamp({ capitol, x = 0, y = 0 }: { capitol: boolean; x?: number; y?: number }) {
+  return (
+    <g className={`visited-stamp${capitol ? ' capitol' : ''}`} transform={`translate(${x} ${y})`}>
+      {capitol
+        ? <path className="stamp-shape stamp-diamond" d="M0 -7 L7 0 L0 7 L-7 0 Z" />
+        : <circle className="stamp-shape stamp-circle" r="6.5" />}
+      <path className="stamp-check" d="M-3.2 .4 L-.9 2.6 L3.5 -2.7" />
+    </g>
+  );
+}
+
 const initialZoomTier = tierForScale(1);
 
-export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNote, showHomeGuide = false, onReturnToArena }: Props) {
+export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSelect, atlasNote, showHomeGuide = false, onReturnToArena }: Props) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const titleId = `${uid}-panem-map-title`;
   const descId = `${uid}-panem-map-desc`;
@@ -246,6 +258,7 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
   const atlasUrlTimerRef = useRef<number | null>(null);
 
   const highlightedSet = useMemo(() => new Set(highlightedIds ?? []), [highlightedIds]);
+  const visitedSet = useMemo(() => new Set(visitedIds ?? []), [visitedIds]);
 
   const writeAtlasUrl = useCallback(() => {
     const url = new URL(window.location.href);
@@ -858,13 +871,13 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
   const bindDistrict = (id: string) => ({
     ref: (element: SVGPathElement | null) => { if (element) coreRefs.current.set(id, element); else coreRefs.current.delete(id); },
     role: 'button', tabIndex: activeId === id ? 0 : -1,
-    'aria-label': `${id === 'capitol' ? 'The Capitol, seat of government' : `District ${id}, ${districtNames[id]}`}. Open district record`,
+    'aria-label': `${id === 'capitol' ? 'The Capitol, seat of government' : `District ${id}, ${districtNames[id]}`}.${visitedSet.has(id) ? ' Archive record visited.' : ''} Open district record`,
     'aria-pressed': selectedId === id,
     onFocus: () => setActiveId(id),
     onClick: () => activateDistrict(id),
     onKeyDown: (event: ReactKeyboardEvent<SVGPathElement>) => onDistrictKeyDown(event, id),
   });
-  const markState = (id: string) => `${selectedId === id ? ' selected' : ''}${highlightedSet.has(id) ? ' highlighted' : ''}`;
+  const markState = (id: string) => `${selectedId === id ? ' selected' : ''}${highlightedSet.has(id) ? ' highlighted' : ''}${visitedSet.has(id) ? ' visited' : ''}`;
 
   return (
     <section className="atlas" aria-label="Interactive atlas of Panem">
@@ -899,9 +912,18 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
               <rect width="1000" height="744" fill={`url(#${uid}-contours)`}/><rect width="1000" height="744" fill={`url(#${uid}-grain)`}/><Relief id={uid} mode={mode}/>
             </g>
             <g className="legacy-labels" aria-hidden="true">{districtPaths.map(p => (
-              <text key={p.id} className="legacy-number" x={p.labelX} y={p.labelY}>
-                {districtShortLabel(p.id)}
-              </text>
+              <g key={p.id}>
+                <text className="legacy-number" x={p.labelX} y={p.labelY}>
+                  {districtShortLabel(p.id)}
+                </text>
+                {visitedSet.has(p.id) && (
+                  <VisitStamp
+                    capitol={p.id === 'capitol'}
+                    x={p.labelX + (p.id === 'capitol' ? 17 : p.id.length === 2 ? 24 : 17)}
+                    y={p.labelY - 18}
+                  />
+                )}
+              </g>
             ))}</g>
             <g className="atlas-sea-names" aria-hidden="true">{seas.map(sea => (
               <text key={sea.name} x={sea.x} y={sea.y} textLength={sea.width} lengthAdjust="spacingAndGlyphs"
@@ -1047,7 +1069,7 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
                 }}
                 className={`district-label${activeId === geo.districtId ? ' kbd-current' : ''}${geo.districtId === selectedId ? ' selected' : ''}${
                   highlightedSet.has(geo.districtId) ? ' highlighted' : ''
-                }`}
+                }${visitedSet.has(geo.districtId) ? ' visited' : ''}`}
                 transform={`translate(${geo.labelX} ${geo.labelY})`}
                 onClick={() => activateDistrict(geo.districtId)}
               >
@@ -1055,6 +1077,7 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
                   <rect className="district-label-hit" x="-16.5" y="-16.5" width="33" height="33" rx="4" />
                   <rect className="district-label-badge" x="-15" y="-12" width="30" height="24" rx="2" />
                   <text x="0" y="1">{districtShortLabel(geo.districtId)}</text>
+                  {visitedSet.has(geo.districtId) && <VisitStamp capitol={geo.districtId === 'capitol'} x={13} y={-10} />}
                 </g>
               </g>
             ))}
