@@ -13,6 +13,7 @@ import PersonPanel from './features/person/PersonPanel';
 import HomePanel from './features/home/HomePanel';
 import { track } from './lib/metrics';
 import SearchBar from './features/search/SearchBar';
+import SearchPage from './features/search/SearchPage';
 import Timeline from './features/timeline/Timeline';
 import TimelinePage from './features/timeline/TimelinePage';
 import { getArchiveSnapshot } from './data/api';
@@ -122,7 +123,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
       setSelection(selectionFromLocation());
       setIndexPage(indexFromPath(window.location.pathname));
     };
-    if (window.location.pathname.replace(/\/$/, '') === '/search') document.querySelector<HTMLInputElement>('.archive-search input')?.focus();
+    if (window.location.pathname.replace(/\/$/, '') === '/search') document.querySelector<HTMLInputElement>('.search-page-input, .archive-search input')?.focus();
     const legacy = selectionFromHash(window.location.hash);
     if (legacy) {
       window.history.replaceState(null, '', selectionToPath(legacy));
@@ -296,7 +297,9 @@ export default function App({ initialPath }: { initialPath?: string }) {
     panel = <FieldNotes onOpen={openSelection} onClose={() => openSelection(null)} />;
   } else if (!validSelection && indexPage === 'timeline') {
     panel = <TimelinePage games={data.games} people={data.people} onOpen={openSelection} onClose={() => openSelection(null)} />;
-  } else if (!validSelection && indexPage && indexPage !== 'field-notes' && indexPage !== 'reading-room' && indexPage !== 'about' && indexPage !== 'timeline') {
+  } else if (!validSelection && indexPage === 'search') {
+    panel = <SearchPage games={data.games} districts={data.districts} people={data.people} onOpen={openSelection} onClose={() => openSelection(null)} />;
+  } else if (!validSelection && indexPage && indexPage !== 'field-notes' && indexPage !== 'reading-room' && indexPage !== 'about' && indexPage !== 'timeline' && indexPage !== 'search') {
     panel = (
       <IndexPage
         key={indexPage}

@@ -51,7 +51,7 @@ test('sameSelection compares type and stringified id, not object identity', () =
 
 test('index paths include timeline and reject records or unknown pages', () => {
   for (const [path, expected] of [
-    ['/districts/', 'districts'], ['/games/', 'games'], ['/timeline/', 'timeline'], ['/people/', 'people'],
+    ['/search/', 'search'], ['/districts/', 'districts'], ['/games/', 'games'], ['/timeline/', 'timeline'], ['/people/', 'people'],
     ['/field-notes/', 'field-notes'], ['/reading-room/', 'reading-room'], ['/about/', 'about'],
   ] as const) assert.equal(indexFromPath(path), expected, path);
   for (const path of ['/', '/games/74/', '/unknown/']) assert.equal(indexFromPath(path), null, path);

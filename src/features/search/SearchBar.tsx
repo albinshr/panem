@@ -8,17 +8,18 @@ import { selectionToPath, type ArchiveSelection } from '../archive/selection';
 import { plainClick } from '../../components/RecordLink';
 import { track } from '../../lib/metrics';
 
-type SearchItem = {
+export type SearchItem = {
   key: string;
   label: string;
   detail: string;
   basis?: EvidenceKind;
+  group: 'district' | 'game' | 'person' | 'fan';
 } & (
   | { selection: ArchiveSelection }
   | { fanYear: number }
 );
 
-function normalize(value: string): string {
+export function normalize(value: string): string {
   return value
     .toLowerCase()
     .normalize('NFKD')
@@ -28,7 +29,7 @@ function normalize(value: string): string {
     .trim();
 }
 
-function scoreText(text: string, normalizedQuery: string, fuzzy = true): number {
+export function scoreText(text: string, normalizedQuery: string, fuzzy = true): number {
   const normalizedText = normalize(text);
   if (!normalizedQuery) return -1;
   if (normalizedText === normalizedQuery) return 100;
@@ -56,13 +57,13 @@ function previewField<T extends District | GameFile>(record: T, field: keyof T &
   return basis && basis !== headline ? `${value} (${EVIDENCE_LABELS[basis]})` : value;
 }
 
-function buildItems(games: GameFile[], districts: District[], people: Person[]): SearchItem[] {
+export function buildItems(games: GameFile[], districts: District[], people: Person[]): SearchItem[] {
   const districtById = new Map(districts.map((district) => [district.id, district]));
   const items: SearchItem[] = [
     ...districts.map((district) => {
       const basis = evidenceFor(district, 'name');
       return {
-        key: `district:${district.id}`, label: district.name, basis,
+        key: `district:${district.id}`, label: district.name, basis, group: 'district' as const,
         detail: [previewField(district, 'industry', basis), previewField(district, 'region', basis)].filter(Boolean).join(' · '),
         selection: { type: 'district' as const, id: district.id },
       };
@@ -70,7 +71,7 @@ function buildItems(games: GameFile[], districts: District[], people: Person[]):
     ...games.map((game) => {
       const basis = evidenceFor(game);
       return {
-        key: `game:${game.id}`, label: game.name, basis,
+        key: `game:${game.id}`, label: game.name, basis, group: 'game' as const,
         detail: [previewField(game, 'era', basis), previewField(game, 'arena', basis)].filter(Boolean).join(' · '),
         selection: { type: 'game' as const, id: game.id },
       };
@@ -79,7 +80,7 @@ function buildItems(games: GameFile[], districts: District[], people: Person[]):
       key: `person:${person.id}`,
       label: person.name,
       detail: `${districtById.get(person.districtId)?.name ?? `District ${person.districtId}`} · ${person.gamesWon.length || person.uncertain?.includes('gamesWon') ? 'victor' : 'person'}`,
-      basis: evidenceFor(person, 'name'),
+      basis: evidenceFor(person, 'name'), group: 'person' as const,
       selection: { type: 'person' as const, id: person.id },
     })),
   ];
@@ -93,14 +94,14 @@ function buildItems(games: GameFile[], districts: District[], people: Person[]):
       key: `partial-game:${gameYear}`,
       label: gameLabel(gameYear),
       detail: `Game file is not archived · opens the victor record for ${person.name}`,
-      basis: evidenceFor(person, 'gamesWon'),
+      basis: evidenceFor(person, 'gamesWon'), group: 'game' as const,
       selection: { type: 'person', id: person.id },
     });
   }
 
   for (let year = 1; year <= 75; year++) {
     if (games.some(g => g.id === year) || partialVictorByYear.has(year)) continue;
-    items.push({ key: `year:${year}`, label: gameLabel(year), detail: 'No Games file', selection: { type: 'game', id: year } });
+    items.push({ key: `year:${year}`, label: gameLabel(year), detail: 'No Games file', group: 'game', selection: { type: 'game', id: year } });
   }
 
   for (const game of games) {
@@ -110,12 +111,29 @@ function buildItems(games: GameFile[], districts: District[], people: Person[]):
         key: `tribute:${tribute.id}`,
         label: tribute.name,
         detail: `${districtById.get(tribute.districtId)?.name ?? `District ${tribute.districtId}`} · ${gameLabel(game.id)}`,
-        basis: evidenceFor(tribute, 'name'),
+        basis: evidenceFor(tribute, 'name'), group: 'person' as const,
         selection: { type: 'tribute', id: tribute.id },
       });
     }
   }
   return items;
+}
+
+export function searchArchiveItems(items: SearchItem[], query: string, limit?: number): SearchItem[] {
+  const term = normalize(query);
+  if (!term) return [];
+  const results = items
+    .map((item) => {
+      // Name matches only; district and year queries should still lead to archive records.
+      if ('fanYear' in item) return { item, score: scoreText(item.label, term, false) };
+      const labelScore = scoreText(item.label, term);
+      const detailScore = scoreText(item.detail, term) - 20;
+      return { item, score: Math.max(labelScore, detailScore) };
+    })
+    .filter((result) => result.score >= 0)
+    .sort((a, b) => b.score - a.score || a.item.label.localeCompare(b.item.label))
+    .map((result) => result.item);
+  return limit === undefined ? results : results.slice(0, limit);
 }
 
 interface Props {
@@ -141,29 +159,14 @@ export default function SearchBar({ games, districts, people, onOpen, onOpenFan 
     import('virtual:fan-search-index').then(({ default: rows }) => {
       if (!current) return;
       setFanItems(rows.map(([name, year, district, victor], i) => ({
-        key: `fan:${i}`, label: name, fanYear: year, basis: 'fan-story' as const,
+        key: `fan:${i}`, label: name, fanYear: year, basis: 'fan-story' as const, group: 'fan' as const,
         detail: ['Non-canon', gameLabel(year), district && `District ${district}`, victor ? 'victor' : 'tribute'].filter(Boolean).join(' · '),
       })));
     }).catch(() => { if (current) setFanError(true); });
     return () => { current = false; };
   }, [showResults, fanItems]);
   const items = useMemo(() => buildItems(games, districts, people), [games, districts, people]);
-  const results = useMemo(() => {
-    const term = normalize(query);
-    if (!term) return [];
-    return [...items, ...(fanItems ?? [])]
-      .map((item) => {
-        // Name matches only; district and year queries should still lead to archive records.
-        if ('fanYear' in item) return { item, score: scoreText(item.label, term, false) };
-        const labelScore = scoreText(item.label, term);
-        const detailScore = scoreText(item.detail, term) - 20;
-        return { item, score: Math.max(labelScore, detailScore) };
-      })
-      .filter((result) => result.score >= 0)
-      .sort((a, b) => b.score - a.score || a.item.label.localeCompare(b.item.label))
-      .slice(0, 8)
-      .map((result) => result.item);
-  }, [items, fanItems, query]);
+  const results = useMemo(() => searchArchiveItems([...items, ...(fanItems ?? [])], query, 8), [items, fanItems, query]);
   const activeIndex = Math.max(0, results.findIndex(item => item.key === activeKey));
 
   useEffect(() => {

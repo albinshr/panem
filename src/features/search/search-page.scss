@@ -1,0 +1,6 @@
+.search-page {
+  .search-page-controls button { min-height: 44px; padding: 0 12px; color: var(--text); background: var(--surface-deep); border: 1px solid var(--line); border-radius: 2px; font: 700 11px/1 var(--font-label); letter-spacing: .07em; text-transform: uppercase; cursor: pointer; }
+  .search-page-controls button:hover, .search-page-controls button:focus-visible { color: var(--gold); border-color: var(--gold-dim); }
+  .search-group { margin-top: 16px; }
+  .search-group h2 { margin: 0 0 4px; padding-bottom: 6px; border-bottom: 1px solid var(--gold-dim); color: var(--gold); font: 500 12px/1.4 var(--font-display); letter-spacing: .1em; text-transform: uppercase; }
+}

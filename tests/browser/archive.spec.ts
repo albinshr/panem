@@ -130,6 +130,20 @@ test('timeline page lists eras, every year and victor links', async ({ page }) =
   await expect(heading(page)).toHaveText(/Katniss Everdeen/i);
 });
 
+test('search page reads a shared query and groups results', async ({ page }) => {
+  await page.goto('/search/?q=district%2012');
+  const input = panel(page).getByRole('searchbox', { name: /search the archive/i });
+  await expect(input).toHaveValue('district 12');
+  await expect(panel(page).getByRole('heading', { name: 'Districts', exact: true })).toBeVisible();
+  await expect(panel(page).getByRole('heading', { name: 'People', exact: true })).toBeVisible();
+  await input.fill('74');
+  await expect(page).toHaveURL(/\/search\/\?q=74$/);
+  await expect(panel(page).getByRole('heading', { name: 'Games', exact: true })).toBeVisible();
+  await panel(page).getByRole('link', { name: /74th Hunger Games/ }).first().click();
+  await expect(page).toHaveURL(/\/games\/74\/$/);
+  await expect(heading(page)).toHaveText(/74th Hunger Games/i);
+});
+
 test('one continuous timeline drags to Games 75 without changing the record', async ({ page, isMobile }) => {
   await page.goto('/');
   const ruler = timeline(page);
