@@ -72,8 +72,6 @@ $line: rgba(201,181,133,.32);
 }
 .atlas-controls {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; padding: 6px 16px; border-bottom: 1px solid $line; color: #d6d7c6; font: 12px/1.35 system-ui,sans-serif;
-  .atlas-key { display: inline-flex; align-items: center; gap: 8px; }
-  .atlas-key i { display: block; width: 21px; border-top: 2px solid #d3c9a0; }
   .atlas-zoom { display: flex; margin-left: auto; align-items: center; }
   button,summary { min-height: 35px; background: transparent; border: 0; color: #e9e6d6; }
   button { min-width: 37px; font-size: 19px; }
@@ -89,8 +87,23 @@ $line: rgba(201,181,133,.32);
   .shortcut-list p { margin: 0; padding: 5px 0; }
   kbd { display: inline-block; min-width: 17px; margin-right: 3px; padding: 1px 4px; border: 1px solid #746f57; border-bottom-width: 2px; border-radius: 3px; color: #f1e8c9; background: #24352d; font: 10px/1.4 system-ui,sans-serif; text-align: center; }
   summary { padding: 9px 6px; }
-  fieldset { position: absolute; z-index: 5; left: 0; bottom: 100%; width: 180px; border: 1px solid $line; padding: 9px 14px; background: #17261f; box-shadow: 0 2px 8px #18231b66; }
-  legend { color: #dbcb9e; background: #17261f; padding: 2px 5px; } label { display: flex; gap: 9px; align-items: center; min-height: 35px; cursor: pointer; } input { accent-color: #c4ae75; }
+  fieldset,.legend-popover { position: absolute; z-index: 5; left: 0; bottom: 100%; width: 224px; max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; border: 1px solid $line; padding: 9px 14px; background: #17261f; box-shadow: 0 2px 8px #18231b66; }
+  legend { color: #dbcb9e; background: #17261f; padding: 2px 5px; } label { display: flex; gap: 7px; align-items: center; min-height: 35px; cursor: pointer; } input { accent-color: #c4ae75; }
+  .map-legend { margin-top: 6px; padding-top: 6px; border-top: 1px solid $line; }
+  .legend-item { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+  .legend-swatch { position: relative; flex: 0 0 24px; width: 24px; height: 14px; display: inline-flex; align-items: center; justify-content: space-between; }
+  .swatch-production { border: 1px dashed #707252; background: rgba(213,191,130,.22); }
+  .swatch-rail::after,.swatch-route::after { content: ''; position: absolute; left: 0; right: 0; top: 6px; border-top: 2px solid #383f31; }
+  .swatch-route::after { border-top-style: dashed; border-top-color: #6e4532; }
+  .swatch-admin { border: 1px dashed #625133; background: rgba(195,169,101,.09); }
+  .swatch-water { border: 1px solid #949c7c; background: #344d46; }
+  .swatch-core { width: 18px; flex-basis: 18px; margin-inline: 3px; border: 1px solid #3e4635; border-radius: 2px; background: #eee0a6; }
+  .swatch-selected { width: 18px; flex-basis: 18px; margin-inline: 3px; border: 2px solid #7e5216; border-radius: 2px; background: #ffe6a0; }
+  .swatch-boundary { border: 1px solid #d3c9a0; background: #858963; }
+  .swatch-poi i { display: block; width: 6px; height: 6px; background: #bda578; border: 1px solid #433c2c; }
+  .swatch-poi i:first-child { border-radius: 50%; }
+  .swatch-poi i:nth-child(2) { width: 0; height: 0; background: transparent; border: 4px solid transparent; border-bottom-color: #bda578; }
+  .legend-notes { display: inline-block; margin-top: 7px; color: #dec48b; }
 }
 .atlas .atlas-caption { font: 12px/1.5 system-ui,sans-serif; color: #c1c5b6; margin: 0; padding: 10px 20px 12px; }
 .atlas-guide {
@@ -113,6 +126,9 @@ $line: rgba(201,181,133,.32);
   .atlas-controls .shortcut-compact { display: inline; }
   .atlas-controls .atlas-shortcuts summary { list-style: none; padding-inline: 5px; }
   .atlas-controls .atlas-shortcuts summary::-webkit-details-marker { display: none; }
+  .atlas-controls fieldset,.atlas-controls .legend-popover { padding-block: 6px; }
+  .atlas-controls label { min-height: 26px; }
+  .atlas-controls .legend-item { min-height: 19px; }
 }
 @container (max-width: 570px) {
   .atlas .atlas-modes button { padding: 10px 8px; font-size: 11px; }

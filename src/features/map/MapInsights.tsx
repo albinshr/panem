@@ -5,7 +5,7 @@ import { mapInsights } from './map-insights';
 
 export default function MapInsights({ fanCanonEnabled }: { fanCanonEnabled: boolean }) {
   return (
-    <section aria-labelledby="map-guide-heading">
+    <section id="map-guide" aria-labelledby="map-guide-heading">
       <h2 className="section-title" id="map-guide-heading">Reading the map</h2>
       {mapInsights.map((insight) => (
         <details className="map-explainer" key={insight.title}>

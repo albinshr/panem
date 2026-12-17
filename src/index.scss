@@ -89,6 +89,6 @@ button, a, input, select, summary { -webkit-tap-highlight-color: #dcc08926; }
     .atlas-caption { grid-area: 2 / 1; align-self: end; padding: 5px 10px; line-height: 1.35; }
     .atlas-controls { grid-area: 1 / 1; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; }
     .atlas-zoom { margin-left: 0; }
-    .atlas-controls fieldset { left: calc(100% + 8px); top: -15px; bottom: auto; }
+    .atlas-controls fieldset,.atlas-controls .legend-popover { left: calc(100% + 8px); top: -15px; bottom: auto; }
   }
 }

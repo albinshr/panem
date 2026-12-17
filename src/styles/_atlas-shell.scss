@@ -144,7 +144,7 @@
     .atlas-controls { grid-area: 1 / 1; align-self: start; display: flex; align-items: start; flex-direction: column; gap: 5px; padding: 6px 12px; border-block: 1px solid var(--line); }
     .atlas-controls .atlas-zoom { margin: 0; }
     .atlas-controls .atlas-scale { flex-direction: row; }
-    .atlas-controls fieldset { bottom: auto; top: 0; left: calc(100% + 8px); }
+    .atlas-controls fieldset,.atlas-controls .legend-popover { bottom: auto; top: 0; left: calc(100% + 8px); }
     .atlas-controls summary { padding: 4px 0; }
     .atlas-controls button, .atlas-controls summary { min-height: 31px; }
     .atlas .atlas-caption { grid-area: 2 / 1; padding: 7px 12px 9px; font-size: 11px; line-height: 1.4; }
