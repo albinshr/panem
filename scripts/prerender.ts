@@ -16,6 +16,7 @@ import type { District, GameFile, Person } from '../src/types/schema.ts';
 import type { Theory } from '../src/data/theories/schema.ts';
 import { fanTributeYearFromId } from '../src/data/fan-chronicle/ids.ts';
 import type { RecordSummary } from '../src/features/archive/record-summary.ts';
+import { buildMachineGuide, machineIndexSchema } from './machine-guide.ts';
 
 type Selection =
   | { type: 'district'; id: string }
@@ -94,6 +95,7 @@ const fanYearByPath = new Map(editions.map(e => [`/field-notes/${e.year}/`, e.ye
 const theories: Theory[] = server.getTheories();
 const theoryIdByPath = new Map(theories.map(theory => [`/theories/${theory.id}/`, theory.id]));
 const recordSummaries = server.getBuildRecordSummaries() as RecordSummary[];
+const fanTributeRecords = server.getFanTributeRecords();
 const summaryByKey = new Map(recordSummaries.map((summary) => [summary.key, summary]));
 const summaryFor = (key: string) => {
   const summary = summaryByKey.get(key);
@@ -191,7 +193,7 @@ const pages: Page[] = [
             entity: { '@type': 'Person', name: t.name, homeLocation: { '@type': 'Place', name: districtName(t.districtId) } } });
       }),
   ),
-  ...server.getFanTributeRecords().map(({ entry, tribute }) => {
+  ...fanTributeRecords.map(({ entry, tribute }) => {
     const place = tribute.placement != null ? `${tribute.placement}` : tribute.placementRange?.join('–');
     const title = `${tribute.name} | ${gameLabel(entry.year)} fan account`;
     const standing = place ? `Placement: ${place}.` : 'Placement not listed.';
@@ -202,6 +204,30 @@ const pages: Page[] = [
         entity: { '@type': 'Person', name: tribute.name, ...(tribute.district == null ? {} : { homeLocation: { '@type': 'Place', name: `District ${tribute.district}` } }) } });
   }),
 ];
+
+const machineGuide = buildMachineGuide({
+  origin: site,
+  summaries: recordSummaries,
+  documentCount: pages.length,
+  indexableDocumentCount: pages.filter((page) => !page.noindex).length,
+  expectedCounts: {
+    district: districts.length,
+    game: gameYears.length,
+    person: people.length,
+    tribute: games.flatMap((game) => game.tributes).filter((tribute) => !tribute.personId).length,
+    'fan-edition': editions.length,
+    'fan-tribute': fanTributeRecords.length,
+    theory: theories.length,
+  },
+});
+writeFileSync(join(dist, 'llms.txt'), machineGuide.llmsTxt);
+writeFileSync(join(dist, 'archive-index.json'), machineGuide.indexJson);
+for (const file of machineGuide.summaryFiles) {
+  const output = join(dist, file.path);
+  mkdirSync(dirname(output), { recursive: true });
+  writeFileSync(output, file.content);
+}
+machineIndexSchema.parse(JSON.parse(readFileSync(join(dist, 'archive-index.json'), 'utf8')));
 
 const baseTemplate = template
   .replace(/\s*<title\b[^>]*>[\s\S]*?<\/title>/i, '')

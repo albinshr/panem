@@ -7,6 +7,7 @@ Panem.io serves HTML for each record. The release gate reads those files without
 - Set `VITE_SITE_URL=https://panem.io` for production (origin only; no path). Leave `SEO_NOINDEX` unset. For staging, set `SEO_NOINDEX=1` at **build time**. Build staging and production separately; do not promote a staging artifact unchanged. Branch-preview hostnames are not production canonical URLs.
 - Run `npm ci` and `npm run build`. The build’s postbuild checks include `npm run check:pages` and `npm run check:seo`. To audit existing output without rebuilding: `npm run check:seo`. To audit another output tree: `npm run check:seo -- /path/to/dist`. Use the same origin and preview environment as the build.
 - The sitemap should contain only indexable canonical pages. `/search/` is a utility, `/timeline/` is an alias of `/games/`, and some files contain too little sourced material to index. Keep these available to readers and crawlers but out of the sitemap. `noindex` is not access control; protect private previews separately.
+- `/llms.txt`, `/archive-index.json`, and `/archive-summaries/*` are machine-agent resources, not search landing pages. They ship with `X-Robots-Tag: noindex`, stay out of the sitemap, and remain ordinary readable static files. `npm run check:machine-guide` verifies their schema, links, shard counts, headers, and local HTTP status/content types.
 
 ## After deploying (requires the domain or deployment owner)
 

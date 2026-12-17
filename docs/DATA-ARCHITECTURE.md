@@ -84,6 +84,7 @@ The authoring format and delivery format do not need to be identical.
 5. Fan chronicles load one year at a time.
 6. Theory articles compile into static HTML with no application JavaScript.
 7. Search indexes stay lazy and contain only search fields, not full records.
+8. The machine guide writes `/llms.txt`, `/archive-index.json`, and typed record-summary shards under `/archive-summaries/` from the same shared summary projection.
 
 Measured in the 2026-12-16 production build:
 
@@ -91,6 +92,8 @@ Measured in the 2026-12-16 production build:
 - The largest fan year shard is 8.6 KB minified, 1.3 KB gzip, or 1.1 KB Brotli.
 - The lazy fan search index is 62.7 KB minified or 14.1 KB Brotli.
 - The lazy theory search index is 988 bytes minified or 437 bytes Brotli.
+- The machine archive index is 276 KB minified or 7.7 KB Brotli because repetition compresses well.
+- The largest machine summary shard is 62 KB minified or 2.7 KB Brotli; each fan-tribute year shard is at most 1.2 KB Brotli.
 
 The canon archive is small today. Do not shard it yet only for architectural purity. Shard it when the compressed archive or route data makes the first interactive load heavy.
 
