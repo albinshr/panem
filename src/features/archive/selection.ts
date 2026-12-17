@@ -37,6 +37,15 @@ export function selectionFromHash(hash: string): ArchiveSelection | null {
   return null;
 }
 
+export function selectionFromKey(key: string): ArchiveSelection | null {
+  const separator = key.indexOf(':');
+  if (separator <= 0) return null;
+  const type = key.slice(0, separator);
+  const id = key.slice(separator + 1);
+  if (!id || !['district', 'game', 'person', 'tribute', 'fan-tribute'].includes(type)) return null;
+  return selectionFromHash(`#/${type}/${encodeURIComponent(id)}`);
+}
+
 export function sameSelection(a: ArchiveSelection | null, b: ArchiveSelection | null): boolean {
   if (!a || !b) return a === b;
   return a.type === b.type && String(a.id) === String(b.id);

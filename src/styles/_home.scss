@@ -92,6 +92,29 @@
 .passport-card p a { color: var(--gold); text-underline-offset: 3px; }
 .passport-card p a:hover { color: var(--text); }
 
+.next-thread-label {
+  margin-top: 12px;
+  color: var(--muted-strong);
+  font-family: var(--font-label);
+  font-size: 10px;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+
+.clear-history {
+  min-height: 32px;
+  padding: 2px 7px;
+  color: var(--muted-strong);
+  background: transparent;
+  border: 1px solid var(--line);
+  font: inherit;
+  cursor: pointer;
+}
+
+.clear-history:hover { color: var(--gold); border-color: var(--gold-dim); }
+
+.recent-note { margin-top: 9px; font-size: 11px; }
+
 .next-thread-list {
   display: flex;
   flex-wrap: wrap;

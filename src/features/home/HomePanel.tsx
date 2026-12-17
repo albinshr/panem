@@ -2,9 +2,11 @@ import Breadcrumbs from '../../components/Breadcrumbs';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { District, GameFile, Person } from '../../types/schema';
 import { selectionLabel, unlinkedTributes } from '../archive/derive';
-import { navigateTo, selectionKey, type ArchiveSelection } from '../archive/selection';
+import { navigateTo, selectionFromKey, selectionKey, type ArchiveSelection } from '../archive/selection';
 import type { DailyQuestion } from '../engagement/daily';
+import { continuationSelection } from '../engagement/continue-reading';
 import { dateKey } from '../engagement/date';
+import type { ReadingHistoryEntry } from '../engagement/reading-history';
 import type { DailyState } from '../engagement/usePassport';
 import { progressKeys, summarizeProgress, type FanIndexRow } from '../engagement/progress';
 import { gameYears } from '../game/game-register';
@@ -13,19 +15,6 @@ import RecordLink, { plainClick } from '../../components/RecordLink';
 import { track } from '../../lib/metrics';
 import DistrictFeature from './DistrictFeature';
 
-function selectionFromProgressKey(key: string): ArchiveSelection | null {
-  const separator = key.indexOf(':');
-  if (separator < 0) return null;
-  const type = key.slice(0, separator);
-  const id = key.slice(separator + 1);
-  if (type === 'game') {
-    const year = Number(id);
-    return Number.isInteger(year) && year > 0 ? { type, id: year } : null;
-  }
-  if (type === 'district' || type === 'person' || type === 'tribute' || type === 'fan-tribute') return { type, id };
-  return null;
-}
-
 interface Props {
   games: GameFile[];
   districts: District[];
@@ -33,7 +22,9 @@ interface Props {
   question: DailyQuestion | null;
   daily: DailyState;
   visited: string[];
+  recentHistory: readonly ReadingHistoryEntry[];
   fanCanonEnabled: boolean;
+  onClearRecentHistory: () => void;
   onAnswerDaily: (correct: boolean, answer: string) => void;
   onOpen: (selection: ArchiveSelection) => void;
   onClose?: () => void;
@@ -46,7 +37,9 @@ export default function HomePanel({
   question,
   daily,
   visited,
+  recentHistory,
   fanCanonEnabled,
+  onClearRecentHistory,
   onAnswerDaily,
   onOpen,
   onClose,
@@ -82,10 +75,18 @@ export default function HomePanel({
   );
   const selections = useMemo(
     () => keys.flatMap((key) => {
-      const selection = selectionFromProgressKey(key);
+      const selection = selectionFromKey(key);
       return selection ? [selection] : [];
     }),
     [keys],
+  );
+  const availableKeys = useMemo(() => new Set(keys), [keys]);
+  const recentItems = useMemo(
+    () => recentHistory.flatMap((entry) => {
+      const selection = selectionFromKey(entry.key);
+      return selection && availableKeys.has(entry.key) ? [{ ...entry, selection }] : [];
+    }),
+    [recentHistory, availableKeys],
   );
   const fanNameByKey = useMemo(() => new Map(
     (fanRows ?? []).flatMap((row) => typeof row[4] === 'string' ? [[selectionKey({ type: 'fan-tribute' as const, id: row[4] }), row[0]]] : []),
@@ -136,7 +137,16 @@ export default function HomePanel({
     candidates.find((selection) => !visitedSet.has(selectionKey(selection)));
 
   const fanSelections = selections.filter((selection) => selection.type === 'fan-tribute');
-  const nextSelections = [
+  const continuation = continuationSelection(
+    recentItems[0]?.selection ?? null,
+    visited,
+    games,
+    districts,
+    people,
+    fanRows ?? [],
+  );
+  const nextCandidates = [
+    continuation,
     firstUnvisited(gameYears.map((year) => ({ type: 'game' as const, id: year }))),
     firstUnvisited(districts.map((district) => ({ type: 'district' as const, id: district.id }))),
     firstUnvisited(fanSelections),
@@ -144,7 +154,15 @@ export default function HomePanel({
     firstUnvisited(
       unlinkedTributes(games).map((appearance) => ({ type: 'tribute' as const, id: appearance.tribute.id })),
     ),
-  ].filter((selection): selection is ArchiveSelection => Boolean(selection));
+  ];
+  const nextSelectionKeys = new Set<string>();
+  const nextSelections = nextCandidates.filter((selection): selection is ArchiveSelection => {
+    if (!selection) return false;
+    const key = selectionKey(selection);
+    if (nextSelectionKeys.has(key)) return false;
+    nextSelectionKeys.add(key);
+    return true;
+  });
   const labelFor = (selection: ArchiveSelection) => selection.type === 'fan-tribute'
     ? fanNameByKey.get(selectionKey(selection)) ?? selectionLabel(selection, games, districts, people)
     : selectionLabel(selection, games, districts, people);
@@ -243,6 +261,27 @@ export default function HomePanel({
 
       <DistrictFeature onOpen={onOpen} />
 
+      {recentItems.length > 0 && <section className="passport-card recent-card" aria-labelledby="recent-heading">
+        <div className="passport-heading-row">
+          <h2 id="recent-heading">Recently opened</h2>
+          <button type="button" className="clear-history" onClick={onClearRecentHistory}>Clear</button>
+        </div>
+        <div className="next-thread-list">
+          {recentItems.map(({ key, openedAt, selection }) => (
+            <RecordLink
+              className="thread-chip"
+              key={key}
+              selection={selection}
+              onOpen={onOpen}
+              title={`Opened ${new Date(openedAt).toLocaleString()}`}
+            >
+              {labelFor(selection)}
+            </RecordLink>
+          ))}
+        </div>
+        <p className="recent-note">Clearing removes only this list. Passport progress stays.</p>
+      </section>}
+
       <section className="passport-card" aria-labelledby="passport-heading">
         <div className="passport-heading-row">
           <h2 id="passport-heading">Archive passport</h2>
@@ -265,6 +304,7 @@ export default function HomePanel({
             <p>{fanSegment.opened} of {fanSegment.total} fan tribute records opened.</p>
           </> : <p>{fanProgressError ? 'Fan archive progress is unavailable.' : 'Loading fan archive progress…'}</p>}
         </div>}
+        <div className="next-thread-label">{continuation ? 'Continue this thread' : 'Next thread'}</div>
         <div className="next-thread-list">
           {nextSelections.slice(0, 4).map((selection) => (
             <RecordLink

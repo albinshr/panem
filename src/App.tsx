@@ -39,6 +39,7 @@ import {
   type IndexPath,
 } from './features/archive/selection';
 import { getDailyQuestion } from './features/engagement/daily';
+import { useReadingHistory } from './features/engagement/reading-history';
 import { usePassport } from './features/engagement/usePassport';
 import type { District, GameFile, Person } from './types/schema';
 
@@ -122,6 +123,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
     indexFromPath(initialPath ?? window.location.pathname),
   );
   const { passport, markVisited, answerDaily } = usePassport();
+  const { entries: recentHistory, markOpened, clearHistory } = useReadingHistory();
   const [fanCanonEnabled, setFanCanonEnabled] = useFanCanonPreference();
 
   useEffect(() => {
@@ -185,12 +187,15 @@ export default function App({ initialPath }: { initialPath?: string }) {
     if (validSelection.type === 'tribute') {
       const appearance = findTributeAppearance(data.games, validSelection.id);
       if (appearance) {
-        markVisited(selectionForTribute(appearance.tribute));
+        const canonicalSelection = selectionForTribute(appearance.tribute);
+        markOpened(canonicalSelection);
+        markVisited(canonicalSelection);
         return;
       }
     }
+    markOpened(validSelection);
     markVisited(validSelection);
-  }, [data, validSelection, fanTributeHidden, markVisited]);
+  }, [data, validSelection, fanTributeHidden, markVisited, markOpened]);
 
   // Date-dependent: compute after mount so prerendered HTML hydrates cleanly.
   const [dailyQuestion, setDailyQuestion] = useState<ReturnType<typeof getDailyQuestion>>(null);
@@ -301,7 +306,9 @@ export default function App({ initialPath }: { initialPath?: string }) {
       question={dailyQuestion}
       daily={passport.daily}
       visited={passport.visited}
+      recentHistory={recentHistory}
       fanCanonEnabled={fanCanonEnabled}
+      onClearRecentHistory={clearHistory}
       onClose={() => openSelection(null)}
       onAnswerDaily={answerDailyQuestion}
       onOpen={openSelection}
