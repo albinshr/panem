@@ -8,7 +8,7 @@ import { selectionKey, type ArchiveSelection } from '../archive/selection';
 import { fanChronicleCoverage, hasFanChronicle } from '../../data/api';
 import { unlinkedTributes } from '../archive/derive';
 import { gameLabel } from '../archive/format';
-import { fanCoverageForYear, fanCoverageLabels, gameYears, primaryCoverageForYear, primaryCoverageLabels, type FanCoverageState, type PrimaryCoverageState } from '../game/game-register';
+import { fanCoverageLabels, gameCoverageForYear, gameYears, primaryCoverageLabels, type FanCoverageState, type PrimaryCoverageState } from '../game/game-register';
 import type { District, EvidenceBasis, GameFile, Person } from '../../types/schema';
 import './register.scss';
 
@@ -34,10 +34,11 @@ export default function IndexPage({ kind, districts, games, people, fanCanonEnab
       const g = games.find(g => g.id === year);
       const detail = g?.era.includes('Quell') ? 'era' : 'arena';
       const fanAvailable = fanCanonEnabled && hasFanChronicle(year);
+      const coverage = gameCoverageForYear(year, games, people, fanChronicleCoverage(year));
       return { label: g?.name ?? gameLabel(year), basis: g ? evidenceFor(g) : fanAvailable ? 'fan-story' : undefined,
         meta: g ? (g[detail] ?? g.era) : fanAvailable ? 'The Hunger Games Archives Wiki' : 'No book or film account on file', detailBasis: evidenceFor(g, detail), order: year,
         number: String(year).padStart(3, '0'), selection: { type: 'game', id: year },
-        primaryCoverage: primaryCoverageForYear(year, games, people), fanCoverage: fanCoverageForYear(fanChronicleCoverage(year)) };
+        primaryCoverage: coverage.primary, fanCoverage: coverage.fan };
     });
     const profiles: Row[] = people.map(p => {
       const appearances = games.filter(g => g.tributes.some(t => t.personId === p.id)).map(g => g.id);

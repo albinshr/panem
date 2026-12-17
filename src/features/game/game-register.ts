@@ -36,3 +36,12 @@ export function primaryCoverageForYear(year: number, games: GameFile[], people: 
 export function fanCoverageForYear(account: 'edition' | 'victor-index' | undefined): FanCoverageState {
   return account ?? 'no-fan-account';
 }
+
+export interface GameCoverage {
+  primary: PrimaryCoverageState;
+  fan: FanCoverageState;
+}
+
+export function gameCoverageForYear(year: number, games: GameFile[], people: Person[], account: 'edition' | 'victor-index' | undefined): GameCoverage {
+  return { primary: primaryCoverageForYear(year, games, people), fan: fanCoverageForYear(account) };
+}

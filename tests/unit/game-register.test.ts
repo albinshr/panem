@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { fanCoverageForYear, primaryCoverageForYear } from '../../src/features/game/game-register';
+import { fanCoverageForYear, gameCoverageForYear, primaryCoverageForYear } from '../../src/features/game/game-register';
 import type { GameFile, Person } from '../../src/types/schema';
 
 const detailedGame = {
@@ -37,4 +37,16 @@ test('fan coverage is explicit for editions, index-only records, and missing acc
   assert.equal(fanCoverageForYear('edition'), 'edition');
   assert.equal(fanCoverageForYear('victor-index'), 'victor-index');
   assert.equal(fanCoverageForYear(undefined), 'no-fan-account');
+});
+
+test('combined coverage exposes every primary and fan state independently', () => {
+  assert.deepEqual(gameCoverageForYear(10, [detailedGame], [victor], 'edition'), { primary: 'detailed-file', fan: 'edition' });
+  assert.deepEqual(gameCoverageForYear(10, [detailedGame], [victor], 'victor-index'), { primary: 'detailed-file', fan: 'victor-index' });
+  assert.deepEqual(gameCoverageForYear(10, [detailedGame], [victor], undefined), { primary: 'detailed-file', fan: 'no-fan-account' });
+  assert.deepEqual(gameCoverageForYear(20, [], [victor], 'edition'), { primary: 'victor-reference', fan: 'edition' });
+  assert.deepEqual(gameCoverageForYear(20, [], [victor], 'victor-index'), { primary: 'victor-reference', fan: 'victor-index' });
+  assert.deepEqual(gameCoverageForYear(20, [], [victor], undefined), { primary: 'victor-reference', fan: 'no-fan-account' });
+  assert.deepEqual(gameCoverageForYear(30, [], [victor], 'edition'), { primary: 'no-primary-account', fan: 'edition' });
+  assert.deepEqual(gameCoverageForYear(30, [], [victor], 'victor-index'), { primary: 'no-primary-account', fan: 'victor-index' });
+  assert.deepEqual(gameCoverageForYear(30, [], [victor], undefined), { primary: 'no-primary-account', fan: 'no-fan-account' });
 });
