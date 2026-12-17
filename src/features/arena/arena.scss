@@ -194,3 +194,7 @@ $muted: #c1c5b6;
 @media (max-width: 800px), (max-width: 960px) and (max-height: 560px) {
   .arena-map { height: auto; flex: 0 0 auto; }
 }
+
+@media (pointer: coarse) {
+  .arena-view-switch button { min-width: 44px; min-height: 44px; }
+}

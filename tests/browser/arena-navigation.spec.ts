@@ -50,6 +50,34 @@ test('early Games use the same vector stadium without raster requests or invente
   expect(rasterRequests).toEqual([]);
 });
 
+test('arena view controls keep touch targets large enough and work from the keyboard', async ({ page }) => {
+  await page.goto('/games/74/');
+  const switcher = page.getByRole('group', { name: 'Map view' });
+  const touch = await page.evaluate(() => matchMedia('(pointer: coarse)').matches);
+  for (const button of await switcher.getByRole('button').all()) {
+    const bounds = (await button.boundingBox())!;
+    expect(bounds.width).toBeGreaterThanOrEqual(touch ? 44 : 24);
+    expect(bounds.height).toBeGreaterThanOrEqual(touch ? 44 : 24);
+  }
+  await switcher.getByRole('button', { name: 'Panem map' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('region', { name: 'Interactive atlas of Panem' })).toBeVisible();
+  await expect(page).toHaveURL(/\/games\/74\/$/);
+});
+
+test('reduced motion keeps arena geometry static during navigation', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/games/74/');
+  await page.locator('.file-turns a[href="/games/75/"]').click();
+  const drawing = page.locator('.arena-plate > svg');
+  await expect(page.locator('.arena-map')).toHaveAttribute('data-arena-year', '75');
+  await expect(drawing).toHaveAccessibleName('Interpretive arena diagram: The clock arena');
+  expect(await drawing.evaluate(element => ({
+    animations: element.getAnimations({ subtree: true }).length,
+    transform: getComputedStyle(element).transform,
+  }))).toEqual({ animations: 0, transform: 'none' });
+});
+
 test('the arena view keeps its artwork, notes and sources inside the atlas area', async ({ page }) => {
   await page.goto('/games/34/');
   const atlas = page.locator('main > .arena-map');
