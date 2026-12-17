@@ -329,3 +329,16 @@ test('search results support keyboard selection', async ({ page }) => {
   await expect(page).toHaveURL(/\/people\/mags-flanagan\/$/);
   await expect(heading(page)).toBeFocused();
 });
+
+test('search announces when no records match', async ({ page }) => {
+  await page.goto('/');
+  const search = page.getByRole('combobox', { name: /search/i });
+  await search.fill('zzzzzz');
+  const status = page.locator('.search-empty[role="status"][aria-live="polite"]');
+  await expect(status).toContainText('No matching records');
+  await expect(page.getByRole('listbox')).toHaveCount(0);
+  await search.press('ArrowDown');
+  await search.press('Enter');
+  await expect(search).toHaveValue('zzzzzz');
+  await expect(page).toHaveURL(/\/$/);
+});

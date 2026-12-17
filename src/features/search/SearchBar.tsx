@@ -242,7 +242,7 @@ export default function SearchBar({ games, districts, people, onOpen, onOpenFan 
         onKeyDown={onKeyDown}
       />
       {showResults && <div className="search-results">
-        {(!fanItems || !showOptions) && <div className="search-empty" role="status">{
+        {(!fanItems || !showOptions) && <div className="search-empty" role="status" aria-live="polite">{
           fanError ? (showOptions ? 'Fan chronicle search is unavailable.' : 'No matching archive records. Fan chronicle search is unavailable.')
           : !fanItems ? 'Searching fan chronicles…' : 'No matching records. Try a name, district number, or Games year.'
         }</div>}
