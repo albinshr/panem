@@ -40,6 +40,7 @@ export default function ArenaMap({ study, onShowPanem }: { study: ArenaStudy; on
     <div className="arena-plate">
       <ArenaEngraving ref={plate} scene={study.scene} landmarks={study.landmarks} year={study.year} specimen={!diagram} title={study.title} />
       <div className="arena-caption-card">
+        <span className="arena-art-note">AI interpretation</span>
         <p>{study.description}</p>
         {diagram && <ol className="arena-landmarks">
           {study.landmarks.map((landmark, index) => <li key={landmark.label}>

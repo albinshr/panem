@@ -58,6 +58,7 @@ test('arena settings and book diagrams remain accessible vector engravings', asy
   for (const year of [2, 74]) {
     await page.goto(`/games/${year}/`);
     await expect(page.locator('.arena-plate svg[role="img"][aria-label]')).toBeVisible();
+    await expect(page.locator('.arena-art-note')).toHaveText('AI interpretation');
     await expect(page.locator('.arena-plate img, .arena-plate image, .arena-plate foreignObject')).toHaveCount(0);
     await expect(page.locator(year === 2 ? '.arena-specimen' : '.arena-illustration')).toBeVisible();
   }
