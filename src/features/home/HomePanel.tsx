@@ -1,14 +1,30 @@
 import Breadcrumbs from '../../components/Breadcrumbs';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { District, GameFile, Person } from '../../types/schema';
-import { allRecordSelections, selectionLabel, unlinkedTributes } from '../archive/derive';
-import { selectionKey, type ArchiveSelection } from '../archive/selection';
+import { selectionLabel, unlinkedTributes } from '../archive/derive';
+import { navigateTo, selectionKey, type ArchiveSelection } from '../archive/selection';
 import type { DailyQuestion } from '../engagement/daily';
 import { dateKey } from '../engagement/date';
 import type { DailyState } from '../engagement/usePassport';
+import { progressKeys, summarizeProgress, type FanIndexRow } from '../engagement/progress';
+import { gameYears } from '../game/game-register';
 import MapInsights from '../map/MapInsights';
-import RecordLink from '../../components/RecordLink';
+import RecordLink, { plainClick } from '../../components/RecordLink';
+import { track } from '../../lib/metrics';
 import DistrictFeature from './DistrictFeature';
+
+function selectionFromProgressKey(key: string): ArchiveSelection | null {
+  const separator = key.indexOf(':');
+  if (separator < 0) return null;
+  const type = key.slice(0, separator);
+  const id = key.slice(separator + 1);
+  if (type === 'game') {
+    const year = Number(id);
+    return Number.isInteger(year) && year > 0 ? { type, id: year } : null;
+  }
+  if (type === 'district' || type === 'person' || type === 'tribute' || type === 'fan-tribute') return { type, id };
+  return null;
+}
 
 interface Props {
   games: GameFile[];
@@ -36,8 +52,44 @@ export default function HomePanel({
   onClose,
 }: Props) {
   const [copied, setCopied] = useState(false);
+  const [fanRows, setFanRows] = useState<FanIndexRow[] | null>(null);
+  const [fanProgressError, setFanProgressError] = useState(false);
   const copyTimeoutRef = useRef<number | null>(null);
-  const selections = useMemo(() => allRecordSelections(games, districts, people), [games, districts, people]);
+
+  useEffect(() => {
+    if (!fanCanonEnabled) {
+      setFanRows(null);
+      setFanProgressError(false);
+      return;
+    }
+    let current = true;
+    setFanProgressError(false);
+    import('virtual:fan-search-index').then(({ default: rows }) => {
+      if (current) setFanRows(rows as FanIndexRow[]);
+    }).catch(() => {
+      if (current) setFanProgressError(true);
+    });
+    return () => { current = false; };
+  }, [fanCanonEnabled]);
+
+  const keys = useMemo(
+    () => progressKeys(games, districts, people, fanRows ?? undefined, fanCanonEnabled),
+    [games, districts, people, fanRows, fanCanonEnabled],
+  );
+  const progress = useMemo(
+    () => summarizeProgress(keys, visited, fanRows ?? undefined, fanCanonEnabled),
+    [keys, visited, fanRows, fanCanonEnabled],
+  );
+  const selections = useMemo(
+    () => keys.flatMap((key) => {
+      const selection = selectionFromProgressKey(key);
+      return selection ? [selection] : [];
+    }),
+    [keys],
+  );
+  const fanNameByKey = useMemo(() => new Map(
+    (fanRows ?? []).flatMap((row) => typeof row[4] === 'string' ? [[selectionKey({ type: 'fan-tribute' as const, id: row[4] }), row[0]]] : []),
+  ), [fanRows]);
   const visitedSet = useMemo(() => new Set(visited), [visited]);
   const answeredToday = daily.date === dateKey();
 
@@ -56,20 +108,46 @@ export default function HomePanel({
     [],
   );
 
-  const visitedCount = selections.filter((selection) => visitedSet.has(selectionKey(selection))).length;
-  const percent = selections.length === 0 ? 0 : Math.round((visitedCount / selections.length) * 100);
+  const canonSegments = progress.segments.filter((segment) => segment.id !== 'fan-tributes');
+  const canonTotal = canonSegments.reduce((sum, segment) => sum + segment.total, 0);
+  const canonOpened = canonSegments.reduce((sum, segment) => sum + segment.opened, 0);
+  const percent = canonTotal === 0 ? 0 : Math.round((canonOpened / canonTotal) * 100);
+  const fanSegment = progress.segments.find((segment) => segment.id === 'fan-tributes');
+  const fanPercent = fanSegment?.total ? Math.round((fanSegment.opened / fanSegment.total) * 100) : 0;
+
+  useEffect(() => {
+    const milestones = [10, 25, 50, 75, 100];
+    const reached = milestones.filter((milestone) => percent >= milestone);
+    if (!reached.length) return;
+    try {
+      const key = 'panem-passport-milestones-v1';
+      const stored = JSON.parse(window.localStorage.getItem(key) ?? '[]') as unknown;
+      const sent = Array.isArray(stored) ? stored.filter((value): value is number => typeof value === 'number') : [];
+      const highest = Math.max(...reached);
+      if (sent.includes(highest)) return;
+      window.localStorage.setItem(key, JSON.stringify([...new Set([...sent, ...reached])]));
+      track('passport_milestone', { path: `/passport/${highest}` });
+    } catch {
+      return;
+    }
+  }, [percent]);
 
   const firstUnvisited = (candidates: ArchiveSelection[]) =>
     candidates.find((selection) => !visitedSet.has(selectionKey(selection)));
 
+  const fanSelections = selections.filter((selection) => selection.type === 'fan-tribute');
   const nextSelections = [
+    firstUnvisited(gameYears.map((year) => ({ type: 'game' as const, id: year }))),
     firstUnvisited(districts.map((district) => ({ type: 'district' as const, id: district.id }))),
-    firstUnvisited(games.map((game) => ({ type: 'game' as const, id: game.id }))),
+    firstUnvisited(fanSelections),
     firstUnvisited(people.map((person) => ({ type: 'person' as const, id: person.id }))),
     firstUnvisited(
       unlinkedTributes(games).map((appearance) => ({ type: 'tribute' as const, id: appearance.tribute.id })),
     ),
   ].filter((selection): selection is ArchiveSelection => Boolean(selection));
+  const labelFor = (selection: ArchiveSelection) => selection.type === 'fan-tribute'
+    ? fanNameByKey.get(selectionKey(selection)) ?? selectionLabel(selection, games, districts, people)
+    : selectionLabel(selection, games, districts, people);
 
   const openRandom = () => {
     const unvisited = selections.filter((selection) => !visitedSet.has(selectionKey(selection)));
@@ -108,7 +186,6 @@ export default function HomePanel({
         <h1 id="panel-heading" tabIndex={-1}>Reading room</h1>
         {onClose && <button type="button" className="panel-close" aria-label="Close reading room" onClick={onClose}>✕</button>}
       </div>
-      <DistrictFeature onOpen={onOpen} />
       {question && (
         <section className="daily-card" aria-labelledby="daily-heading">
           <div className="daily-topline">
@@ -152,6 +229,11 @@ export default function HomePanel({
                     {copied ? 'Copied' : 'Copy result'}
                   </button>
                 )}
+                <a className="small-action secondary" href="/reaping/" onClick={(event) => {
+                  if (!plainClick(event)) return;
+                  event.preventDefault();
+                  navigateTo('/reaping/');
+                }}>Open Reaping Sixteen</a>
               </div>
             </div>
           )}
@@ -159,22 +241,39 @@ export default function HomePanel({
         </section>
       )}
 
+      <DistrictFeature onOpen={onOpen} />
+
       <section className="passport-card" aria-labelledby="passport-heading">
         <div className="passport-heading-row">
           <h2 id="passport-heading">Archive passport</h2>
           <span>{percent}%</span>
         </div>
-        <progress className="passport-progress" max={100} value={percent} aria-label="Archive records opened" />
-        <p>{visitedCount} of {selections.length} records opened on this device.</p>
+        <progress className="passport-progress" max={100} value={percent} aria-label="Archive years, districts, people, and canonical tributes opened" />
+        <p>{canonOpened} of {canonTotal} archive records opened on this device.</p>
+        <p>Opened records add sponsor credits for the <a href="/arena/" onClick={(event) => {
+          if (!plainClick(event)) return;
+          event.preventDefault();
+          navigateTo('/arena/');
+        }}>daily arena</a>.</p>
+        {fanCanonEnabled && <div className="fan-passport-meter">
+          {fanSegment?.total ? <>
+            <div className="passport-heading-row fan-passport-line">
+              <span>Fan archive</span>
+              <span>{fanPercent}%</span>
+            </div>
+            <progress className="passport-progress" max={100} value={fanPercent} aria-label="Fan tribute records opened" />
+            <p>{fanSegment.opened} of {fanSegment.total} fan tribute records opened.</p>
+          </> : <p>{fanProgressError ? 'Fan archive progress is unavailable.' : 'Loading fan archive progress…'}</p>}
+        </div>}
         <div className="next-thread-list">
-          {nextSelections.slice(0, 3).map((selection) => (
+          {nextSelections.slice(0, 4).map((selection) => (
             <RecordLink
               className="thread-chip"
               key={selectionKey(selection)}
               selection={selection}
               onOpen={onOpen}
             >
-              {selectionLabel(selection, games, districts, people)}
+              {labelFor(selection)}
             </RecordLink>
           ))}
         </div>

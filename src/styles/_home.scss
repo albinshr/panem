@@ -89,6 +89,9 @@
   line-height: 1.5;
 }
 
+.passport-card p a { color: var(--gold); text-underline-offset: 3px; }
+.passport-card p a:hover { color: var(--text); }
+
 .next-thread-list {
   display: flex;
   flex-wrap: wrap;
@@ -167,6 +170,8 @@
   &::-webkit-progress-value { background: var(--gold); }
   &::-moz-progress-bar { background: var(--gold); }
 }
+.fan-passport-meter { margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--hairline); }
+.fan-passport-line { color: var(--muted-strong); }
 .map-guide-block { border-top: 0; }
 .map-explainer {
   padding: 8px 0; border-bottom: 1px solid var(--hairline); font-size: 14px;

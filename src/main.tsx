@@ -3,8 +3,10 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App';
 import { getFanChronicle, loadArchive, primeFanChronicle } from './data/api';
 import { fanTributeYearFromId } from './data/fan-chronicle/ids';
-import { selectionFromPath } from './features/archive/selection';
+import { indexFromPath, selectionFromPath } from './features/archive/selection';
 import { loadGameAtlas } from './features/arena/arena-loader';
+import { loadArenaPanel } from './features/daily-arena/arena-panel-loader';
+import { loadReapingSixteenPanel } from './features/reaping-sixteen/reaping-panel-loader';
 import { track } from './lib/metrics';
 import { watchRouteHead } from './lib/routeHead';
 import './base.css';
@@ -36,8 +38,10 @@ try {
     }
     await getFanChronicle(fanYear);
   };
+  const indexPage = indexFromPath(location.pathname);
   const arena = selection?.type === 'game' ? loadGameAtlas() : Promise.resolve();
-  await Promise.all([loadArchive(), restoreInitialFan(), arena]);
+  const dailyPanel = indexPage === 'arena' ? loadArenaPanel() : indexPage === 'reaping' ? loadReapingSixteenPanel() : Promise.resolve();
+  await Promise.all([loadArchive(), restoreInitialFan(), arena, dailyPanel]);
   if (hydrate) hydrateRoot(root, app);
   else createRoot(root).render(app);
 } catch {

@@ -3,7 +3,7 @@ import ArchiveGuide from './ArchiveGuide';
 import { plainClick } from './RecordLink';
 import type { IndexPath } from '../features/archive/selection';
 
-const entries: [IndexPath, string][] = [['timeline', 'Timeline'], ['districts', 'Districts'], ['games', 'Games'], ['people', 'People'], ['field-notes', 'Fan archive'], ['reading-room', 'Reading room'], ['about', 'About']];
+const entries: [IndexPath, string][] = [['timeline', 'Timeline'], ['arena', 'Daily arena'], ['reaping', 'Reaping Sixteen'], ['districts', 'Districts'], ['games', 'Games'], ['people', 'People'], ['field-notes', 'Fan archive'], ['reading-room', 'Reading room'], ['about', 'About']];
 
 export default function ExploreMenu({ current, fanCanonEnabled, onOpen }: { current: IndexPath | null; fanCanonEnabled: boolean; onOpen: (next: IndexPath) => void }) {
   const menu = useRef<HTMLDetailsElement>(null);

@@ -1,4 +1,22 @@
-export type MetricEvent = "pageview" | "share_copy" | "share_native" | "search" | "map_click" | "archive_error";
+export const METRIC_EVENTS = [
+  "pageview",
+  "share_copy",
+  "share_native",
+  "search",
+  "map_click",
+  "archive_error",
+  "daily_question_answer",
+  "passport_milestone",
+  "arena_pick",
+  "arena_started",
+  "arena_finished",
+  "arena_share_copy",
+  "record_open_after_arena",
+  "reaping_started",
+  "reaping_solved",
+] as const;
+
+export type MetricEvent = (typeof METRIC_EVENTS)[number];
 
 /** Sends an anonymous event to /api/event. No-op in dev or when Do Not Track is on. */
 export function track(event: MetricEvent, props?: { path?: string }): void {

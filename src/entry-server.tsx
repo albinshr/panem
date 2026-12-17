@@ -8,6 +8,8 @@ import { fanTributeRecords } from './data/fan-chronicle/records';
 import type { Theory } from './data/theories/schema';
 import FanEditionPage, { editionTitle } from './features/fan-chronicle/FanEditionPage';
 import { registerGameAtlas } from './features/arena/arena-loader';
+import { registerArenaPanel } from './features/daily-arena/arena-panel-loader';
+import { registerReapingSixteenPanel } from './features/reaping-sixteen/reaping-panel-loader';
 import TheoryArticlePage, { TheoryIndexPage } from './features/theories/TheoryPages';
 import { gameYears } from './features/game/game-register';
 import { selectionLabel } from './features/archive/derive';
@@ -15,7 +17,11 @@ import { selectionFromPath, selectionToPath } from './features/archive/selection
 import './index.scss';
 
 const { default: GameAtlas } = await import('./features/arena/GameAtlas');
+const { default: ArenaPanel } = await import('./features/daily-arena/ArenaPanel');
+const { default: ReapingSixteenPanel } = await import('./features/reaping-sixteen/ReapingSixteenPanel');
 registerGameAtlas(GameAtlas);
+registerArenaPanel(ArenaPanel);
+registerReapingSixteenPanel(ReapingSixteenPanel);
 
 export function render(path: string): string {
   return renderToString(

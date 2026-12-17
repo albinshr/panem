@@ -12,6 +12,8 @@ import { plainClick } from './components/RecordLink';
 import GamePanel, { MissingGamePanel } from './features/game/GamePanel';
 import PersonPanel from './features/person/PersonPanel';
 import HomePanel from './features/home/HomePanel';
+import ArenaPanel from './features/daily-arena/arena-panel-loader';
+import ReapingSixteenPanel from './features/reaping-sixteen/reaping-panel-loader';
 import { track } from './lib/metrics';
 import SearchBar from './features/search/SearchBar';
 import SearchPage from './features/search/SearchPage';
@@ -179,7 +181,6 @@ export default function App({ initialPath }: { initialPath?: string }) {
 
   useEffect(() => {
     if (!data || !validSelection || fanTributeHidden) return;
-    if (validSelection.type === 'game' && !data.games.some(g => g.id === validSelection.id)) return;
     if (validSelection.type === 'tribute') {
       const appearance = findTributeAppearance(data.games, validSelection.id);
       if (appearance) {
@@ -212,6 +213,11 @@ export default function App({ initialPath }: { initialPath?: string }) {
     track('pageview', { path: !selection && indexPage ? `/${indexPage}` : selectionToPath(selection) });
   }, [selection, indexPage]);
 
+  const answerDailyQuestion = useCallback((correct: boolean, answer: string) => {
+    track('daily_question_answer', { path: `/reading-room/daily/${correct ? 'correct' : 'missed'}` });
+    answerDaily(correct, answer);
+  }, [answerDaily]);
+
   const fanTitleOverride = useRef(false);
   useEffect(() => {
     // Production titles normally come from the route head. Override only while
@@ -222,7 +228,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
     else if (validSelection) document.title = pageTitle(selectionLabel(validSelection, data.games, data.districts, data.people));
     else if (import.meta.env.DEV) {
       document.title = indexPage
-        ? pageTitle(indexPage === 'field-notes' ? 'Fan archive' : indexPage === 'reading-room' ? 'Reading room' : indexPage[0].toUpperCase() + indexPage.slice(1))
+        ? pageTitle(indexPage === 'field-notes' ? 'Fan archive' : indexPage === 'reading-room' ? 'Reading room' : indexPage === 'arena' ? 'Daily arena' : indexPage === 'reaping' ? 'Reaping Sixteen' : indexPage[0].toUpperCase() + indexPage.slice(1))
         : SITE_NAME;
     }
     fanTitleOverride.current = fanTributeHidden;
@@ -231,7 +237,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
   const announcement =
     data && validSelection
       ? fanTributeHidden ? 'Fan canon hidden' : selectionLabel(validSelection, data.games, data.districts, data.people)
-      : indexPage ? `${indexPage} index` : 'Atlas home';
+      : indexPage === 'arena' ? 'Daily arena' : indexPage === 'reaping' ? 'Reaping Sixteen' : indexPage ? `${indexPage} index` : 'Atlas home';
 
   useEffect(() => {
     if (!userNavigated.current) return;
@@ -296,12 +302,32 @@ export default function App({ initialPath }: { initialPath?: string }) {
       visited={passport.visited}
       fanCanonEnabled={fanCanonEnabled}
       onClose={() => openSelection(null)}
-      onAnswerDaily={answerDaily}
+      onAnswerDaily={answerDailyQuestion}
       onOpen={openSelection}
     />
   ) : null;
 
-  if (!validSelection && indexPage === 'about') {
+  if (!validSelection && indexPage === 'arena') {
+    panel = (
+      <ArenaPanel
+        fanCanonEnabled={fanCanonEnabled}
+        visitedCount={passport.visited.length}
+        onEnableFanCanon={() => setFanCanonEnabled(true)}
+        onOpen={openSelection}
+        onClose={() => openSelection(null)}
+      />
+    );
+  } else if (!validSelection && indexPage === 'reaping') {
+    panel = (
+      <ReapingSixteenPanel
+        games={data.games}
+        districts={data.districts}
+        people={data.people}
+        onOpen={openSelection}
+        onClose={() => openSelection(null)}
+      />
+    );
+  } else if (!validSelection && indexPage === 'about') {
     panel = <AboutPanel onClose={() => openSelection(null)} />;
   } else if (!validSelection && indexPage === 'field-notes') {
     panel = fanCanonEnabled
@@ -311,7 +337,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
     panel = <TimelinePage games={data.games} people={data.people} onOpen={openSelection} onClose={() => openSelection(null)} />;
   } else if (!validSelection && indexPage === 'search') {
     panel = <SearchPage games={data.games} districts={data.districts} people={data.people} fanCanonEnabled={fanCanonEnabled} onOpen={openSelection} onClose={() => openSelection(null)} />;
-  } else if (!validSelection && indexPage && indexPage !== 'field-notes' && indexPage !== 'reading-room' && indexPage !== 'about' && indexPage !== 'timeline' && indexPage !== 'search') {
+  } else if (!validSelection && indexPage && indexPage !== 'field-notes' && indexPage !== 'reading-room' && indexPage !== 'arena' && indexPage !== 'reaping' && indexPage !== 'about' && indexPage !== 'timeline' && indexPage !== 'search') {
     panel = (
       <IndexPage
         key={indexPage}
@@ -381,6 +407,8 @@ export default function App({ initialPath }: { initialPath?: string }) {
   const file = <Fragment key="file">{panel}</Fragment>;
   const indexReadLabel = indexPage === 'field-notes' ? 'Fan archive'
     : indexPage === 'reading-room' ? 'Reading room'
+    : indexPage === 'arena' ? 'daily arena'
+    : indexPage === 'reaping' ? 'Reaping Sixteen'
     : indexPage === 'about' ? 'About the archive'
     : indexPage ? indexPage[0].toUpperCase() + indexPage.slice(1)
     : null;
