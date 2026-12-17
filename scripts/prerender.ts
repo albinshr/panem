@@ -5,8 +5,8 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { Resvg } from '@resvg/resvg-js';
-import { faceImageUrl } from '../src/features/portraits/face.ts';
-import { castPhotoFor } from '../src/data/cast-references.ts';
+import { primaryArtUrl } from '../src/features/character-art/urls.ts';
+import { characterArtFor } from '../src/data/character-art.ts';
 import { pageHeadUrl, type PageHeadPayload } from '../src/config/seo.ts';
 import { absoluteUrl, esc, renderHead, siteOrigin, type Page } from './seo/head.ts';
 import { gameLabel } from '../src/features/archive/format.ts';
@@ -37,9 +37,9 @@ const parent = { game: { label: 'Games', path: '/games/' }, district: { label: '
 function selectionPage(selection: Selection, description: string, image: string, title?: string, noindex = false, extra: Partial<Page> = {}): Page {
   const label = server.selectionLabel(selection, games, districts, people);
   const identity = selection.type === 'person' || selection.type === 'tribute';
-  const key = `${selection.type}:${selection.id}`;
-  const cast = identity ? castPhotoFor(key) : undefined;
-  const illustration = identity ? { path: faceImageUrl(key), caption: cast ? `${cast.actor}, who played ${label}. Film casting reference, not an in-character portrait.` : `Artist’s interpretation of ${label}; not an official likeness.` } : undefined;
+  const motif = identity ? characterArtFor(String(selection.id)) : undefined;
+  const illustration = identity ? { path: primaryArtUrl(`${selection.type}:${selection.id}`),
+    caption: motif ? `${motif.label}, an original illustration for ${label}. ${motif.reason}` : `Archive mark for ${label}; not a portrait.` } : undefined;
   return { ...extra, illustration,
     path: server.selectionToPath(selection), label, title: pageTitle(title ?? label), description: clip(description), image,
     imageAlt: image === '/og/gaps.png' ? 'Missing Hunger Games record.' : `${title ?? label}, ${SITE_NAME} archive card.`,

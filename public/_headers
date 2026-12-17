@@ -51,7 +51,3 @@
 /images/characters/*
   ! Cache-Control
   Cache-Control: public, max-age=3600
-
-/images/faces/*
-  ! Cache-Control
-  Cache-Control: public, max-age=3600

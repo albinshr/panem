@@ -6,8 +6,8 @@
   .index-count { padding: 5px 0 8px; margin: 0; border-bottom: 1px solid var(--gold-dim); color: var(--muted-strong); font-size: 12px; }
   .index-list a { display: flex; flex-direction: row; align-items: center; gap: 13px; padding: 11px 2px; }
   .register-entry { display: grid; gap: 2px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
-  .register-mark { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; }
-  .register-mark img { display: block; width: 100%; height: 100%; }
+  .register-mark { display: grid; place-items: center; flex: 0 0 32px; width: 32px; height: 32px; }
+  .register-mark svg { display: block; width: 100%; height: 100%; }
   .register-no { color: var(--gold); font: 500 14px/1 'Science Gothic',system-ui,sans-serif; font-variant-numeric: tabular-nums; min-width: 32px; }
   .register-caret { color: var(--muted); font-size: 20px; }
   .register-empty { padding: 15px 0; font-size: 14px; }
