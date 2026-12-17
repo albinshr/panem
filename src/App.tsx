@@ -412,8 +412,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
 
   const home = !validSelection && !indexPage;
   const selectedGame = validSelection?.type === 'game' ? data.games.find(game => game.id === validSelection.id) : undefined;
-  const showGameAtlas = false;
-  const map = showGameAtlas && validSelection?.type === 'game'
+  const map = validSelection?.type === 'game'
     ? <GameAtlas key={`game-atlas-${validSelection.id}`} year={validSelection.id} game={selectedGame} highlightedIds={highlightedIds} fanCanonEnabled={fanCanonEnabled} onSelect={onMapSelect} />
     : <PanemMap key="atlas" selectedId={selectedSvgId} highlightedIds={highlightedIds} visitedIds={visitedDistrictIds} onSelect={onMapSelect} showHomeGuide={home} />;
   const file = <Fragment key="file">{panel}</Fragment>;
