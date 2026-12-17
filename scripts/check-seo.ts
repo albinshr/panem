@@ -58,9 +58,9 @@ for (const path of files(dist).filter(p => p.endsWith(`${sep}index.html`) || p =
     check(excluded && !canonical.length && /not found|404/i.test(title) && all.some(e => e.tagName === 'a' && attr(e, 'href') === '/'), '404 must be a noindex error document with a way home and no canonical', route);
     continue;
   }
-  if (preview || ['/search/', '/timeline/'].includes(route)) check(excluded, 'Expected noindex', route);
-  const primary = route === '/timeline/' ? `${origin}/games/` : url;
-  check(canonical.length === 1 && canonical[0] === primary, 'Wrong, missing or duplicate canonical (only /timeline/ aliases /games/)', route);
+  if (preview || route === '/search/') check(excluded, 'Expected noindex', route);
+  const primary = url;
+  check(canonical.length === 1 && canonical[0] === primary, 'Wrong, missing or duplicate canonical', route);
   const description = single(metas('description'), 'meta description');
   for (const network of ['og', 'twitter']) {
     const image = abs(single(metas(`${network}:image`), `${network}:image`));
@@ -116,12 +116,12 @@ for (let year = 1; year <= 75; year++) for (const section of ['games', 'field-no
   const route = `/${section}/${year}/`;
   check(edges.has(route), 'Missing annual record', route);
 }
-for (const route of ['/search/', '/timeline/', '/games/2/', '/field-notes/26/']) {
-  check(edges.has(route) && !indexed.has(route), 'Missing utility, alias or intentionally thin noindex route', route);
+for (const route of ['/search/', '/games/2/', '/field-notes/26/']) {
+  check(edges.has(route) && !indexed.has(route), 'Missing utility or intentionally thin noindex route', route);
 }
 if (!preview) {
   check(siteDefined, 'Home must define the shared WebSite @id', '/');
-  for (const required of ['/', '/about/', '/field-notes/', '/field-notes/1/', '/districts/', '/games/', '/people/', '/games/74/', '/districts/12/', '/people/katniss-everdeen/']) check(indexed.has(required), 'Core route unexpectedly absent or noindex', required);
+  for (const required of ['/', '/about/', '/timeline/', '/field-notes/', '/field-notes/1/', '/districts/', '/games/', '/people/', '/games/74/', '/districts/12/', '/people/katniss-everdeen/']) check(indexed.has(required), 'Core route unexpectedly absent or noindex', required);
 }
 for (const key of ['title', 'description'] as const) {
   const seen = new Map<string, string>();

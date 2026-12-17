@@ -114,6 +114,22 @@ test('games register links to all 75 years, including unarchived Games', async (
   await expect(page).toHaveURL(/\/games\/3\/$/);
 });
 
+test('timeline page lists eras, every year and victor links', async ({ page }) => {
+  await page.goto('/timeline/');
+  await expect(heading(page)).toHaveText('Timeline');
+  for (const era of ['Early Games', 'First Quarter Quell', 'Second Quarter', 'Second Quarter Quell', 'Third Quarter', 'Third Quarter Quell']) {
+    await expect(panel(page).getByRole('heading', { name: era, exact: true })).toBeVisible();
+  }
+  const urls = await panel(page).locator('a[href^="/games/"]').evaluateAll(anchors => anchors.map(a => a.getAttribute('href')));
+  expect(new Set(urls.filter(path => /^\/games\/\d+\/$/.test(path ?? '')))).toEqual(new Set(Array.from({ length: 75 }, (_, i) => `/games/${i + 1}/`)));
+  const row73 = panel(page).locator('li').filter({ hasText: '73rd Hunger Games' });
+  await expect(row73.getByRole('link', { name: 'District 2 male victor' })).toBeVisible();
+  const row74 = panel(page).locator('li').filter({ hasText: '74th Hunger Games' });
+  await row74.getByRole('link', { name: 'Katniss Everdeen' }).click();
+  await expect(page).toHaveURL(/\/people\/katniss-everdeen\/$/);
+  await expect(heading(page)).toHaveText(/Katniss Everdeen/i);
+});
+
 test('one continuous timeline drags to Games 75 without changing the record', async ({ page, isMobile }) => {
   await page.goto('/');
   const ruler = timeline(page);

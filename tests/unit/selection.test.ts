@@ -49,9 +49,9 @@ test('sameSelection compares type and stringified id, not object identity', () =
   assert.equal(sameSelection({ type: 'district', id: '12' }, { type: 'person', id: '12' }), false);
 });
 
-test('index paths include the timeline alias and reject records or unknown pages', () => {
+test('index paths include timeline and reject records or unknown pages', () => {
   for (const [path, expected] of [
-    ['/districts/', 'districts'], ['/games/', 'games'], ['/timeline/', 'games'], ['/people/', 'people'],
+    ['/districts/', 'districts'], ['/games/', 'games'], ['/timeline/', 'timeline'], ['/people/', 'people'],
     ['/field-notes/', 'field-notes'], ['/reading-room/', 'reading-room'], ['/about/', 'about'],
   ] as const) assert.equal(indexFromPath(path), expected, path);
   for (const path of ['/', '/games/74/', '/unknown/']) assert.equal(indexFromPath(path), null, path);

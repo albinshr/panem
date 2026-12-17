@@ -54,12 +54,11 @@ export function selectionFromPath(pathname: string): ArchiveSelection | null {
   return type && rawId ? selectionFromHash(`#/${type}/${rawId}`) : null;
 }
 
-export type IndexPath = 'districts' | 'games' | 'people' | 'field-notes' | 'reading-room' | 'about';
+export type IndexPath = 'timeline' | 'districts' | 'games' | 'people' | 'field-notes' | 'reading-room' | 'about';
 
 export function indexFromPath(pathname: string): IndexPath | null {
   const path = pathname.replace(/^\/+|\/+$/g, '');
-  if (path === 'timeline') return 'games';
-  return path === 'districts' || path === 'games' || path === 'people' || path === 'field-notes' || path === 'reading-room' || path === 'about' ? path : null;
+  return path === 'timeline' || path === 'districts' || path === 'games' || path === 'people' || path === 'field-notes' || path === 'reading-room' || path === 'about' ? path : null;
 }
 
 // Lets components outside App's tree (e.g. breadcrumbs) navigate in-app.

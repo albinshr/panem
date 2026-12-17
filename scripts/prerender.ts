@@ -95,7 +95,7 @@ function sitePage(path: string, label: string, title: string, description: strin
 const pages: Page[] = [
   sitePage('/', 'Home', 'Map of Panem and the Hunger Games archive', SITE_DESCRIPTION),
   sitePage('/about/', 'About', 'Sources, maps and editorial notes', 'How this fan archive labels book canon, adaptations and theories, where the map comes from, how AI was used, and how to suggest a correction.'),
-  sitePage('/timeline/', 'Games', 'Timeline of the Hunger Games', `Browse the first ${gameYears.length} Hunger Games in order, including the years with no surviving Games file.`, { canonicalPath: '/games/', collection: true, noindex: true }),
+  sitePage('/timeline/', 'Timeline', 'Timeline of the Hunger Games', `Browse the first ${gameYears.length} Hunger Games in order, including the years with no surviving Games file.`, { collection: true, items: gameYears.map(year => ({ name: gameLabel(year), path: `/games/${year}/` })) }),
   sitePage('/search/', 'Search', 'Search the Hunger Games archive', 'Look up a tribute, victor, district or edition of the Hunger Games by name.', { noindex: true }),
   sitePage('/reading-room/', 'Reading room', 'Hunger Games reading room', 'Start with District 12, try the Daily Reaping, or open a record you haven’t read.'),
   sitePage('/field-notes/', 'Fan archive', 'Fan-written Hunger Games chronology', 'Read the Hunger Games Archives Wiki’s own history of the Games, with its fan-created tributes and arenas kept separate from the novels and films.', { collection: true }),

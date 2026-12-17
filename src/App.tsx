@@ -14,6 +14,7 @@ import HomePanel from './features/home/HomePanel';
 import { track } from './lib/metrics';
 import SearchBar from './features/search/SearchBar';
 import Timeline from './features/timeline/Timeline';
+import TimelinePage from './features/timeline/TimelinePage';
 import { getArchiveSnapshot } from './data/api';
 import { findTributeAppearance, selectionForTribute, selectionLabel } from './features/archive/derive';
 import FieldNotes from './features/field-notes/FieldNotes';
@@ -293,7 +294,9 @@ export default function App({ initialPath }: { initialPath?: string }) {
     panel = <AboutPanel onClose={() => openSelection(null)} />;
   } else if (!validSelection && indexPage === 'field-notes') {
     panel = <FieldNotes onOpen={openSelection} onClose={() => openSelection(null)} />;
-  } else if (!validSelection && indexPage && indexPage !== 'field-notes' && indexPage !== 'reading-room' && indexPage !== 'about') {
+  } else if (!validSelection && indexPage === 'timeline') {
+    panel = <TimelinePage games={data.games} people={data.people} onOpen={openSelection} onClose={() => openSelection(null)} />;
+  } else if (!validSelection && indexPage && indexPage !== 'field-notes' && indexPage !== 'reading-room' && indexPage !== 'about' && indexPage !== 'timeline') {
     panel = (
       <IndexPage
         key={indexPage}
