@@ -30,6 +30,12 @@ export default function MapControls(p: Props) {
       <button type="button" aria-label="Zoom out" disabled={!p.canZoomOut} onClick={p.onZoomOut}>−</button>
       <button type="button" aria-label="Zoom in" disabled={!p.canZoomIn} onClick={p.onZoomIn}>+</button>
       <button type="button" onClick={p.onReset} aria-label="Reset map view">Reset</button>
+      <details className="atlas-shortcuts"><summary aria-label="Map shortcuts"><span className="shortcut-full">Map shortcuts</span><span className="shortcut-compact" aria-hidden="true">?</span></summary><div className="shortcut-list">
+        <p><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> pan when the map is focused</p>
+        <p><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> move between districts when a district is focused</p>
+        <p><kbd>Home</kbd><kbd>End</kbd> first or last district · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</p>
+        <p><kbd>+</kbd><kbd>−</kbd> zoom · <kbd>0</kbd> reset</p>
+      </div></details>
     </div>
   </div>;
 }

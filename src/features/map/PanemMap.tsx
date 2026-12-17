@@ -682,6 +682,16 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
 
     if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
       event.preventDefault();
+      if (event.target === event.currentTarget && event.key !== 'Home' && event.key !== 'End') {
+        const svg = svgRef.current;
+        const step = 48 * (svg ? getSvgUnitsPerPixel(svg) : 1);
+        applyView({
+          scale: viewRef.current.scale,
+          tx: viewRef.current.tx + (event.key === 'ArrowLeft' ? step : event.key === 'ArrowRight' ? -step : 0),
+          ty: viewRef.current.ty + (event.key === 'ArrowUp' ? step : event.key === 'ArrowDown' ? -step : 0),
+        });
+        return;
+      }
       const ids = districtPaths.map(d => d.id);
       const direction = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : -1;
       const index = event.key === 'Home' ? 0 : event.key === 'End' ? ids.length - 1 : (ids.indexOf(activeId) + direction + ids.length) % ids.length;
@@ -740,8 +750,8 @@ export default function PanemMap({ selectedId, highlightedIds, onSelect, atlasNo
   return (
     <section className="atlas" aria-label="Interactive atlas of Panem">
       <div className={`map-stage zoom-${zoomTier}${selectedId ? ' has-selection' : ''} ${mode}`} ref={stageRef}
-        role="group" aria-label="Map. Arrow keys move between districts. Enter opens a record. Plus and minus zoom; zero resets."
-        tabIndex={-1} onPointerDown={onPointerDown} onKeyDown={onMapKeyDown}>
+        role="group" aria-label="Map. When the map is focused, arrow keys pan. When a district is focused, arrow keys move between districts. Enter opens a record. Plus and minus zoom; zero resets."
+        tabIndex={0} onPointerDown={onPointerDown} onKeyDown={onMapKeyDown}>
         <div className="atlas-modes" data-map-ui role="group" aria-label="Map view">
           <button type="button" aria-pressed={legacy} onClick={() => setMode('districts')}>District map</button>
           <button type="button" aria-pressed={!legacy} onClick={() => setMode('geography')}>North America</button>
