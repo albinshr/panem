@@ -73,6 +73,83 @@ $line: rgba(201,181,133,.32);
   .visited-stamp .stamp-shape { fill: #f0d88d; stroke: #44351f; stroke-width: 1.1; }
   .visited-stamp .stamp-check { fill: none; stroke: #263128; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 }
+.atlas .district-preview {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 13px;
+  padding: 8px 14px;
+  border-bottom: 1px solid $line;
+  background: #1d2c26;
+  color: #e5e2cf;
+}
+.atlas .district-preview-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 31px;
+  height: 31px;
+  border: 1px solid #bfae7f;
+  color: #f0d99e;
+  font: 500 15px/1 'Science Gothic', sans-serif;
+}
+.atlas .district-preview-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 13px;
+  min-width: 0;
+}
+.atlas .district-preview-copy h2 {
+  margin: 0 4px 0 0;
+  color: #f2e5bd;
+  font: 500 14px/1.2 'Science Gothic', system-ui, sans-serif;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.atlas .district-preview-copy p {
+  margin: 0;
+  color: #cfd2c1;
+  font: 12px/1.4 system-ui, sans-serif;
+  white-space: nowrap;
+}
+.atlas .district-preview-region {
+  min-width: 0;
+  max-width: min(54ch, 100%);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.atlas .district-preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.atlas .district-preview-actions button {
+  min-height: 35px;
+  border: 1px solid rgba(226,202,139,.48);
+  font: 600 12px/1.2 system-ui, sans-serif;
+}
+.atlas .district-preview-open {
+  padding: 8px 11px;
+  background: #d5bc78;
+  color: #18251f;
+}
+.atlas .district-preview-close {
+  min-width: 35px;
+  padding: 5px 8px;
+  background: transparent;
+  color: #e8e2cd;
+  font-size: 18px;
+}
+@container (max-width: 570px) {
+  .atlas .district-preview { padding: 7px 9px; gap: 6px 9px; }
+  .atlas .district-preview-copy { gap: 1px 9px; }
+  .atlas .district-preview-copy h2 { font-size: 12px; }
+  .atlas .district-preview-copy p { font-size: 11px; }
+  .atlas .district-preview-open { padding-inline: 8px; }
+}
+
 .atlas-controls {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; padding: 6px 16px; border-bottom: 1px solid $line; color: #d6d7c6; font: 12px/1.35 system-ui,sans-serif;
   .atlas-zoom { display: flex; margin-left: auto; align-items: center; }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from 'react';
+import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react';
 import {
   capitolClaims,
   districtGeographies,
@@ -15,6 +15,7 @@ import { usePlateEntry } from '../../components/ArchiveMotion';
 import HomeMapGuide from '../home/HomeMapGuide';
 import AtlasMinimap from './AtlasMinimap';
 import AtlasOrientation from './AtlasOrientation';
+import DistrictPreviewCard from './DistrictPreviewCard';
 import MapControls from './MapControls';
 import type { MapLayerKey, MapLayerState } from './MapControls';
 import type { AtlasMode } from './MapControls';
@@ -29,6 +30,7 @@ import {
   writeAtlasQueryParams,
 } from './atlas-url-state';
 import { districtNames, districtPaths } from './mapData';
+import { getArchiveSnapshot } from '../../data/api';
 import { Compass, EngravingDefs, Relief } from './AtlasEngraving';
 import './map.scss';
 
@@ -235,6 +237,11 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
   const scaleTextRef = useRef<HTMLSpanElement>(null);
   const minimapRectRef = useRef<SVGRectElement>(null);
   const minimapVisibleRef = useRef(false);
+  const previewRef = useRef<HTMLDivElement>(null);
+  const previewIdRef = useRef<string | null>(null);
+  const previewCloseTimerRef = useRef<number | null>(null);
+  const previewPressTimerRef = useRef<number | null>(null);
+  const suppressPreviewFocusRef = useRef(false);
   const labelLayoutRef = useRef('');
   const viewRef = useRef<ViewState>({ scale: 1, tx: 0, ty: 0 });
   const zoomTierRef = useRef<ZoomTier>(initialZoomTier);
@@ -250,6 +257,7 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
   const [zoomTier, setZoomTier] = useState<ZoomTier>(initialZoomTier);
   const [zoomAbility, setZoomAbility] = useState({ in: true, out: true });
   const [minimapVisible, setMinimapVisible] = useState(false);
+  const [previewId, setPreviewId] = useState<string | null>(null);
   const [layers, setLayers] = useState<MapLayerState>({ ...DEFAULT_ATLAS_LAYERS });
   const [urlRestoreVersion, setUrlRestoreVersion] = useState(0);
   const modeRef = useRef(mode);
@@ -263,6 +271,74 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
 
   const highlightedSet = useMemo(() => new Set(highlightedIds ?? []), [highlightedIds]);
   const visitedSet = useMemo(() => new Set(visitedIds ?? []), [visitedIds]);
+  const districtRecords = useMemo(() => new Map(getArchiveSnapshot().districts.map((district) => [district.id, district])), []);
+  const victorCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const person of getArchiveSnapshot().people) {
+      if (person.gamesWon.length > 0 || (person.uncertain ?? []).includes('gamesWon')) {
+        counts.set(person.districtId, (counts.get(person.districtId) ?? 0) + 1);
+      }
+    }
+    return counts;
+  }, []);
+
+  const cancelPreviewClose = useCallback(() => {
+    if (previewCloseTimerRef.current !== null) {
+      window.clearTimeout(previewCloseTimerRef.current);
+      previewCloseTimerRef.current = null;
+    }
+  }, []);
+
+  const schedulePreviewClose = useCallback(() => {
+    cancelPreviewClose();
+    previewCloseTimerRef.current = window.setTimeout(() => {
+      previewCloseTimerRef.current = null;
+      const active = document.activeElement;
+      if (active instanceof Node && previewRef.current?.contains(active)) return;
+      previewIdRef.current = null;
+      setPreviewId(null);
+    }, 160);
+  }, [cancelPreviewClose]);
+
+  const showDistrictPreview = useCallback((id: string) => {
+    cancelPreviewClose();
+    previewIdRef.current = id;
+    setPreviewId(id);
+  }, [cancelPreviewClose]);
+
+  const closeDistrictPreview = useCallback((restoreFocus = false) => {
+    cancelPreviewClose();
+    const id = previewIdRef.current;
+    previewIdRef.current = null;
+    setPreviewId(null);
+    if (restoreFocus && id) {
+      suppressPreviewFocusRef.current = true;
+      coreRefs.current.get(id)?.focus({ preventScroll: true });
+      window.setTimeout(() => { suppressPreviewFocusRef.current = false; }, 0);
+    }
+  }, [cancelPreviewClose]);
+
+  const cancelPreviewPress = useCallback(() => {
+    if (previewPressTimerRef.current !== null) {
+      window.clearTimeout(previewPressTimerRef.current);
+      previewPressTimerRef.current = null;
+    }
+  }, []);
+
+  const preventPreviewContextMenu = useCallback((event: ReactMouseEvent<SVGElement>, id: string) => {
+    if (previewIdRef.current === id) event.preventDefault();
+  }, []);
+
+  const startPreviewPress = useCallback((event: ReactPointerEvent<SVGElement>, id: string) => {
+    if (event.pointerType === 'mouse') return;
+    cancelPreviewPress();
+    previewPressTimerRef.current = window.setTimeout(() => {
+      previewPressTimerRef.current = null;
+      suppressClickRef.current = true;
+      setActiveId(id);
+      showDistrictPreview(id);
+    }, 540);
+  }, [cancelPreviewPress, showDistrictPreview]);
 
   const writeAtlasUrl = useCallback(() => {
     const url = new URL(window.location.href);
@@ -666,13 +742,19 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
         return;
       }
       if (event.key === 'Escape' && !event.defaultPrevented && !document.querySelector('dialog[open], [aria-modal="true"]')) {
+        if (previewIdRef.current) {
+          event.preventDefault();
+          const active = document.activeElement;
+          closeDistrictPreview(active instanceof Node && previewRef.current?.contains(active) === true);
+          return;
+        }
         flushAtlasUrlSync();
         onSelect(null);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [flushAtlasUrlSync, onSelect]);
+  }, [closeDistrictPreview, flushAtlasUrlSync, onSelect]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -700,6 +782,8 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
       if (suppressTimerRef.current !== null) window.clearTimeout(suppressTimerRef.current);
       if (atlasUrlTimerRef.current !== null) window.clearTimeout(atlasUrlTimerRef.current);
       if (deferredRestoreRef.current !== null) window.clearTimeout(deferredRestoreRef.current);
+      if (previewCloseTimerRef.current !== null) window.clearTimeout(previewCloseTimerRef.current);
+      if (previewPressTimerRef.current !== null) window.clearTimeout(previewPressTimerRef.current);
       activePointersRef.current.clear();
       dragRef.current = null;
       pinchRef.current = null;
@@ -709,6 +793,7 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
 
   const finishPointer = useCallback(
     (event: PointerEvent) => {
+      cancelPreviewPress();
       const stage = stageRef.current;
       const drag = dragRef.current;
       const dragMoved = drag?.pointerId === event.pointerId && drag.moved;
@@ -744,7 +829,7 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
         dragRef.current = null;
       }
     },
-    [beginPan, beginPinch, suppressNextClick],
+    [beginPan, beginPinch, cancelPreviewPress, suppressNextClick],
   );
 
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -807,7 +892,10 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
 
       const dx = event.clientX - drag.startX;
       const dy = event.clientY - drag.startY;
-      if (Math.abs(dx) + Math.abs(dy) > 5) drag.moved = true;
+      if (Math.abs(dx) + Math.abs(dy) > 5) {
+        drag.moved = true;
+        cancelPreviewPress();
+      }
       if (!drag.moved) return;
 
       if (!drag.captured) {
@@ -825,7 +913,7 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
         ty: drag.baseTy + dy * drag.unitsPerPixel,
       }, true);
     },
-    [applyView],
+    [applyView, cancelPreviewPress],
   );
 
   useEffect(() => {
@@ -881,12 +969,13 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
       }
       setActiveId(id);
       coreRefs.current.get(id)?.focus({ preventScroll: true });
+      closeDistrictPreview();
       if (selectedIdRef.current === id) centerOnDistrict(id, undefined, true);
       else requestedFlight.current = id;
       flushAtlasUrlSync();
       onSelect(id);
     },
-    [centerOnDistrict, flushAtlasUrlSync, onSelect],
+    [centerOnDistrict, closeDistrictPreview, flushAtlasUrlSync, onSelect],
   );
 
   const onDistrictKeyDown = (event: ReactKeyboardEvent<SVGPathElement>, id: string) => {
@@ -914,17 +1003,30 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
     role: 'button', tabIndex: activeId === id ? 0 : -1,
     'aria-label': `${id === 'capitol' ? 'The Capitol, seat of government' : `District ${id}, ${districtNames[id]}`}.${visitedSet.has(id) ? ' Archive record visited.' : ''} Open district record`,
     'aria-pressed': selectedId === id,
-    onFocus: () => setActiveId(id),
+    'aria-describedby': previewId === id ? 'district-preview-copy' : undefined,
+    onFocus: () => {
+      setActiveId(id);
+      if (suppressPreviewFocusRef.current) {
+        suppressPreviewFocusRef.current = false;
+        return;
+      }
+      showDistrictPreview(id);
+    },
+    onBlur: schedulePreviewClose,
+    onMouseEnter: () => showDistrictPreview(id),
+    onPointerDown: (event: ReactPointerEvent<SVGPathElement>) => startPreviewPress(event, id),
+    onContextMenu: (event: ReactMouseEvent<SVGPathElement>) => preventPreviewContextMenu(event, id),
     onClick: () => activateDistrict(id),
     onKeyDown: (event: ReactKeyboardEvent<SVGPathElement>) => onDistrictKeyDown(event, id),
   });
   const markState = (id: string) => `${selectedId === id ? ' selected' : ''}${highlightedSet.has(id) ? ' highlighted' : ''}${visitedSet.has(id) ? ' visited' : ''}`;
+  const previewDistrict = previewId ? districtRecords.get(previewId) : undefined;
 
   return (
     <section className="atlas" aria-label="Interactive atlas of Panem">
       <div className={`map-stage zoom-${zoomTier}${selectedId ? ' has-selection' : ''} ${mode}`} ref={stageRef}
         role="group" aria-label="Map. When the map is focused, arrow keys pan. When a district is focused, arrow keys move between districts. Enter opens a record. Plus and minus zoom; zero resets."
-        tabIndex={0} onPointerDown={onPointerDown} onKeyDown={onMapKeyDown}>
+        tabIndex={0} onPointerDown={onPointerDown} onPointerLeave={(event) => { if (event.pointerType !== 'touch') schedulePreviewClose(); }} onKeyDown={onMapKeyDown}>
         <div className="atlas-modes" data-map-ui role="group" aria-label="Map view">
           <button type="button" aria-pressed={legacy} onClick={() => chooseMode('districts')}>District map</button>
           <button type="button" aria-pressed={!legacy} onClick={() => chooseMode('geography')}>North America</button>
@@ -995,6 +1097,9 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
                     }`}
                     d={geo.hinterland}
                     aria-hidden="true"
+                    onMouseEnter={() => showDistrictPreview(geo.districtId)}
+                    onPointerDown={(event) => startPreviewPress(event, geo.districtId)}
+                    onContextMenu={(event) => preventPreviewContextMenu(event, geo.districtId)}
                     onClick={() => activateDistrict(geo.districtId)}
                   >
                     <title>{geo.hinterlandNote ?? geo.placementNote}</title>
@@ -1112,6 +1217,9 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
                   highlightedSet.has(geo.districtId) ? ' highlighted' : ''
                 }${visitedSet.has(geo.districtId) ? ' visited' : ''}`}
                 transform={`translate(${geo.labelX} ${geo.labelY})`}
+                onMouseEnter={() => showDistrictPreview(geo.districtId)}
+                onPointerDown={(event) => startPreviewPress(event, geo.districtId)}
+                onContextMenu={(event) => preventPreviewContextMenu(event, geo.districtId)}
                 onClick={() => activateDistrict(geo.districtId)}
               >
                 <g transform="translate(0 -21)">
@@ -1136,6 +1244,15 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
       />
       {showHomeGuide && <AtlasOrientation onShowDistrict={() => activateDistrict('12')} />}
       </div>
+      {previewDistrict && <DistrictPreviewCard
+        district={previewDistrict}
+        victorCount={victorCounts.get(previewDistrict.id) ?? 0}
+        cardRef={previewRef}
+        onOpen={() => activateDistrict(previewDistrict.id)}
+        onDismiss={() => closeDistrictPreview(true)}
+        onCancelClose={cancelPreviewClose}
+        onScheduleClose={schedulePreviewClose}
+      />}
       <MapControls mode={mode} layers={layers} onToggleLayer={toggleLayer} onZoomIn={zoomIn} onZoomOut={zoomOut} onReset={resetViewManually} canZoomIn={zoomAbility.in} canZoomOut={zoomAbility.out} scaleBarRef={scaleBarRef} scaleTextRef={scaleTextRef}/>
       {showHomeGuide && <HomeMapGuide />}
       {(onReturnToArena || atlasNote) && <div className="atlas-context">{onReturnToArena ? <button type="button" onClick={onReturnToArena}>Back to arena</button> : atlasNote}</div>}

@@ -67,6 +67,7 @@ export default function MapControls(p: Props) {
         <p><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> move between districts when a district is focused</p>
         <p><kbd>Home</kbd><kbd>End</kbd> first or last district · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</p>
         <p><kbd>+</kbd><kbd>−</kbd> zoom · <kbd>0</kbd> reset</p>
+        <p>Touch and hold a district to preview it without opening the record.</p>
       </div></details>
     </div>
   </div>;
