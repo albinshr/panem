@@ -1,9 +1,10 @@
 // Runs after `vite build` and `vite build --ssr`. Writes one static HTML file
 // per route into dist/, plus sitemap.xml, robots.txt and 404.html.
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { Resvg } from '@resvg/resvg-js';
 import { faceImageUrl } from '../src/features/portraits/face.ts';
 import { pageHeadUrl, type PageHeadPayload } from '../src/config/seo.ts';
@@ -274,6 +275,21 @@ writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n${staging ? '' : `\nSitemap: ${absoluteUrl(site, '/sitemap.xml')}\n`}`);
 
 writeFileSync(join(dist, 'apple-touch-icon.png'), new Resvg(readFileSync(resolve('public/favicon.svg'), 'utf8'), { fitTo: { mode: 'width', value: 180 } }).render().asPng());
+
+// The worker is generated after the client build so its cache version and core
+// asset list always describe this deployment. Runtime caching stays conservative:
+// only pages and assets the reader actually uses are added after this core set.
+const rootHtml = readFileSync(join(dist, 'index.html'), 'utf8');
+const htmlAssets = Array.from(new Set(Array.from(rootHtml.matchAll(/(?:href|src)="(\/assets\/[^"]+)"/g), (match) => match[1])));
+const fontAssets = readdirSync(join(dist, 'assets')).filter((file) => file.endsWith('.woff2')).map((file) => `/assets/${file}`);
+const coreUrls = Array.from(new Set(['/', '/atlas-seal.svg', '/favicon.svg', '/manifest.webmanifest', '/not-found.css', ...htmlAssets, ...fontAssets]));
+let commit = 'build';
+try { commit = execFileSync('git', ['rev-parse', '--short=12', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { /* not a git checkout */ }
+const assetFingerprint = createHash('sha256').update(coreUrls.join('\n')).digest('hex').slice(0, 10);
+const worker = readFileSync(resolve('scripts/service-worker-template.js'), 'utf8')
+  .replace('__CACHE_VERSION__', `${commit}-${assetFingerprint}`.replace(/[^a-zA-Z0-9-]/g, '-'))
+  .replace('__CORE_URLS__', JSON.stringify(coreUrls));
+writeFileSync(join(dist, 'sw.js'), worker);
 
 rmSync(ssrDir, { recursive: true, force: true });
 console.log(`Prerendered ${pages.length} pages to dist/`);

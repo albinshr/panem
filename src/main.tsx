@@ -8,11 +8,13 @@ import { loadGameAtlas } from './features/arena/arena-loader';
 import { loadArenaPanel } from './features/daily-arena/arena-panel-loader';
 import { loadReapingSixteenPanel } from './features/reaping-sixteen/reaping-panel-loader';
 import { track } from './lib/metrics';
+import { registerOfflineArchive } from './lib/offline';
 import { watchRouteHead } from './lib/routeHead';
 import './base.css';
 import './index.scss';
 
 const root = document.getElementById('root')!;
+registerOfflineArchive();
 if (import.meta.env.PROD && root.dataset.page) watchRouteHead(root.dataset.page);
 const app = (
   <StrictMode>
