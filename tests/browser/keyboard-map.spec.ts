@@ -42,7 +42,7 @@ test('visible shortcuts match the preserved district keyboard controls', async (
   await expect(disclosure).toBeVisible();
   await disclosure.click();
   await expect(page.locator('.shortcut-list')).toContainText('pan when the map is focused');
-  await expect(page.locator('.shortcut-list')).toContainText('move between districts when a district is focused');
+  await expect(page.locator('.shortcut-list')).toContainText('move between districts or map features when focused');
   await expect(page.locator('.shortcut-list')).toContainText('reset');
 
   const stage = page.locator('.map-stage');

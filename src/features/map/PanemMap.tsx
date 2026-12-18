@@ -16,6 +16,7 @@ import HomeMapGuide from '../home/HomeMapGuide';
 import AtlasMinimap from './AtlasMinimap';
 import AtlasOrientation from './AtlasOrientation';
 import DistrictPreviewCard from './DistrictPreviewCard';
+import MapFeatureInspector from './MapFeatureInspector';
 import MapControls from './MapControls';
 import type { MapLayerKey, MapLayerState } from './MapControls';
 import type { AtlasMode } from './MapControls';
@@ -29,6 +30,7 @@ import {
   parseAtlasUrlState,
   writeAtlasQueryParams,
 } from './atlas-url-state';
+import { inspectableFeatures, inspectableFeatureById, type MapFeatureDetails } from './inspectable-features';
 import { districtNames, districtPaths } from './mapData';
 import { getArchiveSnapshot } from '../../data/api';
 import { Compass, EngravingDefs, Relief } from './AtlasEngraving';
@@ -195,6 +197,23 @@ function getSvgUnitsPerPixel(svg: SVGSVGElement) {
   return screenScale > 0 ? 1 / screenScale : 1;
 }
 
+function screenDistancesToPath(path: SVGPathElement, clientX: number, clientY: number) {
+  const matrix = path.getScreenCTM();
+  if (!matrix) return { distance: Number.POSITIVE_INFINITY, endDistance: Number.POSITIVE_INFINITY };
+  const length = path.getTotalLength();
+  const step = Math.max(4, length / 80);
+  let nearest = Number.POSITIVE_INFINITY;
+  for (let at = 0; at <= length; at += step) {
+    const point = path.getPointAtLength(at);
+    const screen = new DOMPoint(point.x, point.y).matrixTransform(matrix);
+    nearest = Math.min(nearest, Math.hypot(screen.x - clientX, screen.y - clientY));
+  }
+  const end = path.getPointAtLength(length);
+  const endScreen = new DOMPoint(end.x, end.y).matrixTransform(matrix);
+  const endDistance = Math.hypot(endScreen.x - clientX, endScreen.y - clientY);
+  return { distance: Math.min(nearest, endDistance), endDistance };
+}
+
 function isWithinMapUi(target: EventTarget | null) {
   return target instanceof Element && target.closest('[data-map-ui]') !== null;
 }
@@ -240,7 +259,10 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
   const minimapRectRef = useRef<SVGRectElement>(null);
   const minimapVisibleRef = useRef(false);
   const previewRef = useRef<HTMLDivElement>(null);
+  const featureInspectorRef = useRef<HTMLDivElement>(null);
+  const featureRefs = useRef(new Map<string, SVGElement>());
   const previewIdRef = useRef<string | null>(null);
+  const inspectedFeatureRef = useRef<MapFeatureDetails | null>(null);
   const previewCloseTimerRef = useRef<number | null>(null);
   const previewPressTimerRef = useRef<number | null>(null);
   const suppressPreviewFocusRef = useRef(false);
@@ -261,10 +283,21 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
   const [zoomAbility, setZoomAbility] = useState({ in: true, out: true });
   const [minimapVisible, setMinimapVisible] = useState(false);
   const [previewId, setPreviewId] = useState<string | null>(null);
+  const [inspectedFeature, setInspectedFeature] = useState<MapFeatureDetails | null>(null);
   const [layers, setLayers] = useState<MapLayerState>({ ...DEFAULT_ATLAS_LAYERS });
+  const visibleInspectableFeatures = useMemo(
+    () => inspectableFeatures.filter((feature) => layers[feature.layer]),
+    [layers],
+  );
+  const [activeFeatureId, setActiveFeatureId] = useState(visibleInspectableFeatures[0]?.id ?? '');
   const [urlRestoreVersion, setUrlRestoreVersion] = useState(0);
   const modeRef = useRef(mode);
   const layersRef = useRef(layers);
+  useEffect(() => {
+    if (!visibleInspectableFeatures.some((feature) => feature.id === activeFeatureId)) {
+      setActiveFeatureId(visibleInspectableFeatures[0]?.id ?? '');
+    }
+  }, [activeFeatureId, visibleInspectableFeatures]);
   const viewportAutomaticRef = useRef(true);
   const restoredViewportRef = useRef<{ mode: AtlasMode; viewport: ViewState } | null>(null);
   const deferredRestoreRef = useRef<number | null>(null);
@@ -320,6 +353,19 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
       window.setTimeout(() => { suppressPreviewFocusRef.current = false; }, 0);
     }
   }, [cancelPreviewClose]);
+
+  const closeFeatureInspector = useCallback((restoreFocus = false) => {
+    const feature = inspectedFeatureRef.current;
+    inspectedFeatureRef.current = null;
+    setInspectedFeature(null);
+    if (restoreFocus && feature) featureRefs.current.get(feature.id)?.focus({ preventScroll: true });
+  }, []);
+
+  const inspectFeature = useCallback((feature: MapFeatureDetails) => {
+    closeDistrictPreview();
+    inspectedFeatureRef.current = feature;
+    setInspectedFeature(feature);
+  }, [closeDistrictPreview]);
 
   const cancelPreviewPress = useCallback(() => {
     if (previewPressTimerRef.current !== null) {
@@ -752,6 +798,12 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
         return;
       }
       if (event.key === 'Escape' && !event.defaultPrevented && !document.querySelector('dialog[open], [aria-modal="true"]')) {
+        if (inspectedFeatureRef.current) {
+          event.preventDefault();
+          const active = document.activeElement;
+          closeFeatureInspector(active instanceof Node && featureInspectorRef.current?.contains(active) === true);
+          return;
+        }
         if (previewIdRef.current) {
           event.preventDefault();
           const active = document.activeElement;
@@ -764,7 +816,7 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [closeDistrictPreview, flushAtlasUrlSync, onSelect]);
+  }, [closeDistrictPreview, closeFeatureInspector, flushAtlasUrlSync, onSelect]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -980,12 +1032,13 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
       setActiveId(id);
       coreRefs.current.get(id)?.focus({ preventScroll: true });
       closeDistrictPreview();
+      closeFeatureInspector();
       if (selectedIdRef.current === id) centerOnDistrict(id, undefined, true);
       else requestedFlight.current = id;
       flushAtlasUrlSync();
       onSelect(id);
     },
-    [centerOnDistrict, closeDistrictPreview, flushAtlasUrlSync, onSelect],
+    [centerOnDistrict, closeDistrictPreview, closeFeatureInspector, flushAtlasUrlSync, onSelect],
   );
 
   const onDistrictKeyDown = (event: ReactKeyboardEvent<SVGPathElement>, id: string) => {
@@ -996,17 +1049,19 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
 
   const chooseMode = useCallback((nextMode: AtlasMode) => {
     if (modeRef.current === nextMode) return;
+    closeFeatureInspector();
     modeRef.current = nextMode;
     setMode(nextMode);
     scheduleAtlasUrlSync();
-  }, [scheduleAtlasUrlSync]);
+  }, [closeFeatureInspector, scheduleAtlasUrlSync]);
 
   const toggleLayer = useCallback((layer: MapLayerKey) => {
+    closeFeatureInspector();
     const next = { ...layersRef.current, [layer]: !layersRef.current[layer] };
     layersRef.current = next;
     setLayers(next);
     scheduleAtlasUrlSync();
-  }, [scheduleAtlasUrlSync]);
+  }, [closeFeatureInspector, scheduleAtlasUrlSync]);
 
   const bindDistrict = (id: string) => ({
     ref: (element: SVGPathElement | null) => { if (element) coreRefs.current.set(id, element); else coreRefs.current.delete(id); },
@@ -1029,6 +1084,62 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
     onClick: () => activateDistrict(id),
     onKeyDown: (event: ReactKeyboardEvent<SVGPathElement>) => onDistrictKeyDown(event, id),
   });
+  const inspectNearestLinearFeature = (event: ReactMouseEvent<SVGElement>, fallback: MapFeatureDetails) => {
+    const linearFeatures = railLines.some((line) => line.id === fallback.id) ? railLines : routeFeatures;
+    let nearest: { id: string; score: number } | null = null;
+    for (const linear of linearFeatures) {
+      const element = featureRefs.current.get(linear.id);
+      if (!(element instanceof SVGPathElement)) continue;
+      const { distance, endDistance } = screenDistancesToPath(element, event.clientX, event.clientY);
+      // Shared trunk corridors overlap. Near a terminus, prefer the line ending there so each corridor remains selectable.
+      const score = distance - Math.max(0, 26 - endDistance) * 2;
+      if (!nearest || score < nearest.score) nearest = { id: linear.id, score };
+    }
+    inspectFeature(inspectableFeatureById.get(nearest?.id ?? fallback.id) ?? fallback);
+  };
+
+  const focusNeighborFeature = (currentId: string, key: string) => {
+    const ids = visibleInspectableFeatures.map((feature) => feature.id);
+    const index = ids.indexOf(currentId);
+    if (index < 0) return;
+    const nextIndex = key === 'Home'
+      ? 0
+      : key === 'End'
+        ? ids.length - 1
+        : (index + (key === 'ArrowRight' || key === 'ArrowDown' ? 1 : -1) + ids.length) % ids.length;
+    const nextId = ids[nextIndex];
+    if (nextId) featureRefs.current.get(nextId)?.focus({ preventScroll: true });
+  };
+
+  const bindFeature = (id: string) => {
+    const feature = inspectableFeatureById.get(id)!;
+    return {
+      ref: (element: SVGElement | null) => { if (element) featureRefs.current.set(id, element); else featureRefs.current.delete(id); },
+      role: 'button',
+      tabIndex: activeFeatureId === id ? 0 : -1,
+      'aria-label': `Inspect ${feature.label}`,
+      'aria-describedby': inspectedFeature?.id === id ? 'feature-inspector-copy' : undefined,
+      'data-feature-id': id,
+      onFocus: () => setActiveFeatureId(id),
+      onPointerDown: (event: ReactPointerEvent<SVGElement>) => event.stopPropagation(),
+      onClick: (event: ReactMouseEvent<SVGElement>) => {
+        if (railLines.some((line) => line.id === id) || routeFeatures.some((route) => route.id === id)) inspectNearestLinearFeature(event, feature);
+        else inspectFeature(feature);
+      },
+      onKeyDown: (event: ReactKeyboardEvent<SVGElement>) => {
+        if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+          event.preventDefault();
+          event.stopPropagation();
+          inspectFeature(feature);
+        } else if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+          event.preventDefault();
+          event.stopPropagation();
+          focusNeighborFeature(id, event.key);
+        }
+      },
+    };
+  };
+
   const markState = (id: string) => `${selectedId === id ? ' selected' : ''}${highlightedSet.has(id) ? ' highlighted' : ''}${visitedSet.has(id) ? ' visited' : ''}`;
   const previewDistrict = previewId ? districtRecords.get(previewId) : undefined;
 
@@ -1106,43 +1217,55 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
                       highlightedSet.has(geo.districtId) ? ' highlighted' : ''
                     }`}
                     d={geo.hinterland}
-                    aria-hidden="true"
-                    onMouseEnter={() => showHoverDistrictPreview(geo.districtId)}
-                    onPointerDown={(event) => startPreviewPress(event, geo.districtId)}
-                    onContextMenu={(event) => preventPreviewContextMenu(event, geo.districtId)}
-                    onClick={() => activateDistrict(geo.districtId)}
-                  >
-                    <title>{geo.hinterlandNote ?? geo.placementNote}</title>
-                  </path>
+                    {...bindFeature(`production-${geo.districtId}`)}
+                  />
                 ) : null,
               )}
             </g>
           )}
 
           {layers.ruins && (
-            <g className="route-layer" aria-hidden="true">
+            <g className="route-layer">
               {routeFeatures.map((feature) => (
                 <g key={feature.id} className={`route-feature route-${feature.kind}`}>
-                  <title>{feature.label}</title>
-                  <path d={feature.d} />
+                  <path className="route-line" d={feature.d} aria-hidden="true" />
+                  <path
+                    className="feature-hit route-hit"
+                    d={feature.d}
+                    fill="none"
+                    stroke="#000"
+                    strokeOpacity={0}
+                    strokeWidth={24}
+                    vectorEffect="non-scaling-stroke"
+                    {...bindFeature(feature.id)}
+                  />
                 </g>
               ))}
             </g>
           )}
 
           {layers.rail && (
-            <g className="rail-layer" aria-hidden="true">
+            <g className="rail-layer">
               {railLines.map((line) => (
                 <g key={line.id} className="rail-corridor">
-                  <title>{line.note || `Rail corridor for District ${line.districtId}`}</title>
-                  <path d={line.d} />
+                  <path className="rail-line" d={line.d} aria-hidden="true" />
+                  <path
+                    className="feature-hit rail-hit"
+                    d={line.d}
+                    fill="none"
+                    stroke="#000"
+                    strokeOpacity={0}
+                    strokeWidth={24}
+                    vectorEffect="non-scaling-stroke"
+                    {...bindFeature(line.id)}
+                  />
                 </g>
               ))}
             </g>
           )}
 
           {layers.ruins && (
-            <g className="poi-layer" aria-hidden="true">
+            <g className="poi-layer">
               {wildernessPois.map((poi) => (
                 <g
                   key={poi.id}
@@ -1175,6 +1298,17 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
                       {poi.kind.replace('-', ' ')}
                     </text>
                   </g>
+                  <circle
+                    className="feature-hit poi-hit"
+                    r="8"
+                    fill="#000"
+                    fillOpacity={0}
+                    stroke="#000"
+                    strokeOpacity={0}
+                    strokeWidth={24}
+                    vectorEffect="non-scaling-stroke"
+                    {...bindFeature(poi.id)}
+                  />
                 </g>
               ))}
             </g>
@@ -1262,6 +1396,11 @@ export default function PanemMap({ selectedId, highlightedIds, visitedIds, onSel
         onDismiss={() => closeDistrictPreview(true)}
         onCancelClose={cancelPreviewClose}
         onScheduleClose={schedulePreviewClose}
+      />}
+      {inspectedFeature && <MapFeatureInspector
+        feature={inspectedFeature}
+        cardRef={featureInspectorRef}
+        onClose={() => closeFeatureInspector(true)}
       />}
       <MapControls mode={mode} layers={layers} onToggleLayer={toggleLayer} onZoomIn={zoomIn} onZoomOut={zoomOut} onReset={resetViewManually} canZoomIn={zoomAbility.in} canZoomOut={zoomAbility.out} scaleBarRef={scaleBarRef} scaleTextRef={scaleTextRef}/>
       {homeEngagement}
