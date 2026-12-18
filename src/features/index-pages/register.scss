@@ -1,8 +1,17 @@
 .register-index {
   .register-intro { font-size: 14px; color: var(--muted-strong); line-height: 1.55; margin: 6px 0 15px; }
-  .index-controls { display: flex; gap: 6px; margin-bottom: 9px; }
+  .index-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
   .index-controls :is(input, select) { min-width: 0; border: 1px solid var(--line); border-radius: 2px; color: var(--text); background: var(--surface-inset); font-size: 13px; }
   .index-controls select { padding-inline: 5px; }
+
+  .facet-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px 9px; margin-bottom: 10px; }
+  .facet-field { display: grid; gap: 3px; min-width: 0; color: var(--muted-strong); font-size: 11px; }
+  .facet-field span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .facet-field select { width: 100%; min-height: 34px; min-width: 0; padding-inline: 5px; border: 1px solid var(--line); border-radius: 2px; color: var(--text); background: var(--surface-inset); font-size: 12px; }
+  .active-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+  .active-filters button { min-height: 29px; padding: 3px 7px; border: 1px solid var(--gold-dim); color: var(--gold); background: var(--surface-inset); font-size: 11px; cursor: pointer; }
+  .active-filters button:hover { border-color: var(--gold); }
+  .active-filters .clear-all-filters { color: var(--text); border-color: var(--line); }
   .index-count { padding: 5px 0 8px; margin: 0; border-bottom: 1px solid var(--gold-dim); color: var(--muted-strong); font-size: 12px; }
   .index-list a { display: flex; flex-direction: row; align-items: center; gap: 13px; padding: 11px 2px; }
   .register-entry { display: grid; gap: 2px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
@@ -31,4 +40,18 @@
   .coverage-tag--fan { border-color: #987a68; color: #e6caba; }
   .coverage-tag--edition { border-left-style: solid; }
   .coverage-tag--victor-index { border-style: dashed; }
+}
+
+@media (max-width: 560px) {
+  .register-index .facet-grid { grid-template-columns: minmax(0,1fr); }
+}
+
+@media (min-width: 1200px) {
+  .shell[data-view='districts'] .register-index .index-list,
+  .shell[data-view='games'] .register-index .index-list,
+  .shell[data-view='people'] .register-index .index-list {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    column-gap: 24px;
+  }
 }

@@ -49,6 +49,11 @@ button, a, input, select, summary { -webkit-tap-highlight-color: #dcc08926; }
   height: 100vh; height: 100dvh; min-height: 580px;
 }
 .shell > main { display: grid; grid-template-columns: minmax(0,1fr) clamp(350px,33vw,490px); grid-template-rows: minmax(0,1fr); min-width: 0; min-height: 0; }
+@media (min-width: 801px) {
+  .shell[data-view='districts'] > main,
+  .shell[data-view='games'] > main,
+  .shell[data-view='people'] > main { grid-template-columns: minmax(320px,42%) minmax(0,58%); }
+}
 .shell > main > * { min-width: 0; min-height: 0; }
 .shell > .loading-main { display: grid; place-items: center; }
 .loading-note { color: var(--muted); }
