@@ -45,6 +45,14 @@ import { getDailyQuestion } from './features/engagement/daily';
 import { chooseMapQuizQuestion, type MapQuizState } from './features/engagement/map-quiz';
 import { useReadingHistory } from './features/engagement/reading-history';
 import { usePassport } from './features/engagement/usePassport';
+import TourControls from './features/tours/TourControls';
+import {
+  findStoryTour,
+  parseTourPosition,
+  resolveActiveTour,
+  withTourQuery,
+  type TourPosition,
+} from './features/tours/tours';
 import type { District, GameFile, Person } from './types/schema';
 
 interface ArchiveData {
@@ -130,13 +138,16 @@ export default function App({ initialPath }: { initialPath?: string }) {
   const { entries: recentHistory, markOpened, clearHistory } = useReadingHistory();
   const [fanCanonEnabled, setFanCanonEnabled] = useFanCanonPreference();
   const [mapQuiz, setMapQuiz] = useState<MapQuizState | null>(null);
+  const [tourPosition, setTourPosition] = useState<TourPosition | null>(null);
 
   useEffect(() => {
     const syncFromLocation = () => {
       userNavigated.current = true;
       setSelection(selectionFromLocation());
       setIndexPage(indexFromPath(window.location.pathname));
+      setTourPosition(parseTourPosition(window.location.search));
     };
+    setTourPosition(parseTourPosition(window.location.search));
     if (window.location.pathname.replace(/\/$/, '') === '/search') document.querySelector<HTMLInputElement>('.search-page-input, .archive-search input')?.focus();
     const legacy = selectionFromHash(window.location.hash);
     if (legacy) {
@@ -154,6 +165,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
 
   const openSelection = useCallback((next: ArchiveSelection | null) => {
     setMapQuiz(null);
+    setTourPosition(null);
     userNavigated.current = true;
     const origin = document.activeElement;
     if (next && (origin instanceof HTMLElement || origin instanceof SVGElement) && !origin.closest('#archive-panel')) {
@@ -164,6 +176,9 @@ export default function App({ initialPath }: { initialPath?: string }) {
     if (window.location.pathname !== basePath) {
       window.history.pushState(null, '', path);
       window.dispatchEvent(new Event(ROUTE_CHANGE));
+    } else if (parseTourPosition(window.location.search) && `${window.location.pathname}${window.location.search}` !== path) {
+      window.history.replaceState(null, '', path);
+      window.dispatchEvent(new Event(ROUTE_CHANGE));
     }
     setSelection((current) => (sameSelection(current, next) ? current : next));
     setIndexPage(null);
@@ -171,6 +186,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
 
   const openIndex = useCallback((next: IndexPath) => {
     setMapQuiz(null);
+    setTourPosition(null);
     userNavigated.current = true;
     if (document.activeElement instanceof HTMLElement) returnFocus.current = document.activeElement;
     setSelection(null);
@@ -188,6 +204,39 @@ export default function App({ initialPath }: { initialPath?: string }) {
     return selection;
   }, [data, selection]);
   const fanTributeHidden = validSelection?.type === 'fan-tribute' && !fanCanonEnabled;
+  const activeTour = useMemo(
+    () => resolveActiveTour(tourPosition, validSelection),
+    [tourPosition, validSelection],
+  );
+
+  const openTourStop = useCallback((tourId: string, stopIndex: number) => {
+    const tour = findStoryTour(tourId);
+    const stop = tour?.stops[stopIndex];
+    if (!tour || !stop) return;
+    setMapQuiz(null);
+    userNavigated.current = true;
+    const origin = document.activeElement;
+    if ((origin instanceof HTMLElement || origin instanceof SVGElement) && !origin.closest('#archive-panel')) {
+      returnFocus.current = origin;
+    }
+    const basePath = selectionToPath(stop.selection);
+    const path = withTourQuery(basePath, window.location.search, tour.id, stopIndex);
+    const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (current !== path) {
+      window.history.pushState(null, '', path);
+      window.dispatchEvent(new Event(ROUTE_CHANGE));
+    }
+    setTourPosition({ tourId: tour.id, stopIndex });
+    setSelection((currentSelection) => (sameSelection(currentSelection, stop.selection) ? currentSelection : stop.selection));
+    setIndexPage(null);
+  }, []);
+
+  const exitTour = useCallback(() => {
+    setTourPosition(null);
+    const path = `${withAtlasQuery(window.location.pathname, window.location.search)}${window.location.hash}`;
+    window.history.replaceState(null, '', path);
+    window.dispatchEvent(new Event(ROUTE_CHANGE));
+  }, []);
 
   useRecordEntry(validSelection ? selectionToPath(validSelection) : indexPage ?? '/');
 
@@ -471,7 +520,16 @@ export default function App({ initialPath }: { initialPath?: string }) {
   const map = validSelection?.type === 'game'
     ? <GameAtlas key={`game-atlas-${validSelection.id}`} year={validSelection.id} game={selectedGame} highlightedIds={highlightedIds} fanCanonEnabled={fanCanonEnabled} onSelect={onMapSelect} />
     : <PanemMap key="atlas" selectedId={selectedSvgId} highlightedIds={highlightedIds} visitedIds={visitedDistrictIds} onSelect={onMapSelect} showHomeGuide={home} homeEngagement={homeEngagement} />;
-  const file = <Fragment key="file">{panel}</Fragment>;
+  const tourControls = activeTour ? (
+    <TourControls
+      active={activeTour}
+      onMove={(stopIndex) => openTourStop(activeTour.tour.id, stopIndex)}
+      onExit={exitTour}
+    />
+  ) : null;
+  const file = tourControls
+    ? <div key="file" className="record-column">{tourControls}{panel}</div>
+    : <Fragment key="file">{panel}</Fragment>;
   const indexReadLabel = indexPage === 'field-notes' ? 'Fan archive'
     : indexPage === 'reading-room' ? 'Reading room'
     : indexPage === 'arena' ? 'daily arena'

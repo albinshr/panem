@@ -1,5 +1,6 @@
 import { plainClick } from '../../components/RecordLink';
 import { navigateTo } from '../archive/selection';
+import { storyTours, tourStartPath } from '../tours/tours';
 
 const links: [string, string][] = [
   ['/districts/capitol/', 'The Capitol'],
@@ -36,6 +37,17 @@ export default function HomeMapGuide() {
             navigateTo(path);
           }}>{label}</a>
         ))}
+      </nav>
+      <nav className="atlas-guide-tours" aria-label="Guided story tours">
+        <span>Story tours</span>
+        {storyTours.map((tour) => {
+          const path = tourStartPath(tour);
+          return <a key={tour.id} href={path} onClick={(event) => {
+            if (!plainClick(event)) return;
+            event.preventDefault();
+            navigateTo(path);
+          }}>{tour.title}</a>;
+        })}
       </nav>
     </section>
   );
