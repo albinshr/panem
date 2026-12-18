@@ -11,7 +11,7 @@ function GuideContents({ inDialog = false }: { inDialog?: boolean }) {
     <Heading>How we choose sources</Heading>
     <p>The novels are the starting point for book records. When a name, age, or victory year comes from a film, a companion guide, or an early screenplay, a tag identifies that source. A missing victor means the archive has no name to give, not that nobody won.</p>
     <SourceKey />
-    <p>The <a href="https://thehungergames.fandom.com/wiki/The_Hunger_Games_Wiki">Hunger Games Wiki</a> collects references from the novels and adaptations. Source links in the records identify the wiki revisions used here.</p>
+    <p>The <a href="https://thehungergames.fandom.com/wiki/The_Hunger_Games_Wiki">Hunger Games Wiki</a> collects references from the novels and adaptations. Source links in the records open the wiki articles; revision numbers record the versions used here.</p>
     <Heading>How to read the character art</Heading>
     <p>The same illustrated portrait follows each character through the archive. Where a book describes someone’s appearance, the portrait caption cites the source. Other features are imagined. Fan-written players have their own portraits. When a character has a documented story object, open it beneath the portrait to see the drawing and its source.</p>
     <Heading>A separate fan history</Heading>

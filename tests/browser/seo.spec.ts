@@ -31,7 +31,8 @@ test('without JavaScript a fan history has a distinct URL, source, and a route b
     await expect(p.locator('h1')).toContainText(/1st|first/i);
     await expect(p.locator('main')).toContainText('Semel Hunt');
     await expect(p.locator(canonical)).toHaveAttribute('href', /\/field-notes\/1\/$/);
-    expect(await p.locator('a[href*="oldid="]').count()).toBeGreaterThan(0);
+    expect(await p.locator('a[href*="the-hunger-games-archives.fandom.com/wiki/"]').count()).toBeGreaterThan(0);
+    expect(await p.locator('a[href*="oldid="]').count()).toBe(0);
     await expect(p.locator('script[type="module"]')).toHaveCount(0);
   } finally { await context.close(); }
 });

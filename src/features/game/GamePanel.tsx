@@ -51,7 +51,7 @@ export function MissingGamePanel({ year, people, fanCanonEnabled, onOpen, onClos
   return <aside className="panel record-panel game-dossier fan-led-dossier" id="archive-panel" tabIndex={-1} aria-labelledby="panel-heading">
     <FileHeading year={year} name={gameLabel(year)} stamp={stamp} onClose={onClose} />
     {year >= 2 && year <= 7 && <section className="file-section"><h2>The early Games <EvidenceBadge basis="book" /></h2>
-      <p>For the first nine Games, the tributes waited in the Peacekeepers’ stables before entering the Capitol Arena. The <a href="https://thehungergames.fandom.com/wiki/List_of_Hunger_Games?oldid=976204">wiki’s chronology</a> describes these years together.</p>
+      <p>For the first nine Games, the tributes waited in the Peacekeepers’ stables before entering the Capitol Arena. The <a href="https://thehungergames.fandom.com/wiki/List_of_Hunger_Games">wiki’s chronology</a> describes these years together.</p>
     </section>}
     {victors.length > 0 && <section className="file-section"><h2>Related victor records</h2>
       {victors.map(p => <p key={p.id}><RecordLink selection={{ type: 'person', id: p.id }} onOpen={onOpen}>{p.name}</RecordLink>{' '}
@@ -141,7 +141,7 @@ export default function GamePanel({ game, districts, people, fanCanonEnabled, on
         <p><EvidenceBadge basis="book" /> {note.book}</p>
         <p><EvidenceBadge basis="film" /> {note.film}</p>
         <p><small>Sources: {note.sources.map((source, i) => <Fragment key={`${source.url}-${source.revisionId}`}>
-          {i > 0 && '; '}<a href={`${source.url}${source.url.includes('?') ? '&' : '?'}oldid=${source.revisionId}`}>{source.title} (rev. {source.revisionId})</a>
+          {i > 0 && '; '}<a href={source.url}>{source.title} (rev. {source.revisionId})</a>
         </Fragment>)}</small></p>
       </li>)}</ul>
     </Register>}

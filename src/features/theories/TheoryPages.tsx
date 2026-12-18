@@ -29,7 +29,7 @@ export const theoryPath = (theory: Pick<Theory, 'id'>) => `/theories/${theory.id
 
 function sourceUrl(citation: TheoryCitation): string | undefined {
   if (!citation.source) return undefined;
-  return `${citation.source.url}${citation.source.url.includes('?') ? '&' : '?'}oldid=${citation.source.revisionId}`;
+  return citation.source.url;
 }
 
 function CitationLink({ citation }: { citation: TheoryCitation }) {

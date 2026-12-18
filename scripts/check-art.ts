@@ -139,7 +139,7 @@ for (const { key, p } of records) {
     check(!ancestors(img).some(e => attr(e, 'hidden') !== undefined || attr(e, 'aria-hidden') === 'true' || (e.tagName === 'details' && attr(e, 'open') === undefined)) && !!attr(img, 'alt')?.trim(), 'Primary human face hidden, collapsed or lacks alt text', route);
     check(/ai interpretation/i.test(text(hero)) && /not an official likeness/i.test(text(hero)), 'Imagined face presented without visible context', route);
     const note = portraitNotesForKey(key);
-    if (note) check(text(hero).includes(note.context) && [...elements(hero)].some(e => e.tagName === 'a' && attr(e, 'href') === `${note.source.url}?oldid=${note.source.revisionId}`), 'Sourced appearance detail lacks its exact revision or context', route);
+    if (note) check(text(hero).includes(note.context) && [...elements(hero)].some(e => e.tagName === 'a' && attr(e, 'href') === note.source.url), 'Sourced appearance detail lacks its source link or context', route);
   }
   const figures = page.filter(n => n.tagName === 'figure' && has(n, 'character-illustration'));
   const art = characterArtFor(p.id);
@@ -169,10 +169,9 @@ for (const { key, p } of records) {
       check(!['script', 'foreignObject'].includes(el.tagName), 'Unexpected active content in generated illustration', src);
     }
   }
-  const source = new URL(art.source.url); source.searchParams.set('oldid', String(art.source.revisionId));
   const cap = [...elements(caption ?? blank)];
   check(/documented motif/i.test(label) && label.includes(art.label) && label.includes(art.reason) && cap.some(e => has(e, `evidence-tag--${art.basis}`))
-    && cap.some(e => e.tagName === 'a' && attr(e, 'href') === source.href), 'Documented motif missing its caption, evidence label or exact source revision', route);
+    && cap.some(e => e.tagName === 'a' && attr(e, 'href') === art.source.url), 'Documented motif missing its caption, evidence label or source link', route);
   motifs++;
 }
 const index = documentAt('/people/').find(e => has(e, 'index-list'));

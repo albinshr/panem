@@ -20,7 +20,7 @@ function fixture(year = 32, size = 24, victors: string[] = ['Tribute 04']): FanC
     title,
     source: {
       title,
-      url: `https://the-hunger-games-archives.fandom.com/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}?oldid=1`,
+      url: `https://the-hunger-games-archives.fandom.com/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`,
       revisionId: 1,
       timestamp: '2024-01-01T00:00:00Z',
     },

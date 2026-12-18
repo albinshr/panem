@@ -16,7 +16,7 @@ export default function CharacterIllustration(props: PlayerIdentity) {
     <figcaption>
       <div className="art-caption-title"><span className="art-credit">Documented motif</span><strong>{art.label}</strong></div>
       <p>{art.reason}</p>
-      <div className="art-links"><EvidenceBadge basis={art.basis} /><a href={`${art.source.url}?oldid=${art.source.revisionId}`}>Source for the motif</a><a download href={url}>Save illustration</a></div>
+      <div className="art-links"><EvidenceBadge basis={art.basis} /><a href={art.source.url}>Source for the motif</a><a download href={url}>Save illustration</a></div>
     </figcaption>
   </figure>;
 }

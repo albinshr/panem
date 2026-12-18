@@ -15,7 +15,7 @@ function checkStudy(study: ArenaStudy, host: string) {
   for (const s of study.sources) {
     const url = new URL(s.url);
     assert.equal(url.hostname, host);
-    assert.equal(url.searchParams.get('oldid'), String(s.revisionId));
+    assert.equal(url.searchParams.get('oldid'), null, 'source links must not pin a revision');
   }
   if (study.mode === 'setting') assert.equal(study.landmarks.length, 0, 'a setting is not a diagram');
   else {

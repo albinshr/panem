@@ -23,7 +23,8 @@ test('the year ruler opens a game file with mentor links and revision citations'
   await expect(panel.getByRole('heading', { name: 'The reaping' })).toBeVisible();
   await panel.locator('summary').filter({ hasText: 'Mentors' }).click();
   await expect(panel.locator('a[href="/people/haymitch-abernathy/"]').first()).toBeVisible();
-  await expect(panel.locator('a[href*="oldid="]').first()).toBeAttached();
+  await expect(panel.locator('a[href*="thehungergames.fandom.com/wiki/"]').first()).toBeAttached();
+  await expect(panel.locator('a[href*="oldid="]')).toHaveCount(0);
 });
 
 test('the Games register labels primary and fan coverage and filters without losing sorting controls', async ({ page }) => {

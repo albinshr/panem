@@ -51,7 +51,7 @@ def source_ref(page):
         title=title,
         revisionId=rev_id,
         timestamp=rev["timestamp"],
-        url=f"{BASE}/wiki/{quote(title.replace(' ', '_'), safe='')}?oldid={rev_id}",
+        url=f"{BASE}/wiki/{quote(title.replace(' ', '_'), safe='')}",
     )
 
 

@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parse, type DefaultTreeAdapterTypes as DOM } from 'parse5';
 import { fanArenaStudy, referenceArenaStudy, type ArenaStudy } from '../src/data/arena-studies.ts';
-import type { GameFile, RecordSource } from '../src/types/schema.ts';
+import type { GameFile } from '../src/types/schema.ts';
 import type { FanChronicle } from '../src/data/fan-chronicle/schema.ts';
 
 type El = DOM.Element;
@@ -22,7 +22,6 @@ const text = (n: DOM.Node): string => 'value' in n ? n.value : 'childNodes' in n
 function page(route: string) { const file = join(dist, route, 'index.html'); check(existsSync(file), 'Missing SSR document', route); return existsSync(file) ? [...descendants(parse(readFileSync(file, 'utf8')))] : []; }
 const read = <T>(file: string): T => JSON.parse(readFileSync(file, 'utf8'));
 const counts = { referenceDiagrams: 0, referenceSettings: 0, fanDiagrams: 0, fanSettings: 0, defaultReference: 0, defaultFan: 0, nationalFallback: 0, primaryRows: 0, fanRows: 0 };
-const pinned = (s: RecordSource) => { const u = new URL(s.url); u.searchParams.set('oldid', String(s.revisionId)); return u.href; };
 function band(row: El) { for (let n: DOM.ParentNode | null = row; n && 'tagName' in n; n = n.parentNode) if (attr(n, 'data-band')) return n; }
 type PlacementRow = { id: string; low?: number; high?: number; winner: boolean; survived?: boolean; before?: boolean };
 function verifyOrder(elements: El[], expected: PlacementRow[], context: string) {
@@ -53,7 +52,7 @@ function assertStudy(map: El, study: ArenaStudy) {
   check(attr(map, 'data-arena-year') === String(y) && attr(map, 'data-edition') === study.continuity && attr(map,'data-mode') === study.mode && attr(map,'data-scene') === study.scene, 'Arena rendered with another year, edition, mode or scene', y);
   check(text(map).includes(study.title), 'Arena title absent from reader-visible map', y);
   const links = nodes.filter(e => e.tagName === 'a').map(e => attr(e,'href'));
-  check(study.sources.length && study.sources.some(s => links.includes(pinned(s))), 'Arena has no link to its actual source revision', y);
+  check(study.sources.length && study.sources.some(s => links.includes(s.url)), 'Arena has no link to its source article', y);
   check(nodes.some(e => e.tagName === 'button' && /panem map/i.test(text(e))), 'Arena lacks return to the national map', y);
   const pins = nodes.filter(e => cls(e,'arena-pin'));
   check(!nodes.some(e => ['img', 'image', 'foreignObject'].includes(e.tagName)), 'Arena must use editable vector geometry without embedded images', y);
@@ -81,7 +80,7 @@ for (let year = 1; year <= 75; year++) {
   if (reference) counts[reference.mode === 'diagram' ? 'referenceDiagrams' : 'referenceSettings']++;
   if (fanStudy) {
     counts[fanStudy.mode === 'diagram' ? 'fanDiagrams' : 'fanSettings']++;
-    check(fan.coverage === 'edition' && fan.arena && fanStudy.continuity === 'fan' && fanStudy.basis === 'fan-story' && fanStudy.sources.some(s => pinned(s) === fan.source.url), 'Fan study unsupported by this year’s pinned fan account', year);
+    check(fan.coverage === 'edition' && fan.arena && fanStudy.continuity === 'fan' && fanStudy.basis === 'fan-story' && fanStudy.sources.some(s => s.url === fan.source.url), 'Fan study unsupported by this year’s fan account', year);
   }
   if (reference) check(reference.continuity === 'reference' && reference.basis !== 'fan-story' && reference.sources.some(s => new URL(s.url).hostname === 'thehungergames.fandom.com'), 'Reference study lacks reference-continuity evidence', year);
   const root = page(`/games/${year}/`), maps = root.filter(e => cls(e,'arena-atlas'));

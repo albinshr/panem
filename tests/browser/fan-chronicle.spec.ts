@@ -12,7 +12,7 @@ test('the 13th Games prints its full fan canon without JavaScript or opening any
     await expect(fan.locator('.fan-story')).toBeVisible();
     await expect(fan.locator('.file-tribute')).toHaveCount(24);
     await expect(fan.locator('details:not([open])')).toHaveCount(0);
-    await expect(fan.locator('.fan-credit a').first()).toHaveAttribute('href', /13th_Hunger_Games\?oldid=9395/);
+    await expect(fan.locator('.fan-credit a').first()).toHaveAttribute('href', 'https://the-hunger-games-archives.fandom.com/wiki/13th_Hunger_Games');
   } finally { await ctx.close(); }
 });
 
@@ -56,7 +56,7 @@ test('a victor-list-only account prints the known facts without inventing a rost
   await expect(fan.locator('.fan-facts')).toContainText('Agnes Merlo');
   await expect(fan.locator('.fan-facts')).toContainText('18');
   await expect(fan.getByRole('table')).toHaveCount(0);
-  await expect(fan.locator('.fan-credit a').first()).toHaveAttribute('href', /List_of_Victors\?oldid=\d+$/);
+  await expect(fan.locator('.fan-credit a').first()).toHaveAttribute('href', 'https://the-hunger-games-archives.fandom.com/wiki/List_of_Victors');
 });
 
 test('a fan account still shares a version-specific direct link', async ({ page }) => {

@@ -27,8 +27,8 @@ export const FanChronicleSchema = z.strictObject({
   if (v.roster.some(r => (r.placement ?? 0) > (v.year === 50 ? 50 : 24) || (r.placementRange?.[1] ?? 0) > (v.year === 50 ? 50 : 24))) fail('placement outside edition bounds');
   if (v.roster.some(r => r.placementRange && (r.placement !== null || r.placementRange[0] >= r.placementRange[1]))) fail('invalid grouped placement');
   if (new Set(v.victors).size !== v.victors.length) fail('duplicate victor');
-  const expectedUrl = `https://the-hunger-games-archives.fandom.com/wiki/${encodeURIComponent(v.source.title.replaceAll(' ', '_'))}?oldid=${v.source.revisionId}`;
-  if (v.source.url !== expectedUrl || v.sections.some(s => !s.url.startsWith(expectedUrl+'#'))) fail('source must point to the exact attributed wiki revision');
+  const expectedUrl = `https://the-hunger-games-archives.fandom.com/wiki/${encodeURIComponent(v.source.title.replaceAll(' ', '_'))}`;
+  if (v.source.url !== expectedUrl || v.sections.some(s => !s.url.startsWith(expectedUrl+'#'))) fail('source must point to the attributed wiki article');
   if (new Set(v.sections.map(s => s.url)).size !== v.sections.length) fail('duplicate section URL');
   const places = v.roster.map(r => r.placement).filter(p => p !== null && p !== 1);
   if (new Set(places).size !== places.length) fail('duplicate single placement');

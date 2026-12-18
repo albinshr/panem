@@ -91,7 +91,7 @@ test('open all three indexes, follow record links, and go back', async ({ page }
     if (id === '12') await capture(page, info, 'district-12');
     if (id === 'mags-flanagan') {
       await expect(panel(page).getByRole('link', { name: 'Mags Flanagan', exact: true }))
-        .toHaveAttribute('href', /^https:\/\/thehungergames\.fandom\.com\/wiki\/Mags_Flanagan\?oldid=\d+$/);
+        .toHaveAttribute('href', 'https://thehungergames.fandom.com/wiki/Mags_Flanagan');
     }
     await page.goBack();
     await expect(page).toHaveURL(new RegExp(`${path}$`));

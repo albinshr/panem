@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent, type Wheel
 import { EvidenceBadge } from '../../components/Badge';
 import { usePlateEntry } from '../../components/ArchiveMotion';
 import type { ArenaStudy } from '../../data/arena-studies';
-import type { RecordSource } from '../../types/schema';
 import { gameLabel } from '../archive/format';
 import ArenaEngraving from './ArenaEngraving';
 import './arena.scss';
@@ -12,12 +11,6 @@ const BASE_HEIGHT = 324;
 const MAX_ZOOM = 4;
 
 interface PlateView { x: number; y: number; scale: number }
-
-function pinnedSourceUrl(source: RecordSource): string {
-  const url = new URL(source.url);
-  url.searchParams.set('oldid', String(source.revisionId));
-  return url.href;
-}
 
 function clampView(view: PlateView): PlateView {
   const width = BASE_WIDTH / view.scale;
@@ -146,7 +139,7 @@ export default function ArenaMap({ study, onShowPanem }: { study: ArenaStudy; on
     <footer className="arena-footer">
       <p className={`arena-caveat${diagram ? '' : ' arena-caveat--setting'}`}>{study.caveat}</p>
       <p className="arena-source">Source: {attribution}, {study.sources.map((source, index) => <span key={`${source.url}-${source.revisionId}`}>
-        {index > 0 && '; '}<a href={pinnedSourceUrl(source)}>{source.title} (rev. {source.revisionId})</a>
+        {index > 0 && '; '}<a href={source.url}>{source.title} (rev. {source.revisionId})</a>
       </span>)}. <a href="https://www.fandom.com/licensing">CC BY-SA</a>.</p>
     </footer>
   </section>;

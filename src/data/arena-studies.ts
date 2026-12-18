@@ -28,7 +28,7 @@ export interface ArenaStudy {
 }
 
 const ref = (title: string, revisionId: number): RecordSource => ({
-  title, revisionId, url: `https://thehungergames.fandom.com/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}?oldid=${revisionId}`,
+  title, revisionId, url: `https://thehungergames.fandom.com/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`,
 });
 const stadium = ref('Capitol Arena', 966310);
 const point = (label: string, detail: string, x: number, y: number): ArenaLandmark => ({ label, detail, x, y });

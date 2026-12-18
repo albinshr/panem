@@ -9,7 +9,8 @@ test('a character’s portrait and documented story object are distinct', async 
   const illustration = panel.locator('figure[data-art-key="person:katniss-everdeen"]');
   await expect(illustration).toHaveAttribute('data-art-kind', 'illustration');
   await expect(illustration).toContainText(/mockingjay pin/i);
-  await expect(illustration.locator('a[href*="oldid="]')).toHaveCount(1);
+  await expect(illustration.locator('a[href*="fandom.com/wiki/"]')).toHaveCount(1);
+  await expect(illustration.locator('a[href*="oldid="]')).toHaveCount(0);
   const saved = illustration.locator('a[href$="/person/katniss-everdeen.svg"]');
   const image = await request.get((await saved.getAttribute('href'))!);
   expect(image.ok()).toBe(true);

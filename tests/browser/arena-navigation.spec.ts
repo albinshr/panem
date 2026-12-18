@@ -24,7 +24,7 @@ test('Games 13 shows the fan-written island, not a national map implied to be th
   const atlas = page.locator('main > .arena-map');
   await expect(atlas).toContainText(/prison island/i);
   await expect(atlas).toContainText(/fan/i);
-  await expect(atlas.locator('a[href*="oldid="]').first()).toBeVisible();
+  await expect(atlas.locator('a[href*="fandom.com/wiki/"]').first()).toBeVisible();
   await expect(page.locator('#fan-chronicle .fan-facts')).toContainText('Hadrian Banks');
 });
 
