@@ -42,6 +42,7 @@ import {
 } from './features/archive/selection';
 import { withAtlasQuery } from './features/map/atlas-url-state';
 import { getDailyQuestion } from './features/engagement/daily';
+import { chooseMapQuizQuestion, type MapQuizState } from './features/engagement/map-quiz';
 import { useReadingHistory } from './features/engagement/reading-history';
 import { usePassport } from './features/engagement/usePassport';
 import type { District, GameFile, Person } from './types/schema';
@@ -128,6 +129,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
   );
   const { entries: recentHistory, markOpened, clearHistory } = useReadingHistory();
   const [fanCanonEnabled, setFanCanonEnabled] = useFanCanonPreference();
+  const [mapQuiz, setMapQuiz] = useState<MapQuizState | null>(null);
 
   useEffect(() => {
     const syncFromLocation = () => {
@@ -151,6 +153,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
   const returnFocus = useRef<HTMLElement | SVGElement | null>(null);
 
   const openSelection = useCallback((next: ArchiveSelection | null) => {
+    setMapQuiz(null);
     userNavigated.current = true;
     const origin = document.activeElement;
     if (next && (origin instanceof HTMLElement || origin instanceof SVGElement) && !origin.closest('#archive-panel')) {
@@ -167,6 +170,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
   }, []);
 
   const openIndex = useCallback((next: IndexPath) => {
+    setMapQuiz(null);
     userNavigated.current = true;
     if (document.activeElement instanceof HTMLElement) returnFocus.current = document.activeElement;
     setSelection(null);
@@ -286,18 +290,34 @@ export default function App({ initialPath }: { initialPath?: string }) {
     return highlightedSvgIdsForSelection(validSelection, data);
   }, [data, validSelection, fanTributeHidden]);
 
+  const startMapQuiz = useCallback((excludeId?: string) => {
+    if (!data) return;
+    const question = chooseMapQuizQuestion(data.districts, excludeId);
+    if (question) setMapQuiz({ question });
+  }, [data]);
+
+  const answerMapQuiz = useCallback((districtId: string) => {
+    setMapQuiz((current) => current && current.chosenId === undefined ? { ...current, chosenId: districtId } : current);
+  }, []);
+
   const onMapSelect = useCallback(
     (svgId: string | null) => {
+      const quizModeActive = Boolean(mapQuiz && !selection && !indexPage);
+      const quizAwaitingAnswer = Boolean(mapQuiz && mapQuiz.chosenId === undefined && quizModeActive);
       if (!svgId) {
-        openSelection(null);
+        if (!quizModeActive) openSelection(null);
         return;
       }
       const district = data?.districts.find((candidate) => candidate.svgPathId === svgId);
       if (!district) return;
+      if (quizModeActive) {
+        if (quizAwaitingAnswer) answerMapQuiz(district.id);
+        return;
+      }
       track('map_click', { path: `/districts/${district.id}` });
       openSelection({ type: 'district', id: district.id });
     },
-    [data, openSelection],
+    [answerMapQuiz, data, indexPage, mapQuiz, openSelection, selection],
   );
 
   if (!data) {
@@ -439,6 +459,11 @@ export default function App({ initialPath }: { initialPath?: string }) {
       districts={data.districts}
       people={data.people}
       onAnswerDaily={answerDailyQuestion}
+      mapQuiz={mapQuiz}
+      onStartMapQuiz={() => startMapQuiz()}
+      onAnswerMapQuiz={answerMapQuiz}
+      onNextMapQuiz={() => startMapQuiz(mapQuiz?.question.districtId)}
+      onCloseMapQuiz={() => setMapQuiz(null)}
       onOpen={openSelection}
       onOpenRandom={openRandomUnopened}
     />

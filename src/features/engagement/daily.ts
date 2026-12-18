@@ -50,7 +50,7 @@ function isDistinctTributeName(name: string): boolean {
 }
 
 type QuizRecord = District | GameFile | Person | Tribute | Placement;
-function bookFact(record: QuizRecord | undefined, ...fields: string[]) {
+export function bookFact(record: QuizRecord | undefined, ...fields: string[]) {
   return !!record && fields.every(field => !record.uncertain?.includes(field) && evidenceFor(record, field) === 'book');
 }
 
