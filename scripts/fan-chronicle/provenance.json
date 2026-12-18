@@ -1,0 +1,677 @@
+{
+  "importer": {
+    "name": "fan-chronicle-import",
+    "version": 1
+  },
+  "generatedFields": [
+    "id",
+    "year",
+    "title",
+    "source",
+    "coverage",
+    "arena",
+    "victors",
+    "roster",
+    "sections",
+    "summary"
+  ],
+  "records": {
+    "fan-game-001": {
+      "sourceTitle": "1st Hunger Games",
+      "sourceRevision": 8376,
+      "sourceTimestamp": "2025-07-30T02:31:29Z",
+      "cacheIdentity": "sha256:ac45ece0b68e99e1f46cb7a2b7c88cc450075ec09abaaf77b1dbdfb781f98901",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-002": {
+      "sourceTitle": "2nd Hunger Games",
+      "sourceRevision": 9394,
+      "sourceTimestamp": "2026-04-25T16:39:03Z",
+      "cacheIdentity": "sha256:45ee476f10c03acae1d98f212e50a786e556ba72c38d17b3d8926dff7db4ae6e",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-003": {
+      "sourceTitle": "3rd Hunger Games",
+      "sourceRevision": 8732,
+      "sourceTimestamp": "2025-10-13T02:55:15Z",
+      "cacheIdentity": "sha256:ec80a306f51d64027a6c4e7a3fe03ed7f29816b64cbd586b5715ad53ede95d6b",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-004": {
+      "sourceTitle": "4th Hunger Games",
+      "sourceRevision": 7870,
+      "sourceTimestamp": "2025-01-22T17:36:47Z",
+      "cacheIdentity": "sha256:5de7e87fd59c6b4a8d601fd6039e6b0ddf0c8865eabf3028c235142ed8ae4339",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-005": {
+      "sourceTitle": "5th Hunger Games",
+      "sourceRevision": 8830,
+      "sourceTimestamp": "2025-12-19T00:28:46Z",
+      "cacheIdentity": "sha256:f6598b4b4113b75bed60e83bc36e3416ed2cb223e6a2926d84fcc22701e827f9",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-006": {
+      "sourceTitle": "6th Hunger Games",
+      "sourceRevision": 9527,
+      "sourceTimestamp": "2026-09-20T17:42:32Z",
+      "cacheIdentity": "sha256:26bf8a751542d49ee0ed4ea7651b1cf65109da23a80cc4382c214f905d5236ff",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-007": {
+      "sourceTitle": "7th Hunger Games",
+      "sourceRevision": 9439,
+      "sourceTimestamp": "2026-06-09T20:09:29Z",
+      "cacheIdentity": "sha256:ce9671f55474ad8e6ae4dd0eee3dfdfe613aae17d0482162dcb8574399964a70",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-008": {
+      "sourceTitle": "8th Hunger Games",
+      "sourceRevision": 7594,
+      "sourceTimestamp": "2024-11-14T23:02:13Z",
+      "cacheIdentity": "sha256:e0f1754d7fa4dee256ff6178d90b7566b68091a215bd2ce3ad56f892176dbc39",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-009": {
+      "sourceTitle": "9th Hunger Games",
+      "sourceRevision": 7148,
+      "sourceTimestamp": "2024-08-28T16:26:51Z",
+      "cacheIdentity": "sha256:8e4d283f197d64277cec8ae72a006d2d01590b539ecc6963ae7727bb01bb34db",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-010": {
+      "sourceTitle": "10th Hunger Games",
+      "sourceRevision": 9390,
+      "sourceTimestamp": "2026-04-19T11:28:46Z",
+      "cacheIdentity": "sha256:e12650593b37ec64cdf0320471517dce2356f23181abfcf273ef5b08ad41d2c2",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-011": {
+      "sourceTitle": "11th Hunger Games",
+      "sourceRevision": 8143,
+      "sourceTimestamp": "2025-04-20T15:42:12Z",
+      "cacheIdentity": "sha256:7fcc5c146e0b3925d1b0f2f30df6597af9fc5f71029ad934757e0cfc3009ccd3",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-012": {
+      "sourceTitle": "12th Hunger Games",
+      "sourceRevision": 7164,
+      "sourceTimestamp": "2024-08-28T17:42:29Z",
+      "cacheIdentity": "sha256:1dc48799c16426b4850d0a505af8b93417c0ab5a3283f37443d363b8e9ddafa7",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-013": {
+      "sourceTitle": "13th Hunger Games",
+      "sourceRevision": 9395,
+      "sourceTimestamp": "2026-04-26T16:11:33Z",
+      "cacheIdentity": "sha256:2d9ea8591a779dca9223f02123e1f1b31a0e0afa86c13e1f18274b162673b620",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-014": {
+      "sourceTitle": "14th Hunger Games",
+      "sourceRevision": 6916,
+      "sourceTimestamp": "2024-07-20T19:57:53Z",
+      "cacheIdentity": "sha256:408634a0f3a5d399f6d6e41a89df0af8a9a00ef9f924504470a66d7a09b3ed14",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-015": {
+      "sourceTitle": "15th Hunger Games",
+      "sourceRevision": 7128,
+      "sourceTimestamp": "2024-08-26T22:06:32Z",
+      "cacheIdentity": "sha256:4af9da17cebba124e1bd44af19cbfef4a91f78ef8aa756c7fef1604d5b134c4f",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-016": {
+      "sourceTitle": "16th Hunger Games",
+      "sourceRevision": 9400,
+      "sourceTimestamp": "2026-04-26T20:17:49Z",
+      "cacheIdentity": "sha256:c24f6b3d1effdd45e62cb4b0e5c43b7f56d465fba8589187516de5baad522ca8",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-017": {
+      "sourceTitle": "17th Hunger Games",
+      "sourceRevision": 6903,
+      "sourceTimestamp": "2024-07-20T19:30:22Z",
+      "cacheIdentity": "sha256:22839564f98b6c15cd57731d618e5cfe960806ddd799186980f8b6314739c94d",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-018": {
+      "sourceTitle": "18th Hunger Games",
+      "sourceRevision": 9546,
+      "sourceTimestamp": "2026-09-21T08:22:18Z",
+      "cacheIdentity": "sha256:afe79a301b8d90c85df8e905d201d90c2f88560db4221b117badc9a79c4bedbb",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-019": {
+      "sourceTitle": "19th Hunger Games",
+      "sourceRevision": 8377,
+      "sourceTimestamp": "2025-07-30T02:32:08Z",
+      "cacheIdentity": "sha256:684e3c6373925b07fb8de75690ac6f935fcc1a510196778af8d3e3791129eeff",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-020": {
+      "sourceTitle": "20th Hunger Games",
+      "sourceRevision": 9608,
+      "sourceTimestamp": "2026-12-08T13:50:14Z",
+      "cacheIdentity": "sha256:b5ad98916b9754ab00a00ecb1a7a1448749735c8aa2fa3d2138361620b2db819",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-021": {
+      "sourceTitle": "21st Hunger Games",
+      "sourceRevision": 9259,
+      "sourceTimestamp": "2026-03-11T15:37:28Z",
+      "cacheIdentity": "sha256:ff60d6270fbc3f19a8400ac27cca159ab51abb628b677889500d501921dcc4f6",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-022": {
+      "sourceTitle": "22nd Hunger Games",
+      "sourceRevision": 9529,
+      "sourceTimestamp": "2026-09-20T18:29:05Z",
+      "cacheIdentity": "sha256:2ce2c07afd6f90949984a8558951866675c072e164e2f959a4b15b1778b1537d",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-023": {
+      "sourceTitle": "23rd Hunger Games",
+      "sourceRevision": 9221,
+      "sourceTimestamp": "2026-03-06T15:39:52Z",
+      "cacheIdentity": "sha256:5ec9dec6c968e7131f59dd19dd453c195a7afde6749a489f0fee112ea51d1cd0",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-024": {
+      "sourceTitle": "24th Hunger Games",
+      "sourceRevision": 9258,
+      "sourceTimestamp": "2026-03-11T15:34:39Z",
+      "cacheIdentity": "sha256:c282480ceecbbbc73ef196ccf12bc6b680eb968179f2c3163b87a602da0be7f0",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-025": {
+      "sourceTitle": "25th Hunger Games",
+      "sourceRevision": 9118,
+      "sourceTimestamp": "2026-02-14T21:01:55Z",
+      "cacheIdentity": "sha256:454ef9dafd91d0d4ae1101a9e4848fed6689201f6eafdc772408c9f22402c806",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-026": {
+      "sourceTitle": "List of Victors",
+      "sourceRevision": 9567,
+      "sourceTimestamp": "2026-11-23T10:46:49Z",
+      "cacheIdentity": "sha256:fce18a48397702e55ac9f6c6795babbd70c5f1329cee114c2d21ff2b80bba260",
+      "curatedFields": []
+    },
+    "fan-game-027": {
+      "sourceTitle": "List of Victors",
+      "sourceRevision": 9567,
+      "sourceTimestamp": "2026-11-23T10:46:49Z",
+      "cacheIdentity": "sha256:fce18a48397702e55ac9f6c6795babbd70c5f1329cee114c2d21ff2b80bba260",
+      "curatedFields": []
+    },
+    "fan-game-028": {
+      "sourceTitle": "28th Hunger Games",
+      "sourceRevision": 9607,
+      "sourceTimestamp": "2026-12-08T02:18:23Z",
+      "cacheIdentity": "sha256:88d7e6664d7cf8ba2e4fbc413a8ec8f075d022fcbdc7089a7ea198727846c868",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-029": {
+      "sourceTitle": "List of Victors",
+      "sourceRevision": 9567,
+      "sourceTimestamp": "2026-11-23T10:46:49Z",
+      "cacheIdentity": "sha256:fce18a48397702e55ac9f6c6795babbd70c5f1329cee114c2d21ff2b80bba260",
+      "curatedFields": []
+    },
+    "fan-game-030": {
+      "sourceTitle": "30th Hunger Games",
+      "sourceRevision": 8407,
+      "sourceTimestamp": "2025-08-10T17:25:27Z",
+      "cacheIdentity": "sha256:c6497a8269faa96c1744c64e0d9df8b037168626fc7b22f8eceef312b518da97",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-031": {
+      "sourceTitle": "31st Hunger Games",
+      "sourceRevision": 7122,
+      "sourceTimestamp": "2024-08-26T17:56:45Z",
+      "cacheIdentity": "sha256:6beb45fd158faa3c0213302041dcaa8b7108e997618ed80e22c5008f46727979",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-032": {
+      "sourceTitle": "32nd Hunger Games",
+      "sourceRevision": 9518,
+      "sourceTimestamp": "2026-09-15T12:09:55Z",
+      "cacheIdentity": "sha256:c0e2ff6fd1c8416d822eecd30858215315d6f3f5bd58159634add24a0b5abecc",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-033": {
+      "sourceTitle": "List of Victors",
+      "sourceRevision": 9567,
+      "sourceTimestamp": "2026-11-23T10:46:49Z",
+      "cacheIdentity": "sha256:fce18a48397702e55ac9f6c6795babbd70c5f1329cee114c2d21ff2b80bba260",
+      "curatedFields": []
+    },
+    "fan-game-034": {
+      "sourceTitle": "34th Hunger Games",
+      "sourceRevision": 6934,
+      "sourceTimestamp": "2024-07-27T20:00:20Z",
+      "cacheIdentity": "sha256:1e2bf5d859763dd0d94fbc947b68d78e3788304b62d832d5bae2df3ed6e55eb7",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-035": {
+      "sourceTitle": "35th Hunger Games",
+      "sourceRevision": 9122,
+      "sourceTimestamp": "2026-02-16T01:13:48Z",
+      "cacheIdentity": "sha256:b98edef7cc1d2b7af648e65f7d6f416705e18864c03b971169ab022595ce3ea6",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-036": {
+      "sourceTitle": "36th Hunger Games",
+      "sourceRevision": 9595,
+      "sourceTimestamp": "2026-11-29T12:53:31Z",
+      "cacheIdentity": "sha256:499d53ce579f239ac96f3aeaf14b179f7558e2eca4a78d32486077d181290d99",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-037": {
+      "sourceTitle": "List of Victors",
+      "sourceRevision": 9567,
+      "sourceTimestamp": "2026-11-23T10:46:49Z",
+      "cacheIdentity": "sha256:fce18a48397702e55ac9f6c6795babbd70c5f1329cee114c2d21ff2b80bba260",
+      "curatedFields": []
+    },
+    "fan-game-038": {
+      "sourceTitle": "38th Hunger Games",
+      "sourceRevision": 7297,
+      "sourceTimestamp": "2024-09-13T02:33:57Z",
+      "cacheIdentity": "sha256:4459c45349e5b1cc4d764ca1cff9c375f76e4ebd58ba56ec28099f5e6a71825d",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-039": {
+      "sourceTitle": "39th Hunger Games",
+      "sourceRevision": 9146,
+      "sourceTimestamp": "2026-02-25T17:03:34Z",
+      "cacheIdentity": "sha256:8f8222ca8dd50384925131f9130c7f43b2008609a94f98a8eb196a79294932e1",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-040": {
+      "sourceTitle": "40th Hunger Games",
+      "sourceRevision": 8805,
+      "sourceTimestamp": "2025-11-24T19:07:21Z",
+      "cacheIdentity": "sha256:95224e7e4023990783944dc5dc84d571f98aa065ccfa3bf7840723dde9ba445a",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-041": {
+      "sourceTitle": "41st Hunger Games",
+      "sourceRevision": 9413,
+      "sourceTimestamp": "2026-05-21T13:56:55Z",
+      "cacheIdentity": "sha256:3790101ad7d499c5ce955cae476fae2cb3f5f50b12e70eb12959ce9932bd1d71",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-042": {
+      "sourceTitle": "42nd Hunger Games",
+      "sourceRevision": 9074,
+      "sourceTimestamp": "2026-02-09T23:13:33Z",
+      "cacheIdentity": "sha256:72ce43e47cbf4dc220fc0b1a9a5da434752736a989fc6aa32c55dfd7e06b2e4a",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-043": {
+      "sourceTitle": "43rd Hunger Games",
+      "sourceRevision": 9623,
+      "sourceTimestamp": "2026-12-14T11:46:46Z",
+      "cacheIdentity": "sha256:9182ab4867bc005441fc72560b5bcc2035f612eba777d7260b553222ccc41e2a",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-044": {
+      "sourceTitle": "44th Hunger Games",
+      "sourceRevision": 9632,
+      "sourceTimestamp": "2026-12-15T02:34:55Z",
+      "cacheIdentity": "sha256:ea09eeb043d7dce03b193a4351f1295461bb443372eebac33387a077e74dc2ea",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-045": {
+      "sourceTitle": "List of Victors",
+      "sourceRevision": 9567,
+      "sourceTimestamp": "2026-11-23T10:46:49Z",
+      "cacheIdentity": "sha256:fce18a48397702e55ac9f6c6795babbd70c5f1329cee114c2d21ff2b80bba260",
+      "curatedFields": []
+    },
+    "fan-game-046": {
+      "sourceTitle": "List of Victors",
+      "sourceRevision": 9567,
+      "sourceTimestamp": "2026-11-23T10:46:49Z",
+      "cacheIdentity": "sha256:fce18a48397702e55ac9f6c6795babbd70c5f1329cee114c2d21ff2b80bba260",
+      "curatedFields": []
+    },
+    "fan-game-047": {
+      "sourceTitle": "List of Victors",
+      "sourceRevision": 9567,
+      "sourceTimestamp": "2026-11-23T10:46:49Z",
+      "cacheIdentity": "sha256:fce18a48397702e55ac9f6c6795babbd70c5f1329cee114c2d21ff2b80bba260",
+      "curatedFields": []
+    },
+    "fan-game-048": {
+      "sourceTitle": "List of Victors",
+      "sourceRevision": 9567,
+      "sourceTimestamp": "2026-11-23T10:46:49Z",
+      "cacheIdentity": "sha256:fce18a48397702e55ac9f6c6795babbd70c5f1329cee114c2d21ff2b80bba260",
+      "curatedFields": []
+    },
+    "fan-game-049": {
+      "sourceTitle": "49th Hunger Games",
+      "sourceRevision": 9422,
+      "sourceTimestamp": "2026-05-30T00:47:42Z",
+      "cacheIdentity": "sha256:1682c91524526d69c64077306db70a938e1043f0149f123596b37dad48bc3d56",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-050": {
+      "sourceTitle": "50th Hunger Games",
+      "sourceRevision": 9605,
+      "sourceTimestamp": "2026-12-03T19:41:45Z",
+      "cacheIdentity": "sha256:c2f701414519036f67e8b0fdb38aa8b5eb5b45eb8d0e5f3604ed7acfb4305814",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-051": {
+      "sourceTitle": "51st Hunger Games",
+      "sourceRevision": 9357,
+      "sourceTimestamp": "2026-04-10T15:46:11Z",
+      "cacheIdentity": "sha256:d3a154345656463c2f699f655ad3260739b8aadb3f0e0180d87551e4264e171f",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-052": {
+      "sourceTitle": "52nd Hunger Games",
+      "sourceRevision": 9551,
+      "sourceTimestamp": "2026-11-07T13:45:41Z",
+      "cacheIdentity": "sha256:c2a0433f32b35a89f1cc16c9e7f3efb28cad122afa6f4a2a499bc4a6bb88eb80",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-053": {
+      "sourceTitle": "53rd Hunger Games",
+      "sourceRevision": 9524,
+      "sourceTimestamp": "2026-09-20T16:37:27Z",
+      "cacheIdentity": "sha256:c6ab5dba9dd7dbfefb09ba5afad20d742e0f423946dd059a5e489caf429b1569",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-054": {
+      "sourceTitle": "54th Hunger Games",
+      "sourceRevision": 9570,
+      "sourceTimestamp": "2026-11-27T09:24:34Z",
+      "cacheIdentity": "sha256:52e49eb1a1402728894195846f767f772ff509dfe367dcb7e2e95ac08ceb03fd",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-055": {
+      "sourceTitle": "55th Hunger Games",
+      "sourceRevision": 9564,
+      "sourceTimestamp": "2026-11-23T10:40:07Z",
+      "cacheIdentity": "sha256:39b64befc47653cfa5da8e1a66799683663a07fa3c5863d0f9af1dba4f046fe9",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-056": {
+      "sourceTitle": "56th Hunger Games",
+      "sourceRevision": 9525,
+      "sourceTimestamp": "2026-09-20T16:40:42Z",
+      "cacheIdentity": "sha256:30e24a29df0a510135eb817ea3c399886181ea53dc32fe20222054c0edc7cf07",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-057": {
+      "sourceTitle": "57th Hunger Games",
+      "sourceRevision": 9549,
+      "sourceTimestamp": "2026-09-25T20:31:31Z",
+      "cacheIdentity": "sha256:01f35e85d64227435f09d76bc9e1b47d45da9e90d8e17d3de0430588e41eb474",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-058": {
+      "sourceTitle": "58th Hunger Games",
+      "sourceRevision": 9548,
+      "sourceTimestamp": "2026-09-25T20:31:10Z",
+      "cacheIdentity": "sha256:d2395fad14b3caa7cd539f90ea9ee6ecad50cf616ecfa64e487d67a0a4c8c570",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-059": {
+      "sourceTitle": "59th Hunger Games",
+      "sourceRevision": 7338,
+      "sourceTimestamp": "2024-09-19T22:18:29Z",
+      "cacheIdentity": "sha256:3036784a0b3d0f4bba5099d790ea342e79bd3cb095a35de2b1d45d1c102ede9a",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-060": {
+      "sourceTitle": "60th Hunger Games",
+      "sourceRevision": 6762,
+      "sourceTimestamp": "2024-07-06T18:31:32Z",
+      "cacheIdentity": "sha256:c458cadc52a2a0c174d256793064edc823b4859e314ed34b0d9daa3c42f050ea",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-061": {
+      "sourceTitle": "61st Hunger Games",
+      "sourceRevision": 6776,
+      "sourceTimestamp": "2024-07-08T15:20:59Z",
+      "cacheIdentity": "sha256:d8ba4a2792c1001b882597f3f6ef1b34de8e60d4102b88458c2b6086d6045789",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-062": {
+      "sourceTitle": "62nd Hunger Games",
+      "sourceRevision": 7621,
+      "sourceTimestamp": "2024-11-16T19:08:21Z",
+      "cacheIdentity": "sha256:642b60bd8915b331a140274a64dace7040e4104c6d7aeed107fe64b5d4f8aca9",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-063": {
+      "sourceTitle": "63rd Hunger Games",
+      "sourceRevision": 7817,
+      "sourceTimestamp": "2025-01-04T01:40:31Z",
+      "cacheIdentity": "sha256:0c49ad05f39cf53be02987e247d776176a462a6b5e4994c4056a8c320f2c9676",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-064": {
+      "sourceTitle": "64th Hunger Games",
+      "sourceRevision": 8944,
+      "sourceTimestamp": "2025-12-26T16:07:01Z",
+      "cacheIdentity": "sha256:279c3dbdcf7a7002964a7ea9deb77d2dd13f9b45aca30f9c2af26b4c7ffbcc10",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-065": {
+      "sourceTitle": "65th Hunger Games",
+      "sourceRevision": 8945,
+      "sourceTimestamp": "2025-12-26T16:07:27Z",
+      "cacheIdentity": "sha256:8a64aa1660a5c4ee649fdfbffb76a52cc6943a16e4f3c09173217bc549ef35e4",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-066": {
+      "sourceTitle": "66th Hunger Games",
+      "sourceRevision": 8995,
+      "sourceTimestamp": "2026-01-20T19:35:37Z",
+      "cacheIdentity": "sha256:f6734b56bc330d9c303d4567b60be00476d6c8c3ac4c963b648cc9f326faaaac",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-067": {
+      "sourceTitle": "67th Hunger Games",
+      "sourceRevision": 9083,
+      "sourceTimestamp": "2026-02-11T00:11:53Z",
+      "cacheIdentity": "sha256:2b9dd6dbb21186792dfd821b9a09c981ac8977bc97a6834c94a30f4539798cfc",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-068": {
+      "sourceTitle": "68th Hunger Games",
+      "sourceRevision": 9600,
+      "sourceTimestamp": "2026-12-02T12:05:19Z",
+      "cacheIdentity": "sha256:5b9a1772bf8c391802d31ffa1bfa6c5a9732e4ab99e78f7a28482f1cec557884",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-069": {
+      "sourceTitle": "69th Hunger Games",
+      "sourceRevision": 9565,
+      "sourceTimestamp": "2026-11-23T10:44:06Z",
+      "cacheIdentity": "sha256:94a32d3504817ddd78735d608b9560f5416db9faaeb7ced8e7a42f0fc56c3aec",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-070": {
+      "sourceTitle": "70th Hunger Games",
+      "sourceRevision": 9403,
+      "sourceTimestamp": "2026-05-11T18:22:38Z",
+      "cacheIdentity": "sha256:482a55359bd796dcb9785e19b6a75ddf6322c6a130d487c51c56f4a0fa19efca",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-071": {
+      "sourceTitle": "71st Hunger Games",
+      "sourceRevision": 8561,
+      "sourceTimestamp": "2025-09-18T15:20:51Z",
+      "cacheIdentity": "sha256:a8bf716b3b5bafcca58b46627f43c99682a8c4a2618a8ed07288507c04516ff9",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-072": {
+      "sourceTitle": "72nd Hunger Games",
+      "sourceRevision": 8974,
+      "sourceTimestamp": "2026-01-10T20:13:03Z",
+      "cacheIdentity": "sha256:05d5a3005b20bccb027fc4a007694fbecb44ee97dbf4f04b6ca6ae0cbaa30132",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-073": {
+      "sourceTitle": "73rd Hunger Games",
+      "sourceRevision": 9076,
+      "sourceTimestamp": "2026-02-10T01:47:00Z",
+      "cacheIdentity": "sha256:3cb359e253a52d1d06d934d03ba7dca19b7ab683cc6d6e48d3b61f9a4bef698e",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-074": {
+      "sourceTitle": "74th Hunger Games",
+      "sourceRevision": 9616,
+      "sourceTimestamp": "2026-12-13T15:50:25Z",
+      "cacheIdentity": "sha256:740055eb736413e5c1055738331b8786c593f7f9a69482802eaec9a5c4c0c770",
+      "curatedFields": [
+        "summary"
+      ]
+    },
+    "fan-game-075": {
+      "sourceTitle": "75th Hunger Games",
+      "sourceRevision": 7833,
+      "sourceTimestamp": "2025-01-11T04:15:42Z",
+      "cacheIdentity": "sha256:61cea9b9fcffae0fc6d732199291058f88a6d27fec06160c401dff80a688fe37",
+      "curatedFields": [
+        "summary"
+      ]
+    }
+  }
+}

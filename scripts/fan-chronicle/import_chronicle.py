@@ -8,8 +8,20 @@ from pathlib import Path
 import re
 from urllib.parse import quote
 from fetch import BASE, ordinal, pages
+from provenance import (
+    apply_curated_overlays,
+    build_manifest,
+    cache_identity,
+    conflict_report,
+    read_overlays,
+    serialize_json,
+)
 
-DEST = Path(__file__).resolve().parents[2] / "src/data/fan-chronicle"
+SCRIPT_DIR = Path(__file__).resolve().parent
+DEST = SCRIPT_DIR.parents[1] / "src/data/fan-chronicle"
+OVERLAYS = SCRIPT_DIR / "overlays.json"
+PROVENANCE = SCRIPT_DIR / "provenance.json"
+CONFLICTS = SCRIPT_DIR / "import-conflicts.json"
 HEAD = re.compile(r"^(={2,6})\s*(.+?)\s*\1[ \t]*$", re.M)
 RANK = r"(?:placements?(?: (?:book|film))?|placing|rankings)"
 
@@ -336,38 +348,52 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--refresh", action="store_true")
     cli.add_argument(
+        "--replace-curated",
+        action="store_true",
+        help="write imported values instead of curated overlays for this run",
+    )
+    cli.add_argument(
         "--check", action="store_true", help="compare snapshot to files without writing"
     )
     args = cli.parse_args()
     fetched = pages(args.refresh)
     notes = read_notes()
     results = []
+    cache_identities = {}
     for year in range(1, 76):
         edition = fetched[ordinal(year) + " Hunger Games"]
         index_only = (
             not edition.get("revisions")
             or not edition["revisions"][0]["slots"]["main"]["content"].strip()
         )
-        rec = parse(
-            year, fetched["List of Victors"] if index_only else edition, index_only
-        )
-        note = notes.get(str(year))
-        if note and note["revisionId"] == rec["source"]["revisionId"]:
-            rec["summary"] = note["summary"]
-        elif note:
-            print(f"Skipping stale editorial note for edition {year}")
+        source_page = fetched["List of Victors"] if index_only else edition
+        rec = parse(year, source_page, index_only)
+        cache_identities[rec["id"]] = cache_identity(source_page)
         results.append(rec)
+    overlays = read_overlays(OVERLAYS)
+    conflicts, curated_fields = apply_curated_overlays(
+        results, notes, overlays, replace_curated=args.replace_curated
+    )
+    outputs = []
     for rec in results:
-        path = DEST / f"{rec['year']:03}.json"
-        content = json.dumps(rec, ensure_ascii=False, indent=2) + "\n"
+        outputs.append((DEST / f"{rec['year']:03}.json", serialize_json(rec)))
+    outputs.extend(
+        [
+            (PROVENANCE, serialize_json(build_manifest(results, cache_identities, curated_fields))),
+            (CONFLICTS, serialize_json(conflict_report(conflicts))),
+        ]
+    )
+    for path, content in outputs:
         if args.check:
-            if path.read_text() != content:
+            if not path.exists() or path.read_text() != content:
                 raise ValueError(f"{path} differs")
         else:
             path.write_text(content)
     print(
         f"{len(results)} editions; {sum(len(r['roster']) for r in results)} named roster entries."
     )
+    if conflicts:
+        print(f"{len(conflicts)} curated-field conflicts require review in {CONFLICTS}")
 
 
 if __name__ == "__main__":

@@ -16,7 +16,31 @@ npx tsx --test scripts/fan-chronicle/schema.test.ts
 npm run validate
 ```
 
-The MediaWiki client uses `action=query`, `prop=revisions`, `rvslots=main`, revision ID/timestamp/content and `redirects=1`. It queries ten titles at a time, pauses between requests and backs off for transient errors. The cache is outside the repo (`~/.cache/panem-fan-chronicle`, overridable with `PANEM_FAN_CACHE`). Readers make no requests to Fandom. Revision changes require reviewing editorial notes before they can be reused; stale notes are skipped, not silently reassigned. Revision-pinned manually reviewed exceptions are likewise not carried across article edits.
+The MediaWiki client uses `action=query`, `prop=revisions`, `rvslots=main`, revision ID/timestamp/content and `redirects=1`. It queries ten titles at a time, pauses between requests and backs off for transient errors. The cache is outside the repo (`~/.cache/panem-fan-chronicle`, overridable with `PANEM_FAN_CACHE`). Readers make no requests to Fandom. Revision changes preserve editorial notes but flag them for review in the import conflict report; they are not silently reassigned to a new draft. Revision-pinned manually reviewed exceptions are likewise not carried across article edits.
+
+## Provenance and curated corrections
+
+`provenance.json` is a sidecar manifest for the importer. It records the importer name and version, each record's source title, pinned revision, source timestamp, cache identity, generated fields, and curated fields. It is build input only; the runtime data payload does not include it.
+
+`overlays.json` holds hand corrections separately from imported facts. An overlay entry names the curated value, the last imported base value, and the source revision where that base was seen:
+
+```json
+{
+  "version": 1,
+  "records": {
+    "fan-game-004": {
+      "arena": {
+        "value": "Curated arena description",
+        "baseValue": "Imported arena description",
+        "baseRevisionId": 9122,
+        "note": "Why the correction was made"
+      }
+    }
+  }
+}
+```
+
+Only `arena`, `victors`, `roster`, `sections`, and `summary` can be overlaid. Record IDs, years, titles, and source attribution stay importer-owned so pinned CC BY-SA revision links remain accurate. On refresh the importer preserves overlays and editorial notes. If the source revision or imported value moves away from the recorded base, `import-conflicts.json` reports the record, field, old imported value, refreshed imported value, revision, and review action. After reviewing, update the overlay base or pass `--replace-curated` for a deliberate one-run replacement.
 
 ## Snapshot and boundaries
 
