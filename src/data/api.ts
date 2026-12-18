@@ -14,9 +14,6 @@ function all<T>(modules: Record<string, unknown>): T[] {
 let districts: District[] = [];
 let games: GameFile[] = [];
 let people: Person[] = [];
-let districtById = new Map<string, District>();
-let gameById = new Map<number, GameFile>();
-let personById = new Map<string, Person>();
 let recordSummaries: RecordSummary[] = [];
 
 function index() {
@@ -28,9 +25,6 @@ function index() {
   games.sort((a, b) => a.id - b.id);
   people.sort((a, b) => a.name.localeCompare(b.name));
 
-  districtById = new Map(districts.map((d) => [d.id, d]));
-  gameById = new Map(games.map((g) => [g.id, g]));
-  personById = new Map(people.map((p) => [p.id, p]));
   recordSummaries = buildPrimaryRecordSummaries(districts, games, people);
 }
 
@@ -45,7 +39,7 @@ if (import.meta.env.SSR) {
   index();
 }
 
-/** Client only: load the archive before the first render or hydration. */
+/** Primary archive API: load once, then read synchronous snapshots and projections. */
 export async function loadArchive(): Promise<void> {
   if (import.meta.env.SSR) return;
   const response = await fetch(archiveUrl);
@@ -59,43 +53,6 @@ export async function loadArchive(): Promise<void> {
   index();
 }
 
-export async function getGame(n: number): Promise<GameFile | undefined> {
-  return gameById.get(n);
-}
-
-export async function getDistrict(id: string): Promise<District | undefined> {
-  return districtById.get(id);
-}
-
-export async function getPerson(id: string): Promise<Person | undefined> {
-  return personById.get(id);
-}
-
-export async function listDistricts(): Promise<District[]> {
-  return districts;
-}
-
-export async function listGames(): Promise<GameFile[]> {
-  return games;
-}
-
-export async function listPeople(): Promise<Person[]> {
-  return people;
-}
-
-export async function listDistrictVictors(districtId: string): Promise<Person[]> {
-  const victors = people.filter(
-    (p) =>
-      p.districtId === districtId &&
-      (p.gamesWon.length > 0 || (p.uncertain ?? []).includes('gamesWon')),
-  );
-  return victors.sort((a, b) => {
-    const aYear = a.gamesWon.length > 0 ? Math.min(...a.gamesWon) : Infinity;
-    const bYear = b.gamesWon.length > 0 ? Math.min(...b.gamesWon) : Infinity;
-    return aYear - bYear;
-  });
-}
-
 /** Synchronous snapshot of all records, used for prerendering and hydration. */
 export function getArchiveSnapshot(): { districts: District[]; games: GameFile[]; people: Person[] } {
   return { districts, games, people };
@@ -106,6 +63,7 @@ export function getArchiveRecordSummaries(): RecordSummary[] {
   return recordSummaries;
 }
 
+// Fan-chronicle API: full fan rosters stay lazy per year.
 // Only the build server has the full alternate history. The client gets a URL
 // manifest, NOT imported rosters (including for tiny victor-index files).
 // Object.keys(glob) lets Vite list files without importing any of them in dev.
