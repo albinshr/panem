@@ -4,7 +4,22 @@ import * as React from 'react';
 // The general plates show separate specimens at the editorial anchors; only the
 // Games with recorded spatial relationships get a continuous arena drawing.
 interface Mark { label: string; x: number; y: number }
-interface Drawing { scene: string; year: number; landmarks: readonly Mark[]; specimen?: boolean; title: string; ref?: React.Ref<SVGSVGElement> }
+interface Drawing {
+  scene: string;
+  year: number;
+  landmarks: readonly Mark[];
+  specimen?: boolean;
+  title: string;
+  ref?: React.Ref<SVGSVGElement>;
+  viewBox?: string;
+  activeMark?: number | null;
+  interactive?: boolean;
+  onPointerDown?: React.PointerEventHandler<SVGSVGElement>;
+  onPointerMove?: React.PointerEventHandler<SVGSVGElement>;
+  onPointerUp?: React.PointerEventHandler<SVGSVGElement>;
+  onPointerCancel?: React.PointerEventHandler<SVGSVGElement>;
+  onWheel?: React.WheelEventHandler<SVGSVGElement>;
+}
 const ink = '#344337', light = '#d9cfab', water = '#8da89a';
 const seq = (n: number) => Array.from({ length: n }, (_, i) => i);
 
@@ -123,13 +138,14 @@ function Specimen({ scene, id }: {scene:string;id:string}) {
     {[-1,1].map(s=><g key={s} transform={`scale(${s} 1)`} fill="none" stroke="#899073"><path d="M138 0h42m-20-4 4 4-4 4"/><circle cx="184" r="1.2"/></g>)}
   </g>;
 }
-function Pins({ marks }: {marks: readonly Mark[]}) {
-  return <g className="arena-pins" pointerEvents="none">{marks.map((mark, index) => <g key={mark.label} className="arena-pin" transform={`translate(${mark.x*6} ${mark.y*3.24})`}>
+function Pins({ marks, activeMark }: {marks: readonly Mark[]; activeMark?: number | null}) {
+  return <g className="arena-pins" pointerEvents="none">{marks.map((mark, index) => <g key={mark.label} className={`arena-pin${index === activeMark ? ' active' : ''}`} transform={`translate(${mark.x*6} ${mark.y*3.24})`}>
+    {index === activeMark && <circle className="arena-pin-ring" r="20" fill="none" stroke="#f3dfa6" strokeWidth="4"/>}
     <circle r="13" fill="#26342a" fillOpacity=".88" stroke="#f0e5bd"/>
     <text y="4" textAnchor="middle" fill="#fff4cf" fontFamily="system-ui,sans-serif" fontSize="11" fontWeight="600">{index + 1}</text>
   </g>)}</g>;
 }
-export default function ArenaEngraving({ scene, landmarks, year, specimen=false, title, ref }:Drawing) {
+export default function ArenaEngraving({ scene, landmarks, year, specimen=false, title, ref, viewBox, activeMark, interactive=false, onPointerDown, onPointerMove, onPointerUp, onPointerCancel, onWheel }:Drawing) {
   const id = React.useId().replace(/[^\w-]/g,'');
   let illustration;
   if (specimen && scene!=='stadium') illustration=<Specimen scene={scene} id={id}/>;
@@ -138,11 +154,11 @@ export default function ArenaEngraving({ scene, landmarks, year, specimen=false,
   else if (scene==='woodland' && year===74) illustration=<Woodland id={id}/>;
   else if (scene==='stadium') illustration=<Stadium damaged={year===10} id={id}/>;
   else illustration=<Symbols scene={scene} marks={landmarks}/>;
-  return <svg ref={ref} xmlns="http://www.w3.org/2000/svg" className={specimen?'arena-specimen':'arena-illustration'} viewBox="0 0 600 324" role="img" aria-label={`${specimen?'Setting illustration':'Interpretive arena diagram'}: ${title}`}>
+  return <svg ref={ref} xmlns="http://www.w3.org/2000/svg" className={`${specimen?'arena-specimen':'arena-illustration'}${interactive?' arena-illustration--interactive':''}`} viewBox={viewBox ?? '0 0 600 324'} role="img" aria-label={`${specimen?'Setting illustration':'Interpretive arena diagram'}: ${title}`} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel} onWheel={onWheel}>
     <Definitions id={id}/><rect data-layer="paper" width="600" height="324" fill={`url(#${id}paper)`}/>
     <g data-layer="registration" stroke="#878c71" fill="none" opacity=".65"><path d="M12 22V12h10m556 0h10v10m0 280v10h-10m-556 0H12v-10"/>
       <path d="M26 12h548M26 312h548" strokeWidth=".5"/>
     </g>
-    <g data-layer="setting">{illustration}</g>{!specimen && <Pins marks={landmarks}/>}<rect data-layer="texture" width="600" height="324" fill={`url(#${id}grain)`} opacity=".64" pointerEvents="none"/>
+    <g data-layer="setting">{illustration}</g>{!specimen && <Pins marks={landmarks} activeMark={activeMark}/>}<rect data-layer="texture" width="600" height="324" fill={`url(#${id}grain)`} opacity=".64" pointerEvents="none"/>
   </svg>;
 }

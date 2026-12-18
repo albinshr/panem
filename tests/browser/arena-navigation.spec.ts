@@ -94,3 +94,45 @@ test('the arena view keeps its artwork, notes and sources inside the atlas area'
   expect(boxes.footer!.bottom).toBeLessThanOrEqual(boxes.arena.bottom + 1);
   expect(boxes.caption!.bottom).toBeLessThanOrEqual(boxes.plate!.bottom + 1);
 });
+
+test('the 50th Games diagram pans, zooms, resets, and links landmarks to emphasized markers', async ({ page }) => {
+  await page.goto('/games/50/', { waitUntil: 'networkidle' });
+  const atlas = page.locator('main > .arena-map');
+  const drawing = atlas.locator('.arena-plate > svg');
+  await expect(drawing).toHaveAttribute('viewBox', '0 0 600 324');
+  await expect(atlas.getByRole('group', { name: 'Arena zoom controls' })).toBeVisible();
+
+  const volcano = atlas.getByRole('button', { name: /Snowcapped volcano/ });
+  await expect(volcano).toContainText('What looked like a mountain from the starting ground was an active volcano.');
+  await volcano.focus();
+  await page.keyboard.press('Enter');
+  await expect(volcano).toHaveAttribute('aria-pressed', 'true');
+  await expect(atlas.locator('.arena-pin.active')).toHaveCount(1);
+  await expect(atlas.locator('.arena-pin.active text')).toHaveText('3');
+
+  await atlas.getByRole('button', { name: 'Zoom in' }).click();
+  const zoomedBox = await drawing.getAttribute('viewBox');
+  expect(zoomedBox).toBeTruthy();
+  expect(Number(zoomedBox!.split(' ')[2])).toBeLessThan(600);
+
+  const box = await drawing.boundingBox();
+  await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box!.x + box!.width / 2 - 90, box!.y + box!.height / 2 - 35, { steps: 5 });
+  await page.mouse.up();
+  expect(await drawing.getAttribute('viewBox')).not.toBe(zoomedBox);
+
+  await atlas.getByRole('button', { name: 'Reset', exact: true }).click();
+  await expect(drawing).toHaveAttribute('viewBox', '0 0 600 324');
+});
+
+test('setting-only arena plates stay static and make the missing layout explicit', async ({ page }) => {
+  await page.goto('/games/49/', { waitUntil: 'networkidle' });
+  const atlas = page.locator('main > .arena-map');
+  await expect(atlas).toHaveAttribute('data-mode', 'setting');
+  await expect(atlas.locator('.arena-plate > svg')).toHaveAttribute('viewBox', '0 0 600 324');
+  await expect(atlas.getByRole('group', { name: 'Arena zoom controls' })).toHaveCount(0);
+  await expect(atlas.locator('.arena-pin')).toHaveCount(0);
+  await expect(atlas.locator('.arena-landmarks')).toHaveCount(0);
+  await expect(atlas.locator('.arena-caveat--setting')).toContainText('the shoreline and the location of Wiress’s hiding place are not mapped');
+});
