@@ -13,6 +13,7 @@ export default defineConfig({
     transformIndexHtml: html => html.replaceAll('{{SITE_NAME}}', SITE_NAME).replaceAll('{{SITE_DESCRIPTION}}', SITE_DESCRIPTION),
   }],
   build: {
+    cssCodeSplit: false,
     rollupOptions: {
       output: {
         manualChunks(id) {

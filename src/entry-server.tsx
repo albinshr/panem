@@ -15,7 +15,35 @@ import { gameYears } from './features/game/game-register';
 import { selectionLabel } from './features/archive/derive';
 import { buildFanRecordSummaries, buildTheoryRecordSummaries } from './features/archive/record-summary';
 import { selectionFromPath, selectionToPath } from './features/archive/selection';
+import { aboutPanelSlot } from './components/archive-guide-slot';
+import { AboutPanel } from './components/ArchiveGuide';
+import {
+  districtPanelSlot,
+  fanTributePanelSlot,
+  fieldNotesSlot,
+  gamePanelSlot,
+  homePanelSlot,
+  indexPageSlot,
+  missingGamePanelSlot,
+  personPanelSlot,
+  searchPageSlot,
+  timelinePageSlot,
+} from './features/panels/panel-slots';
+import { DistrictPanel, FanTributePanel, GamePanel, MissingGamePanel, PersonPanel } from './features/panels/record-panels';
+import { FieldNotes, HomePanel, IndexPage, SearchPage, TimelinePage } from './features/panels/index-panels';
 import './index.scss';
+
+aboutPanelSlot.register(AboutPanel);
+districtPanelSlot.register(DistrictPanel);
+gamePanelSlot.register(GamePanel);
+missingGamePanelSlot.register(MissingGamePanel);
+personPanelSlot.register(PersonPanel);
+fanTributePanelSlot.register(FanTributePanel);
+homePanelSlot.register(HomePanel);
+fieldNotesSlot.register(FieldNotes);
+indexPageSlot.register(IndexPage);
+searchPageSlot.register(SearchPage);
+timelinePageSlot.register(TimelinePage);
 
 const { default: GameAtlas } = await import('./features/arena/GameAtlas');
 const { default: ArenaPanel } = await import('./features/daily-arena/ArenaPanel');

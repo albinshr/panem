@@ -1,12 +1,15 @@
-import { useEffect, useRef } from 'react';
-import ArchiveGuide from './ArchiveGuide';
+import { useEffect, useRef, useState } from 'react';
+import { archiveGuideSlot } from './archive-guide-slot';
 import { plainClick } from './RecordLink';
 import type { IndexPath } from '../features/archive/selection';
 
 const entries: [IndexPath, string][] = [['timeline', 'Timeline'], ['arena', 'Daily arena'], ['reaping', 'Reaping Sixteen'], ['districts', 'Districts'], ['games', 'Games'], ['people', 'People'], ['field-notes', 'Fan archive'], ['reading-room', 'Reading room'], ['about', 'About']];
 
+const ArchiveGuide = archiveGuideSlot.Component;
+
 export default function ExploreMenu({ current, fanCanonEnabled, onOpen }: { current: IndexPath | null; fanCanonEnabled: boolean; onOpen: (next: IndexPath) => void }) {
   const menu = useRef<HTMLDetailsElement>(null);
+  const [hasOpened, setHasOpened] = useState(false);
   useEffect(() => {
     const outside = (event: PointerEvent) => {
       if (menu.current?.open && !menu.current.contains(event.target as Node)) menu.current.open = false;
@@ -16,7 +19,9 @@ export default function ExploreMenu({ current, fanCanonEnabled, onOpen }: { curr
     window.addEventListener('popstate', close);
     return () => { document.removeEventListener('pointerdown', outside); window.removeEventListener('popstate', close); };
   }, []);
-  return <details className="explore-menu" ref={menu} onKeyDown={event => {
+  return <details className="explore-menu" ref={menu} onToggle={event => {
+    if (event.currentTarget.open) setHasOpened(true);
+  }} onKeyDown={event => {
     if (event.key !== 'Escape' || !menu.current?.open || menu.current.querySelector('dialog[open]')) return;
     event.preventDefault(); event.stopPropagation();
     menu.current.open = false; menu.current.querySelector('summary')?.focus();
@@ -32,6 +37,6 @@ export default function ExploreMenu({ current, fanCanonEnabled, onOpen }: { curr
         onOpen(kind);
       }}>{title}</a>)}
       <a href="/theories/" onClick={() => { if (menu.current) menu.current.open = false; }}>Theories</a>
-    </nav><ArchiveGuide /></div>
+    </nav>{hasOpened && <ArchiveGuide />}</div>
   </details>;
 }

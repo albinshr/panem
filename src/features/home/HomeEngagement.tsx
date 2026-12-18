@@ -5,8 +5,7 @@ import type { DailyQuestion } from '../engagement/daily';
 import type { MapQuizState } from '../engagement/map-quiz';
 import { dateKey } from '../engagement/date';
 import type { DailyState } from '../engagement/usePassport';
-import DailyReapingCard from './DailyReapingCard';
-import MapQuizCard from './MapQuizCard';
+import { dailyReapingCardSlot, mapQuizCardSlot } from './home-card-slots';
 
 const COLLAPSED_KEY = 'panem-home-reaping-collapsed-v1';
 
@@ -87,6 +86,9 @@ export default function HomeEngagement({ question, questionReady, daily, games, 
             ? 'Result saved in this browser.'
             : 'Answer once. The result stays in your passport.';
 
+  const DailyReapingCard = dailyReapingCardSlot.Component;
+  const MapQuizCard = mapQuizCardSlot.Component;
+
   return <section className={`home-engagement${detailCollapsed ? ' collapsed' : ''}${mapQuiz ? ' quiz-active' : ''}`} aria-label={mapQuiz ? 'Map quiz' : 'Daily Reaping'}>
     <div className="home-engagement-bar">
       <div className="home-engagement-copy">
@@ -111,7 +113,7 @@ export default function HomeEngagement({ question, questionReady, daily, games, 
       </div>
     </div>
     <div id="home-daily-detail" className="home-engagement-detail" hidden={detailCollapsed}>
-      {mapQuiz
+      {!detailCollapsed && (mapQuiz
         ? <MapQuizCard
           quiz={mapQuiz}
           districts={districts}
@@ -134,7 +136,7 @@ export default function HomeEngagement({ question, questionReady, daily, games, 
           people={people}
           onAnswerDaily={onAnswerDaily}
           onOpen={onOpen}
-        />}
+        />)}
     </div>
   </section>;
 }

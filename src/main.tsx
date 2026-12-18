@@ -7,6 +7,7 @@ import { indexFromPath, selectionFromPath } from './features/archive/selection';
 import { loadGameAtlas } from './features/arena/arena-loader';
 import { loadArenaPanel } from './features/daily-arena/arena-panel-loader';
 import { loadReapingSixteenPanel } from './features/reaping-sixteen/reaping-panel-loader';
+import { loadIndexPanels, loadRecordPanels } from './features/panels/panel-slots';
 import { track } from './lib/metrics';
 import { registerOfflineArchive } from './lib/offline';
 import { watchRouteHead } from './lib/routeHead';
@@ -43,7 +44,9 @@ try {
   const indexPage = indexFromPath(location.pathname);
   const arena = selection?.type === 'game' ? loadGameAtlas() : Promise.resolve();
   const dailyPanel = indexPage === 'arena' ? loadArenaPanel() : indexPage === 'reaping' ? loadReapingSixteenPanel() : Promise.resolve();
-  await Promise.all([loadArchive(), restoreInitialFan(), arena, dailyPanel]);
+  const recordPanels = selection ? loadRecordPanels() : Promise.resolve();
+  const indexPanels = indexPage && indexPage !== 'arena' && indexPage !== 'reaping' ? loadIndexPanels() : Promise.resolve();
+  await Promise.all([loadArchive(), restoreInitialFan(), arena, dailyPanel, recordPanels, indexPanels]);
   if (hydrate) hydrateRoot(root, app);
   else createRoot(root).render(app);
 } catch {

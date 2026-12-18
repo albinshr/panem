@@ -4,32 +4,23 @@ import { FIRST_GAME, LAST_GAME } from './features/game/game-register';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import PanemMap from './features/map/PanemMap';
 import GameAtlas from './features/arena/arena-loader';
-import DistrictPanel from './features/district/DistrictPanel';
 import { useRecordEntry } from './components/ArchiveMotion';
 import ExploreMenu from './components/ExploreMenu';
 import SectionNav, { sectionForRoute } from './components/SectionNav';
-import { AboutPanel } from './components/ArchiveGuide';
+import { aboutPanelSlot } from './components/archive-guide-slot';
 import { plainClick } from './components/RecordLink';
-import GamePanel, { MissingGamePanel } from './features/game/GamePanel';
-import PersonPanel from './features/person/PersonPanel';
-import HomePanel from './features/home/HomePanel';
 import HomeEngagement from './features/home/HomeEngagement';
 import ArenaPanel from './features/daily-arena/arena-panel-loader';
 import ReapingSixteenPanel from './features/reaping-sixteen/reaping-panel-loader';
 import { track } from './lib/metrics';
 import SearchBar from './features/search/SearchBar';
-import SearchPage from './features/search/SearchPage';
 import Timeline from './features/timeline/Timeline';
-import TimelinePage from './features/timeline/TimelinePage';
 import { getArchiveSnapshot } from './data/api';
 import { fanTributeDistrictFromId, fanTributeYearFromId } from './data/fan-chronicle/ids';
 import { findTributeAppearance, selectionForTribute, selectionLabel } from './features/archive/derive';
-import FanTributePanel from './features/fan-chronicle/FanTributePanel';
 import FanHiddenPanel from './features/fan-chronicle/FanHiddenPanel';
 import FanCanonToggle from './components/FanCanonToggle';
 import { useFanCanonPreference } from './features/archive/useFanCanon';
-import FieldNotes from './features/field-notes/FieldNotes';
-import IndexPage from './features/index-pages/IndexPage';
 import {
   indexFromPath,
   sameSelection,
@@ -45,6 +36,18 @@ import { getDailyQuestion } from './features/engagement/daily';
 import { chooseMapQuizQuestion, type MapQuizState } from './features/engagement/map-quiz';
 import { useReadingHistory } from './features/engagement/reading-history';
 import { usePassport } from './features/engagement/usePassport';
+import {
+  districtPanelSlot,
+  fanTributePanelSlot,
+  fieldNotesSlot,
+  gamePanelSlot,
+  homePanelSlot,
+  indexPageSlot,
+  missingGamePanelSlot,
+  personPanelSlot,
+  searchPageSlot,
+  timelinePageSlot,
+} from './features/panels/panel-slots';
 import TourControls from './features/tours/TourControls';
 import {
   findStoryTour,
@@ -387,6 +390,18 @@ export default function App({ initialPath }: { initialPath?: string }) {
       ? data.districts.find((district) => district.id === validSelection.id)
       : undefined;
   const selectedSvgId = selectedDistrict?.svgPathId ?? null;
+
+  const AboutPanel = aboutPanelSlot.Component;
+  const DistrictPanel = districtPanelSlot.Component;
+  const GamePanel = gamePanelSlot.Component;
+  const MissingGamePanel = missingGamePanelSlot.Component;
+  const PersonPanel = personPanelSlot.Component;
+  const FanTributePanel = fanTributePanelSlot.Component;
+  const HomePanel = homePanelSlot.Component;
+  const FieldNotes = fieldNotesSlot.Component;
+  const IndexPage = indexPageSlot.Component;
+  const SearchPage = searchPageSlot.Component;
+  const TimelinePage = timelinePageSlot.Component;
 
   let panel = indexPage === 'reading-room' ? (
     <HomePanel

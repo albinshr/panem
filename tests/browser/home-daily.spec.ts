@@ -11,9 +11,9 @@ test('the atlas home answers the daily question once, persists it, and matches t
   await gotoHome(page);
   const homeCard = engagement(page);
   await expect(homeCard).toBeVisible();
-  await expect(homeCard.locator('.answer-button')).toHaveCount(4);
-  await expect(homeCard.locator('h2')).not.toContainText('Preparing today’s question');
+  await expect(homeCard).not.toContainText('Preparing today’s question');
   await homeCard.getByRole('button', { name: 'Show question' }).click();
+  await expect(homeCard.locator('.answer-button')).toHaveCount(4);
   await expect(homeCard.locator('.answer-button').first()).toBeEnabled();
 
   await homeCard.locator('.answer-button').first().click();
